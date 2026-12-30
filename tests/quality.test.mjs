@@ -5,8 +5,8 @@ import {join} from "node:path";
 import {runInContext,createContext} from "node:vm";
 const root=join(import.meta.dirname,"..");
 const read=p=>readFileSync(join(root,p),"utf8");
-const contentFiles=["curriculum.js","learning-data.js",...[6,7,8,9,10].map(x=>"content/grade"+x+".js"),"content/learning-scaffolds.js","content/investigations.js","content/labs.js","content/performance.js","content/senior-curriculum.js","content/senior-projects.js","content/senior-labs.js","content/representation-lab.js","content/progression.js","content/student-readings.js","content/v21-interactions.js","content/read-aloud.js","content/elementary-data.js","content/public-curriculum.js"];
-function content(context){for(const f of contentFiles)runInContext(read(f),context,{filename:f});return runInContext("({LESSONS,GRADES,STRANDS,TRACKS,LESSON_BY_ID,ACTIVITIES,DIAGNOSTICS,KNOWLEDGE,LEARNING_SCAFFOLDS,LEARNING_LABS,V21_APPLY,V21_TRANSFER,V21_SYNTHESIS,V21_GRADE_DEMAND})",context)}
+const contentFiles=["curriculum.js","learning-data.js",...[6,7,8,9,10].map(x=>"content/grade"+x+".js"),"content/learning-scaffolds.js","content/investigations.js","content/labs.js","content/performance.js","content/senior-curriculum.js","content/senior-projects.js","content/senior-labs.js","content/representation-lab.js","content/progression.js","content/student-readings.js","content/student-projects.js","content/v21-interactions.js","content/read-aloud.js","content/elementary-data.js","content/public-curriculum.js"];
+function content(context){for(const f of contentFiles)runInContext(read(f),context,{filename:f});return runInContext("({STUDENT_PROJECTS,LESSONS,GRADES,STRANDS,TRACKS,LESSON_BY_ID,ACTIVITIES,DIAGNOSTICS,KNOWLEDGE,LEARNING_SCAFFOLDS,LEARNING_LABS,V21_APPLY,V21_TRANSFER,V21_SYNTHESIS,V21_GRADE_DEMAND})",context)}
 const DATA=content(createContext({}));
 function app(seed={},hash=""){
  const hooks={},el={innerHTML:""},store={...seed},location={hash},listeners={};
@@ -26,13 +26,41 @@ async function completePractice(h,l){
  else h.change({name:"activity-choice",value:String(a.correct)});
  await h.click({action:"check"});
 }
+function caseSelection(round,p,part=0){
+ if(p<4){
+  const i=round.claims[p];return [part?round.edits.indexOf(i):i,round.notes[i].verdict];
+ }
+ if(p<8){
+  const i=round.edits[p-4];return [round.notes[i].pick,round.reasons[i].indexOf(i)];
+ }
+ return [0,3,round.claims.findIndex(i=>round.notes[i].verdict===2)];
+}
+async function attemptCase(h,step,values){
+ values.forEach((v,i)=>h.change({name:"case-"+"abc"[i],value:String(v)}));
+ await h.click({action:"case-check",step:String(step)});
+}
+async function projectRound(h,l,part){
+ const round=DATA.STUDENT_PROJECTS[l.id].rounds[part];
+ for(let p=0;p<9;p++){
+  const step=part*9+p;
+  assert.ok(h.html.includes('data-step="'+step+'"'),l.id+" project step "+step);
+  assert.doesNotMatch(h.html,/undefined|NaN|<textarea/);
+  const vals=caseSelection(round,p,part);
+  vals.forEach((v,i)=>assert.ok(h.html.includes('name="case-'+"abc"[i]+'" value="'+v+'"')));
+  await attemptCase(h,step,vals);
+  const r=JSON.parse(h.storage["aicj-studio-v2"]).records[l.id];
+  assert.equal(r.project.step,step+1,l.id);
+  assert.ok(!r.completed);
+ }
+}
 async function completeApplication(h,l){
+ await projectRound(h,l,0);
  const a=DATA.V21_APPLY[l.id];
  if(a.kind==="single")h.change({name:"apply-choice",value:String(a.options.findIndex(x=>x[1]===1))});
  else if(a.kind==="multi")a.options.forEach((x,i)=>{if(x[1]===1)h.change({dataset:{applyMulti:String(i)},checked:true})});
  else if(a.kind==="sort")a.items.forEach((x,i)=>h.change({dataset:{applySort:String(i)},value:String(x[1])}));
  else if(a.kind==="sequence"){const order=[1,3,0,2];for(let n=0;n<a.steps.length;n++){let j=order.indexOf(n);while(j>n){await h.click({action:"apply-move",index:String(j),dir:"-1"});const q=order[j];order[j]=order[j-1];order[j-1]=q;j--;}}}
- await h.click({action:"check-application"});await h.click({action:"go-transfer"});
+ await h.click({action:"check-application"});await h.click({action:"go-transfer"});await projectRound(h,l,1);
 }
 async function finish(h,l){
  const k=DATA.KNOWLEDGE[l.id];await h.click({lesson:l.id});await h.click({action:"concept-next"});await h.click({action:"concept-next"});
@@ -343,6 +371,12 @@ test("all 50 guides have a class plan, an estimate and a separate application ta
    assert.ok(guide.includes("Plan a 40-minute lesson"),id);
    assert.match(guide,/Online estimate · [0-9]+–[0-9]+ minutes/);
    assert.doesNotMatch(guide,/undefined|NaN/);
+   if(DATA.STUDENT_PROJECTS[id]){
+    assert.ok(guide.includes("40-minute lesson online"));
+    assert.ok(guide.includes("38 case choices"));
+    const mins=Number(guide.match(/Allow about (\d+) minutes/)[1]);
+    assert.ok(mins>=35&&mins<=45,id);
+   }
    const plan=guide.split('class="tg-time"')[1].split('</ol>')[0];
    const minutes=[...plan.matchAll(/<b>(\d+) min ·/g)].map(m=>+m[1]);
    assert.equal(minutes.reduce((a,b)=>a+b,0),40,id);
@@ -373,4 +407,61 @@ test("every elementary lesson can resume, finish and reopen for review",()=>{
   assert.ok(JSON.parse(store[key])[m.code].completed);
   const saved=store[key];ui=start();assert.match(ui.html,/Review mode/);assert.equal(store[key],saved);
  }
+});
+
+test("all secondary cases have two different rounds and checkable evidence",()=>{
+ const stories=Object.values(DATA.STUDENT_PROJECTS);
+ assert.equal(stories.length,42);
+ assert.equal(new Set(stories.map(x=>x.title)).size,42);
+ assert.equal(new Set(stories.map(x=>x.reply)).size,42);
+ const claims=new Set();
+ for(const story of stories){
+  assert.equal(story.rounds.length,2);
+  assert.notEqual(story.rounds[0].brief,story.rounds[1].brief);
+  for(const r of story.rounds){
+   assert.equal(r.notes.length,4);
+   assert.equal(new Set(r.notes.map(n=>n.verdict)).size,3);
+   assert.equal(r.notes.filter(n=>n.verdict===2).length,1);
+   for(const seq of [r.claims,r.edits,...r.reasons])assert.equal([...seq].sort().join(""),"0123");
+   for(const n of r.notes){
+    claims.add(n.claim);
+    assert.ok(n.options[n.pick]&&n.text&&n.reason);
+    assert.notEqual(n.options[0],n.options[1]);
+   }
+  }
+ }
+ assert.equal(claims.size,336);
+});
+test("wrong choices, duplicates and premature actions cannot skip a case, and a reload resumes it",async()=>{
+ const l=DATA.LESSON_BY_ID["6-A1"],round=DATA.STUDENT_PROJECTS[l.id].rounds[0];
+ const records={[l.id]:{knowledgePassed:true,modelSeen:true,practicePassed:true,lastStage:3}};
+ const seed={"aicj-studio-v2":JSON.stringify({gradeChosen:true,grade:6,recommendedGrade:6,records})};
+ let h=app(seed,"#/student");await h.click({lesson:l.id});
+ const initial=caseSelection(round,0);
+ await attemptCase(h,0,[]);assert.match(h.html,/each group/);
+ await attemptCase(h,0,[(initial[0]+1)%4,initial[1]]);assert.match(h.html,/Look at/);
+ await attemptCase(h,0,[initial[0],(initial[1]+1)%3]);assert.match(h.html,/case-retry/);
+ await h.click({action:"check-application"});await h.click({action:"go-transfer"});
+ await h.click({action:"stage",stage:"4"});await h.click({action:"check-transfer"});
+ assert.match(h.html,/data-step="0"/);
+ await attemptCase(h,0,initial);await h.click({action:"case-check",step:"0"});
+ h=app(h.storage,"#/student");await h.click({lesson:l.id});
+ assert.match(h.html,/data-step="1"/);
+ for(let i=1;i<8;i++)await attemptCase(h,i,caseSelection(round,i));
+ await attemptCase(h,8,[2,2,0]);assert.match(h.html,/different actions/);
+ await attemptCase(h,8,caseSelection(round,8));
+ assert.match(h.html,/My choices/);
+});
+test("a returning learner can try the new case without giving up completion",async()=>{
+ const id="6-B2";
+ const records={[id]:{knowledgePassed:true,modelSeen:true,practicePassed:true,applied:true,lastStage:4,completed:true}};
+ const h=app({"aicj-studio-v2":JSON.stringify({gradeChosen:true,grade:6,recommendedGrade:6,records})},"#/student");
+ await h.click({lesson:id});assert.match(h.html,/already have credit/);
+ await h.click({action:"review-case"});
+ for(let step=0;step<18;step++){
+  const round=DATA.STUDENT_PROJECTS[id].rounds[Math.floor(step/9)];
+  await attemptCase(h,step,caseSelection(round,step%9,Math.floor(step/9)));
+  assert.equal(JSON.parse(h.storage["aicj-studio-v2"]).records[id].completed,true);
+ }
+ assert.match(h.html,/Module complete/);assert.doesNotMatch(h.html,/data-action="review-case"/);
 });

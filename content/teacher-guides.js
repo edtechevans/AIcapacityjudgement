@@ -89,385 +89,402 @@ const workload = {
   "block": 10
  },
  "6-A1": {
-  "words": 759,
+  "words": 1418,
   "checks": 4,
   "lab": true,
   "more": 2,
-  "lo": 9,
-  "hi": 19,
-  "block": 20
+  "lo": 24,
+  "hi": 56,
+  "mid": 41
  },
  "6-A2": {
-  "words": 600,
+  "words": 1263,
   "checks": 4,
   "lab": false,
   "more": 1,
-  "lo": 6,
-  "hi": 14,
-  "block": 15
+  "lo": 21,
+  "hi": 52,
+  "mid": 37
  },
  "6-A3": {
-  "words": 616,
+  "words": 1289,
   "checks": 5,
   "lab": false,
   "more": 1,
-  "lo": 7,
-  "hi": 15,
-  "block": 15
+  "lo": 22,
+  "hi": 53,
+  "mid": 38
  },
  "6-B1": {
-  "words": 528,
+  "words": 1181,
   "checks": 4,
   "lab": false,
   "more": 1,
-  "lo": 6,
-  "hi": 13,
-  "block": 15
+  "lo": 21,
+  "hi": 50,
+  "mid": 36
  },
  "6-B2": {
-  "words": 544,
+  "words": 1176,
   "checks": 4,
   "lab": false,
   "more": 1,
-  "lo": 6,
-  "hi": 13,
-  "block": 15
+  "lo": 21,
+  "hi": 50,
+  "mid": 36
  },
  "6-B3": {
-  "words": 664,
+  "words": 1292,
   "checks": 5,
   "lab": false,
   "more": 2,
-  "lo": 8,
-  "hi": 17,
-  "block": 20
+  "lo": 22,
+  "hi": 54,
+  "mid": 39
  },
  "7-A1": {
-  "words": 822,
+  "words": 1510,
   "checks": 4,
   "lab": true,
   "more": 1,
-  "lo": 9,
-  "hi": 19,
-  "block": 20
+  "lo": 24,
+  "hi": 57,
+  "mid": 41
  },
  "7-A2": {
-  "words": 542,
+  "words": 1224,
   "checks": 4,
   "lab": false,
   "more": 0,
-  "lo": 5,
-  "hi": 12,
-  "block": 15
+  "lo": 21,
+  "hi": 50,
+  "mid": 36
  },
  "7-A3": {
-  "words": 625,
+  "words": 1248,
   "checks": 5,
   "lab": false,
   "more": 2,
-  "lo": 7,
-  "hi": 16,
-  "block": 15
+  "lo": 22,
+  "hi": 53,
+  "mid": 38
  },
  "7-B1": {
-  "words": 544,
+  "words": 1190,
   "checks": 4,
   "lab": false,
   "more": 1,
-  "lo": 6,
-  "hi": 13,
-  "block": 15
+  "lo": 21,
+  "hi": 51,
+  "mid": 36
  },
  "7-B2": {
-  "words": 520,
+  "words": 1180,
   "checks": 4,
   "lab": false,
   "more": 1,
-  "lo": 6,
-  "hi": 13,
-  "block": 15
+  "lo": 21,
+  "hi": 50,
+  "mid": 36
  },
  "7-B3": {
-  "words": 675,
+  "words": 1317,
   "checks": 5,
   "lab": false,
   "more": 1,
-  "lo": 7,
-  "hi": 16,
-  "block": 15
+  "lo": 22,
+  "hi": 53,
+  "mid": 38
  },
  "8-A1": {
-  "words": 734,
+  "words": 1413,
   "checks": 4,
   "lab": true,
   "more": 1,
-  "lo": 8,
-  "hi": 17,
-  "block": 20
+  "lo": 23,
+  "hi": 55,
+  "mid": 40
  },
  "8-A2": {
-  "words": 549,
+  "words": 1197,
   "checks": 4,
   "lab": false,
   "more": 1,
-  "lo": 6,
-  "hi": 13,
-  "block": 15
+  "lo": 21,
+  "hi": 51,
+  "mid": 36
  },
  "8-A3": {
-  "words": 633,
+  "words": 1319,
   "checks": 5,
   "lab": false,
   "more": 2,
-  "lo": 7,
-  "hi": 17,
-  "block": 20
+  "lo": 23,
+  "hi": 54,
+  "mid": 39
  },
  "8-B1": {
-  "words": 577,
+  "words": 1247,
   "checks": 4,
   "lab": false,
   "more": 1,
-  "lo": 6,
-  "hi": 14,
-  "block": 15
+  "lo": 21,
+  "hi": 51,
+  "mid": 37
  },
  "8-B2": {
-  "words": 765,
+  "words": 1435,
   "checks": 4,
   "lab": true,
   "more": 0,
-  "lo": 8,
-  "hi": 17,
-  "block": 20
+  "lo": 23,
+  "hi": 55,
+  "mid": 39
  },
  "8-B3": {
-  "words": 684,
+  "words": 1365,
   "checks": 5,
   "lab": false,
   "more": 2,
-  "lo": 8,
-  "hi": 17,
-  "block": 20
+  "lo": 23,
+  "hi": 55,
+  "mid": 39
  },
  "9-A1": {
-  "words": 782,
+  "words": 1459,
   "checks": 4,
   "lab": true,
   "more": 1,
-  "lo": 8,
-  "hi": 18,
-  "block": 20
+  "lo": 24,
+  "hi": 56,
+  "mid": 40
  },
  "9-A2": {
-  "words": 555,
+  "words": 1215,
   "checks": 4,
   "lab": false,
   "more": 1,
-  "lo": 6,
-  "hi": 13,
-  "block": 15
+  "lo": 21,
+  "hi": 51,
+  "mid": 36
  },
  "9-A3": {
-  "words": 649,
+  "words": 1335,
   "checks": 5,
   "lab": false,
   "more": 2,
-  "lo": 7,
-  "hi": 17,
-  "block": 20
+  "lo": 23,
+  "hi": 55,
+  "mid": 39
  },
  "9-B1": {
-  "words": 756,
+  "words": 1453,
   "checks": 4,
   "lab": true,
   "more": 0,
-  "lo": 8,
-  "hi": 17,
-  "block": 20
+  "lo": 23,
+  "hi": 55,
+  "mid": 39
  },
  "9-B2": {
-  "words": 553,
+  "words": 1200,
   "checks": 4,
   "lab": false,
   "more": 1,
-  "lo": 6,
-  "hi": 13,
-  "block": 15
+  "lo": 21,
+  "hi": 51,
+  "mid": 36
  },
  "9-B3": {
-  "words": 660,
+  "words": 1299,
   "checks": 5,
   "lab": false,
   "more": 2,
-  "lo": 8,
-  "hi": 17,
-  "block": 20
+  "lo": 22,
+  "hi": 54,
+  "mid": 39
  },
  "10-A1": {
-  "words": 599,
+  "words": 1252,
   "checks": 4,
   "lab": false,
   "more": 2,
-  "lo": 7,
-  "hi": 15,
-  "block": 15
+  "lo": 22,
+  "hi": 52,
+  "mid": 37
  },
  "10-A2": {
-  "words": 568,
+  "words": 1229,
   "checks": 4,
   "lab": false,
   "more": 1,
-  "lo": 6,
-  "hi": 14,
-  "block": 15
+  "lo": 21,
+  "hi": 51,
+  "mid": 36
  },
  "10-A3": {
-  "words": 856,
+  "words": 1527,
   "checks": 5,
   "lab": true,
   "more": 1,
-  "lo": 9,
-  "hi": 20,
-  "block": 20
+  "lo": 24,
+  "hi": 58,
+  "mid": 42
  },
  "10-B1": {
-  "words": 556,
+  "words": 1221,
   "checks": 4,
   "lab": false,
   "more": 1,
-  "lo": 6,
-  "hi": 13,
-  "block": 15
+  "lo": 21,
+  "hi": 51,
+  "mid": 36
  },
  "10-B2": {
-  "words": 536,
+  "words": 1192,
   "checks": 4,
   "lab": false,
   "more": 1,
-  "lo": 6,
-  "hi": 13,
-  "block": 15
+  "lo": 21,
+  "hi": 51,
+  "mid": 36
  },
  "10-B3": {
-  "words": 692,
+  "words": 1365,
   "checks": 5,
   "lab": false,
   "more": 2,
-  "lo": 8,
-  "hi": 17,
-  "block": 20
+  "lo": 23,
+  "hi": 55,
+  "mid": 39
  },
  "11-A1": {
-  "words": 860,
+  "words": 1565,
   "checks": 4,
   "lab": true,
   "more": 1,
-  "lo": 9,
-  "hi": 19,
-  "block": 20
+  "lo": 24,
+  "hi": 57,
+  "mid": 41
  },
  "11-A2": {
-  "words": 602,
+  "words": 1296,
   "checks": 4,
   "lab": false,
   "more": 1,
-  "lo": 6,
-  "hi": 14,
-  "block": 15
+  "lo": 22,
+  "hi": 52,
+  "mid": 37
  },
  "11-A3": {
-  "words": 698,
+  "words": 1402,
   "checks": 5,
   "lab": false,
   "more": 2,
-  "lo": 8,
-  "hi": 17,
-  "block": 20
+  "lo": 23,
+  "hi": 56,
+  "mid": 40
  },
  "11-B1": {
-  "words": 573,
+  "words": 1259,
   "checks": 4,
   "lab": false,
   "more": 1,
-  "lo": 6,
-  "hi": 14,
-  "block": 15
+  "lo": 21,
+  "hi": 51,
+  "mid": 37
  },
  "11-B2": {
-  "words": 796,
+  "words": 1470,
   "checks": 4,
   "lab": true,
   "more": 1,
-  "lo": 8,
-  "hi": 18,
-  "block": 20
+  "lo": 24,
+  "hi": 56,
+  "mid": 40
  },
  "11-B3": {
-  "words": 714,
+  "words": 1390,
   "checks": 5,
   "lab": false,
   "more": 1,
-  "lo": 7,
-  "hi": 17,
-  "block": 20
+  "lo": 23,
+  "hi": 54,
+  "mid": 39
  },
  "12-A1": {
-  "words": 592,
+  "words": 1280,
   "checks": 4,
   "lab": false,
   "more": 0,
-  "lo": 6,
-  "hi": 13,
-  "block": 15
+  "lo": 21,
+  "hi": 51,
+  "mid": 36
  },
  "12-A2": {
-  "words": 770,
+  "words": 1476,
   "checks": 4,
   "lab": true,
   "more": 2,
-  "lo": 9,
-  "hi": 19,
-  "block": 20
+  "lo": 24,
+  "hi": 57,
+  "mid": 41
  },
  "12-A3": {
-  "words": 700,
+  "words": 1406,
   "checks": 5,
   "lab": false,
   "more": 2,
-  "lo": 8,
-  "hi": 17,
-  "block": 20
+  "lo": 23,
+  "hi": 56,
+  "mid": 40
  },
  "12-B1": {
-  "words": 608,
+  "words": 1297,
   "checks": 4,
   "lab": false,
   "more": 1,
-  "lo": 6,
-  "hi": 14,
-  "block": 15
+  "lo": 22,
+  "hi": 52,
+  "mid": 37
  },
  "12-B2": {
-  "words": 608,
+  "words": 1284,
   "checks": 4,
   "lab": false,
   "more": 1,
-  "lo": 6,
-  "hi": 14,
-  "block": 15
+  "lo": 21,
+  "hi": 52,
+  "mid": 37
  },
  "12-B3": {
-  "words": 866,
+  "words": 1594,
   "checks": 5,
   "lab": true,
   "more": 2,
-  "lo": 10,
-  "hi": 21,
-  "block": 20
+  "lo": 26,
+  "hi": 60,
+  "mid": 43
  }
 };
+function onlinePlan(m){
+ const {words,checks,lab,more,lo,mid,hi}=workload[m.id];
+ const story=STUDENT_PROJECTS[m.id];
+ const first=lab?11:9,caseMinutes=lab?12:13;
+ return '<section class="tg-time"><h3>Plan a 40-minute lesson online</h3>'+
+  '<p><strong>'+esc(story.title)+'</strong> · Allow about '+mid+' minutes for independent work. This is a planning estimate. A student can pause after each check and return in the same browser.</p>'+
+  '<ol class="tg-steps">'+
+  '<li><b>'+first+' min · Learn, model and practise</b><span>'+esc(story.rounds[0].brief)+(lab?' Compare two results in the interactive activity.':'')+'</span></li>'+
+  '<li><b>'+caseMinutes+' min · Apply</b><span>'+esc(story.rounds[0].task)+'. Students check four claims against the notes, choose actions and give reasons. They decide which two actions come first.</span></li>'+
+  '<li><b>'+caseMinutes+' min · Transfer</b><span>'+esc(story.rounds[1].brief)+' Students work back from the new evidence. '+esc(story.rounds[1].task)+'.</span></li>'+
+  '<li><b>5 min · Review and finish</b><span>'+esc(story.reply)+' Students review their choices and finish the online checks. They can work out a reply in any language.</span></li>'+
+  '</ol><p>All four blocks are online. A discussion or a longer subject project needs separate time. A fast finish alone tells you little about the student’s reasoning.</p>'+
+  '<details><summary>How much could the timing vary?</summary><p>Online estimate · '+lo+'–'+hi+' minutes across two example paces. These are scenarios, not observed student times or limits.</p>'+
+  '<p>The middle example uses about '+(Math.round(words/10)*10)+' words at 90 words a minute, 30 seconds for each of 38 case choices, 45 seconds for each of '+checks+' other checks, an extra 45 seconds for each multi-part check ('+more+')'+(lab?' and 75 seconds for the exploration':'')+'.</p>'+
+  '<p>Compare start-to-finish times across a few classes, excluding breaks. Ask which line sounded odd or which decision felt obvious. Record only anonymous group summaries.</p></details></section>';
+}
 function plan(m){
+ if(m.grade>=6)return onlinePlan(m);
  const {words,checks,lab,more,lo,hi,block}=workload[m.id];
  const task=m.grade<6?m.transfer:STUDENT_READINGS[m.id].discuss;
  const goal=m.grade<6?m.goal:STUDENT_READINGS[m.id].goal;
@@ -483,11 +500,11 @@ function plan(m){
   '<details><summary>How we estimated the online time</summary><p>About '+(Math.round(words/10)*10)+' words, '+checks+' checks and '+more+' tasks with several parts. We modelled 70–130 words per minute, 24–60 seconds per check, 30–60 more seconds per multi-part task and 45–90 seconds per exploration. These are assumptions, not student results. Discussion, making a product, extra reading and retries take additional time.</p>'+
   '<p>To check this locally, note typical start-to-finish times across a few classes. Separate online time from discussion and breaks. Ask students which words were unclear and listen to one explanation. Keep reports anonymous.</p></details></section>';
 }
-function card(m){return '<button type="button" class="tg-module" data-action="teacher-open" data-teacher-id="'+esc(m.id)+'"><span class="tg-module-meta"><span class="tg-code">'+esc(m.id)+'</span><span class="tg-path '+(m.strand[0]==="A"?"tg-cap":"tg-jud")+'">'+esc(m.pathway)+'</span></span><strong>'+esc(m.title)+'</strong><span>'+esc(m.objective)+'</span><span class="tg-module-foot">'+esc(m.subject)+' · '+workload[m.id].lo+'–'+workload[m.id].hi+' min online (est.)<span aria-hidden="true">↗</span></span></button>'}
-function guide(m){const vocab=(m.grade>=6?STUDENT_READINGS[m.id].words.map(x=>x[0]):m.glossary&&Array.isArray(m.glossary)?m.glossary.map(v=>Array.isArray(v)?v[0]:v.term).filter(Boolean).slice(0,6):[]);const words=vocab.length?vocab:m.words.split(",").map(s=>s.trim());return '<section class="tg-detail" aria-labelledby="main-title"><div class="tg-detail-head"><button type="button" class="tg-back" data-action="teacher-back">← All teacher modules</button><span>'+esc(m.id)+' / '+esc(m.pathway)+'</span></div><div class="tg-detail-hero"><p class="tg-eyebrow">GRADE '+m.grade+' · '+esc(gradeNames[m.grade])+' · '+esc(m.name)+'</p><h1 id="main-title" tabindex="-1">'+esc(m.title)+'</h1><p>'+esc(m.objective)+'</p></div><div class="tg-plan"><div class="tg-placement"><div><small>SUGGESTED SUBJECT LEAD</small><strong>'+esc(m.subject)+'</strong></div><div><small>WHERE IT COULD SIT</small><strong>'+esc(m.timing)+'</strong></div><div class="tg-wide"><small>CURRICULUM CONNECTION</small><p>'+esc(m.connection)+'</p></div></div><div class="tg-plan-body">'+plan(m)+'<section><h3>What teachers are helping students understand</h3><p>'+esc(m.principle||m.objective)+'</p></section><section><h3>Vocabulary to explicitly teach</h3><div class="tg-words">'+words.map(w=>'<span>'+esc(w)+'</span>').join("")+'</div></section><section><h3>How to use the lesson in your subject</h3><ol class="tg-steps"><li><b>01 · Frame & model</b><span>'+esc(m.grade<6?m.example:"Introduce the question within your current subject unit. Model how to think through an example and surface initial student thinking.")+'</span></li><li><b>02 · Guide & discuss</b><span>'+esc(m.grade<6?m.lab.intro+" "+m.activity:m.activity)+'</span></li><li><b>03 · Apply & check</b><span>'+esc(m.grade<6?"Discuss the three online checks, read aloud where needed, and listen for students explaining their reasoning. "+m.transfer:"Invite students to apply the idea to authentic subject work, justify their decision, and explain what evidence supports it.")+'</span></li></ol></section><div class="tg-duo"><section><h3>Evidence to look for</h3><p>'+esc(m.evidence)+'</p></section><section><h3>Teacher facilitation note</h3><p>'+esc(m.note)+'</p></section></div><section class="tg-discussion"><h3>Leave the class thinking</h3><p>“'+esc(m.question)+'”</p></section><div class="tg-guide-end"><p>'+esc(m.grade<6?"Suggested PYP connection only; classroom teams should confirm placement. The online module supports teacher-led instruction and discussion. Completion is practice, not assessed mastery.":"Suggested unit placement only. PLCs should confirm ownership and timing. Combine the online module with teacher instruction and discussion.")+'</p><a href="'+(m.grade<6?"./elementary.html?grade="+m.grade+"&preview=1&module="+encodeURIComponent(m.strand)+"&returnGuide=1":"#/lesson/"+encodeURIComponent(m.id))+'" class="tg-student-link">'+(m.grade<6?"Preview student module ↗":"Open accompanying student module ↗")+'</a></div></div></div></section>'}
+function card(m){return '<button type="button" class="tg-module" data-action="teacher-open" data-teacher-id="'+esc(m.id)+'"><span class="tg-module-meta"><span class="tg-code">'+esc(m.id)+'</span><span class="tg-path '+(m.strand[0]==="A"?"tg-cap":"tg-jud")+'">'+esc(m.pathway)+'</span></span><strong>'+esc(m.title)+'</strong><span>'+esc(m.objective)+'</span><span class="tg-module-foot">'+esc(m.subject)+' · '+(m.grade>=6?'About '+workload[m.id].mid:workload[m.id].lo+'–'+workload[m.id].hi)+' min online (est.)<span aria-hidden="true">↗</span></span></button>'}
+function guide(m){const vocab=(m.grade>=6?STUDENT_READINGS[m.id].words.map(x=>x[0]):m.glossary&&Array.isArray(m.glossary)?m.glossary.map(v=>Array.isArray(v)?v[0]:v.term).filter(Boolean).slice(0,6):[]);const words=vocab.length?vocab:m.words.split(",").map(s=>s.trim());return '<section class="tg-detail" aria-labelledby="main-title"><div class="tg-detail-head"><button type="button" class="tg-back" data-action="teacher-back">← All teacher modules</button><span>'+esc(m.id)+' / '+esc(m.pathway)+'</span></div><div class="tg-detail-hero"><p class="tg-eyebrow">GRADE '+m.grade+' · '+esc(gradeNames[m.grade])+' · '+esc(m.name)+'</p><h1 id="main-title" tabindex="-1">'+esc(m.title)+'</h1><p>'+esc(m.objective)+'</p></div><div class="tg-plan"><div class="tg-placement"><div><small>SUGGESTED SUBJECT LEAD</small><strong>'+esc(m.subject)+'</strong></div><div><small>WHERE IT COULD SIT</small><strong>'+esc(m.timing)+'</strong></div><div class="tg-wide"><small>CURRICULUM CONNECTION</small><p>'+esc(m.connection)+'</p></div></div><div class="tg-plan-body">'+plan(m)+'<section><h3>What teachers are helping students understand</h3><p>'+esc(m.principle||m.objective)+'</p></section><section><h3>Vocabulary to explicitly teach</h3><div class="tg-words">'+words.map(w=>'<span>'+esc(w)+'</span>').join("")+'</div></section><section><h3>Optional subject activities</h3><ol class="tg-steps"><li><b>01 · Frame & model</b><span>'+esc(m.grade<6?m.example:"Introduce the question within your current subject unit. Model how to think through an example and surface initial student thinking.")+'</span></li><li><b>02 · Guide & discuss</b><span>'+esc(m.grade<6?m.lab.intro+" "+m.activity:m.activity)+'</span></li><li><b>03 · Apply & check</b><span>'+esc(m.grade<6?"Discuss the three online checks, read aloud where needed, and listen for students explaining their reasoning. "+m.transfer:"Invite students to apply the idea to authentic subject work, justify their decision, and explain what evidence supports it.")+'</span></li></ol></section><div class="tg-duo"><section><h3>Evidence to look for</h3><p>'+esc(m.evidence)+'</p></section><section><h3>Teacher facilitation note</h3><p>'+esc(m.note)+'</p></section></div><section class="tg-discussion"><h3>Leave the class thinking</h3><p>“'+esc(m.question)+'”</p></section><div class="tg-guide-end"><p>'+esc(m.grade<6?"Suggested PYP connection only; classroom teams should confirm placement. The online module supports teacher-led instruction and discussion. Completion is practice, not assessed mastery.":"Suggested unit placement only. PLCs should confirm ownership and timing. Allow extra time for these subject activities and discussion.")+'</p><a href="'+(m.grade<6?"./elementary.html?grade="+m.grade+"&preview=1&module="+encodeURIComponent(m.strand)+"&returnGuide=1":"#/lesson/"+encodeURIComponent(m.id))+'" class="tg-student-link">'+(m.grade<6?"Preview student module ↗":"Open accompanying student module ↗")+'</a></div></div></div></section>'}
 window.renderTeacherGuides=function(){
  const modules=[...Object.keys(elementaryIndex),...Object.keys(index)].map(full).filter(Boolean),visible=modules.filter(m=>(grade==="all"||String(m.grade)===grade)&&(track==="all"||m.strand[0]===track));const current=selected?full(selected):null;
- return '<main id="main-content" class="tg-page"><div class="tg-shell">'+(current?guide(current):'<header class="tg-heading"><h1 id="main-title" tabindex="-1">Teaching Guides</h1><p>Choose a grade and module for a 40-minute lesson plan. The online checks are one part of the lesson. Times are estimates for planning, not targets for students.</p><p class="tg-eyebrow">Grades 4–12 · One connected curriculum</p></header><div class="tg-controls"><div class="tg-grade-nav" role="group" aria-label="Filter by grade">'+["all",4,5,6,7,8,9,10,11,12].map(g=>'<button type="button" data-action="teacher-grade" data-teacher-grade="'+g+'" aria-pressed="'+(String(g)===grade)+'" class="'+(String(g)===grade?"selected":"")+'">'+(g==="all"?"All grades":"Grade "+g)+'</button>').join("")+'</div><div class="tg-strand-nav" role="group" aria-label="Filter by pathway">'+[["all","All modules"],["A","Capacity"],["B","Judgement"]].map(([k,v])=>'<button type="button" data-action="teacher-track" data-teacher-track="'+k+'" aria-pressed="'+(k===track)+'" class="'+(k===track?"selected":"")+'">'+v+'</button>').join("")+'</div></div><div class="tg-count">'+visible.length+' guides · Suggested unit placements</div>'+(grade==="4"||grade==="5"?'<section class="tg-intro"><strong>Elementary foundations</strong><p>Four short modules per grade, with visual exploration, partner activities and three touch-based checks. No student AI accounts. Suggested PYP connections are not a confirmed unit map.</p><details class="tg-foundation-references"><summary>Curriculum design references</summary><p>Foundational activities informed by these frameworks; no endorsement or full standards mapping is claimed.</p><p><a href="https://www.oecd.org/en/publications/empowering-learners-for-the-age-of-ai_65cd27d4-en.html">OECD / European Commission AI Literacy Framework</a> · <a href="https://www.unesco.org/en/articles/ai-competency-framework-students">UNESCO AI Competency Framework for Students</a> · <a href="https://www.unicef.org/innocenti/reports/policy-guidance-ai-children">UNICEF Guidance on AI and Children</a></p></details></section>':'')+'<div class="tg-list">'+visible.map(card).join("")+'</div>')+'</div></main>';
+ return '<main id="main-content" class="tg-page"><div class="tg-shell">'+(current?guide(current):'<header class="tg-heading"><h1 id="main-title" tabindex="-1">Teaching Guides</h1><p>In Grades 6–12, allow about 40 minutes online per module. Grades 4–5 combine a shorter online activity with partner work and discussion. Times are estimates.</p><p class="tg-eyebrow">Grades 4–12 · One connected curriculum</p></header><div class="tg-controls"><div class="tg-grade-nav" role="group" aria-label="Filter by grade">'+["all",4,5,6,7,8,9,10,11,12].map(g=>'<button type="button" data-action="teacher-grade" data-teacher-grade="'+g+'" aria-pressed="'+(String(g)===grade)+'" class="'+(String(g)===grade?"selected":"")+'">'+(g==="all"?"All grades":"Grade "+g)+'</button>').join("")+'</div><div class="tg-strand-nav" role="group" aria-label="Filter by pathway">'+[["all","All modules"],["A","Capacity"],["B","Judgement"]].map(([k,v])=>'<button type="button" data-action="teacher-track" data-teacher-track="'+k+'" aria-pressed="'+(k===track)+'" class="'+(k===track?"selected":"")+'">'+v+'</button>').join("")+'</div></div><div class="tg-count">'+visible.length+' guides · Suggested unit placements</div>'+(grade==="4"||grade==="5"?'<section class="tg-intro"><strong>Elementary foundations</strong><p>Four short modules per grade, with visual exploration, partner activities and three touch-based checks. No student AI accounts. Suggested PYP connections are not a confirmed unit map.</p><details class="tg-foundation-references"><summary>Curriculum design references</summary><p>Foundational activities informed by these frameworks; no endorsement or full standards mapping is claimed.</p><p><a href="https://www.oecd.org/en/publications/empowering-learners-for-the-age-of-ai_65cd27d4-en.html">OECD / European Commission AI Literacy Framework</a> · <a href="https://www.unesco.org/en/articles/ai-competency-framework-students">UNESCO AI Competency Framework for Students</a> · <a href="https://www.unicef.org/innocenti/reports/policy-guidance-ai-children">UNICEF Guidance on AI and Children</a></p></details></section>':'')+'<div class="tg-list">'+visible.map(card).join("")+'</div>')+'</div></main>';
 };
 window.teacherGuidesAction=function(action,t){if(action==="teacher-grade"){grade=t.dataset.teacherGrade||"all";selected="";return true}if(action==="teacher-track"){track=t.dataset.teacherTrack||"all";selected="";return true}if(action==="teacher-open"){selected=t.dataset.teacherId||"";return true}if(action==="teacher-back"){selected="";return true}return false};
 window.teacherGuidesReset=function(){selected="";};

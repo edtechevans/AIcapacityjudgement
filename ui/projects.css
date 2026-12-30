@@ -1,0 +1,32 @@
+/* Apply and Transfer. Keep full note text visible at narrow widths. */
+.case-work,.case-recap,.case-opening{color:#182f4b;line-height:1.55;overflow-wrap:anywhere}
+.case-work h2,.case-work h3,.case-work p{margin:0 0 .85rem}
+.case-brow,.case-submit{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.7rem}
+.case-brow{font-size:.9rem;color:#365371;font-weight:700;margin:0 0 .6rem}
+.case-opening,.case-claim,.case-source{background:#eef5fa;border-left:4px solid #295c87;padding:1rem 1.1rem;border-radius:2px 10px 10px 2px}
+.case-claim{font-weight:700;font-size:1.15em}
+.case-group{min-width:0;width:100%;border:0;padding:0;margin:1.1rem 0}
+.case-group legend{font-size:1em;line-height:1.5;font-weight:700;max-width:100%;padding:0 0 .55rem}
+.case-choices{display:grid;gap:.6rem}
+.case-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.case-line{grid-template-columns:repeat(3,minmax(0,1fr))}
+.case-choices label{display:flex;align-items:flex-start;gap:.75rem;padding:.85rem;border-radius:10px;border:1.5px solid #8398ad;cursor:pointer;background:#fff;line-height:1.45;min-width:0;min-height:48px}
+.case-choices label:has(input:checked){background:#eaf4fd;box-shadow:inset 0 0 0 1px #14548c;border-color:#14548c}
+.case-choices label:hover{border-color:#185689}
+.case-choices label:focus-within,.case-files summary:focus-visible,.case-recap summary:focus-visible{outline:3px solid #206298;outline-offset:3px}
+.case-choices input[type=radio]{margin:.12em 0 0;flex:none;accent-color:#14548c;width:1.2rem;height:1.2rem}
+.case-choices strong,.case-source strong{display:block;color:#1b486f;margin-bottom:.3rem}
+.case-recap,.case-files{font-size:1em;margin:1rem 0;padding:.7rem 1rem;border-radius:10px;background:#f2f6fa}
+.case-recap summary,.case-files summary{font-weight:700;cursor:pointer;min-height:28px}
+.case-files p,.case-recap li,.case-recap h3{margin:.6em 0}
+.case-submit{margin-top:1.1rem;justify-content:flex-start}
+.case-submit span{font-size:.87rem;color:#425773}
+.case-work .case-success,.case-work .case-retry{font-size:1em;padding:.8rem 1rem;border-radius:9px}
+.case-success{background:#eaf6ef;color:#17523d}
+.case-retry{background:#fff1de;color:#6c3b14}
+.case-work #case-task,.case-work #stage-title,.case-retry{scroll-margin-top:6rem}
+@media(max-width:700px){.case-grid,.case-line{grid-template-columns:minmax(0,1fr)}.case-choices label{padding:.75rem}.case-brow{font-size:.84rem}}
+.case-recap .case-credit{display:block;font-size:.93em;color:#415977;margin:.25rem 0 1rem}
+.case-recap ol{padding-left:1.5rem}
+.case-work .case-brow span{color:#365371;font-weight:700}
+.case-work .case-submit .btn{white-space:normal}

@@ -44,9 +44,10 @@ test("no learner-written work is sent to a remote service",async({page})=>{
 });
 
 
-test("an already-selected grade cannot be switched by URL navigation",async({page})=>{
+test("school mode keeps the assigned grade when navigating by URL",async({page})=>{
   await enter(page,7);
+  await page.evaluate(()=>{window.AUTH_CONFIG.deployment="sharepoint";});
   await page.goto("/#/grade/10");
   await expect(page).toHaveURL(/#\/grade\/7$/);
-  await expect(page.locator(".course-intro")).toContainText("Grade 7:");
+  await expect(page.locator(".course-intro")).toContainText("Recommended Grade 7");
 });

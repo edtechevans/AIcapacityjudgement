@@ -6,7 +6,7 @@ async function enter(page,grade){
  await expect(page.locator('[data-action="pick-grade"]')).toHaveCount(7);
  await page.locator('[data-action="pick-grade"][data-pick="'+grade+'"]').click();
  await expect(page).toHaveURL(new RegExp("#/grade/"+grade+"$"));
- await expect(page.locator(".course-intro")).toContainText("Grade "+grade+":");
+ await expect(page.locator(".course-intro")).toContainText("Recommended Grade "+grade);
  await expect(page.locator(".senior-studio")).toContainText("DP"+(grade-10));
 }
 async function practice(page,grade,id,correct){
@@ -40,6 +40,7 @@ for(const grade of [11,12]){
   await page.goto("/#/home");
   await expect(page.locator(".senior-studio")).toBeVisible();
   await expect(page.locator(".senior-bridge summary")).toContainText("Start with the foundations");
+  await page.evaluate(()=>{window.AUTH_CONFIG.deployment="sharepoint";});
   await page.goto("/#/grade/"+(grade===11?12:11));
   await expect(page).toHaveURL(new RegExp("#/grade/"+grade+"$"));
  });
@@ -110,7 +111,8 @@ test("G12 Impact Project has real multi-session pacing, milestone planning and n
  await page.locator('[data-action="check"]').click();
  await expect(page.locator("#activity-feedback")).toContainText("Challenge passed");
  await page.locator('[data-action="next"]').click();
- await expect(page.locator(".senior-portfolio")).toContainText("Build a defensible record");
+ await page.getByText("Optional class project · Planning and feedback",{exact:true}).click();
+ await expect(page.locator(".senior-portfolio")).toContainText("Keep track of your project");
  await expect(page.locator('[data-senior-milestone]')).toHaveCount(6);
  await page.locator('[data-senior-milestone="0"]').check();
  await expect(page.locator(".senior-portfolio-progress")).toContainText("1 of 6 planning milestones marked");

@@ -3,7 +3,8 @@ import AxeBuilder from "@axe-core/playwright";
 
 async function openEducators(page){
  await page.goto("/#/educators");
- await expect(page.locator("#main-title")).toHaveText("Educator learning");
+ await expect(page.locator(".educator-page #main-title")).toHaveText("My Learning");
+ await expect(page.locator(".educator-page .educator-lead")).toContainText("Eight focused modules");
  await expect(page.locator('textarea, input[type="text"]')).toHaveCount(0);
 }
 async function moduleData(page,id){

@@ -2,6 +2,18 @@ import {test,expect} from "@playwright/test";
 import {mkdirSync} from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 
+async function tryProject(page,part){
+ const round=await page.evaluate(i=>STUDENT_PROJECTS["6-A1"].rounds[i],part);
+ for(let p=0;p<9;p++){
+  await expect(page.locator(".case-work")).toBeVisible();
+  const i=p<4?round.claims[p]:round.edits[p-4];
+  const values=p<4?[part?round.edits.indexOf(i):i,round.notes[i].verdict]:
+   p<8?[round.notes[i].pick,round.reasons[i].indexOf(i)]:[2,0,round.claims.findIndex(n=>round.notes[n].verdict===2)];
+  for(const [slot,n] of values.entries())await page.locator('input[name="case-'+"abc"[slot]+'"][value="'+n+'"]').check();
+  if(p===0)await assertNoOverflow(page,"Project");
+  await page.locator('[data-action="case-check"]').click();
+ }
+}
 async function startGrade(page,grade=6){
   await page.goto("/#/welcome");
   await expect(page.locator("#main-title")).toContainText("Find your starting stage.");
@@ -70,7 +82,8 @@ test("mobile navigation and reading comfort are available",async({page},info)=>{
   await expect(page.locator("html")).toHaveAttribute("data-reading","comfortable");
   await assertNoOverflow(page,"Comfortable reading on mobile");
 });
-test("complete a V2.1 lesson without writing and resume the completed stage",async({page})=>{
+test("complete a lesson including both project rounds and resume the completed stage",async({page})=>{
+  test.setTimeout(90000);
   await startGrade(page);
   await page.goto("/#/lesson/6-A1");
   await page.locator('[data-action="concept-next"]').click();
@@ -87,11 +100,13 @@ test("complete a V2.1 lesson without writing and resume the completed stage",asy
   await expect(page.locator("#activity-feedback")).toContainText(/passed/i);
   await page.locator('[data-action="next"]').click();
   await expect(page.locator("textarea")).toHaveCount(0);
+  await tryProject(page,0);
   for(const [i,value] of [0,1,0,1].entries())await page.locator('[data-apply-sort="'+i+'"]').selectOption(String(value));
   await page.locator('[data-action="check-application"]').click();
   await expect(page.locator("#application-feedback")).toContainText(/passed/i);
   await page.locator('[data-action="go-transfer"]').click();
   await expect(page.locator(".lesson-panel")).toContainText("Stage 5 of 5 · Transfer");
+  await tryProject(page,1);
   await page.locator('input[name="transfer-choice"][value="0"]').check();
   await page.locator('[data-action="check-transfer"]').click();
   await expect(page.locator(".lesson-progress-heading")).toContainText("Journey steps 5 of 5");
@@ -164,8 +179,9 @@ test("welcome recommends a grade and supports exploration across stages",async({
   await expect(page.locator(".dashboard-grade-locked")).toContainText("Design & Decide");
   await page.goto("/#/lesson/9-A1");
   await expect(page).toHaveURL(/#\/lesson\/9-A1$/);
-  await expect(page.locator(".course-intro")).toContainText("Design & Decide");
+  await expect(page.locator(".lesson-panel .breadcrumb")).toContainText("Grade 9");
   await page.goto("/#/profile");
+  await expect(page.locator(".grade-scope-profile")).toContainText("Grade 8");
   await expect(page.locator('[data-action="switch-grade"]')).toBeVisible();
   await page.locator('[data-action="switch-grade"]').click();
   await expect(page.locator("#main-title")).toHaveText("Find your starting stage.");
@@ -184,7 +200,7 @@ test("Grade 7 trains and compares two fictional datasets before formative checki
  await page.locator('[data-action="next"]').click();
  await page.locator('[data-action="model-reveal"]').click();
  await page.locator('[data-action="next"]').click();
- await expect(page.locator(".learning-lab")).toContainText("Training data laboratory");
+ await expect(page.locator(".learning-lab")).toContainText("Test a leaf model");
  await expect(page.locator('[data-action="check"]')).toBeDisabled();
  await page.locator('[data-action="lab-mode"][data-mode="skewed"]').click();
  await expect(page.locator("#lab-result")).toContainText("2 of 4 test cases matched");
@@ -225,7 +241,7 @@ test("Grade 6 visual AI-versus-rule lab changes output when learners change inpu
  await page.locator('[data-action="next"]').click();
  await page.locator('[data-action="model-reveal"]').click();
  await page.locator('[data-action="next"]').click();
- await expect(page.locator(".learning-lab")).toContainText("What makes it AI?");
+ await expect(page.locator(".learning-lab")).toContainText("How does the tool work?");
  await expect(page.locator('[data-action="check"]')).toBeDisabled();
  await page.locator('[data-action="lab-mode"][data-mode="timer"]').click();
  await expect(page.locator("#lab-result")).toContainText("300 seconds");

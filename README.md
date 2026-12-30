@@ -9,7 +9,9 @@ A Grades 4–12 and educator formative learning experience, with 50 student modu
 
 ## Student language and lesson planning update · December 2026
 
-The eight elementary and 42 secondary modules keep their grade, titles, codes, order and saved checkpoints. Each teaching guide includes a flexible 40-minute lesson plan and a separate estimate for the online component. [See all 50 estimates and assumptions](docs/STUDENT_TIMING.md). No new student tracking is included. The educator course is unchanged.
+The eight elementary and 42 secondary modules keep their grade, titles, codes, order and saved checkpoints. Grades 6–12 now have about 40 minutes of planned online work in each module. Grades 4–5 keep their shorter online tasks within a 40-minute class. These timings need a classroom pilot. [See all 50 estimates and assumptions](docs/STUDENT_TIMING.md). The browser records a step number and two priority choices per round. There are no new accounts, timers or remote submissions. The educator course is unchanged.
+
+The two-part cases live in `content/student-projects.js`. Apply and Transfer each include nine case steps. Students who have already completed a module keep their credit and can try the case voluntarily. Those already at Transfer can finish the case there without repeating earlier work. Project progress uses the existing grade-scoped backup and local storage. Teacher preview is temporary.
 
 For secondary students, edit the plain-language readings and examples in `content/student-readings.js`, the final cases in `content/v21-interactions.js` and the detailed subject notes in the grade files. The grade-level scope, deeper readings and teacher planning material are retained. Device speech requires a local English voice. Dates and durations in earlier release notes below describe earlier planning decisions.
 
