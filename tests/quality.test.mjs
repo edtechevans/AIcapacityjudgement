@@ -383,6 +383,13 @@ test("all 50 guides have a class plan, an estimate and a separate application ta
     assert.ok(guide.includes("38 case choices"));
     const mins=Number(guide.match(/Allow about (\d+) minutes/)[1]);
     assert.ok(mins>=35&&mins<=45,id);
+    const row=read("docs/STUDENT_TIMING.md").split("\n").find(line=>line.startsWith("| ["+id+"]")).split(" | ");
+    const words=Number(row[2]),checks=Number(row[3]),multi=Number(row[4]),lab=row[5]==="Yes";
+    const planned=Math.round(words/90+(45*checks+45*multi+(lab?75:0)+30*38)/60);
+    assert.equal(planned,mins,id);
+    assert.equal(row[7],"**"+mins+"**",id);
+    assert.ok(guide.includes("about "+Math.round(words/10)*10+" words"),id);
+    assert.ok(guide.includes("Online estimate · "+row[6]+"–"+parseInt(row[8],10)+" minutes"),id);
    }
    const plan=guide.split('class="tg-time"')[1].split('</ol>')[0];
    const minutes=[...plan.matchAll(/<b>(\d+) min ·/g)].map(m=>+m[1]);
