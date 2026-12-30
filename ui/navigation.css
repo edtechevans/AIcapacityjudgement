@@ -192,3 +192,20 @@ html[data-reading="comfortable"] :is(.step-content,.lesson-workspace,.educator-s
   .site .lesson-layout .lesson-panel {padding-inline:7px}
   .site .lesson-layout.page {padding-inline:7px}
 }
+
+/* Keep the whole touch target available when a lab changes height after a choice.
+   On a phone the header scrolls away and the teacher picker follows the lesson. */
+.site .learning-lab :is(.lab-choice,.lab-adjust-choice) {
+  min-height:48px;
+  min-width:44px;
+  scroll-margin-block:14px;
+}
+@media (max-width:700px) {
+  .site:has(.lesson-layout) > .topbar {position:relative;top:auto}
+  .site .lesson-layout + .student-preview-picker {
+    position:relative;
+    inset:auto;
+    width:fit-content;
+    margin:0 16px 20px auto;
+  }
+}

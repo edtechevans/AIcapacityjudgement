@@ -23,6 +23,11 @@ async function practice(page,grade,id,correct){
  await expect(page.locator('[data-action="check"]')).toBeDisabled();
 }
 async function checkAxe(page){
+ const sizes=await page.locator(".lab-choice, .lab-adjust-choice").evaluateAll(buttons=>buttons.map(button=>{
+  const rect=button.getBoundingClientRect();
+  return Math.min(rect.height,rect.width);
+ }));
+ expect(Math.min(...sizes),"Lab controls must have room for a finger").toBeGreaterThanOrEqual(44);
  const scan=await new AxeBuilder({page}).include(".learning-lab")
   .withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa","wcag22aa"]).analyze();
  expect(scan.violations.map(v=>({id:v.id,impact:v.impact,targets:v.nodes.map(n=>n.target)}))).toEqual([]);
