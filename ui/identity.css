@@ -1443,3 +1443,11 @@ select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
 @media(max-width:1050px){.curriculum-banded-nav{grid-template-columns:1fr;gap:10px}.curriculum-grade-band{display:grid;grid-template-columns:minmax(90px,.75fr) minmax(0,4fr);align-items:center}.curriculum-band-label{align-self:center}.curriculum-banded-nav .curriculum-year-tab{min-height:88px}.curriculum-banded-nav .curriculum-year-tab strong{font-size:.9rem}}
 @media(max-width:650px){.curriculum-banded-nav{grid-template-columns:1fr}.curriculum-grade-band{display:flex;flex-direction:column;align-items:stretch}.curriculum-band-label{align-self:auto}.curriculum-grade-band:nth-child(2) .curriculum-band-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.curriculum-banded-nav .curriculum-year-tab{min-height:76px;padding:10px}.curriculum-year-actions{justify-content:flex-start}.curriculum-year-actions .btn{flex:1 1 180px;justify-content:center}.curriculum-page .curriculum-hero{padding-top:30px}}
 @media print{.curriculum-module-links,.curriculum-banded-nav{display:none!important}}
+
+.lesson-panel .word-help{margin:.75rem 0;padding:.85rem 1rem;font-size:1rem;line-height:1.55}
+.lesson-panel .word-help summary{cursor:pointer;font-weight:700}
+.lesson-panel .learning-aid{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.lesson-panel .learning-aid button{min-height:44px}
+.lesson-panel .knowledge-check>p.small{font-size:1.125rem;color:#172d4e}
+.lesson-panel .completed-evidence{display:flex;flex-wrap:wrap;gap:1rem}
+.lesson-panel .completed-evidence>div{flex:1 1 16rem;min-width:0}

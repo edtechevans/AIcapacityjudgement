@@ -15,14 +15,14 @@ async function accessible(page,region){
  const result=await new AxeBuilder({page}).include(region).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa","wcag22aa"]).analyze();
  expect(result.violations.map(x=>({rule:x.id,impact:x.impact,nodes:x.nodes.map(n=>n.target)}))).toEqual([]);
 }
-test("public curriculum displays the complete seven-grade sequence and six strands",async({page})=>{
+test("public curriculum displays the complete nine-grade sequence and six strands",async({page})=>{
  await page.goto("/#/curriculum");
- await expect(page.locator(".curriculum-year-tab")).toHaveCount(7);
- await expect(page.locator(".curriculum-year-tab").first()).toContainText("Notice & explain");
- await expect(page.locator(".curriculum-year-tab").last()).toContainText("Create & steward");
+ await expect(page.locator(".curriculum-year-tab")).toHaveCount(9);
+ await expect(page.locator(".curriculum-year-tab").first()).toContainText("Notice & Explore");
+ await expect(page.locator(".curriculum-year-tab").last()).toContainText(/Create & steward/i);
  await expect(page.locator(".curriculum-strand-tab")).toHaveCount(6);
- await expect(page.locator(".curriculum-progression-step")).toHaveCount(7);
- await expect(page.locator(".catalogue-module")).toHaveCount(6);
+ await expect(page.locator(".curriculum-progression-step")).toHaveCount(9);
+ await expect(page.locator(".catalogue-module")).toHaveCount(4);
  await accessible(page,".curriculum-atlas");
  await noHorizontalOverflow(page);
 });

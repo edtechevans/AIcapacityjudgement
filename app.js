@@ -112,7 +112,7 @@ function nav(){
  return '<header class="topbar"><a href="'+(state.gradeChosen?"#/home":"#/welcome")+'" class="brand" data-action="'+(state.gradeChosen?"home":"enter")+'">'+BRAND_MARK+'<span class="brand-wordmark"><strong>AI Capacity <i>×</i> Judgement</strong></span><span class="brand-wordmark-short">AI C<span>×</span>J</span><span class="sr-only">Home</span></a><nav class="top-actions" aria-label="Primary navigation">'+siteMenuItems(item)+comfort+'</nav>'+mobileMenu()+'</header>';
 }
 function foot(){return '<footer class="footer"><div class="row">'+BRAND_MARK+'<span class="footer-signature"><strong>AI Capacity × Judgement</strong><small>Growing capacity. Practising judgement.</small></span></div><span class="license">© 2026 Tim Evans · CC BY-NC-SA 4.0</span></footer>';}
-function linkLesson(l,why){const record=state.records[l.id]||{},started=hasLearningCheckpoint(record),previously=!!state.legacyDone[l.id]&&!record.completed&&!started,stage=previously?"Previously explored":stageName(record),st=STRANDS.find(s=>s.id===l.strand),action=record.completed?"Revisit":started?"Continue":"Explore";return '<button type="button" class="lesson-card track-'+l.track+'" data-lesson="'+l.id+'"><div class="lesson-tag"><span>'+esc(st.id)+' · '+esc(st.name)+'</span><span class="lesson-status '+(record.completed?"complete":previously?"legacy":started?"in-progress":"")+'">'+(record.completed?"✓ ":"")+stage+'</span></div><h3>'+esc(l.title)+'</h3><p>'+esc(l.objective)+'</p>'+(why?'<p class="recommend-reason">'+esc(why)+'</p>':"")+'<div class="end"><span>'+trackLabel(l.track)+'</span><span aria-hidden="true">'+action+' module ↗</span></div></button>';}
+function linkLesson(l,why){const record=state.records[l.id]||{},started=hasLearningCheckpoint(record),previously=!!state.legacyDone[l.id]&&!record.completed&&!started,stage=previously?"Previously explored":stageName(record),st=STRANDS.find(s=>s.id===l.strand),action=record.completed?"Revisit":started?"Continue":"Explore";return '<button type="button" class="lesson-card track-'+l.track+'" data-lesson="'+l.id+'"><div class="lesson-tag"><span>'+esc(st.id)+' · '+esc(st.name)+'</span><span class="lesson-status '+(record.completed?"complete":previously?"legacy":started?"in-progress":"")+'">'+(record.completed?"✓ ":"")+stage+'</span></div><h3>'+esc(l.title)+'</h3><p>'+esc(l.studentGoal || l.objective)+'</p>'+(why?'<p class="recommend-reason">'+esc(why)+'</p>':"")+'<div class="end"><span>'+trackLabel(l.track)+'</span><span aria-hidden="true">'+action+' module ↗</span></div></button>';}
 
 
 function progressionBridgeHtml(l){
@@ -194,7 +194,7 @@ function home(){
  seniorStudioBanner()+'<section class="dashboard-main max" aria-label="Your next steps"><div class="dashboard-path-header"><div><div class="eyebrow">Keep moving forward</div><h2>One meaningful step at a time.</h2></div><div class="dashboard-switch dashboard-grade-locked"><span>Current stage</span><strong>'+esc(stageTitle(state.grade))+'</strong></div></div>'+
  '<div class="dashboard-next-grid"><article class="dashboard-next-card"><span class="workspace-step-label">YOUR NEXT ACTION</span><span class="eyebrow">'+(resume?"Continue your learning":review?"Revisit and transfer":"Suggested next module")+' · '+trackLabel(chosen.track)+'</span>'+
  '<div class="next-stage-indicator"><span class="pulse-dot" aria-hidden="true"></span>'+esc(nextStatus)+'</div>'+
- '<h3>'+esc(chosen.title)+'</h3><p>'+esc(chosen.objective)+'</p>'+
+ '<h3>'+esc(chosen.title)+'</h3><p>'+esc(chosen.studentGoal || chosen.objective)+'</p>'+
  '<button class="btn" data-lesson="'+chosen.id+'">'+actionLabel+' →</button></article>'+
  '<article class="dashboard-snapshot-card"><span class="eyebrow">Your decisions, your direction</span>'+
  '<h3>'+(taken?"Explore your starting evidence":"Find a useful starting point")+'</h3>'+
@@ -244,14 +244,14 @@ function coachingOptions(l,w,r){
  const guide=LEARNING_SCAFFOLDS[l.id];
  const needsSupport=!!(w.feedback&&!w.feedback.passed)||(r.attempts||0)>=2&&!r.practicePassed;
  const suggested=needsSupport?"support":r.practicePassed?"stretch":"independent";
- const messages={support:"A smaller step may help: use a clue, then try the challenge again.",stretch:"You passed the selected-response check. Try applying the idea in a harder situation.",independent:"Start by making your own decision. You can request support at any time."};
+ const messages={support:"A smaller step may help: use a clue, then try the challenge again.",stretch:"You passed. Try the idea in a harder situation.",independent:"Try it yourself or choose a clue."};
  const choices=[["independent","Work it out"],["support","Use a clue"],["stretch","Go further"]];
  const selector='<div class="learning-coach-choices" role="group" aria-label="Choose your learning pathway">'+choices.map(([mode,label])=>'<button type="button" class="learning-coach-choice '+(w.coachMode===mode?"is-active":"")+'" data-action="coach-route" data-route="'+mode+'" aria-pressed="'+(w.coachMode===mode)+'">'+label+(suggested===mode?'<span class="learning-coach-suggested">Suggested</span>':"")+'</button>').join("")+'</div>';
- let panel='<p class="small muted">Make your first attempt without a clue, or choose a different path. These options do not change your score or lock you into a level.</p>';
+ let panel='<p class="small muted">You can change your choice at any time.</p>';
  if(w.coachMode==="support"){
   panel='<div class="learning-coach-panel" id="coach-panel" tabindex="-1"><h4>A smaller step</h4><p>'+esc(guide.support)+'</p><p><strong>Check your thinking against this goal:</strong> '+esc(guide.criteria[0])+'</p><p><strong>Ask yourself:</strong> '+esc(guide.notice)+'</p><button type="button" class="btn btn-outline btn-small" data-action="coach-revisit">Look at the worked example again</button></div>';
  }else if(w.coachMode==="stretch"){
-  panel='<div class="learning-coach-panel learning-coach-panel--stretch" id="coach-panel" tabindex="-1"><h4>Try a deeper challenge</h4><p>'+esc(guide.stretch)+'</p><p><strong>Make a connection elsewhere:</strong> '+esc(guide.transfer)+'</p><p class="small muted">Try this independently, with a peer or in a school-approved workspace. It is optional and is not automatically assessed.</p></div>';
+  panel='<div class="learning-coach-panel learning-coach-panel--stretch" id="coach-panel" tabindex="-1"><h4>Try a deeper challenge</h4><p>'+esc(guide.stretch)+'</p><p><strong>Make a connection elsewhere:</strong> '+esc(guide.transfer)+'</p><p class="small muted">Try this on your own or with a partner.</p></div>';
  }
  return '<section class="learning-coach" aria-label="Choose learning support"><div class="learning-coach-top"><h3>Choose your next learning step</h3><p class="small" id="coach-recommendation">'+esc(messages[suggested])+'</p></div>'+selector+panel+'</section>';
 }
@@ -273,14 +273,14 @@ function labTuningHtml(l,w){
    labSettingChoices("mapleBright","Add a maple example in bright light",[[0,"Leave out"],[1,"Include"]],settings.mapleBright??initial)+
    labSettingChoices("lightingWeight","How strongly does the toy model use lighting?",[[0,"Ignore lighting"],[1,"Normal"],[2,"Twice as much"],[3,"Three times"]],settings.lightingWeight??2);
  }else if(lab.kind==="feed"&&mode==="evidence"){
-  controls=labSettingChoices("evidenceWeight","How much should verified evidence count, relative to representation?",[[20,"20% evidence"],[50,"50% evidence"],[65,"65% evidence"],[90,"90% evidence"]],settings.evidenceWeight??65);
+  controls=labSettingChoices("evidenceWeight","How much should evidence count compared with different voices?",[[20,"20% evidence"],[50,"50% evidence"],[65,"65% evidence"],[90,"90% evidence"]],settings.evidenceWeight??65);
  }else if(lab.kind==="evaluation"){
   controls=labSettingChoices("errorCost","How should we account for the consequences of different failures?",[[0,"Count every failure equally"],[1,"Consider higher-stakes harm"]],settings.errorCost??0);
  }else if(lab.kind==="decision"){
-  controls=labSettingChoices("priority","Which constraint matters most to this school community?",[["inclusion","Inclusive access"],["privacy","Information privacy"],["speed","Time to deliver"]],settings.priority??"inclusion");
+  controls=labSettingChoices("priority","What matters most for this school?",[["inclusion","Inclusive access"],["privacy","Information privacy"],["speed","Time to deliver"]],settings.priority??"inclusion");
  }
  if(["benchmark","provenance","workflow","governance"].includes(lab.kind))controls=seniorLabTuning(lab.kind,settings,mode,labSettingChoices);
- return controls?'<div class="lab-tuning" aria-label="Adjust the investigation"><h4>Change the conditions</h4><p class="small muted">These are your choices. Change one control at a time, predict what might happen and compare.</p>'+controls+'</div>':"";
+ return controls?'<div class="lab-tuning" aria-label="Adjust the investigation"><h4>Change the conditions</h4><p class="small muted">Change one setting. What do you think will happen?</p>'+controls+'</div>':"";
 }
 function learningLabHtml(l,w){
  const lab=LEARNING_LABS[l.id];if(!lab)return "";
@@ -294,11 +294,11 @@ function learningLabHtml(l,w){
    result='<p><strong>'+out.matches+' of '+out.total+' invented labels match</strong>'+(out.unknown?' · '+out.unknown+' cases need more information':'')+'.</p>'+
     '<div class="lab-table-wrap" role="region" tabindex="0" aria-label="Scrollable representation experiment"><table class="lab-results-table"><caption>Same fictional leaf cases, different available features</caption><thead><tr><th scope="col">Case</th><th scope="col">Selected feature</th><th scope="col">Reference label</th><th scope="col">Toy prediction</th></tr></thead><tbody>'+
     out.rows.map(x=>'<tr><th scope="row">'+esc(x.name)+'</th><td>'+esc(x.observed)+'</td><td>'+esc(x.reference)+'</td><td class="'+(x.unknown?'':x.correct?'lab-correct':'lab-incorrect')+'">'+esc(x.predicted)+'</td></tr>').join("")+'</tbody></table></div>'+
-    '<p class="lab-comparison"><strong>Interpretation:</strong> A deterministic feature rule shows how selected or missing information changes a prediction. It is not a trained vision model or real plant-health test.</p>';
+    '<p class="lab-comparison"><strong>Interpretation:</strong> This activity uses a simple rule. The answer can change when you hide a detail.</p>';
    if(seen.includes("colour")&&seen.includes("texture"))result+='<p class="lab-comparison"><strong>Compare:</strong> Colour only: '+labRepresentation("colour").matches+'/4 matching. Texture available: '+labRepresentation("texture").matches+'/4 matching. The cases did not change, only the representation.</p>';
   }else if(lab.kind==="discriminate"){
    const example=labGrade6(mode,settings.changed===1);
-   const symbols={timer:"01 · Fixed rule",classifier:"02 · Pattern labeler",unknown:"03 · Not enough evidence"};
+   const symbols={timer:"01 · Fixed rule",classifier:"02 · Word sorter",unknown:"03 · Not enough evidence"};
    result='<div class="lab-grade6"><div class="lab-grade6-symbol" aria-hidden="true">'+(mode==="timer"?"◷":mode==="classifier"?"◎":"?")+'</div><div><strong>'+esc(symbols[mode])+'</strong><p>'+esc(example.output)+'</p><p class="lab-interpretation"><strong>What does that show?</strong> '+esc(example.interpretation)+'</p></div></div>';
   }else if(lab.kind==="classifier"){
    const defaults=mode==="balanced"?1:0;
@@ -306,18 +306,18 @@ function learningLabHtml(l,w){
    const weight=settings.lightingWeight??2;
    const info=labClassify(mode,{extraExamples:extras,lightingWeight:weight});
    result='<p><strong>'+info.trainingCount+' training examples · '+info.correct+' of '+info.total+' test cases matched</strong></p>'+
-    '<p class="small muted">This toy nearest-example model gives lighting '+weight+' times the influence of leaf shape. Change it to discover which examples are sensitive to the shortcut.</p>'+
-    '<div class="lab-table-wrap" role="region" aria-label="Scrollable classifier results" tabindex="0"><table class="lab-results-table"><caption>Unseen fictional photos: predicted labels against known labels</caption><thead><tr><th scope="col">Test case</th><th scope="col">Known</th><th scope="col">Predicted</th><th scope="col">Result</th></tr></thead><tbody>'+
+    '<p class="small muted">This model counts lighting '+weight+' times as much as leaf shape. Change the setting. Which guesses change?</p>'+
+    '<div class="lab-table-wrap" role="region" aria-label="Scrollable classifier results" tabindex="0"><table class="lab-results-table"><caption>New leaf photos · Compare the guess with the correct name</caption><thead><tr><th scope="col">Test case</th><th scope="col">Known</th><th scope="col">Predicted</th><th scope="col">Result</th></tr></thead><tbody>'+
     info.rows.map(x=>'<tr><th scope="row">'+esc(x.name)+'</th><td>'+esc(x.expected)+'</td><td>'+esc(x.predicted)+'</td><td class="'+(x.correct?"lab-correct":"lab-incorrect")+'">'+(x.correct?"Match":"Mismatch")+'</td></tr>').join("")+'</tbody></table></div>';
    if(seen.includes("skewed")&&seen.includes("balanced")){
     const a=labClassify("skewed"),b=labClassify("balanced");
-    result+='<p class="lab-comparison"><strong>Compare the starting conditions:</strong> Limited data: '+a.correct+'/'+a.total+' correct. More varied data: '+b.correct+'/'+b.total+' correct (default lighting weight). Your adjustments can change those numbers. These four toy cases cannot predict real-world accuracy.</p>';
+    result+='<p class="lab-comparison"><strong>At the start:</strong> Limited data: '+a.correct+'/'+a.total+' correct. More varied data: '+b.correct+'/'+b.total+' correct with the original settings. Four tests cannot show how well it works on all leaves.</p>';
    }
   }else if(lab.kind==="feed"){
    const weight=settings.evidenceWeight??65;
    result='<div class="lab-ranking"><p class="small muted">Ranking uses '+(mode==="attention"?"the fictional attention score.":weight+'% evidence quality and '+(100-weight)+'% representation quality. Both are deliberately invented scores.')+'</p>'+
     '<ol class="lab-feed-list">'+labRankFeed(mode,{evidenceWeight:weight}).map(x=>'<li><div><strong>'+esc(x.title)+'</strong><small>'+esc(x.voice)+'</small></div><span class="lab-score">Score '+x.score+'</span></li>').join("")+'</ol></div>';
-   if(seen.includes("attention")&&seen.includes("evidence"))result+='<p class="lab-comparison"><strong>Compare the feeds:</strong> The same five posts appear in a different order. The system goal, not simply the existence of content, shapes what someone sees first.</p>';
+   if(seen.includes("attention")&&seen.includes("evidence"))result+='<p class="lab-comparison"><strong>Compare the feeds:</strong> The same five posts appear in a different order. The rule changes which voices you see first.</p>';
   }else if(lab.kind==="evaluation"){
    const report=labEvaluate(mode,settings.errorCost===1);
    result='<p><strong>'+report.passed+' of '+report.total+' invented test cases passed</strong>. This is a tiny classroom sample, not a performance guarantee.</p>'+
@@ -337,9 +337,9 @@ function learningLabHtml(l,w){
  }
  return '<section class="learning-lab" aria-label="Interactive investigation"><div class="lab-eyebrow">Investigate · Interactive laboratory</div><h3>'+esc(lab.title)+'</h3><p>'+esc(lab.introduction)+'</p>'+
  '<p class="lab-question"><strong>Investigate:</strong> '+esc(lab.question)+'</p>'+choices+labTuningHtml(l,w)+
- (result||'<p class="small muted lab-start-hint">Choose one tool or condition. Make a prediction, then try another and compare what changes.</p>')+
- '<p class="lab-progress" role="status">'+(seen.length>=2?'Both conditions explored. You can now attempt the guided challenge below.':seen.length+' of 2 conditions explored · Explore two different choices before checking the guided challenge.')+'</p>'+
- '<div class="lab-observation-field"><strong>Compare the evidence</strong><p>Notice what changes between the conditions. Then use the guided challenge below to interpret what the evidence means.</p></div><p class="small muted">Laboratory choices are exploratory, not student grades.</p></section>';
+ (result||'<p class="small muted lab-start-hint">Choose an option. Look at the result. Try a different one.</p>')+
+ '<p class="lab-progress" role="status">'+(seen.length>=2?'You tried two options. You can now check your answer below.':seen.length+' of 2 tried · Choose two different options to continue.')+'</p>'+
+ '<div class="lab-observation-field"><strong>Compare the evidence</strong><p>What changed when you tried a different option?</p></div><p class="small muted">You can try each option more than once.</p>'+(OFFLINE_LAB_ALTERNATIVES[l.id]?'<details class="lab-offline"><summary>Try this on paper</summary><p>'+esc(OFFLINE_LAB_ALTERNATIVES[l.id])+'</p></details>':'')+'</section>';
 }
 function inquiryBriefHtml(l){
  const brief=INQUIRY_BRIEFS[l.id];if(!brief)return "";
@@ -369,8 +369,12 @@ function evidenceGuideHtml(l){
 function applicationSpec(l){return V21_APPLY[l.id]}
 function transferSpec(l){return V21_TRANSFER[l.id]}
 function synthesisSpec(l){return V21_SYNTHESIS[l.id]||null}
-function feedbackTriplet(title,noticed,matters,elsewhere,passed){
- return '<div class="v21-feedback-grid"><div><span>What you noticed</span><p>'+esc(noticed)+'</p></div><div><span>What matters</span><p>'+esc(matters)+'</p></div><div><span>Try this elsewhere</span><p>'+esc(elsewhere)+'</p></div></div>';
+function talkPrompt(l){
+ return '<section class="review-question"><strong>Try it in class</strong><p>'+esc(STUDENT_READINGS[l.id].discuss)+'</p><p>Explain it in a language you know well. You can talk, point or draw.</p><p class="small muted">Try saying “I chose ___ because ___. I would check ___.”</p></section>';
+}
+function wordHelp(k,index){
+ return '<details class="learning-support word-help"><summary>Key words</summary>'+k.glossary.map(([term,meaning])=>'<p><strong>'+esc(term)+'</strong> · '+esc(meaning)+'</p>').join("")+'</details>'+
+  (index===undefined?'':'<details class="learning-support word-help"><summary>Read more about this idea</summary><p>'+esc(k.more[index])+'</p></details>');
 }
 function applicationReady(l,w){
  const a=applicationSpec(l);
@@ -396,36 +400,47 @@ function applicationInteractionHtml(l,w){
  }
  let controls="";
  if(a.kind==="single")controls='<div class="option-list">'+a.options.map((x,i)=>'<label class="option '+(w.applyChoice===i?"chosen":"")+'"><input type="radio" name="apply-choice" value="'+i+'" '+(w.applyChoice===i?"checked":"")+'><span class="option-letter">'+String.fromCharCode(65+i)+'</span><span>'+esc(x[0])+'</span></label>').join("")+'</div>';
- if(a.kind==="multi")controls='<div class="v2-multi-list">'+a.options.map((x,i)=>'<label class="v2-multi-option"><input type="checkbox" data-apply-multi="'+i+'" '+(w.applyMulti?.[i]===true?"checked":"")+'><span>'+esc(x[0])+'</span></label>').join("")+'</div><p class="small muted">Select every action you would take, then check your thinking.</p>';
+ if(a.kind==="multi")controls='<div class="v2-multi-list">'+a.options.map((x,i)=>'<label class="v2-multi-option"><input type="checkbox" data-apply-multi="'+i+'" '+(w.applyMulti?.[i]===true?"checked":"")+'><span>'+esc(x[0])+'</span></label>').join("")+'</div>';
  if(a.kind==="sort")controls='<div class="sort-list">'+a.items.map((x,i)=>'<div class="sort-item"><div class="item-number">'+(i+1)+'</div><div class="sort-question"><p id="apply-sort-label-'+i+'">'+esc(x[0])+'</p><select aria-labelledby="apply-sort-label-'+i+'" data-apply-sort="'+i+'"><option value="">Choose…</option>'+a.categories.map((c,n)=>'<option value="'+n+'" '+(w.applySort?.[i]===n?"selected":"")+'>'+esc(c)+'</option>').join("")+'</select></div></div>').join("")+'</div>';
- if(a.kind==="sequence")controls='<p class="small muted">Use the arrow buttons to put the steps in the most defensible order. No dragging is required.</p><ol class="sequence-list">'+w.applyOrder.map((pos,i)=>'<li class="sequence-item"><span class="sequence-number">'+(i+1)+'</span><span class="sequence-text">'+esc(a.steps[pos])+'</span><div class="move-actions"><button class="move-btn" data-action="apply-move" data-index="'+i+'" data-dir="-1" aria-label="Move '+esc(a.steps[pos])+' up" '+(i===0?"disabled":"")+'>↑</button><button class="move-btn" data-action="apply-move" data-index="'+i+'" data-dir="1" aria-label="Move '+esc(a.steps[pos])+' down" '+(i===w.applyOrder.length-1?"disabled":"")+'>↓</button></div></li>').join("")+'</ol>';
- const feedback=w.applyFeedback?'<div id="application-feedback" class="feedback '+(w.applyFeedback.passed?"feedback-good":"feedback-retry")+'" role="status" tabindex="-1"><strong>'+(w.applyFeedback.passed?"Application check passed.":"Use the feedback and try again.")+'</strong>'+feedbackTriplet(a.signature,w.applyFeedback.noticed,w.applyFeedback.matters,w.applyFeedback.elsewhere,w.applyFeedback.passed)+(w.applyFeedback.details?.length?'<ul class="feedback-details">'+w.applyFeedback.details.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>':"")+'</div>':"";
- return '<section class="v2-application"><div class="eyebrow">Signature challenge · '+esc(a.signature)+'</div><h3>'+esc(a.prompt)+'</h3>'+controls+feedback+(w.applyFeedback?.passed?'<button class="btn" data-action="go-transfer">Continue to transfer →</button>':'<button class="btn" data-action="check-application" '+(!applicationReady(l,w)?"disabled":"")+'>Check my decision →</button>')+'</section>';
+ if(a.kind==="sequence")controls='<p class="small muted">Use the up and down buttons. Put the first step at the top.</p><ol class="sequence-list">'+w.applyOrder.map((pos,i)=>'<li class="sequence-item"><span class="sequence-number">'+(i+1)+'</span><span class="sequence-text">'+esc(a.steps[pos])+'</span><div class="move-actions"><button class="move-btn" data-action="apply-move" data-index="'+i+'" data-dir="-1" aria-label="Move '+esc(a.steps[pos])+' up" '+(i===0?"disabled":"")+'>↑</button><button class="move-btn" data-action="apply-move" data-index="'+i+'" data-dir="1" aria-label="Move '+esc(a.steps[pos])+' down" '+(i===w.applyOrder.length-1?"disabled":"")+'>↓</button></div></li>').join("")+'</ol>';
+ const feedback=w.applyFeedback?'<div id="application-feedback" class="feedback '+(w.applyFeedback.passed?"feedback-good":"feedback-retry")+'" role="status" tabindex="-1"><strong>'+(w.applyFeedback.passed?"Application check passed.":"Try again.")+'</strong><p>'+esc(w.applyFeedback.message)+'</p></div>':"";
+ const instruction={single:"Choose one answer",multi:"Choose all that help. There is more than one answer.",sort:"Choose a group for each action",sequence:"Put the steps in order"}[a.kind];
+ return '<section class="v2-application"><div class="eyebrow">'+instruction+'</div><h3>'+esc(a.prompt)+'</h3>'+controls+feedback+(w.applyFeedback?.passed||getRecord(l.id).applied?'<button class="btn" data-action="go-transfer">Continue to transfer →</button>':'<button class="btn" data-action="check-application" '+(!applicationReady(l,w)?"disabled":"")+'>Check my decision →</button>')+'</section>';
 }
 function checkApplication(){
  const l=currentLesson(),w=getPractice(l.id),r=getRecord(l.id),a=applicationSpec(l);
  if(!applicationReady(l,w)){showNotice("Complete each part of the challenge before checking.");return;}
- const passed=applicationPassed(l,w),details=[];
- if(a.kind==="multi")a.options.forEach((x,i)=>{if(!!w.applyMulti[i]!==!!x[1])details.push(x[2]);});
- if(a.kind==="sort")a.items.forEach((x,i)=>{if(w.applySort[i]!==x[1])details.push("Example "+(i+1)+": "+x[2]);});
- const selectedMessage=a.kind==="single"&&w.applyChoice!==null?a.options[w.applyChoice][2]:(passed?(a.tip||a.principle):(details[0]||a.misconception));
- w.applyFeedback={
-  passed,
-  noticed:passed?"You used the module-specific progression move instead of relying on surface quality.":selectedMessage,
-  matters:a.principle,
-  elsewhere:"In a different context, look for where the same misconception could appear and decide what evidence would change your mind.",
-  details:passed?[]:details
- };
+ const passed=applicationPassed(l,w),read=STUDENT_READINGS[l.id];
+ let clue=read.core[1];
+ if(!passed){
+   if(a.kind==="multi") {
+     const pos=a.options.findIndex((opt,i)=>!!w.applyMulti[i]!==!!opt[1]);
+     clue="Check choice "+(pos+1)+" again. "+clue;
+   }
+   if(a.kind==="sort") {
+     const pos=a.items.findIndex((opt,i)=>w.applySort[i]!==opt[1]);
+     clue="Look again at action "+(pos+1)+". "+clue;
+   }
+   if(a.kind==="sequence"){
+     const pos=w.applyOrder.findIndex((v,i)=>i!==v);
+     clue="Look at step "+(pos+1)+". What needs to happen before you can do this? "+read.core[0];
+   }
+ }
+ w.applyFeedback={passed,message:passed?read.core[2]:clue};
  if(passed){r.applied=true;checkpoint(l.id,3);}
  persist();render(true,"application-feedback");
 }
+function finalQuestion(spec,key,choice,result){
+ const extra=key==="synthesis";
+ const title=extra?"Put the ideas together":"A new situation";
+ const options=spec.options.map(([answer],i)=>'<label class="option '+(choice===i?'chosen':'')+'"><input type="radio" name="'+key+'-choice" value="'+i+'" '+(choice===i?'checked':'')+'><span class="option-letter">'+String.fromCharCode(65+i)+'</span><span>'+esc(answer)+'</span></label>').join('');
+ const feedback=result?'<div class="feedback '+(result.passed?'feedback-good':'feedback-retry')+'" role="status" id="'+key+'-feedback" tabindex="-1"><strong>'+(result.passed?'That works.':'Try again.')+'</strong><p>'+esc(spec.reason)+'</p></div>':'';
+ return '<section class="'+(extra?'v21-synthesis':'unseen-transfer')+'"><div class="eyebrow">'+title+'</div>'+(spec.context?'<p>'+esc(spec.context)+'</p>':'')+'<h3 id="'+key+'-question">'+esc(spec.prompt)+'</h3><div class="option-list" role="radiogroup" aria-labelledby="'+key+'-question">'+options+'</div>'+feedback+(result?.passed?'':'<button class="btn" data-action="check-'+key+'" '+(choice===null?'disabled':'')+'>Check my answer →</button>')+'</section>';
+}
 function transferChallengeHtml(l,w){
- const t=transferSpec(l),syn=synthesisSpec(l);
- const transferFeedback=w.transferFeedback?'<div id="transfer-feedback" class="feedback '+(w.transferFeedback.passed?"feedback-good":"feedback-retry")+'" role="status" tabindex="-1"><strong>'+(w.transferFeedback.passed?"You transferred the idea.":"Reconsider the principle.")+'</strong>'+feedbackTriplet(t.signature,t.feedback.noticed,t.feedback.matters,t.feedback.elsewhere,w.transferFeedback.passed)+'</div>':"";
- const transfer='<section class="unseen-transfer" aria-label="Unseen transfer challenge"><div class="eyebrow">'+esc(t.signature)+' · A different situation</div><h3>'+esc(t.context)+'</h3><p>'+esc(t.prompt)+'</p><div class="option-list">'+t.options.map((x,i)=>'<label class="option '+(w.transferChoice===i?"chosen":"")+'"><input type="radio" name="transfer-choice" value="'+i+'" '+(w.transferChoice===i?"checked":"")+'><span class="option-letter">'+String.fromCharCode(65+i)+'</span><span>'+esc(x[0])+'</span></label>').join("")+'</div>'+transferFeedback+'<button class="btn" data-action="check-transfer" '+(w.transferChoice===null?"disabled":"")+'>Check transfer →</button></section>';
- if(!syn||!w.transferFeedback?.passed)return transfer;
- const synthFeedback=w.synthesisFeedback?'<div id="synthesis-feedback" class="feedback '+(w.synthesisFeedback.passed?"feedback-good":"feedback-retry")+'" role="status" tabindex="-1"><strong>'+(w.synthesisFeedback.passed?"Three strands connected.":"Look across the whole pathway.")+'</strong>'+feedbackTriplet(syn.signature,syn.feedback.noticed,syn.feedback.matters,syn.feedback.elsewhere,w.synthesisFeedback.passed)+'</div>':"";
- return transfer+'<section class="v21-synthesis"><div class="eyebrow">'+esc(syn.signature)+'</div><h3>'+esc(syn.prompt)+'</h3><div class="option-list">'+syn.options.map((x,i)=>'<label class="option '+(w.synthesisChoice===i?"chosen":"")+'"><input type="radio" name="synthesis-choice" value="'+i+'" '+(w.synthesisChoice===i?"checked":"")+'><span class="option-letter">'+String.fromCharCode(65+i)+'</span><span>'+esc(x[0])+'</span></label>').join("")+'</div>'+synthFeedback+'<button class="btn" data-action="check-synthesis" '+(w.synthesisChoice===null?"disabled":"")+'>Check synthesis →</button></section>';
+ const syn=synthesisSpec(l);
+ return finalQuestion(transferSpec(l),"transfer",w.transferChoice,w.transferFeedback)+
+  (syn && w.transferFeedback?.passed?finalQuestion(syn,"synthesis",w.synthesisChoice,w.synthesisFeedback):"");
 }
 function checkTransfer(){
  const l=currentLesson(),w=getPractice(l.id),r=getRecord(l.id),t=transferSpec(l),syn=synthesisSpec(l);
@@ -433,7 +448,7 @@ function checkTransfer(){
  const passed=t.options[w.transferChoice]?.[1]===1;
  w.transferFeedback={passed};
  if(passed&&!syn){r.reflected=true;r.completed=true;checkpoint(l.id,4);persist();}
- render(true,"transfer-feedback");
+ render(true,passed&&!syn?"stage-title":"transfer-feedback");
 }
 function checkSynthesis(){
  const l=currentLesson(),w=getPractice(l.id),r=getRecord(l.id),syn=synthesisSpec(l);
@@ -441,20 +456,18 @@ function checkSynthesis(){
  const passed=syn.options[w.synthesisChoice]?.[1]===1;
  w.synthesisFeedback={passed};
  if(passed&&w.transferFeedback?.passed){r.reflected=true;r.completed=true;checkpoint(l.id,4);persist();}
- render(true,"synthesis-feedback");
+ render(true,passed?"stage-title":"synthesis-feedback");
 }
-function activityHtml(l,w){const a=ACTIVITIES[l.id];if(!a)return '<p>Activity unavailable.</p>';let body='<div class="eyebrow">Interactive challenge · '+esc(a.kind==="sort"?"Classify":a.kind==="sequence"?"Build a workflow":a.kind==="prompt"?"Compare prompts":a.kind==="evidence"?"Check the evidence":"Make a decision")+'</div><h2>'+esc(a.title)+'</h2><p>'+esc(activityDescription(a))+'</p>';
-if(a.kind==="sort")body+='<div class="sort-list">'+a.items.map((item,i)=>'<div class="sort-item"><div class="item-number">'+(i+1)+'</div><div class="sort-question"><p>'+esc(item[0])+'</p><label class="small" for="sort-'+i+'">Your classification</label><select id="sort-'+i+'" data-sort="'+i+'"><option value="">Choose a category…</option>'+a.categories.map((x,n)=>'<option value="'+n+'" '+(w.sort[i]===n?"selected":"")+'>'+esc(x)+'</option>').join("")+'</select>'+(w.checked?'<div class="item-feedback '+(w.sort[i]===item[1]?"right":"try-again")+'">'+(w.sort[i]===item[1]?"✓ ":"↗ ")+esc(item[2])+'</div>':"")+'</div></div>').join("")+'</div>';
-if(["prompt","decision","evidence"].includes(a.kind))body+='<div class="option-list">'+a.options.map((item,i)=>'<label class="option '+(w.selected===i?"chosen":"")+'"><input type="radio" name="activity-choice" value="'+i+'" '+(w.selected===i?"checked":"")+'><span class="option-letter">'+String.fromCharCode(65+i)+'</span><span>'+esc(item[0])+'</span></label>').join("")+'</div>'+(w.checked&&a.kind==="prompt"&&w.selected!==null?'<div class="example-output"><strong>Illustrative response</strong><p>'+esc(a.options[w.selected][1])+'</p></div>':"");
+function activityHtml(l,w){const a=ACTIVITIES[l.id];if(!a)return '<p>Activity unavailable.</p>';let body='<div class="eyebrow">Interactive challenge · '+esc(a.kind==="sort"?"Sort the examples":a.kind==="sequence"?"Order the steps":a.kind==="prompt"?"Compare prompts":a.kind==="evidence"?"Check the evidence":"Make a decision")+'</div><h2>'+esc(a.title)+'</h2><p>'+esc(activityDescription(a))+'</p>';
+if(a.kind==="sort")body+='<div class="sort-list">'+a.items.map((item,i)=>'<div class="sort-item"><div class="item-number">'+(i+1)+'</div><div class="sort-question"><p>'+esc(item[0])+'</p><label class="small" for="sort-'+i+'">Choose a group</label><select id="sort-'+i+'" data-sort="'+i+'"><option value="">Choose…</option>'+a.categories.map((x,n)=>'<option value="'+n+'" '+(w.sort[i]===n?"selected":"")+'>'+esc(x)+'</option>').join("")+'</select>'+(w.checked?'<div class="item-feedback '+(w.sort[i]===item[1]?"right":"try-again")+'">'+(w.sort[i]===item[1]?"✓ ":"↗ ")+esc(item[2])+'</div>':"")+'</div></div>').join("")+'</div>';
+if(["prompt","decision","evidence"].includes(a.kind))body+='<div class="option-list">'+a.options.map((item,i)=>'<label class="option '+(w.selected===i?"chosen":"")+'"><input type="radio" name="activity-choice" value="'+i+'" '+(w.selected===i?"checked":"")+'><span class="option-letter">'+String.fromCharCode(65+i)+'</span><span>'+esc(item[0])+'</span></label>').join("")+'</div>'+(w.checked&&a.kind==="prompt"&&w.selected!==null?'<div class="example-output"><strong>Example answer</strong><p>'+esc(a.options[w.selected][1])+'</p></div>':"");
 
-if(a.kind==="sequence")body+='<p class="small muted" style="margin-bottom:13px">Move each step using the arrow buttons, then check your sequence. Other real-world processes may be iterative.</p><ol class="sequence-list">'+w.order.map((pos,i)=>'<li class="sequence-item"><span class="sequence-number">'+(i+1)+'</span><span class="sequence-text">'+esc(a.steps[pos])+'</span><div class="move-actions"><button class="move-btn" data-action="move" data-index="'+i+'" data-dir="-1" aria-label="Move '+esc(a.steps[pos])+' up" '+(i===0?"disabled":"")+'>↑</button><button class="move-btn" data-action="move" data-index="'+i+'" data-dir="1" aria-label="Move '+esc(a.steps[pos])+' down" '+(i===w.order.length-1?"disabled":"")+'>↓</button></div></li>').join("")+'</ol>';
-if(w.feedback)body+='<div id="activity-feedback" class="feedback '+(w.feedback.passed?"feedback-good":"feedback-retry")+'" role="status" tabindex="-1"><strong>'+(w.feedback.passed?"Challenge passed.":"Useful attempt. Review what needs changing.")+'</strong><p>'+esc(w.feedback.message)+'</p>'+(w.feedback.details?.length?'<ul class="feedback-details">'+w.feedback.details.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>':"")+(w.feedback.nextStep?'<p class="feedback-next"><strong>Try this next:</strong> '+esc(w.feedback.nextStep)+'</p>':"")+(a.tip?'<p class="small">'+esc(a.tip)+'</p>':"")+'</div>';
-if(!getRecord(l.id).practicePassed||w.retrying)body+='<button class="btn" data-action="check" style="margin-top:20px" '+(LEARNING_LABS[l.id]&&(w.labModesSeen||[]).length<2?'disabled aria-describedby="lab-prerequisite"':"")+'>Check my thinking →</button>'+(LEARNING_LABS[l.id]&&(w.labModesSeen||[]).length<2?'<p class="small muted" id="lab-prerequisite">Compare two laboratory conditions above before checking this answer.</p>':"");else body+='<div class="mastery-note">✓ Challenge passed. You can move on to apply your thinking, or practise again.</div><button class="btn btn-outline btn-small" data-action="retry" style="margin-top:15px">Try challenge again</button>';
+if(a.kind==="sequence")body+='<p class="small muted" style="margin-bottom:13px">Use the up and down buttons. Put the first step at the top, then check the order.</p><ol class="sequence-list">'+w.order.map((pos,i)=>'<li class="sequence-item"><span class="sequence-number">'+(i+1)+'</span><span class="sequence-text">'+esc(a.steps[pos])+'</span><div class="move-actions"><button class="move-btn" data-action="move" data-index="'+i+'" data-dir="-1" aria-label="Move '+esc(a.steps[pos])+' up" '+(i===0?"disabled":"")+'>↑</button><button class="move-btn" data-action="move" data-index="'+i+'" data-dir="1" aria-label="Move '+esc(a.steps[pos])+' down" '+(i===w.order.length-1?"disabled":"")+'>↓</button></div></li>').join("")+'</ol>';
+if(w.feedback)body+='<div id="activity-feedback" class="feedback '+(w.feedback.passed?"feedback-good":"feedback-retry")+'" role="status" tabindex="-1"><strong>'+(w.feedback.passed?"Challenge passed.":"Try again.")+'</strong><p>'+esc(w.feedback.message)+'</p>'+(w.feedback.details?.length?'<ul class="feedback-details">'+w.feedback.details.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>':"")+(w.feedback.nextStep?'<p class="feedback-next"><strong>Try this next:</strong> '+esc(w.feedback.nextStep)+'</p>':"")+(a.tip?'<p class="small">'+esc(a.tip)+'</p>':"")+'</div>';
+if(!getRecord(l.id).practicePassed||w.retrying)body+='<button class="btn" data-action="check" style="margin-top:20px" '+(LEARNING_LABS[l.id]&&(w.labModesSeen||[]).length<2?'disabled aria-describedby="lab-prerequisite"':"")+'>Check my thinking →</button>'+(LEARNING_LABS[l.id]&&(w.labModesSeen||[]).length<2?'<p class="small muted" id="lab-prerequisite">Choose two different options in the activity above first.</p>':"");else body+='<div class="mastery-note">✓ You passed. Continue or try again.</div><button class="btn btn-outline btn-small" data-action="retry" style="margin-top:15px">Try challenge again</button>';
 return body;}
 function teachingChunks(text){
- const clean=String(text||"").trim(),parts=clean.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[clean];
- const claim=(parts.shift()||clean).trim(),rest=parts.join(" ").trim();
- return '<div class="knowledge-chunk"><span class="knowledge-chunk-label">Key idea</span><p class="knowledge-claim">'+esc(claim)+'</p>'+(rest?'<div class="knowledge-detail"><span class="knowledge-chunk-label">Why it matters</span><p>'+esc(rest)+'</p></div>':"")+'</div>';
+ return '<div class="knowledge-chunk"><p class="knowledge-claim">'+esc(text)+'</p></div>';
 }
 function lesson(){const l=currentLesson();if(!l)return courses();const k=KNOWLEDGE[l.id],w=getPractice(l.id),r=getRecord(l.id),stage=Math.min(4,Number(w.stage)||0);if(!k)return '<main id="main-content" class="lesson-layout"><h1>Lesson not available</h1><button class="btn" data-action="courses">Return to courses</button></main>';
 const guide=LEARNING_SCAFFOLDS[l.id];
@@ -464,53 +477,47 @@ if(stage===0){
  const index=Math.min(2,w.topicIndex||0),part=k.core[index];
  body='<div class="lesson-eyebrow"><span class="eyebrow">Build your understanding</span><span class="lesson-subprogress">Idea '+(index+1)+' of 3</span></div>'+
  '<h2 id="stage-title" tabindex="-1">'+esc(["Start with the idea","Explore what it means","Use what you know"][index])+'</h2>'+
- '<p class="lesson-essence">'+esc(k.essential||l.principle)+'</p>'+
+
  '<div class="knowledge-panel"><div class="knowledge-number">0'+(index+1)+'</div>'+teachingChunks(part)+'</div>'+
- (index===0&&previousPractised?'<details class="learning-support prior-learning"><summary>Connect with what you learned before</summary><p>In your earlier module, you explored: <strong>'+esc(previous.principle)+'</strong></p><p>Without looking it up, what do you remember—and how could it help with today’s challenge?</p></details>':"")+
- (index===0&&guide?'<section class="lesson-success-criteria" aria-label="Learning intentions"><div class="eyebrow">What success looks like</div><h3>By the end, I can…</h3><ul>'+guide.criteria.map(t=>'<li>'+esc(t)+'</li>').join("")+'</ul><p class="small muted">These are things to practise and demonstrate, not grades.</p></section>':"")+
- (index===0?progressionBridgeHtml(l):"")+
- '<div class="learning-aid"><button class="btn btn-outline btn-small" data-action="listen">Listen to this idea</button><span class="small muted">Optional device read-aloud; no recording</span></div>'+
+ (index===0&&previousPractised?'<details class="learning-support prior-learning"><summary>Connect with what you learned before</summary><p>In your earlier module, you explored: <strong>'+esc(previous.studentGoal)+'</strong></p><p>Without looking it up, what do you remember—and how could it help with today’s challenge?</p></details>':"")+
+ (index===0&&guide?'<section class="lesson-success-criteria" aria-label="Learning intentions"><div class="eyebrow">Your goals</div><h3>What will I practise?</h3><ul>'+guide.criteria.map(t=>'<li>'+esc(t)+'</li>').join("")+'</ul><p class="small muted">Try explaining one of these ideas to a partner.</p></section>':"")+
+ wordHelp(k,index)+
+ (index===0&&!studentMode?progressionBridgeHtml(l):"")+
  '<div class="concept-pips" aria-label="Teaching sections">'+k.core.map((c,i)=>'<button class="concept-pip '+(i===index?"selected":"")+'" data-action="concept" data-index="'+i+'" '+(i>Math.max(index,w.maxTopic||0)?"disabled":"")+' aria-current="'+(i===index?"step":"false")+'">Idea '+(i+1)+'</button>').join("")+'</div>'+
  (index===2?
-   '<div class="knowledge-glossary"><div class="eyebrow">Words worth knowing</div><div class="glossary-grid">'+k.glossary.map(([term,meaning])=>'<div><strong>'+esc(term)+'</strong><p>'+esc(meaning)+'</p></div>').join("")+'</div></div>'+
-   '<fieldset class="challenge-box knowledge-check"><legend>Check your understanding</legend><p class="small muted">'+esc(k.check[0])+'</p><div class="option-list">'+k.check[1].map((choice,i)=>'<label class="option '+(w.knowledgeAnswer===i?"chosen":"")+'"><input type="radio" name="knowledge-choice" value="'+i+'" '+(w.knowledgeAnswer===i?"checked":"")+'><span class="option-letter">'+String.fromCharCode(65+i)+'</span><span>'+esc(choice)+'</span></label>').join("")+'</div></fieldset>'+
-   (w.knowledgeFeedback?'<div id="knowledge-feedback" tabindex="-1" class="feedback '+(w.knowledgeFeedback.passed?"feedback-good":"feedback-retry")+'" role="status"><strong>'+esc(w.knowledgeFeedback.passed?"You have the core idea.":"Review the explanation and try again.")+'</strong><p>'+esc(k.check[3]||l.principle)+'</p>'+(w.knowledgeFeedback.passed?"":'<p class="feedback-next"><strong>Try this next:</strong> '+esc(guide.support)+'</p><p class="feedback-next"><strong>Notice:</strong> '+esc(guide.notice)+'</p>'+(w.knowledgeMisses>=2?'<button type="button" class="btn btn-outline btn-small" data-action="concept" data-index="0">Revisit the first idea</button>':""))+'</div>':"")+
-   (r.knowledgePassed?'<p class="mastery-note">✓ Understanding check passed. Next, examine a worked example.</p>':'<button class="btn" data-action="knowledge-check" '+(w.knowledgeAnswer===null?"disabled":"")+' style="margin-top:18px">Check my understanding →</button>')
-  : '<div class="teaching-next"><button class="btn" data-action="concept-next">Continue reading →</button><span class="small muted">Learn the ideas before attempting a challenge.</span></div>');
+   '<fieldset class="challenge-box knowledge-check"><legend>Choose one answer</legend><p class="small muted">'+esc(k.check[0])+'</p><div class="option-list">'+k.check[1].map((choice,i)=>'<label class="option '+(w.knowledgeAnswer===i?"chosen":"")+'"><input type="radio" name="knowledge-choice" value="'+i+'" '+(w.knowledgeAnswer===i?"checked":"")+'><span class="option-letter">'+String.fromCharCode(65+i)+'</span><span>'+esc(choice)+'</span></label>').join("")+'</div></fieldset>'+
+   (w.knowledgeFeedback?'<div id="knowledge-feedback" tabindex="-1" class="feedback '+(w.knowledgeFeedback.passed?"feedback-good":"feedback-retry")+'" role="status"><strong>'+esc(w.knowledgeFeedback.passed?"That works.":"Read the clue and try again.")+'</strong><p>'+esc(w.knowledgeFeedback.passed?k.core[2]:k.core[1])+'</p>'+(w.knowledgeFeedback.passed?"":'<p class="feedback-next"><strong>Try this next:</strong> '+esc(guide.criteria[0])+'</p><p class="feedback-next"><strong>Notice:</strong> '+esc(guide.notice)+'</p>'+(w.knowledgeMisses>=2?'<button type="button" class="btn btn-outline btn-small" data-action="concept" data-index="0">Revisit the first idea</button>':""))+'</div>':"")+
+   (r.knowledgePassed?'<p class="mastery-note">✓ You passed this check. Next, compare two ideas.</p>':'<button class="btn" data-action="knowledge-check" '+(w.knowledgeAnswer===null?"disabled":"")+' style="margin-top:18px">Check my understanding →</button>')
+  : '<div class="teaching-next"><button class="btn" data-action="concept-next">Continue reading →</button><span class="small muted">Read each idea at your own pace.</span></div>');
 }
 if(stage===1){
  body='<div class="eyebrow">See how the thinking works</div><h2 id="stage-title" tabindex="-1">Compare two approaches.</h2>'+
- '<p>Imagine this situation. Before reading the worked response, think about what you would do and what might go wrong.</p>'+
- '<div class="thinking-prompt"><strong>Look for the difference</strong><p>'+esc(guide.notice)+'</p></div>'+
- '<div class="case-situation"><strong>The situation</strong><p>'+esc(l.scenario)+'</p></div>'+
- '<div class="worked-contrast"><div class="weak-example"><span class="worked-label">A weaker approach</span><p>'+esc(example[0])+'</p></div>'+
- (w.modelSeen?'<div id="worked-model" class="strong-example" tabindex="-1"><span class="worked-label">A more thoughtful approach</span><p>'+esc(example[1])+'</p></div>':'<div class="model-hidden"><p>What would you change? Think first, then reveal another way.</p><button class="btn btn-outline" data-action="model-reveal">Reveal a stronger approach →</button></div>')+'</div>'+
- (w.modelSeen?'<div class="learning-principle"><div class="principle-symbol">✳</div><div><strong>Why this matters</strong><p>'+esc(l.principle)+'</p></div></div><div class="learning-discuss"><strong>Discuss or reflect</strong><p>How did the second approach change the purpose, the evidence or the thinking? What would you add?</p><details class="learning-support"><summary>Want a deeper challenge?</summary><p>'+esc(guide.stretch)+'</p></details></div>':'<p class="small muted">The stronger example will appear when you choose to reveal it.</p>');
+ '<div class="case-situation"><strong>The situation</strong><p>'+esc(STUDENT_CASES[l.id])+'</p></div><p>Read the first idea. What would you change? Explain why.</p>'+
+ '<div class="worked-contrast"><div class="weak-example"><span class="worked-label">First idea</span><p>'+esc(example[0])+'</p></div>'+
+ (w.modelSeen?'<div id="worked-model" class="strong-example" tabindex="-1"><span class="worked-label">Another way</span><p>'+esc(example[1])+'</p></div>':'<div class="model-hidden"><p>I would change ___ because ___.</p><button class="btn btn-outline" data-action="model-reveal">Show another way →</button></div>')+'</div>'+
+ (w.modelSeen?'<div class="learning-principle"><div class="principle-symbol">✳</div><div><strong>Why this matters</strong><p>'+esc(k.core[2])+'</p></div></div><div class="learning-discuss"><strong>Discuss or reflect</strong><p>What changed in the second idea? Why might that help?</p><details class="learning-support"><summary>Want a deeper challenge?</summary><p>'+esc(guide.stretch)+'</p></details></div>':'<p class="small muted">Take a moment to think first.</p>');
 }
 if(stage===2){
-  body='<div class="eyebrow">Guided practice</div><h2 id="stage-title" tabindex="-1">Try the idea yourself.</h2><p class="small muted">Use what you have learned to make a decision. Mistakes are part of the learning: feedback will help you improve.</p>'+coachingOptions(l,w,r)+learningLabHtml(l,w)+activityHtml(l,w);
+  body='<div class="eyebrow">Guided practice</div><h2 id="stage-title" tabindex="-1">Try the idea yourself.</h2><p class="small muted">Check your answer. If you need to, try again.</p>'+coachingOptions(l,w,r)+learningLabHtml(l,w)+activityHtml(l,w);
  }
  if(stage===3){
- body='<div class="eyebrow">Apply what you know</div><h2 id="stage-title" tabindex="-1">Use the idea in this module’s real decision.</h2>'+
- '<p>No written response is needed. The challenge below is specific to <strong>'+esc(l.title)+'</strong> and asks you to use the principle rather than repeat it.</p>'+
- '<div class="application-success"><strong>What good thinking will show</strong><ul>'+guide.criteria.map(t=>'<li>'+esc(t)+'</li>').join("")+'</ul><p class="small muted">These criteria describe the thinking behind the challenge. Completion is not a teacher-assessed grade.</p></div>'+
+ body='<h2 id="stage-title" tabindex="-1">Apply what you know</h2>'+
  applicationInteractionHtml(l,w);
 }
 if(stage===4){
  if(r.completed){
-  body='<div class="eyebrow">Module complete</div><h2 id="stage-title" tabindex="-1">You used the idea beyond the example.</h2><div class="completion-mark" aria-hidden="true">✓</div>'+
-  '<p>You learned the concept, compared approaches, practised with feedback, applied it in a structured challenge and transferred it to a different situation.</p>'+
-  '<div class="completed-evidence"><div><strong>Understanding</strong><span>✓ Core idea checked</span></div><div><strong>Practice</strong><span>✓ Guided challenge passed</span></div><div><strong>Application</strong><span>✓ New-context decision passed</span></div><div><strong>Transfer</strong><span>✓ Unfamiliar scenario passed</span></div></div>'+
-  '<div class="review-question"><strong>Keep the principle, not just the answer</strong><p>Look for another situation where the same principle matters. Notice whether the context changes your decision, the evidence you need, or the people affected.</p><p class="small muted">Completion records successful selected-response checkpoints. It does not claim teacher-assessed mastery.</p></div>'+
+  body='<div class="eyebrow">Module complete</div><h2 id="stage-title" tabindex="-1">You finished the online checks.</h2>'+
+  '<div class="completed-evidence"><div><strong>New situation</strong><span>'+esc(transferSpec(l).reason)+'</span></div>'+(synthesisSpec(l)?'<div><strong>Putting ideas together</strong><span>'+esc(synthesisSpec(l).reason)+'</span></div>':'')+'</div>'+
+  talkPrompt(l)+
   '<div class="hero-buttons">'+(nextSuggested?'<button class="btn" data-lesson="'+nextSuggested.id+'">Next: '+esc(nextSuggested.title)+' →</button>':'<button class="btn" data-action="courses">'+(studentMode?"Back to My Learning":"Explore more courses")+' →</button>')+(studentMode?"":'<button class="btn btn-outline" data-action="snapshot">Review my learning →</button>')+'</div>';
  }else{
-  body='<div class="eyebrow">Transfer your learning</div><h2 id="stage-title" tabindex="-1">Use the principle somewhere unfamiliar.</h2>'+
-  '<p>This final check changes the context. Choose the most defensible response and use the feedback to test whether the idea travels with you.</p>'+
+  body='<h2 id="stage-title" tabindex="-1">Try the idea in a new situation</h2>'+
+  '<p>Choose one answer.'+(synthesisSpec(l)?' Then try one last question that connects the ideas.':'')+'</p>'+
   transferChallengeHtml(l,w);
  }
 }
 const canContinue=stage===0?!!r.knowledgePassed:stage===1?!!w.modelSeen:stage===2?!!r.practicePassed:stage===3?!!r.applied:false;
-return '<main id="main-content" class="lesson-layout page"><button class="back" data-action="courses">'+(studentMode?"← My Learning":"← Grade "+l.grade+" modules")+'</button><article class="lesson-panel"><div class="breadcrumb">'+trackLabel(l.track)+' <span aria-hidden="true">/</span> '+esc(l.strand)+' <span aria-hidden="true">/</span> Grade '+l.grade+'</div><div class="eyebrow">Learning module · '+esc(l.title)+'</div><h1 id="main-title" tabindex="-1">'+esc(l.title)+'</h1><p class="lead">'+esc(l.objective)+'</p><div class="lesson-progress-heading"><span>Stage '+(stage+1)+' of 5 · '+labels[stage]+'</span><span>'+'Journey steps '+(stage===4&&r.completed?5:stage)+' of 5</span></div><div class="step-meter" role="progressbar" aria-label="Journey stages reached, not assessed mastery" aria-valuenow="'+(stage===4&&r.completed?5:stage)+'" aria-valuemin="0" aria-valuemax="5"><div style="width:'+(stage===4&&r.completed?100:stage/5*100)+'%"></div></div><nav class="step-track" aria-label="Lesson stages">'+labels.map((x,i)=>{const locked=(i===1&&!r.knowledgePassed)||(i===2&&!w.modelSeen)||(i===3&&!r.practicePassed)||(i===4&&!r.applied);return '<button class="step-dot '+(i===stage?"active":i<stage?"done":"")+'" data-action="stage" data-stage="'+i+'" '+(locked?"disabled":"")+' '+(i===stage?'aria-current="step"':"")+'><span class="step-number">'+(i<stage?"✓":i+1)+'</span><span>'+x+'</span></button>'}).join("")+'</nav><p class="step-scroll-hint" aria-hidden="true">Swipe to see all five stages →</p><section class="step-content" aria-label="Current learning stage">'+body+'</section><div class="step-controls">'+(stage>0?'<button class="btn btn-outline" data-action="prev">← Previous stage</button>':'<button class="btn btn-outline" data-action="courses">'+(studentMode?"Back to My Learning":"Exit lesson")+'</button>')+(stage===0&&!canContinue?'<span class="small muted continue-hint">Read all three ideas and pass the short check to continue.</span>':stage<3?'<div class="continue-stack"><button class="btn" data-action="next" '+(!canContinue?"disabled":"")+'>Continue →</button>'+(!canContinue?'<span class="small muted">'+(stage===0?"Read all three ideas and pass the short check.":stage===1?"Reveal and consider the worked example.":"Complete the practice activity to continue.")+'</span>':"")+'</div>':stage===3?'<button class="btn btn-outline" data-action="courses">'+(studentMode?"Back to My Learning":"Return to courses")+'</button>':'<button class="btn btn-outline" data-action="courses">'+(studentMode?"Back to My Learning":"Back to courses")+'</button>')+'</div><div class="privacy-note">Learning preview · No written responses are required. Only selected-response progress is recorded on this device.</div></article></main>';}
+return '<main id="main-content" class="lesson-layout page"><button class="back" data-action="courses">'+(studentMode?"← My Learning":"← Grade "+l.grade+" modules")+'</button><article class="lesson-panel"><div class="breadcrumb">'+trackLabel(l.track)+' <span aria-hidden="true">/</span> '+esc(l.strand)+' <span aria-hidden="true">/</span> Grade '+l.grade+'</div><h1 id="main-title" tabindex="-1">'+esc(l.title)+'</h1><p class="lead">'+esc(l.studentGoal || l.objective)+'</p><div class="lesson-progress-heading"><span>Stage '+(stage+1)+' of 5 · '+labels[stage]+'</span><span>'+(stage===4&&r.completed?'Journey steps 5 of 5':'')+'</span></div><div class="step-meter" role="progressbar" aria-label="Journey stages reached, not assessed mastery" aria-valuenow="'+(stage===4&&r.completed?5:stage)+'" aria-valuemin="0" aria-valuemax="5"><div style="width:'+(stage===4&&r.completed?100:stage/5*100)+'%"></div></div><nav class="step-track" aria-label="Lesson stages">'+labels.map((x,i)=>{const locked=(i===1&&!r.knowledgePassed)||(i===2&&!w.modelSeen)||(i===3&&!r.practicePassed)||(i===4&&!r.applied);return '<button class="step-dot '+(i===stage?"active":i<stage?"done":"")+'" data-action="stage" data-stage="'+i+'" '+(locked?"disabled":"")+' '+(i===stage?'aria-current="step"':"")+'><span class="step-number">'+(i<stage?"✓":i+1)+'</span><span>'+x+'</span></button>'}).join("")+'</nav><p class="step-scroll-hint" aria-hidden="true">Swipe to see all five stages →</p><div class="learning-aid"><button type="button" class="btn btn-outline btn-small" data-action="listen">Listen to this step</button><button type="button" class="btn btn-outline btn-small" data-action="stop-listen">Stop reading</button><span role="status" id="voice-status"></span></div>'+(stage?wordHelp(k):'')+'<section class="step-content" aria-label="Current learning stage">'+body+'</section><div class="step-controls">'+(stage>0?'<button class="btn btn-outline" data-action="prev">← Previous stage</button>':'<button class="btn btn-outline" data-action="courses">'+(studentMode?"Back to My Learning":"Exit lesson")+'</button>')+(stage===0&&!canContinue?'<span class="small muted continue-hint">Read all three ideas and pass the short check to continue.</span>':stage<3?'<div class="continue-stack"><button class="btn" data-action="next" '+(!canContinue?"disabled":"")+'>Continue →</button>'+(!canContinue?'<span class="small muted">'+(stage===0?"Read all three ideas and pass the short check.":stage===1?"Choose “Show another way” first.":"Complete the practice activity to continue.")+'</span>':"")+'</div>':stage===3?'<button class="btn btn-outline" data-action="courses">'+(studentMode?"Back to My Learning":"Return to courses")+'</button>':'<button class="btn btn-outline" data-action="courses">'+(studentMode?"Back to My Learning":"Back to courses")+'</button>')+'</div><div class="privacy-note">You do not need to type anything. You can explain your ideas in a language you know well.</div></article></main>';}
 
 function about(){
  const journey=[["01","Learn","Build understanding through clear explanations, examples and useful vocabulary."],["02","Model","Compare approaches and notice what makes a decision more thoughtful."],["03","Practise","Try an interactive challenge, use feedback and improve your reasoning."],["04","Apply","Use the idea in a new context through a structured decision, classification or workflow challenge."],["05","Transfer","Use the principle again in an unfamiliar situation and learn from immediate feedback."]];
@@ -591,7 +598,7 @@ function welcome(){
  '<div class="welcome-brand">'+BRAND_MARK+'<span>AI CAPACITY × JUDGEMENT</span></div>'+
  '<div class="eyebrow">Your learning journey starts here</div>'+
  '<h1 id="main-title" tabindex="-1">Find your starting stage.</h1>'+
- '<p class="grade-entry-intro">Choose your school grade for a recommended starting stage. It is guidance, not a limit: you can explore all nine stages.</p>'+
+ '<p class="grade-entry-intro">Choose your grade. If your teacher gave you a module code, look for it on the next page.</p>'+
  '<button type="button" class="grade-curriculum-link" data-action="curriculum">Explore the complete Grades 4–12 curriculum →</button><section class="elementary-entry"><strong>Elementary foundations</strong><p>Four short modules per grade, designed for iPad.</p><a class="btn btn-outline" href="./elementary.html?grade=4">Grade 4 ↗</a> <a class="btn btn-outline" href="./elementary.html?grade=5">Grade 5 ↗</a></section>'+
  (linked?'<p class="welcome-deeplink" role="status">A Grade '+linked.grade+' lesson was shared with you: <strong>'+esc(linked.title)+'</strong>. Choose Grade '+linked.grade+' to open it.</p>':"")+
  '<div class="grade-entry-grid" role="group" aria-label="Choose your grade">'+Object.entries(GRADES).map(([g,details])=>
@@ -605,7 +612,7 @@ function welcome(){
  '</main>';
 }
 window.refreshEducators=function(){if(state.page==="educators")render(false)};
-function render(focus,targetId="main-title"){if(document.documentElement?.dataset)document.documentElement.dataset.reading=state.reading;$("#app").innerHTML='<div class="site '+(studentMode?"student-simple":"")+'"><button type="button" class="skip-link" data-action="skip-main">Skip to main content</button>'+(studentMode?window.StudentModeUI.header(BRAND_MARK,studentPreview,state.grade):nav())+(studentMode?(studentActiveLesson?'<div class="student-lesson-label">Grade '+state.grade+' · My Learning</div>'+lesson():window.StudentModeUI.home(LESSONS,state.records,studentPreview,state.grade,GRADES[state.grade].headline)):state.page==="welcome"?welcome():state.page==="home"?home():state.page==="courses"?courses():state.page==="diagnostic"?diagnostic():state.page==="snapshot"?snapshot():state.page==="lesson"?lesson():state.page==="about"?about():state.page==="educators"?window.renderEducators():state.page==="teacher-guides"?window.renderTeacherGuides():state.page==="curriculum"?publicCurriculum({grade:curriculumView.grade,strand:curriculumView.strand,escape:esc,gradeChosen:state.gradeChosen,assignedGrade:state.grade}):state.page==="stages"?stageExplorer():profile())+(studentMode?'':studentPreviewPicker())+(studentMode?'':foot())+'<div id="global-announcer" class="site-toast '+(notice?"is-visible":"")+'" role="status" aria-live="polite">'+esc(notice)+'</div></div>';
+function render(focus,targetId="main-title"){stopLearningVoice();if(document.documentElement?.dataset)document.documentElement.dataset.reading=state.reading;$("#app").innerHTML='<div class="site '+(studentMode?"student-simple":"")+'"><button type="button" class="skip-link" data-action="skip-main">Skip to main content</button>'+(studentMode?window.StudentModeUI.header(BRAND_MARK,studentPreview,state.grade):nav())+(studentMode?(studentActiveLesson?'<div class="student-lesson-label">Grade '+state.grade+' · My Learning</div>'+lesson():window.StudentModeUI.home(LESSONS,state.records,studentPreview,state.grade,GRADES[state.grade].headline)):state.page==="welcome"?welcome():state.page==="home"?home():state.page==="courses"?courses():state.page==="diagnostic"?diagnostic():state.page==="snapshot"?snapshot():state.page==="lesson"?lesson():state.page==="about"?about():state.page==="educators"?window.renderEducators():state.page==="teacher-guides"?window.renderTeacherGuides():state.page==="curriculum"?publicCurriculum({grade:curriculumView.grade,strand:curriculumView.strand,escape:esc,gradeChosen:state.gradeChosen,assignedGrade:state.grade}):state.page==="stages"?stageExplorer():profile())+(studentMode?'':studentPreviewPicker())+(studentMode?'':foot())+'<div id="global-announcer" class="site-toast '+(notice?"is-visible":"")+'" role="status" aria-live="polite">'+esc(notice)+'</div></div>';
 const track=$(".step-track");
 if(track?.querySelector){
   const active=track.querySelector(".step-dot.active");
@@ -673,21 +680,21 @@ function checkActivity(){
   if(selected.some(x=>x===undefined)){w.feedback={passed:false,message:"Choose a category for every example before checking."};w.checked=false;render();return;}
   const missed=a.items.map((item,i)=>selected[i]===item[1]?null:{item,index:i}).filter(Boolean);
   passed=missed.length===0;
-  feedback=passed?"All examples matched the intended classifications. Review the feedback to see why the categories fit.":(a.items.length-missed.length)+" of "+a.items.length+" classifications match. Focus on the examples below, then try again.";
+  feedback=passed?"All your choices match. Look at the reasons next to each one.":(a.items.length-missed.length)+" of "+a.items.length+" match. Check the examples below and try again.";
   details=missed.map(({item,index})=>"Example "+(index+1)+": "+item[2]);
  }else if(a.kind==="sequence"){
   passed=a.steps.every((step,i)=>w.order[i]===i);
-  if(passed){feedback="This is a useful sequence. Real design processes often loop back after feedback.";}
+  if(passed){feedback="These steps work in this order. You can repeat a step when you learn something new.";}
   else{
    const first=w.order.findIndex((item,i)=>item!==i);
-   feedback="The sequence needs another look. Consider what must happen before the step currently in position "+(first+1)+".";
-   details=["Currently at that position: "+a.steps[w.order[first]]+". Decide which step it depends on."];
+   feedback="What needs to happen before step "+(first+1)+"?";
+   details=[a.steps[w.order[first]]];
   }
  }else{
   if(w.selected===null){w.feedback={passed:false,message:"Choose an option first."};render();return;}
   passed=w.selected===a.correct;
   feedback=a.options[w.selected][a.kind==="prompt"?2:1];
-  if(passed)feedback+=" The choice matches this activity's intended response.";
+
  }
  nextStep=passed?guide.stretch:guide.support;
  w.checked=true;w.feedback={passed,message:feedback,nextStep,details};
@@ -727,7 +734,8 @@ if(action==="track"){state.track=t.dataset.track;persist();goto("courses");retur
 if(action==="diagnostic"||action==="retake"){beginDiagnostic();return}
 if(action==="diag-prev"){if(diagnosticRun&&diagnosticRun.index>0){diagnosticRun.index--;render(true,"diagnostic-question")}return}
 if(action==="diag-next"){if(!diagnosticRun)return;let idx=diagnosticRun.index;if(diagnosticRun.answers[idx]===null)return;if(idx<5){diagnosticRun.index++;render(true,"diagnostic-question")}else{state.diagnostics[state.grade]={answers:diagnosticRun.answers.slice(),completed:true,updated:new Date().toISOString()};diagnosticRun=null;persist();goto("snapshot")}return}
-if(action==="listen"){const speech=window.speechSynthesis,Utterance=window.SpeechSynthesisUtterance;if(!speech||!Utterance){notice="Read-aloud is not available in this browser.";const ann=document.querySelector("#global-announcer");if(ann)ann.textContent=notice;return;}const w=getPractice(state.lessonId),k=KNOWLEDGE[state.lessonId],text=k.core[Math.min(2,w.topicIndex||0)];speech.cancel();const u=new Utterance(text);u.lang="en";u.rate=0.93;speech.speak(u);return}
+if(action==="listen"){readLearningStep(document.querySelector(".step-content"));return}
+if(action==="stop-listen"){stopLearningVoice();return}
 if(action==="concept-next"){const w=getPractice(state.lessonId);w.topicIndex=Math.min(2,(w.topicIndex||0)+1);w.maxTopic=Math.max(w.maxTopic||0,w.topicIndex);render(true,"stage-title");return}
 if(action==="concept"){const w=getPractice(state.lessonId),n=+t.dataset.index;if(n>=0&&n<=2&&n<=(w.maxTopic||0))w.topicIndex=n;render(true);return}
 if(action==="knowledge-check"){const l=currentLesson(),w=getPractice(l.id),r=getRecord(l.id),k=KNOWLEDGE[l.id];if(w.topicIndex!==2||w.knowledgeAnswer===null)return;const passed=w.knowledgeAnswer===k.check[2];w.knowledgeFeedback={passed};if(passed){r.knowledgePassed=true;checkpoint(l.id,0);}else{w.knowledgeMisses=(w.knowledgeMisses||0)+1;persist();}render(true,"knowledge-feedback");return}
@@ -781,7 +789,7 @@ if(t.name==="diagnostic-choice"&&diagnosticRun){diagnosticRun.answers[diagnostic
 if(t.name==="knowledge-choice"){const w=getPractice(state.lessonId);w.knowledgeAnswer=+t.value;w.knowledgeFeedback=null;render();const selected=$('input[name="knowledge-choice"]:checked');if(selected?.focus)selected.focus();return}
 if(t.name==="activity-choice"){const w=getPractice(state.lessonId);w.selected=+t.value;w.checked=false;w.feedback=null;render();const selected=$('input[name="activity-choice"]:checked');if(selected?.focus)selected.focus();return}
 if(t.name==="apply-choice"){const w=getPractice(state.lessonId);w.applyChoice=+t.value;w.applyFeedback=null;render();const selected=$('input[name="apply-choice"]:checked');if(selected?.focus)selected.focus();return}
-if(t.name==="transfer-choice"){const w=getPractice(state.lessonId);w.transferChoice=+t.value;w.transferFeedback=null;render();const selected=$('input[name="transfer-choice"]:checked');if(selected?.focus)selected.focus();return}
+if(t.name==="transfer-choice"){const w=getPractice(state.lessonId);w.transferChoice=+t.value;w.transferFeedback=null;w.synthesisChoice=null;w.synthesisFeedback=null;render();const selected=$('input[name="transfer-choice"]:checked');if(selected?.focus)selected.focus();return}
 if(t.name==="synthesis-choice"){const w=getPractice(state.lessonId);w.synthesisChoice=+t.value;w.synthesisFeedback=null;render();const selected=$('input[name="synthesis-choice"]:checked');if(selected?.focus)selected.focus();return}
 if(t.dataset?.applyMulti!==undefined){const w=getPractice(state.lessonId),i=+t.dataset.applyMulti;w.applyMulti[i]=!!t.checked;w.applyFeedback=null;render();const box=$(`[data-apply-multi="${i}"]`);if(box?.focus)box.focus({preventScroll:true});return}
 if(t.dataset?.applySort!==undefined){const w=getPractice(state.lessonId),i=+t.dataset.applySort;w.applySort[i]=t.value===""?undefined:+t.value;w.applyFeedback=null;render();const box=$(`[data-apply-sort="${i}"]`);if(box?.focus)box.focus({preventScroll:true});return}

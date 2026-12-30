@@ -1,11 +1,17 @@
 # AI Capacity × Judgement
 
-A Grades 6–12 and educator formative learning experience, with 42 student modules, two four-module educator pathways and six connected strands. Two connected curricula: **AI Capacity** (understanding, working with, and creating with AI) and **AI Judgement** (agency, truth, trust, ethics and consequences).
+A Grades 4–12 and educator formative learning experience, with 50 student modules, two four-module educator pathways and six connected strands. Two connected curricula: **AI Capacity** (understanding, working with, and creating with AI) and **AI Judgement** (agency, truth, trust, ethics and consequences).
 
 **Live website:** https://edtechevans.github.io/AIcapacityjudgement/
 
-**Public curriculum showcase:** https://edtechevans.github.io/AIcapacityjudgement/#/curriculum — a dedicated page for educators, school leaders, caregivers and collaborators that can be viewed **without selecting a grade or logging in**. It contains the seven-year progression, six-strand explorer, all 42 module titles and learning objectives, grade-specific performance tasks and assessment expectations. Browsing the overview does not change a learner's grade or record progress.
+**Public curriculum showcase:** https://edtechevans.github.io/AIcapacityjudgement/#/curriculum — a dedicated page for educators, school leaders, caregivers and collaborators that can be viewed **without selecting a grade or logging in**. It contains the nine-year progression, six-strand explorer, all 50 module titles and learning objectives, grade-specific performance tasks and assessment expectations. Browsing the overview does not change a learner's grade or record progress.
 
+
+## Student language and lesson planning update · December 2026
+
+The eight elementary and 42 secondary modules keep their grade, titles, codes, order and saved checkpoints. Each teaching guide includes a flexible 40-minute lesson plan and a separate estimate for the online component. [See all 50 estimates and assumptions](docs/STUDENT_TIMING.md). No new student tracking is included. The educator course is unchanged.
+
+For secondary students, edit the plain-language readings and examples in `content/student-readings.js`, the final cases in `content/v21-interactions.js` and the detailed subject notes in the grade files. The grade-level scope, deeper readings and teacher planning material are retained. Device speech requires a local English voice. Dates and durations in earlier release notes below describe earlier planning decisions.
 
 ## V4 — Educator course: eight modules in four hours (20 November 2026; V4.1 accessible-language update)
 

@@ -1,79 +1,79 @@
-/* Elementary foundations: fictional examples, no external accounts. */
+/* Fictional classroom examples. Keep question order aligned with saved checkpoints. */
 globalThis.ELEMENTARY_MODULES=[
   {
     "grade": 4,
     "code": "A1",
     "track": "capacity",
     "title": "AI or not AI?",
-    "goal": "I can spot AI and explain one thing it cannot do.",
+    "goal": "I can say how a timer and an AI tool work differently.",
     "teach": [
-      "A timer follows fixed instructions: count down and ring.",
-      "Many AI systems use patterns learned from examples. Some recognise pictures; others predict words to make new text.",
-      "AI does not know things in the same way a person does. Its answer can be useful or wrong, so we check."
+      "A timer follows a rule. It rings when time runs out.",
+      "Some AI tools learn from examples. A photo app can learn from many pictures of cats.",
+      "The app may call a toy cat a real cat. You can check what it says."
     ],
-    "example": "A picture app recognises a cat; a normal torch just switches on and off.",
-    "activity": "Name two tools with a partner. Do they follow fixed instructions or might they use learned patterns? Explain why.",
-    "words": "Pattern: something that repeats; AI: systems that recognise patterns or produce content.",
+    "example": "A torch turns on when you press a button. It can do this without learning from examples.",
+    "activity": "Choose two tools in your classroom. What does each tool do? Tell a partner which one might learn from examples.",
+    "words": "AI: short for artificial intelligence. Some AI tools learn from examples; Pattern: something you see many times",
     "questions": [
       [
-        "Which tool most likely uses learned patterns?",
+        "Which tool probably learned from examples?",
         [
           "A timer that rings after five minutes",
-          "An app recognising animals in photos",
-          "A calculator adding numbers"
+          "An app that spots animals in new photos",
+          "A calculator that adds two numbers"
         ],
         1,
-        "A photo recogniser can learn from pictures. Other tools can follow fixed rules.",
-        "Which tool needs examples to recognise something new?"
+        "The app can learn from pictures of many animals.",
+        "Which tool needs to spot an animal it has never seen?"
       ],
       [
-        "A photo app calls a toy dog a real dog. Why?",
+        "An app calls a toy dog a real dog. Why might it do this?",
         [
-          "It recognised dog-like patterns but guessed incorrectly",
-          "The photo proves the dog is real",
-          "It understood what the photographer meant"
+          "The toy looks like dogs in other photos",
+          "The app checked that the dog could move",
+          "The app knows why I took the photo"
         ],
         0,
-        "Recognising patterns is not the same as knowing the toy is real.",
-        "Recognising a pattern is different from knowing a fact."
+        "The ears and nose may look the same on both dogs.",
+        "Think about what a toy and a real dog look like."
       ],
       [
-        "A tool suggests the next word. What should you remember?",
+        "A tool suggests the next word in your story. What do you do?",
         [
-          "It knows what I am thinking",
-          "The word must be right if it fits",
-          "It suggests a possible word; I still decide"
+          "Use it because it knows my idea",
+          "Use it if the spelling is right",
+          "Check if it says what I mean"
         ],
         2,
-        "The tool cannot know exactly what you meant.",
-        "A possible word might not match what you meant."
+        "You know what you want to say. A tool makes a guess.",
+        "Who knows how you want your story to end?"
       ]
     ],
     "subject": "How the World Works / technology",
     "teacher": "Listen for a reason based on patterns, not how clever a tool looks.",
     "bridge": "G5 A1 explores training examples; G6 A1 compares models and human thinking.",
     "lab": {
-      "title": "Which kind of tool?",
-      "intro": "Tap each example to compare what the tool does.",
+      "title": "Which tools learn from examples?",
+      "intro": "Open all three cards. See what each tool does.",
       "items": [
         [
-          "A timer",
-          "Counts down and rings.",
-          "It follows fixed instructions; it does not need training examples."
+          "Timer",
+          "It rings after five minutes.",
+          "It follows a rule. It does not need examples."
         ],
         [
-          "A photo recogniser",
-          "Labels a picture as a cat.",
-          "It uses learned patterns. The label is a prediction, not proof."
+          "Photo app",
+          "It calls a photo a cat.",
+          "It learned from pictures. Check the photo to see if it is right."
         ],
         [
-          "Word suggestion",
-          "Suggests the next word as you type.",
-          "It may use learned patterns; some simpler tools use rules. Find out how it works before calling it AI."
+          "Word helper",
+          "It suggests your next word.",
+          "It might use a rule or learn from examples. We need to know how it works."
         ]
       ]
     },
-    "transfer": "Find another classroom tool. What can it do, and what is one thing you would not trust it to do?",
+    "transfer": "Choose a new tool. What can it do? What would you check yourself?",
     "tlf": "Agency · ATL thinking and communication"
   },
   {
@@ -81,75 +81,75 @@ globalThis.ELEMENTARY_MODULES=[
     "code": "A2",
     "track": "capacity",
     "title": "Clear instructions",
-    "goal": "I can give clear instructions and choose a helpful idea.",
+    "goal": "I can ask clearly and choose an idea that helps.",
     "teach": [
-      "Clear instructions help someone understand what you want.",
-      "A prompt is an instruction or question given to AI. Include what you want and who it is for.",
-      "Suggestions are a starting point. You decide what makes sense."
+      "Tell the tool what you need. This is called a prompt.",
+      "Say who will use the answer. You can also say how many ideas you want.",
+      "Read the answer. Does it help you do your task?"
     ],
-    "example": "Instead of 'animals', try 'Give me two simple facts about frogs for our class.' We still check the facts.",
-    "activity": "Play human robot: give a partner directions to draw a house. Try again with clearer directions. Compare the drawings.",
-    "words": "Prompt: a question or instruction given to an AI tool.",
+    "example": "“Tell me about frogs” may give a long answer. Try “Give our class two facts about frogs.” Check the facts in a book.",
+    "activity": "Ask a partner to draw a house. Look at the drawing. Give one clearer instruction. Compare the two drawings.",
+    "words": "Prompt: a question or instruction you give an AI tool",
     "questions": [
       [
-        "Which instruction best fits a class water-saving poster?",
+        "Your class needs a poster about saving water. Which prompt helps most?",
         [
-          "Explain what water is",
-          "List as many water facts as possible",
-          "Suggest two ways our class can save water"
+          "Tell us what water is",
+          "List ten places to find water",
+          "Give our class two ways to save water"
         ],
         2,
-        "This names the goal, audience and useful limit.",
-        "Think about the goal, place and number of ideas."
+        "The prompt says what the class needs for the poster.",
+        "What should people learn from the poster?"
       ],
       [
-        "The answer uses words you do not know. What change helps?",
+        "The words in the answer are hard. What could you ask?",
         [
-          "Explain it in short sentences for Grade 4",
-          "Repeat the same question",
-          "Ask for more examples without changing the reading level"
+          "Use short sentences for Grade 4",
+          "Give me the same answer again",
+          "Tell me five more facts"
         ],
         0,
-        "The audience and reading level help shape the answer.",
-        "More words may not make the answer easier to read."
+        "Naming your grade helps the tool choose words for you.",
+        "Which prompt tells the tool who will read the answer?"
       ],
       [
-        "A tool suggests a rooftop garden. What first?",
+        "The tool says to grow plants on the school roof. What should you do first?",
         [
-          "Choose it because it is exciting",
-          "Ask whether it is safe and possible with your teacher",
-          "Ask for a nicer picture of the same idea"
+          "Choose the idea because it sounds fun",
+          "Check with a teacher first",
+          "Ask for a picture of the garden"
         ],
         1,
-        "A useful idea must fit the real school and be safe.",
-        "Think about the real school and whether the idea fits."
+        "An adult can help you check if the idea is safe.",
+        "Who can help you check what your school allows?"
       ]
     ],
     "subject": "Language / How We Express Ourselves",
     "teacher": "Use partner drawing and fictional outputs; ask which change improved the directions.",
     "bridge": "G5 A2 compares prompts and adapts ideas; G6 A2 and A3 develop iteration and creation.",
     "lab": {
-      "title": "Try two instructions",
-      "intro": "Your class wants to save water. Tap each instruction to see a fictional response.",
+      "title": "Try three instructions",
+      "intro": "Your class wants to save water. Open each card. Which answer helps your class?",
       "items": [
         [
-          "Tell me about water",
-          "A broad question.",
-          "Water is found in rivers and oceans. It does not answer your classroom goal."
+          "Tell me about water.",
+          "What might the tool say?",
+          "“Water is in rivers and seas.” This does not tell us how to save water."
         ],
         [
-          "Suggest two ways our class can save water",
-          "Clear goal and audience.",
-          "Turn off taps after washing; tell an adult if a tap drips. These ideas fit the goal."
+          "Give our class two ways to save water.",
+          "Who is the answer for?",
+          "“Turn off the tap after washing. Tell an adult if a tap drips.” We can try both ideas."
         ],
         [
-          "Give me every way to save water",
-          "No useful limit.",
-          "A long list about homes, farms and factories. Most are not for your class."
+          "List all the ways to save water.",
+          "How many ideas do we need?",
+          "We get a long list for farms and factories. Which ideas could we use in class?"
         ]
       ]
     },
-    "transfer": "Give a partner a clear instruction for a new task. Change one part when the result misses your goal.",
+    "transfer": "Ask your partner to draw something new. Which words helped the most?",
     "tlf": "Creativity · Collaboration · ATL communication"
   },
   {
@@ -157,75 +157,75 @@ globalThis.ELEMENTARY_MODULES=[
     "code": "B1",
     "track": "judgement",
     "title": "My brain first",
-    "goal": "I can choose help that lets me do my own thinking.",
+    "goal": "I can choose help that lets me do the thinking.",
     "teach": [
-      "Trying, making mistakes and practising help your brain learn.",
-      "A hint can help you take the next step. A finished answer can take away your chance to practise.",
-      "Ask your teacher what help is allowed. Sometimes the best choice is no AI."
+      "Think about the skill you want to practise.",
+      "Try the task. If you get stuck, ask for a hint.",
+      "Use the hint. Try the next step yourself."
     ],
-    "example": "Your teacher gives you a hint about the first sound of a word. You try spelling it yourself, rather than copying the answer.",
-    "activity": "Act out being stuck on a puzzle. Your partner gives a small hint, not the answer. Swap roles and explain the difference.",
-    "words": "Hint: a small piece of help that does not give away the whole answer.",
+    "example": "For 8 + 5, a friend says, “Start at 8. Count on five more.” You still find the answer.",
+    "activity": "Pick a puzzle. Give a partner a small hint. Swap roles. What did each person work out?",
+    "words": "Hint: a small clue that helps you keep going",
     "questions": [
       [
-        "You are practising addition. Which help lets you practise?",
+        "You want to practise adding. Which help lets you do the maths?",
         [
-          "A hint about the first step, then you try",
-          "The answer to the question",
-          "A list of answers to the worksheet"
+          "Get a hint, then try it myself",
+          "Ask someone to tell me the answer",
+          "Copy the answers and read them later"
         ],
         0,
-        "A hint lets you do the adding.",
-        "Who actually practises the skill?"
+        "A hint leaves the adding for you to do.",
+        "Who will add the numbers?"
       ],
       [
-        "You are learning to write a story. What is a helpful start?",
+        "You want to write your own story. How could you start?",
         [
           "Copy a story and change the names",
-          "Think of your own characters and a problem for them",
-          "Read an AI story and submit it"
+          "Choose my characters and give them a problem",
+          "Use a whole story from an AI tool"
         ],
         1,
-        "Your own ideas give you story-writing practice.",
-        "Your goal is to create a story yourself."
+        "You decided who was in the story and what happened.",
+        "Which choice lets you invent something?"
       ],
       [
-        "You are stuck on an independent task. What is best?",
+        "Your teacher says to work on your own. You get stuck. What do you do?",
         [
-          "Use an AI hint without asking",
-          "Ask a friend to solve it and explain later",
-          "Ask your teacher what kind of help is allowed"
+          "Get a hint from AI without asking",
+          "Ask a friend to solve it for me",
+          "Ask my teacher what help I can use"
         ],
         2,
-        "Your teacher can offer help without removing the learning goal.",
-        "Getting help is fine; ask what help is allowed."
+        "Your teacher can explain the rules for this task.",
+        "Who set the task?"
       ]
     ],
     "subject": "Approaches to Learning / any subject",
     "teacher": "Emphasise that needing help is normal. Ask students what kind of help keeps them learning.",
     "bridge": "G5 B1 adds learning goals and credit; G6 B1 distinguishes support from substitution.",
     "lab": {
-      "title": "Which help keeps you thinking?",
-      "intro": "You are practising adding 8 + 5. Compare these kinds of help.",
+      "title": "Which help lets you practise?",
+      "intro": "You are adding 8 + 5. Open each card to see who does the maths.",
       "items": [
         [
-          "A small hint",
-          "Start at 8 and count on.",
-          "You still work out the answer and practise."
+          "A hint",
+          "Start at 8. Count on five more.",
+          "You do the adding."
         ],
         [
-          "A finished answer",
-          "The answer is 13. Copy it.",
-          "You miss the chance to practise adding."
+          "An answer",
+          "Copy the answer, 13.",
+          "You miss the chance to add the numbers."
         ],
         [
-          "A worked example",
-          "Watch someone solve 6 + 4.",
-          "You can learn the method, then try 8 + 5 yourself if the teacher allows this help."
+          "An example",
+          "Watch a friend add 6 + 4.",
+          "If your teacher allows this, try the same steps for 8 + 5."
         ]
       ]
     },
-    "transfer": "Name a different school task. What help would let you keep learning?",
+    "transfer": "Pick a different task. What hint could you give without saying the answer?",
     "tlf": "Agency · Personalisation · ATL self-management"
   },
   {
@@ -233,75 +233,75 @@ globalThis.ELEMENTARY_MODULES=[
     "code": "B2",
     "track": "judgement",
     "title": "Stop, check, protect",
-    "goal": "I can check surprising information and keep personal details safe.",
+    "goal": "I can check an answer and keep personal details safe.",
     "teach": [
-      "A computer answer can sound sure and still be wrong. Ask a trusted adult or check a class book.",
-      "Keep names, passwords, home addresses and photos of people private. Do not enter them into AI tools.",
-      "If something online worries or confuses you, stop and tell a trusted adult."
+      "Stop if a message surprises you or makes you feel worried.",
+      "Check facts in a class book or ask a teacher.",
+      "Keep names, photos and addresses private. Tell a trusted adult if something feels wrong."
     ],
-    "example": "A tool says penguins can fly. Your class animal book says they cannot. Check with your teacher.",
-    "activity": "With imaginary examples only, tell a partner what to check, what to keep private and what is safe to discuss with a teacher.",
-    "words": "Private: information we should protect; check: find out whether something is true.",
+    "example": "An app asks where you live. Leave the box empty. Show a trusted adult.",
+    "activity": "Imagine a game asks for a photo. What would you do? Show a partner how you would ask an adult for help. Use pretend details only.",
+    "words": "Private: something to keep safe, like your address; Check: find out if an idea is true",
     "questions": [
       [
-        "AI says penguins can fly. What is the best next step?",
+        "An AI tool says penguins can fly. How could you check?",
         [
-          "Ask the same tool again",
-          "Read a different AI answer without checking",
-          "Check a trusted class animal book or ask your teacher"
+          "Ask the same tool twice",
+          "See if another chatbot agrees",
+          "Look in a class animal book or ask a teacher"
         ],
         2,
-        "A trusted source beyond the AI response helps you check.",
-        "Repeating a claim is not the same as checking it."
+        "A class book can show you how penguins move.",
+        "Where could you look outside the chat?"
       ],
       [
-        "Which detail should you leave out of a pretend character prompt?",
+        "You are making up a story. Which detail should you keep private?",
         [
-          "Your home address",
-          "A fictional character's favourite colour",
-          "A pretend planet's name"
+          "My real home address",
+          "My pretend hero’s favourite colour",
+          "The name of a made-up planet"
         ],
         0,
-        "Use invented details instead of private information.",
-        "Which information could identify a real person?"
+        "Your address tells someone where to find you.",
+        "Which detail is about the real you?"
       ],
       [
-        "A tool asks for your friend's photo. What is safest?",
+        "An app asks for a photo of your friend. What can you do safely?",
         [
-          "Upload it because you have it",
-          "Use a fictional character and ask your teacher if unsure",
-          "Crop the photo and upload without asking"
+          "Share it because I have a copy",
+          "Make up a person instead",
+          "Cut off part of the photo and share it"
         ],
         1,
-        "Having a photo does not mean you can share it.",
-        "Your friend's privacy matters even when you have the photo."
+        "A made-up person keeps your friend’s photo private.",
+        "Which choice keeps the photo out of the app?"
       ]
     ],
     "subject": "Digital citizenship / library",
     "teacher": "Use fictional examples only and practise asking a trusted adult for help.",
     "bridge": "G5 B2 adds evidence and fairness; G6 B2/B3 deepen verification and safe sharing.",
     "lab": {
-      "title": "Stop, check or ask?",
-      "intro": "Tap these pretend situations to discover a safe next step.",
+      "title": "When should I ask for help?",
+      "intro": "Open each card. Practise saying what you could do.",
       "items": [
         [
-          "Surprising answer",
+          "A surprising answer",
           "AI says penguins can fly.",
-          "Check a class animal book or ask a trusted adult."
+          "Check an animal book. Penguins swim but cannot fly."
         ],
         [
-          "Personal detail",
-          "A tool asks for your address.",
-          "Stop. Do not type your address. Ask a trusted adult if unsure."
+          "A private detail",
+          "An app asks for your address.",
+          "Stop. Leave it blank. Ask a trusted adult for help."
         ],
         [
-          "Upsetting message",
-          "A tool makes you uncomfortable.",
-          "Close or move away from it and tell a trusted adult. You do not have to handle it alone."
+          "A worrying message",
+          "An app makes you feel upset.",
+          "Move away from the screen. Tell an adult you trust. You can ask another adult too."
         ]
       ]
     },
-    "transfer": "Give a partner a fictional situation for each step: stop, check, ask.",
+    "transfer": "Imagine a new message that makes you worry. Who could you tell?",
     "tlf": "Agency · Taking Action · ATL social skills"
   },
   {
@@ -309,75 +309,75 @@ globalThis.ELEMENTARY_MODULES=[
     "code": "A1",
     "track": "capacity",
     "title": "How does AI learn?",
-    "goal": "I can explain how examples can change an AI tool's guesses.",
+    "goal": "I can explain how examples change an AI tool’s guesses.",
     "teach": [
-      "Some AI systems learn useful patterns from examples. An image classifier predicts which label fits a new picture.",
-      "A model can rely on a poor clue. If the only apples it saw were red, it may struggle with green apples.",
-      "Test the same new examples after changing the training examples. Compare mistakes. More varied examples can help, but cannot guarantee every prediction is correct."
+      "An AI model learns patterns from examples. This is called training.",
+      "Imagine it sees only red apples. It might learn that all apples are red.",
+      "Try a new picture of a green apple. Does the model recognise it?"
     ],
-    "example": "Imagine a simple practice model that learns only colour: red means apple, yellow means banana. Test it with a green apple. This shows why a shortcut can fail; real AI systems are more complex.",
-    "activity": "Play a paper classifier. Show a partner red apples and yellow bananas. Test a green apple. Add more varied examples and try again.",
-    "words": "Training examples: examples used to learn patterns; prediction: a guess based on patterns.",
+    "example": "A tool may call a green pear an apple if it only looks at colour. Shape could help too.",
+    "activity": "Draw red apples and yellow bananas. Ask a partner to sort them by colour. Add a green apple. What rule would work better?",
+    "words": "Model: a system that learns patterns from examples; Prediction: a guess based on a pattern",
     "questions": [
       [
-        "Which training set helps recognise different dogs?",
+        "Which set of photos helps a model recognise many kinds of dogs?",
         [
-          "Many photos of one brown dog",
-          "Dogs of different sizes, colours and positions",
-          "Many photos of brown dogs in the same room"
+          "One brown dog in many places",
+          "Different dogs in different places",
+          "Many brown dogs in one room"
         ],
         1,
-        "Varied examples can help the model learn useful patterns.",
-        "Many similar pictures may not show enough variety."
+        "The model sees more sizes, colours and shapes.",
+        "How many kinds of dogs will the model see?"
       ],
       [
-        "A model mislabels a green apple. What change is useful to test?",
+        "A model misses green apples. How could you test an improvement?",
         [
-          "Add more red-apple photos only",
-          "Test the model on fewer examples",
-          "Add green apples and test both models on the same new cards"
+          "Show it more red apples and test only red ones",
+          "Remove green apples from the test",
+          "Add green apples. Repeat the same test."
         ],
         2,
-        "Keep test cases the same to compare the effect of changing the training examples.",
-        "Keep the test cards the same when comparing models."
+        "The test stays the same. Only the training examples change.",
+        "How can you make the test fair for both models?"
       ],
       [
-        "A revised model gets two new pictures right. What can we conclude?",
+        "The new model gets two pictures right. What do you know?",
         [
-          "It did well on those pictures; test more",
-          "It can recognise every fruit",
-          "Its training examples cannot have gaps"
+          "It got these two right. It needs more tests.",
+          "It can name every fruit now.",
+          "It has seen every kind of fruit."
         ],
         0,
-        "Two correct tests provide limited evidence.",
-        "What do two correct tests tell you about unfamiliar pictures?"
+        "Two pictures tell us about two cases.",
+        "Did you test every fruit?"
       ]
     ],
     "subject": "How the World Works / mathematics",
     "teacher": "Compare two training sets using the same new test cards. Ask why variety matters.",
     "bridge": "G6 A1 compares pattern finding and generated text; G7 A1 develops controlled tests.",
     "lab": {
-      "title": "Mini-lab: test a fruit model",
-      "intro": "A simplified colour-only practice model, not live AI. Both training sets face the same two new test cards: a red apple and a green apple. Only the training examples change.",
+      "title": "Test a fruit model",
+      "intro": "Our pretend model only uses colour. Test A and B with the same two new pictures. One apple is red. One is green.",
       "items": [
         [
-          "Set A",
-          "Only red apples and yellow bananas.",
-          "Red apple: correct. Green apple: no matching apple colour. 1 of 2 correct. Colour alone is a poor clue."
+          "Model A",
+          "It learned from red apples and yellow bananas.",
+          "It gets 1 out of 2 right. It has never seen a green apple."
         ],
         [
-          "Set B",
-          "Red and green apples and yellow bananas. The same colour-only rule is used.",
-          "Red apple: correct. Green apple: correct. 2 of 2 correct. More varied training examples helped on these tests."
+          "Model B",
+          "It also saw green apples during training.",
+          "It gets 2 out of 2 right. Both colours match apples it saw before."
         ],
         [
-          "New challenge",
-          "A green pear arrives.",
-          "The colour-only model may call it an apple because it learned green means apple. A better model needs more useful clues and new tests."
+          "A new test",
+          "Show model B a green pear.",
+          "It may call the pear an apple. Colour alone can lead to mistakes."
         ]
       ]
     },
-    "transfer": "Design a new test card that might reveal a weakness. Explain why it is a useful test.",
+    "transfer": "Draw a new fruit card that could confuse the model. Explain your choice.",
     "tlf": "Authenticity · Creativity · ATL research"
   },
   {
@@ -385,75 +385,75 @@ globalThis.ELEMENTARY_MODULES=[
     "code": "A2",
     "track": "capacity",
     "title": "Ask, compare and create",
-    "goal": "I can improve an instruction and adapt ideas into my own work.",
+    "goal": "I can improve a prompt and use ideas in my own design.",
     "teach": [
-      "A useful prompt includes a goal, audience and limits.",
-      "Compare answers with the goal, not how clever they sound. Longer is not always better.",
-      "Start with your own idea. Choose or change suggestions, check facts and explain your decisions."
+      "Start with your own idea. Decide who will use it.",
+      "Ask for suggestions. Compare them with your idea. Check any facts.",
+      "Choose what helps. Change your design and explain why."
     ],
-    "example": "A pretend AI suggests a reuse box or a digital poster. You choose a reuse box, add labels and explain why it fits your class.",
-    "activity": "Sketch a way to reduce waste. Compare with three pretend suggestions: reuse box, reminder sign, recycling monitor. Choose or reject one and revise your sketch.",
-    "words": "Revise: change something to make it better; prompt: an instruction or question.",
+    "example": "You draw a poster for younger children. You change “Reduce water use” to “Turn off the tap”.",
+    "activity": "Draw one way to waste less at school. Compare it with a reuse box, a reminder sign and a recycling helper. Change your drawing or explain why you kept it.",
+    "words": "Prompt: what you ask an AI tool to do; Revise: change your work to improve it",
     "questions": [
       [
-        "Which prompt best fits Grade 2?",
+        "Which prompt asks for an answer that Grade 2 can understand?",
         [
-          "Give a detailed plant biology report",
-          "Explain why plants need light in two short sentences for Grade 2",
-          "List plant words for a science dictionary"
+          "Write a long report on plant science",
+          "Explain light and plants for Grade 2",
+          "List words for a plant dictionary"
         ],
         1,
-        "It gives a goal, audience and length.",
-        "Who needs to understand the explanation?"
+        "It says who will read it and how long it should be.",
+        "Which prompt tells us the age of the readers?"
       ],
       [
-        "A clear response contains a fact you cannot check. What next?",
+        "The answer is easy to read. You are unsure about one fact. What next?",
         [
-          "Keep it because it is clear",
-          "Choose a longer response instead",
-          "Check the fact before using it and revise if needed"
+          "Use it because the words are easy",
+          "Choose a longer answer instead",
+          "Check it in a class book first."
         ],
         2,
-        "Clarity and truth are different.",
-        "Clear wording is not proof that the facts are right."
+        "Clear words can still give wrong information.",
+        "Where could you check the fact?"
       ],
       [
-        "How do you make a suggestion part of your own design?",
+        "How could you use a suggestion in your own design?",
         [
-          "Start with your sketch, adapt an idea and explain why",
-          "Use the whole suggestion and sign your name",
-          "Choose the most impressive idea without changes"
+          "Change my sketch and explain my choice",
+          "Copy the design and sign my name",
+          "Pick the nicest picture and use it all"
         ],
         0,
-        "You keep responsibility for the decisions.",
-        "Your work should show your own decisions."
+        "You chose what to change and can say why.",
+        "Who made the important design choices?"
       ]
     ],
     "subject": "How We Express Ourselves / Sharing the Planet",
     "teacher": "Have students sketch before comparing sample suggestions; look for purposeful revision.",
     "bridge": "G6 A2 iterates prompts; G6 A3 selects, combines and tests original ideas.",
     "lab": {
-      "title": "Compare before you choose",
-      "intro": "Your group wants a water-saving poster for younger learners. Compare three pretend responses against your goal: clear, practical and short.",
+      "title": "Which answer helps?",
+      "intro": "Make a poster for younger children. They need one easy way to save water. Open each card.",
       "items": [
         [
-          "Response A",
-          "Implement water conservation through infrastructural optimisation.",
-          "Too difficult for young readers. Ask for simpler words."
+          "Answer A",
+          "“Reduce water consumption.”",
+          "This means “Use less water.” Which words would younger children know?"
         ],
         [
-          "Response B",
-          "Turn off the tap while you soap your hands, if you can.",
-          "Clear and practical. Check that it fits your school's routines."
+          "Answer B",
+          "“Turn off the tap while you soap your hands.”",
+          "This gives one clear action. Check that it works at your school."
         ],
         [
-          "Response C",
-          "Copy this exact poster and sign your name.",
-          "Start with your own design, adapt useful ideas and explain your decisions."
+          "Answer C",
+          "“Copy my whole poster. Add your name.”",
+          "You can choose a useful idea and make your own poster."
         ]
       ]
     },
-    "transfer": "Compare two ideas for another classroom problem. Explain which you would adapt and what you would check.",
+    "transfer": "Choose another class problem. Compare two ideas. Which part would you change?",
     "tlf": "Creativity · Authenticity · ATL thinking"
   },
   {
@@ -461,75 +461,75 @@ globalThis.ELEMENTARY_MODULES=[
     "code": "B1",
     "track": "judgement",
     "title": "Help or shortcut?",
-    "goal": "I can decide when help supports learning and explain what I used.",
+    "goal": "I can explain what help I used and what I did myself.",
     "teach": [
-      "First ask: what am I meant to learn? A finished answer may remove important practice.",
-      "With permission, a hint, question or feedback can help. Some tasks should be done without AI.",
-      "Be open about help you used and which parts are yours. Follow your teacher's rules."
+      "Name the skill you want to practise.",
+      "Ask what help is allowed. Does it leave the skill for you to practise?",
+      "Tell your teacher what helped and what you changed."
     ],
-    "example": "You write a paragraph first. Sample feedback asks for an example. You add your own example and explain how feedback helped.",
-    "activity": "Choose a pretend task: spelling, designing a poster or fractions. Explain one helpful kind of support and one shortcut, using the learning goal.",
-    "words": "Learning goal: the skill or idea you are practising; credit: telling others where help came from.",
+    "example": "You can study a sample paragraph to find its main idea. Copying it will not help you practise writing.",
+    "activity": "Pick spelling, posters or fractions. Tell a partner one way to get help. When would that help do too much for you?",
+    "words": "Learning goal: the skill you want to practise; Credit: saying who or what helped you",
     "questions": [
       [
-        "Your goal is to practise fractions. What help should you ask for?",
+        "Your teacher allows hints. You want to practise fractions. What would help?",
         [
-          "A small hint, then solve it yourself if permitted",
-          "A complete worked answer to copy",
-          "A summary of the answers after each question"
+          "Ask for a clue and try the next step",
+          "Copy a finished answer with all the steps",
+          "Read the answers instead of trying"
         ],
         0,
-        "A permitted hint supports rather than replaces practice.",
-        "What skill is the task asking you to practise?"
+        "You still work with the fractions.",
+        "Who will solve the problem?"
       ],
       [
-        "You used teacher-approved AI feedback on a draft. What should you say?",
+        "AI gave feedback on your draft. Your teacher allowed this. What should you say?",
         [
-          "Nothing, because you typed the final draft",
-          "Explain the feedback and what you changed",
-          "Say AI wrote everything even though it did not"
+          "I typed it, so I got no help",
+          "I used a tip to change this part",
+          "AI did all the writing for me"
         ],
         1,
-        "Accurate credit describes the help and your own work.",
-        "Credit describes your help accurately."
+        "You explained the help and the part you did.",
+        "What did the tool do? What did you do?"
       ],
       [
-        "When might an example paragraph be useful?",
+        "When would a sample paragraph help you practise the right skill?",
         [
-          "Whenever you need to hand in a paragraph",
-          "When the tool is faster than you",
-          "When the goal is studying structure and your teacher allows it"
+          "When I need to write my own paragraph",
+          "When the tool can finish before me",
+          "When my teacher asks me to find the main idea in it"
         ],
         2,
-        "The same kind of support can help or hinder depending on the goal.",
-        "A sample can support studying structure without replacing your work."
+        "You can practise reading by studying a sample.",
+        "Are you learning to write or to find an idea?"
       ]
     ],
     "subject": "Approaches to Learning / language / mathematics",
     "teacher": "Compare the same type of help in two different tasks; ask students to use the learning goal in their explanation.",
     "bridge": "G6 B1 distinguishes support and substitution; G6 A3/B3 extend ownership and responsibility.",
     "lab": {
-      "title": "Same help, different goal",
-      "intro": "Tap each task. Think about whether the support fits the learning goal.",
+      "title": "Same help, different goals",
+      "intro": "Open each task. Who is doing the important thinking?",
       "items": [
         [
-          "Practise writing",
-          "Goal: write independently. AI gives a whole paragraph.",
-          "Not a fit: it replaces the writing practice."
+          "Write on your own",
+          "A tool writes the whole paragraph.",
+          "You miss the chance to practise writing it."
         ],
         [
-          "Study structure",
-          "Goal: find topic sentences in a teacher-provided sample.",
-          "Can fit: you analyse the example yourself, with teacher permission."
+          "Study a paragraph",
+          "Your teacher gives you a paragraph. You find the main idea.",
+          "You practise finding the main idea yourself."
         ],
         [
-          "Revise your draft",
-          "Goal: improve your own text. A permitted tool asks you a question.",
-          "Can fit: you make the changes and explain what feedback you used."
+          "Improve your writing",
+          "Your teacher lets a tool ask about your draft.",
+          "You decide what to change. Explain how the question helped."
         ]
       ]
     },
-    "transfer": "Explain why the same kind of help could support one task but become a shortcut in another.",
+    "transfer": "When could a sample answer help you learn? When might it do the work for you?",
     "tlf": "Agency · Personalisation · ATL self-management"
   },
   {
@@ -537,75 +537,75 @@ globalThis.ELEMENTARY_MODULES=[
     "code": "B2",
     "track": "judgement",
     "title": "Check before you trust",
-    "goal": "I can check a claim, notice unfair guesses and protect people's information.",
+    "goal": "I can check a claim, spot unfair ideas and protect privacy.",
     "teach": [
-      "AI can produce confident sentences that are not true. Check important claims with an independent, reliable source.",
-      "Examples may leave out people or situations. AI can make unfair guesses. Ask who might be missing.",
-      "Do not upload personal details or people's photos. If unsure or upset, stop and tell a trusted adult."
+      "A claim is something someone says is true. Check it with evidence.",
+      "Question ideas that treat everyone in a group as the same. People have different interests.",
+      "Use made-up names and details to protect real people."
     ],
-    "example": "A pretend AI says all children like football and blue whales are fish. Some children do not like football; an animal guide says whales are mammals.",
-    "activity": "Discuss the pretend claim 'All students learn best in a quiet room.' Ask who might be missing, what evidence you need and how to ask safely.",
-    "words": "Evidence: information that helps us check a claim; fairness: treating people fairly.",
+    "example": "“Everyone likes quiet rooms.” Some people like music as they work. Ask whose ideas you are missing.",
+    "activity": "Imagine someone says, “All students learn best in silence.” Think of a different view. How could you check without naming anyone?",
+    "words": "Evidence: facts or examples that help you check a claim; Fairness: giving people a fair chance and listening to different needs",
     "questions": [
       [
-        "AI says whales are fish. Which check is strongest?",
+        "An AI tool says whales are fish. Which check helps most?",
         [
-          "Ask it to sound more confident",
-          "Compare with a trusted animal reference",
-          "Find a whale picture in the ocean"
+          "Ask the tool to sound certain",
+          "Check a class animal book",
+          "Find a photo of a whale swimming"
         ],
         1,
-        "An independent source with relevant evidence is strongest.",
-        "Which source directly answers the question?"
+        "The book explains how whales feed their young.",
+        "Which choice gives facts about the animal?"
       ],
       [
-        "A tool suggests only boys would enjoy engineering. What should you do?",
+        "A tool says only boys like building machines. How would you respond?",
         [
-          "Use the suggestion because it sounds familiar",
-          "Ask the tool to list more stereotypes",
-          "Challenge the unfair claim and include different interests and people"
+          "Use the idea because I have heard it before",
+          "Ask for more examples of boys building machines",
+          "Ask who the idea leaves out."
         ],
         2,
-        "A generalisation does not prove anything about an individual.",
-        "Ask who is missing and whether the claim treats people fairly."
+        "People of any gender can enjoy building machines.",
+        "Who does this idea leave out?"
       ],
       [
-        "How can you protect a classmate's privacy in a pretend example?",
+        "How can you protect a classmate in a pretend example?",
         [
-          "Invent fictional details and check school rules",
-          "Use their first name and photo because they are your friend",
-          "Use their photo but leave out the surname"
+          "Make up a person and follow school rules",
+          "Use my friend’s first name and photo",
+          "Use a real photo without a name"
         ],
         0,
-        "Fictional details avoid exposing real people.",
-        "A photo may identify someone without a full name."
+        "Someone can recognise a classmate in a photo.",
+        "Which choice leaves real people out?"
       ]
     ],
     "subject": "Who We Are / library / digital citizenship",
     "teacher": "Check the whale claim using a reference; discuss unfair generalisations respectfully using fictional examples.",
     "bridge": "G6 B2 verifies claims; G6 B3 develops privacy, fairness and responsible sharing.",
     "lab": {
-      "title": "Be a claim detective",
-      "intro": "A pretend AI says blue whales are fish. Tap each source and compare the evidence.",
+      "title": "Are whales fish?",
+      "intro": "A pretend AI says whales are fish. Open the cards. Which one helps you check?",
       "items": [
         [
-          "AI repeats the claim",
-          "The tool says whales are fish again.",
-          "Repetition is not independent evidence."
+          "Ask again",
+          "The tool repeats its answer.",
+          "Hearing the same answer twice gives you no new evidence."
         ],
         [
-          "Class animal reference",
+          "Animal book",
           "Whales breathe air and feed milk to their young.",
-          "Useful evidence: the reference identifies whales as mammals."
+          "The book explains why whales are mammals."
         ],
         [
-          "Whale picture",
-          "It shows a whale in the ocean.",
-          "Living in water does not prove something is a fish. Look for relevant evidence."
+          "Photo",
+          "A whale swims in the sea.",
+          "Lots of animals swim. A picture of the sea cannot tell us which animals are fish."
         ]
       ]
     },
-    "transfer": "Choose a surprising claim. Name a trusted way to check it and one privacy rule you would follow.",
+    "transfer": "Choose a surprising claim. What would you check? What would you keep private?",
     "tlf": "Agency · Taking Action · ATL research and social skills"
   }
 ];

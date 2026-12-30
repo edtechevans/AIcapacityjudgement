@@ -5,7 +5,7 @@ import {join} from "node:path";
 import {runInContext,createContext} from "node:vm";
 const root=join(import.meta.dirname,"..");
 const read=p=>readFileSync(join(root,p),"utf8");
-const contentFiles=["curriculum.js","learning-data.js",...[6,7,8,9,10].map(x=>"content/grade"+x+".js"),"content/learning-scaffolds.js","content/investigations.js","content/labs.js","content/performance.js","content/senior-curriculum.js","content/senior-projects.js","content/senior-labs.js","content/representation-lab.js","content/progression.js","content/v21-interactions.js","content/elementary-data.js","content/public-curriculum.js"];
+const contentFiles=["curriculum.js","learning-data.js",...[6,7,8,9,10].map(x=>"content/grade"+x+".js"),"content/learning-scaffolds.js","content/investigations.js","content/labs.js","content/performance.js","content/senior-curriculum.js","content/senior-projects.js","content/senior-labs.js","content/representation-lab.js","content/progression.js","content/student-readings.js","content/v21-interactions.js","content/read-aloud.js","content/elementary-data.js","content/public-curriculum.js"];
 function content(context){for(const f of contentFiles)runInContext(read(f),context,{filename:f});return runInContext("({LESSONS,GRADES,STRANDS,TRACKS,LESSON_BY_ID,ACTIVITIES,DIAGNOSTICS,KNOWLEDGE,LEARNING_SCAFFOLDS,LEARNING_LABS,V21_APPLY,V21_TRANSFER,V21_SYNTHESIS,V21_GRADE_DEMAND})",context)}
 const DATA=content(createContext({}));
 function app(seed={},hash=""){
@@ -56,7 +56,18 @@ test("all 42 Apply and all 42 Transfer experiences are module-specific",()=>{
  assert.equal(Object.keys(DATA.V21_APPLY).length,42);assert.equal(Object.keys(DATA.V21_TRANSFER).length,42);
  assert.equal(new Set(Object.values(DATA.V21_APPLY).map(x=>x.prompt)).size,42,"Every Apply prompt must be unique");
  assert.equal(new Set(Object.values(DATA.V21_TRANSFER).map(x=>x.context)).size,42,"Every Transfer context must be unique");
- for(const l of DATA.LESSONS){assert.match(DATA.V21_APPLY[l.id].prompt,new RegExp("Grade "+l.grade));assert.ok(DATA.V21_TRANSFER[l.id].prompt.includes(l.title));}
+ for(const l of DATA.LESSONS){const a=DATA.V21_APPLY[l.id],t=DATA.V21_TRANSFER[l.id];
+   assert.doesNotMatch(a.prompt,/progression move|demonstrate Grade|misconception/i);
+   assert.ok(t.prompt.endsWith("?")&&!t.prompt.includes(t.context));
+   assert.ok(t.reason.length>=30);
+   assert.equal(t.options.filter(x=>x[1]===1).length,1);
+   assert.ok(l.studentGoal.startsWith("I can "));
+   assert.equal(DATA.KNOWLEDGE[l.id].more.length,3);
+   assert.ok(DATA.KNOWLEDGE[l.id].core.every(x=>x.split(/\s+/).length<50));
+   assert.equal(DATA.KNOWLEDGE[l.id].glossary.length,2);
+   if(a.kind==="multi")assert.ok([2,3].includes(a.options.filter(x=>x[1]).length));
+   if(a.kind==="single")assert.equal(a.options.filter(x=>x[1]).length,1);
+ }
 });
 test("each grade gets varied Apply interactions and explicit grade-calibrated demand",()=>{
  for(const grade of [6,7,8,9,10,11,12]){
@@ -90,13 +101,13 @@ test("wrong transfer answer cannot complete a module",async()=>{
  const l=DATA.LESSON_BY_ID["6-B2"],h=app();await h.click({action:"pick-grade",pick:"6"});const k=DATA.KNOWLEDGE[l.id];
  await h.click({lesson:l.id});await h.click({action:"concept-next"});await h.click({action:"concept-next"});h.change({name:"knowledge-choice",value:String(k.check[2])});await h.click({action:"knowledge-check"});await h.click({action:"next"});await h.click({action:"model-reveal"});await h.click({action:"next"});await completePractice(h,l);await h.click({action:"next"});await completeApplication(h,l);
  h.change({name:"transfer-choice",value:"1"});await h.click({action:"check-transfer"});
- assert.notEqual(JSON.parse(h.storage["aicj-studio-v2"]).records[l.id].completed,true);assert.match(h.html,/Reconsider the principle/);
+ assert.notEqual(JSON.parse(h.storage["aicj-studio-v2"]).records[l.id].completed,true);assert.ok(h.html.includes(DATA.V21_TRANSFER[l.id].reason));assert.match(h.html,/Try again/);
 });
 test("A3 and B3 cannot complete until cumulative synthesis is passed",async()=>{
  const l=DATA.LESSON_BY_ID["8-A3"],h=app();await h.click({action:"pick-grade",pick:"8"});const k=DATA.KNOWLEDGE[l.id];
  await h.click({lesson:l.id});await h.click({action:"concept-next"});await h.click({action:"concept-next"});h.change({name:"knowledge-choice",value:String(k.check[2])});await h.click({action:"knowledge-check"});await h.click({action:"next"});await h.click({action:"model-reveal"});await h.click({action:"next"});await completePractice(h,l);await h.click({action:"next"});await completeApplication(h,l);
- h.change({name:"transfer-choice",value:"0"});await h.click({action:"check-transfer"});assert.notEqual(JSON.parse(h.storage["aicj-studio-v2"]).records[l.id].completed,true);
- h.change({name:"synthesis-choice",value:"0"});await h.click({action:"check-synthesis"});assert.equal(JSON.parse(h.storage["aicj-studio-v2"]).records[l.id].completed,true);
+ h.change({name:"transfer-choice",value:String(DATA.V21_TRANSFER[l.id].options.findIndex(x=>x[1]))});await h.click({action:"check-transfer"});assert.notEqual(JSON.parse(h.storage["aicj-studio-v2"]).records[l.id].completed,true);
+ h.change({name:"synthesis-choice",value:String(DATA.V21_SYNTHESIS[l.id].options.findIndex(x=>x[1]))});await h.click({action:"check-synthesis"});assert.equal(JSON.parse(h.storage["aicj-studio-v2"]).records[l.id].completed,true);
 });
 test("public curriculum and educator learning remain available before grade selection",async()=>{const h=app();await h.click({action:"educators"});assert.equal(h.hash,"#/educators");assert.match(h.html,/My Learning/);await h.click({action:"curriculum"});assert.equal(h.hash,"#/curriculum")});
 test("progress backup stores checkpoints rather than response content",()=>{const appJs=read("app.js");assert.ok(appJs.includes('format:"AI-CJ-local-progress"'));assert.ok(!appJs.includes("LEARNING NOTES"));assert.ok(!appJs.includes("downloadPlan"))});
@@ -299,4 +310,67 @@ test("public curriculum includes nine grade levels, 50 modules and embedded elem
  await h.click({action:"curriculum-grade",curGrade:"5"});assert.match(h.html,/How does AI learn\?/);assert.equal((h.html.match(/class="catalogue-module catalogue-module--/g)||[]).length,4);
  await h.click({action:"curriculum-strand",curStrand:"A3"});assert.match(h.html,/Embedded in A2/);assert.equal((h.html.match(/class="curriculum-progression-step /g)||[]).length,9);
  await h.click({action:"curriculum-grade",curGrade:"6"});assert.equal((h.html.match(/class="catalogue-module catalogue-module--/g)||[]).length,6);assert.match(h.html,/trustworthy garden/);assert.equal(Object.keys(h.storage).length,0);
+});
+
+test("final decisions have varied keys and unique cases",()=>{
+ for(const set of [DATA.V21_TRANSFER,DATA.V21_SYNTHESIS]){
+   const values=Object.values(set);
+   assert.equal(new Set(values.map(x=>x.prompt)).size,values.length);
+   assert.equal(new Set(values.map(x=>x.options.findIndex(o=>o[1]))).size,3);
+   for(const item of values)assert.equal(item.options.filter(o=>o[1]).length,1);
+ }
+});
+test("earlier completions and Apply checkpoints survive a wording update",async()=>{
+ const records={"6-A1":{knowledgePassed:true,modelSeen:true,practicePassed:true,applied:true,completed:true,lastStage:4},"6-A2":{knowledgePassed:true,modelSeen:true,practicePassed:true,applied:true,lastStage:3}};
+ const h=app({"aicj-studio-v2":JSON.stringify({gradeChosen:true,grade:6,recommendedGrade:6,records})},"#/student/6");
+ await h.click({lesson:"6-A2"});
+ assert.match(h.html,/data-action="go-transfer"/);
+ await h.click({action:"go-transfer"});
+ assert.match(h.html,/Stage 5 of 5/);
+ assert.equal(JSON.parse(h.storage["aicj-studio-v2"]).records["6-A1"].completed,true);
+});
+
+test("all 50 guides have a class plan, an estimate and a separate application task",()=>{
+ const ctx=createContext({window:{location:{search:""},addEventListener(){}},URLSearchParams});
+ content(ctx);
+ runInContext(read("content/teacher-guides.js"),ctx);
+ const directory=ctx.window.renderTeacherGuides();
+ const ids=[...directory.matchAll(/data-teacher-id="([^"]+)"/g)].map(m=>m[1]);
+ assert.equal(new Set(ids).size,50);
+ for (const id of ids){
+   ctx.window.teacherGuidesAction("teacher-open",{dataset:{teacherId:id}});
+   const guide=ctx.window.renderTeacherGuides();
+   assert.ok(guide.includes("Plan a 40-minute lesson"),id);
+   assert.match(guide,/Online estimate · [0-9]+–[0-9]+ minutes/);
+   assert.doesNotMatch(guide,/undefined|NaN/);
+   const plan=guide.split('class="tg-time"')[1].split('</ol>')[0];
+   const minutes=[...plan.matchAll(/<b>(\d+) min ·/g)].map(m=>+m[1]);
+   assert.equal(minutes.reduce((a,b)=>a+b,0),40,id);
+ }
+});
+test("every elementary lesson can resume, finish and reopen for review",()=>{
+ const data=createContext({});content(data);
+ const source=read("elementary-app.js").replace(/^import .*?;/,"");
+ for(const m of data.ELEMENTARY_MODULES){
+  const store={},key="aicj-elementary-v1-grade-"+m.grade;
+  const start=()=>{
+    const hooks={},el={innerHTML:"",querySelector:()=>null,addEventListener(k,fn){hooks[k]=fn}};
+    const ctx=createContext({window:{scrollTo(){}},URLSearchParams,location:{search:"?grade="+m.grade+"&module="+m.code},document:{getElementById:()=>el},localStorage:{getItem:k=>store[k],setItem:(k,v)=>store[k]=v},stopLearningVoice(){},MODULES:data.ELEMENTARY_MODULES});
+    runInContext(source,ctx);
+    return {tap:dataset=>hooks.click({target:{closest:()=>({dataset})}}),get html(){return el.innerHTML}};
+  };
+  let ui=start();
+  assert.match(ui.html,/Listen to this step/);
+  ui.tap({next:1});
+  for(let n=0;n<3;n++)ui.tap({lab:n});
+  ui.tap({next:1});ui.tap({next:1});
+  for(const [n,q] of m.questions.entries()){
+   ui.tap({choice:(q[2]+1)%3});ui.tap({check:1});
+   assert.match(ui.html,/Try again/);
+   ui.tap({choice:q[2]});ui.tap({check:1});ui.tap({next:1});
+   if(n===0){ui=start();assert.match(ui.html,/Question 2 of 3/);}
+  }
+  assert.ok(JSON.parse(store[key])[m.code].completed);
+  const saved=store[key];ui=start();assert.match(ui.html,/Review mode/);assert.equal(store[key],saved);
+ }
 });

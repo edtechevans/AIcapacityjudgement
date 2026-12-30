@@ -6,7 +6,7 @@ const LEARNING_LABS = {
   title:"What makes it AI? Investigate the rule",
   introduction:"Examine fictional tools: a timer with a fixed rule, a toy text labeler and an unfamiliar app. Change the input and observe what happens, but do not assume that a changed output proves any system uses AI.",
   question:"What evidence distinguishes a fixed instruction from a model using learned patterns?",
-  modes:[["timer","A digital timer"],["classifier","A toy text labeler"],["unknown","An unfamiliar app"]],
+  modes:[["timer","A digital timer"],["classifier","A word sorter"],["unknown","An unfamiliar app"]],
   explanation:"These are teacher-created, simplified demonstrations. The text-classifier is a transparent toy keyword-scoring system, not a deployed language model. You cannot identify AI simply by looking at a screen or one output.",
   reflection:"What changed when you altered the input? Which tool's behaviour has a known rule, and which one would require information about how it was built?"
  },
@@ -126,9 +126,9 @@ const LAB_DESIGN_CHOICES={
 
 /* Novel variable-input scenarios available in public preview; no network calls. */
 const LAB_GRADE6_EXAMPLES={
- timer:{base:"Input: five minutes → Output: count down 300 seconds using programmed steps.",changed:"Input: two minutes → Output: count down 120 seconds using the same fixed steps.",interpretation:"This timer follows a known arithmetic rule. It does not need learned examples."},
- classifier:{base:"Input: 'Wonderful teamwork' → Toy output: positive label.",changed:"Input: 'Terrible teamwork' → Toy output: negative label.",interpretation:"A trained model could estimate labels from examples, although this demonstration uses a simple invented keyword rule. To know whether the actual product uses learning, inspect its design."},
- unknown:{base:"Input: a school poster → Output: suggested title.",changed:"Input: a school map → Output: different title.",interpretation:"A changed output is not sufficient evidence of AI. Fixed rules and models can both react differently to inputs. Ask what process created the suggestion."}
+ timer:{base:"Input: five minutes → Output: count down 300 seconds using programmed steps.",changed:"Input: two minutes → Output: count down 120 seconds using the same fixed steps.",interpretation:"A timer follows a fixed rule. It does not learn from examples."},
+ classifier:{base:"Input: 'Wonderful teamwork' → The rule finds a positive word.",changed:"Input: 'Terrible teamwork' → The rule finds a negative word.",interpretation:"This example uses a rule. It looks for words like “wonderful”. A different tool could learn from examples."},
+ unknown:{base:"Input: a school poster → Output: suggested title.",changed:"Input: a school map → Output: different title.",interpretation:"A different answer is not sufficient evidence of AI. A rule could change the answer too."}
 };
 function labGrade6(mode,changed=false){
  const item=LAB_GRADE6_EXAMPLES[mode]||LAB_GRADE6_EXAMPLES.unknown;

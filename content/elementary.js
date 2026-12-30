@@ -1,2 +1,2 @@
-import "./elementary-data.js?v=visual-20261125";
+import "./elementary-data.js?v=clear-20261230";
 export const MODULES=globalThis.ELEMENTARY_MODULES;

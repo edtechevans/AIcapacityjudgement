@@ -78,3 +78,11 @@
 
 /* Elementary and secondary guides share the same directory. */
 .tg-grade-nav button,.tg-strand-nav button{min-height:48px}.tg-intro{margin:16px 0 22px}.tg-list .tg-module{min-height:210px}
+
+.tg-time{padding:1.2rem;border-radius:14px;background:#f2f6fa;color:#172d4e}
+.tg-time p{margin:.65rem 0}
+.tg-time summary{cursor:pointer;font-weight:700;line-height:1.5}
+.tg-time .tg-steps li{display:flex;gap:1rem;flex-wrap:wrap;align-items:baseline}
+.tg-time .tg-steps li b{flex:0 1 10rem}
+.tg-time .tg-steps li span{flex:1 1 17rem}
+.tg-module .tg-module-foot{height:auto;white-space:normal}

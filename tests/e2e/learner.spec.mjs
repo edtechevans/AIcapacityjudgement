@@ -95,7 +95,7 @@ test("complete a V2.1 lesson without writing and resume the completed stage",asy
   await page.locator('input[name="transfer-choice"][value="0"]').check();
   await page.locator('[data-action="check-transfer"]').click();
   await expect(page.locator(".lesson-progress-heading")).toContainText("Journey steps 5 of 5");
-  await expect(page.locator(".completed-evidence")).toContainText("New-context decision passed");
+  await expect(page.locator(".completed-evidence")).toContainText("The guide or a museum expert gives you another source.");
   await expect(page.locator("textarea")).toHaveCount(0);
   const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem("aicj-studio-v2")).records["6-A1"]);
   expect(saved.completed).toBe(true);
