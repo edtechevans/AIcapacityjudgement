@@ -83,11 +83,11 @@ const STUDENT_READINGS = {
       "I’ll use the first idea. It has a great name.",
       "I’ll compare two ideas with my sketch. I’ll change the one that fits our class and test it."
     ],
-    "question": "What shows that you made a design choice?",
+    "question": "Which example explains why you changed your design?",
     "choices": [
       "I asked for a longer list.",
       "I picked the first suggestion.",
-      "I changed it for a reason."
+      "I made the letters bigger so people at the back could read them."
     ],
     "answer": 2,
     "discuss": "Choose two ways to cut playground waste. Draw a change to one idea. How could you test it?",
@@ -503,7 +503,7 @@ const STUDENT_READINGS = {
       "The design looks good to our team. We can stop here.",
       "I’ll ask a new student to use the guide to find a room. I’ll change any confusing directions and test again."
     ],
-    "question": "What should you find out before choosing a design tool?",
+    "question": "Which detail tells you what the design must do for its users?",
     "choices": [
       "What the people using the design need",
       "Which tool has the most features",
@@ -538,10 +538,10 @@ const STUDENT_READINGS = {
       "The tool is quicker, so it is always the best place to start.",
       "I’ll estimate the answer in my head. If the teacher allows it, I’ll use the tool to check my method afterwards."
     ],
-    "question": "When might it help to work without AI?",
+    "question": "When would using AI take away the chance to practise a skill?",
     "choices": [
-      "When it would do my practice for me",
-      "When I need to check a long list of numbers",
+      "When I ask it to solve the problems I need to practise",
+      "When the teacher asks me to check an AI calculation",
       "When the task is to compare two AI replies"
     ],
     "answer": 0,
@@ -713,7 +713,7 @@ const STUDENT_READINGS = {
       "The image looks real. Our audience will like it.",
       "I’ll check how it shows people. I’ll ask the audience what they notice and change details that give a misleading impression."
     ],
-    "question": "What should you check before sharing an AI image?",
+    "question": "Which checks cover the facts and the people in an AI image before you share it?",
     "choices": [
       "Accuracy, permission and how it shows people",
       "Whether the picture looks realistic on a phone",
@@ -783,7 +783,7 @@ const STUDENT_READINGS = {
       "The mouth and voice match. That proves the clip is real.",
       "I’ll look for the full recording and a separate report. I’ll check whether the shorter clip changes the meaning."
     ],
-    "question": "What gives the strongest support for a surprising clip?",
+    "question": "Which evidence best helps you check what a speaker meant in a short clip?",
     "choices": [
       "Several accounts sharing the same clip",
       "The full recording and a separate report of the event",
@@ -818,11 +818,11 @@ const STUDENT_READINGS = {
       "The company saves time. That is enough reason to use it.",
       "I’ll check who gets rejected by mistake and ask how they can appeal. I’ll include the time and resources needed to correct errors."
     ],
-    "question": "What does a report about speed alone leave out?",
+    "question": "A report compares how long the first answer and the final result took. What question is still open?",
     "choices": [
-      "Who is harmed and who can fix errors",
-      "How many minutes the process takes",
-      "Whether the first result appeared sooner"
+      "Who was harmed and who could fix errors?",
+      "How long did the full process take?",
+      "How soon did the first answer appear?"
     ],
     "answer": 0,
     "discuss": "Draw a hiring process before and after automation. Who gains time? Who takes on extra work?",
@@ -1525,7 +1525,7 @@ const STUDENT_PRACTICE = {
   },
   "6-B1": {
     "title": "Who writes the paragraph?",
-    "intro": "You are learning to convince a reader. Your teacher allows feedback. Who should write the paragraph?",
+    "intro": "You want to convince a reader. Your teacher allows feedback. Which plan lets you practise writing your own argument?",
     "labels": [
       "Ask AI for a paragraph and hand it in.",
       "Write my draft and ask what I could improve.",
@@ -1542,18 +1542,18 @@ const STUDENT_PRACTICE = {
     "intro": "AI says Moonview Park has 250 kinds of butterflies. Which source best checks that number?",
     "labels": [
       "A poster about the park’s flowers",
-      "The park’s dated butterfly count",
+      "The park’s list of the kinds seen each month",
       "A second chatbot giving the same number"
     ],
     "reasons": [
       "Does the poster count butterflies?",
-      "The list and date let you check the number.",
+      "Check how many different kinds the park listed and when staff saw them.",
       "Two tools can repeat the same mistake."
     ]
   },
   "6-B3": {
     "title": "What can you share?",
-    "intro": "Your teacher allows made-up examples in a class tool. Choose what to do with each item.",
+    "intro": "Your teacher allows made-up examples. For photos, check school rules and ask first. Keep home addresses private. Sort the examples.",
     "categories": [
       "Safe example",
       "Check permission first",
@@ -1561,7 +1561,7 @@ const STUDENT_PRACTICE = {
     ],
     "labels": [
       "A made-up character in your story",
-      "A photo of a classmate who has not agreed to this use",
+      "A class photo you have not asked about yet",
       "Your friend’s home address",
       "A made-up paragraph your teacher has approved"
     ],
@@ -1633,7 +1633,7 @@ const STUDENT_PRACTICE = {
     "title": "Find the original date",
     "intro": "AI gives a year for a new law. Which source best checks when the law passed?",
     "labels": [
-      "The dated original law",
+      "The official record showing when the law passed",
       "A popular post with no source",
       "A chatbot saying it is very sure"
     ],
@@ -1645,7 +1645,7 @@ const STUDENT_PRACTICE = {
   },
   "7-B3": {
     "title": "Can you use it?",
-    "intro": "Choose what to do with each item for a class poster.",
+    "intro": "For a class poster, use approved work with credit. Check before using photos. Keep private messages out. Sort each item.",
     "categories": [
       "Use with credit",
       "Ask permission first",
@@ -1889,7 +1889,7 @@ const STUDENT_PRACTICE = {
   },
   "10-B1": {
     "title": "Keep ownership of your argument",
-    "intro": "AI could write the argument for your personal project. What would protect your thinking?",
+    "intro": "Which plan keeps the argument yours and checks what help the project allows?",
     "labels": [
       "Ask for the full argument and improve the wording.",
       "Form my own argument. Check the feedback rules.",
@@ -1993,7 +1993,7 @@ const STUDENT_PRACTICE = {
   },
   "11-B2": {
     "title": "Trace the evidence",
-    "intro": "Three sites copy one post. A fourth shares new data. What does this mean for the claim?",
+    "intro": "Three sites copy one post. A fourth reports a new study. How should you weigh the evidence?",
     "labels": [
       "The first three sites independently confirm it.",
       "All four have equal weight because their wording is similar.",

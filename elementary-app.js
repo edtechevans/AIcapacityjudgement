@@ -1,4 +1,4 @@
-import {MODULES} from "./content/elementary.js?v=clear-20261230";
+import {MODULES} from "./content/elementary.js?v=questions-20261230";
 const root=document.getElementById("elementary"),params=new URLSearchParams(location.search);
 const grade=params.get("grade")==="5"?5:4,preview=params.get("preview")==="1",guide=params.get("guide")==="1",modules=MODULES.filter(m=>m.grade===grade),key="aicj-elementary-v1-grade-"+grade;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));

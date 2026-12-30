@@ -465,3 +465,53 @@ test("a returning learner can try the new case without giving up completion",asy
  }
  assert.match(h.html,/Module complete/);assert.doesNotMatch(h.html,/data-action="review-case"/);
 });
+
+test("the note must contradict a claim to mark it wrong, and missing facts stay open",async()=>{
+ // Expected verdicts are independent of the answer key. Start with a saved checkpoint.
+ const scenarios=[
+  ["6-A1",0,"Timer",/only takes a photo when something moves/,1,/garden is empty/],
+  ["6-B2",1,"Park list",/exactly 23 individual butterflies/,2,/What does 23 count/],
+  ["6-B2",1,"Old leaflet",/Last year’s walk covered three paths/,1,/last June/],
+  ["6-B2",1,"News post",/link opens a survey by a different team/,1,/Whose list/],
+  ["7-A2",0,"Reading list",/search found all five titles/,1,/could still exist/],
+  ["7-A3",0,"Notebook",/cancel the late bus/,1,/change about the bus/],
+  ["8-A2",0,"Spreadsheet",/original sheet shows a wait of zero/,1,/empty cell/]
+ ];
+ for(const [id,part,name,claim,expected,clue] of scenarios){
+  const round=DATA.STUDENT_PROJECTS[id].rounds[part];
+  const index=round.notes.findIndex(n=>n.name===name);
+  assert.ok(index>=0,id);
+  const step=9*part+round.claims.indexOf(index);
+  const project={step,priorities:part?[[1,3]]:[]};
+  const records={[id]:{knowledgePassed:true,modelSeen:true,practicePassed:true,applied:!!part,lastStage:3+part,project}};
+  const key="aicj-studio-v2";
+  const h=app({[key]:JSON.stringify({gradeChosen:true,grade:Number(id.split("-")[0]),records})},"#/student/"+id.split("-")[0]);
+  await h.click({lesson:id});
+  assert.match(h.html,claim);
+  assert.match(h.html,/The note agrees.*The note disagrees.*The note doesn’t say enough/s);
+  const pair=part?round.edits.indexOf(index):index;
+  for(const wrong of [0,1,2].filter(v=>v!==expected)){
+   await attemptCase(h,step,[pair,wrong]);
+   assert.match(h.html,/id="case-retry"/);
+   assert.match(h.html.split('id="case-retry"')[1],clue);
+   assert.deepEqual(JSON.parse(h.storage[key]).records[id].project,project);
+  }
+  await attemptCase(h,step,[pair,expected]);
+  assert.deepEqual(JSON.parse(h.storage[key]).records[id].project,{...project,step:step+1});
+ }
+});
+test("the park review accepts the missing butterfly total and keeps the learner’s priorities",async()=>{
+ const id="6-B2",key="aicj-studio-v2",project={step:17,priorities:[[2,0]]};
+ const records={[id]:{knowledgePassed:true,modelSeen:true,practicePassed:true,applied:true,lastStage:4,project}};
+ const h=app({[key]:JSON.stringify({gradeChosen:true,grade:6,records})},"#/student");
+ await h.click({lesson:id});
+ const round=DATA.STUDENT_PROJECTS[id].rounds[1];
+ const slot=round.claims.findIndex(i=>round.notes[i].name==="Park list");
+ assert.ok(slot>=0);
+ for(const c of [0,1,2,3].filter(i=>i!==slot)){
+  await attemptCase(h,17,[0,1,c]);
+  assert.match(h.html,/id="case-retry"/);
+ }
+ await attemptCase(h,17,[0,1,slot]);
+ assert.deepEqual(JSON.parse(h.storage[key]).records[id].project,{step:18,priorities:[[2,0],[0,1]]});
+});

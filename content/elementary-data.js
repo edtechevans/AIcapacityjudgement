@@ -38,7 +38,7 @@ globalThis.ELEMENTARY_MODULES=[
         "Think about what a toy and a real dog look like."
       ],
       [
-        "A tool suggests the next word in your story. What do you do?",
+        "A tool suggests a word for your story. How can you check that it fits your idea?",
         [
           "Use it because it knows my idea",
           "Use it if the spelling is right",
@@ -105,12 +105,12 @@ globalThis.ELEMENTARY_MODULES=[
       [
         "The words in the answer are hard. What could you ask?",
         [
-          "Use short sentences for Grade 4",
+          "Please use everyday words for Grade 4.",
           "Give me the same answer again",
           "Tell me five more facts"
         ],
         0,
-        "Naming your grade helps the tool choose words for you.",
+        "You told the tool who is reading and asked for easier words.",
         "Which prompt tells the tool who will read the answer?"
       ],
       [
@@ -244,7 +244,7 @@ globalThis.ELEMENTARY_MODULES=[
     "words": "Private: something to keep safe, like your address; Check: find out if an idea is true",
     "questions": [
       [
-        "An AI tool says penguins can fly. How could you check?",
+        "An AI tool says penguins can fly. How can you check this without using AI?",
         [
           "Ask the same tool twice",
           "See if another chatbot agrees",
@@ -266,7 +266,7 @@ globalThis.ELEMENTARY_MODULES=[
         "Which detail is about the real you?"
       ],
       [
-        "An app asks for a photo of your friend. What can you do safely?",
+        "An app asks for a photo of your friend. How can you finish without sharing their photo?",
         [
           "Share it because I have a copy",
           "Make up a person instead",
@@ -322,23 +322,23 @@ globalThis.ELEMENTARY_MODULES=[
       [
         "Which set of photos helps a model recognise many kinds of dogs?",
         [
-          "One brown dog in many places",
-          "Different dogs in different places",
-          "Many brown dogs in one room"
+          "The same dog in many places",
+          "Dogs of many shapes, sizes and colours",
+          "Many photos of two small brown dogs"
         ],
         1,
         "The model sees more sizes, colours and shapes.",
         "How many kinds of dogs will the model see?"
       ],
       [
-        "A model misses green apples. How could you test an improvement?",
+        "A model misses green apples in our test photos. How can we teach it and check again?",
         [
           "Show it more red apples and test only red ones",
           "Remove green apples from the test",
-          "Add green apples. Repeat the same test."
+          "Train it with other green apple photos. Use the same test photos again."
         ],
         2,
-        "The test stays the same. Only the training examples change.",
+        "The model learns from new photos. We use the same test photos to compare its guesses.",
         "How can you make the test fair for both models?"
       ],
       [
@@ -483,10 +483,10 @@ globalThis.ELEMENTARY_MODULES=[
         "Who will solve the problem?"
       ],
       [
-        "AI gave feedback on your draft. Your teacher allowed this. What should you say?",
+        "Your teacher allowed AI tips. You used one tip to change your draft. How would you explain the help?",
         [
           "I typed it, so I got no help",
-          "I used a tip to change this part",
+          "AI gave me a tip. I rewrote this part.",
           "AI did all the writing for me"
         ],
         1,
@@ -494,14 +494,14 @@ globalThis.ELEMENTARY_MODULES=[
         "What did the tool do? What did you do?"
       ],
       [
-        "When would a sample paragraph help you practise the right skill?",
+        "When can you use a sample paragraph to practise reading?",
         [
           "When I need to write my own paragraph",
-          "When the tool can finish before me",
-          "When my teacher asks me to find the main idea in it"
+          "When I need to describe my weekend in my own words",
+          "When I need to find the main idea"
         ],
         2,
-        "You can practise reading by studying a sample.",
+        "You can find the main idea in someone else’s paragraph. You still have to do the thinking.",
         "Are you learning to write or to find an idea?"
       ]
     ],
@@ -556,7 +556,7 @@ globalThis.ELEMENTARY_MODULES=[
         ],
         1,
         "The book explains how whales feed their young.",
-        "Which choice gives facts about the animal?"
+        "Which source explains what kind of animal a whale is?"
       ],
       [
         "A tool says only boys like building machines. How would you respond?",

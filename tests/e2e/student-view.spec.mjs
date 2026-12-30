@@ -110,3 +110,28 @@ test("all Grade 6–12 direct student URLs show only their own six modules",asyn
   await expect(page.locator(".topbar")).toHaveCount(0);
  }
 });
+
+test("Grade 6 distinguishes kinds from a total and can resume after a retry",async({page})=>{
+ await page.addInitScript(()=>{
+  const key="aicj-studio-v2";
+  if(localStorage.getItem(key))return;
+  const records={"6-B2":{knowledgePassed:true,modelSeen:true,practicePassed:true,applied:true,lastStage:4,project:{step:11,priorities:[[1,3]]}}};
+  localStorage.setItem(key,JSON.stringify({grade:6,recommendedGrade:6,gradeChosen:true,name:"Learner",records}));
+ });
+ await page.goto("/#/student/6");
+ const lesson=page.locator('.student-work-card[data-lesson="6-B2"]');
+ await lesson.click();
+ const work=page.locator(".case-work");
+ await expect(work).toContainText("23 kinds of butterfly");
+ await work.getByRole("radio",{name:/exactly 23 individual butterflies/}).check();
+ await work.getByRole("radio",{name:"The note disagrees"}).check();
+ await work.locator('[data-step="11"]').click();
+ await expect(work.locator("#case-retry")).toContainText("What does 23 count?");
+ await work.getByRole("radio",{name:"The note doesn’t say enough"}).check();
+ await work.locator('[data-step="11"]').click();
+ await expect(work.locator('[data-step="12"]')).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
+ await page.reload();
+ await lesson.click();
+ await expect(work.locator('[data-step="12"]')).toBeVisible();
+});

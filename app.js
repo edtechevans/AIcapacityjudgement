@@ -511,6 +511,8 @@ function projectRecap(l,r,show=false){
     }).join("")+'</ol>';
   }).join("")+'</details>';
 }
+// The same verdict positions and wording apply whichever side of the pair is shown first.
+const caseVerdicts=["The note agrees","The note disagrees","The note doesn’t say enough"];
 function projectHtml(l,w,r){
  const {project,saved,round,part,pos,kind,note,index}=projectState(l,r);
  const a=w.caseAnswers||{},first=kind==="source",last=kind==="review";
@@ -522,15 +524,15 @@ function projectHtml(l,w,r){
  const cards=round.notes.map(n=>'<strong>'+esc(n.name)+'</strong> '+esc(n.text));
  const notes='<details class="case-files"><summary>Read the four notes again</summary>'+cards.map(c=>'<p>'+c+'</p>').join("")+'</details>';
  let body="";
- if(first&&part){
-  body='<p class="case-source">'+cards[index]+'</p>'+
-   group("a","Which statement is this note about?",round.edits.map(i=>esc(round.notes[i].claim)),"case-grid")+
-   group("b","Does the note back up that statement?",["Yes","It shows the opposite","We still don’t know"],"case-line");
- }else if(first){
-  body='<p class="case-claim">'+esc(note.claim)+'</p>'+
-   group("a","Which note would you check for this claim?",cards,"case-grid")+
-   group("b","What does the note tell you?",["It agrees","It says the opposite","We can’t tell yet"],"case-line")+
-   '<details class="case-files"><summary>What does “can’t tell” mean?</summary><p>If a note says the bus was late once, it tells us about one day. Was it late every day? We need more information to know.</p></details>';
+ if(first){
+  body=part?'<p class="case-source">'+cards[index]+'</p>'+
+   group("a","Which claim is about the same detail as this note?",round.edits.map(i=>esc(round.notes[i].claim)),"case-grid"):
+   '<p class="case-claim">'+esc(note.claim)+'</p>'+
+   group("a","Which note would you use to check this claim?",cards,"case-grid");
+  body+=group("b","What does this note tell you about the claim?",caseVerdicts,"case-line")+
+   '<details class="case-files"><summary>How do I choose?</summary><p>A claim is something someone says is true. Imagine a note says, “Our team scored 3 goals on Monday.”</p>'+
+   '<ul><li><strong>Agrees</strong> — “We scored 3 goals on Monday.”</li><li><strong>Disagrees</strong> — “We scored 4 goals on Monday.”</li>'+
+   '<li><strong>Doesn’t say enough</strong> — “We scored 3 goals on Tuesday.” We only know about Monday.</li></ul></details>';
  }else if(!last&&part){
   body='<p class="case-claim">'+esc(note.reason)+'</p>'+
    group("a","What would you do now?",note.options.map(esc),"case-grid")+
@@ -543,7 +545,7 @@ function projectHtml(l,w,r){
   const plans=round.notes.map(n=>esc(n.options[n.pick]));
   body='<p>You can start with any two actions. Decide which matters most to you and which comes next.</p>'+
    group("a","First",plans,"case-grid")+group("b","Next",plans,"case-grid")+
-   group("c","Which claim still needs more information?",round.claims.map(i=>esc(round.notes[i].claim)),"case-grid")+notes;
+   group("c","Which claim needs more evidence before you can decide?",round.claims.map(i=>esc(round.notes[i].claim)),"case-grid")+notes;
  }
  const feedback=w.caseMessage?'<p class="case-retry" tabindex="-1" id="case-retry" role="alert">'+esc(w.caseMessage)+'</p>':"";
  return '<div class="case-work"><div class="case-brow"><span>Fictional story · Part '+(part+1)+' of 2</span><span>'+(pos+1)+' of 9</span></div>'+
@@ -566,18 +568,21 @@ function checkProject(step){
  if(a===undefined||b===undefined||(kind==="review"&&c===undefined)){
   w.caseMessage="Choose one answer in each group before you check.";
  }else if(kind==="source"){
-  if(part&&round.edits[a]!==index)w.caseMessage="Which statement deals with the same detail as this note? It can still be wrong.";
+  if(part&&round.edits[a]!==index)w.caseMessage="Look for a claim about the same detail. It can still be wrong.";
   else if(!part&&a!==index)w.caseMessage="Look at “"+note.name+"”. Which detail there relates to the claim?";
-  else if(b!==note.verdict)w.caseMessage=note.verdict===2?"What detail is missing from this note?":
-     "Read the claim beside the note again. "+note.text;
-  else w.caseSuccess=note.name+" · "+(b===0?"The note agrees.":b===1?"The note says the opposite.":"We still need to check.");
+  else if(b!==note.verdict)w.caseMessage=note.hint||[
+   "Compare the two sentences. Can they say the same thing in different words?",
+   "Find the detail in the note that makes the claim impossible.",
+   "What would you need to know to decide? A missing detail alone does not make a claim wrong."
+  ][note.verdict];
+  else w.caseSuccess=note.name+" · "+caseVerdicts[b]+".";
  }else if(kind==="plan"){
   if(a!==note.pick)w.caseMessage=(part?note.text:note.reason)+" Which action takes that into account?";
   else if(round.reasons[index][b]!==index)w.caseMessage=part?"Keep your action. Look for the note about “"+note.name+"”.":"Keep that action. Find the reason that fits “"+note.name+"”.";
   else w.caseSuccess="Added to your plan · "+note.options[a];
  }else{
   if(a===b)w.caseMessage="Pick two different actions. You decide the order.";
-  else if(round.notes[round.claims[c]].verdict!==2)w.caseMessage="The notes settle that claim. Look for one you still can’t check.";
+  else if(round.notes[round.claims[c]].verdict!==2)w.caseMessage="The notes tell us whether that claim is true or false. Which claim has a detail we still need to check?";
   else saved.priorities.push([a,b]);
  }
  let target="case-retry";

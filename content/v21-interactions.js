@@ -472,14 +472,14 @@ const V21_APPLY = {
   },
   "10-A1": {
     "kind": "sort",
-    "prompt": "Sort the ways to investigate a claim of perfect accuracy.",
+    "prompt": "Sort the actions. Which help you check a claim of perfect accuracy for every group?",
     "categories": [
       "Helps",
       "Does not help"
     ],
     "items": [
       [
-        "Request the total number of tests.",
+        "Request the number of tests and errors for each group.",
         0
       ],
       [
@@ -612,7 +612,7 @@ const V21_APPLY = {
   },
   "11-A3": {
     "kind": "multi",
-    "prompt": "A prototype works only in the designer’s language. What evidence would support a revision?",
+    "prompt": "A translated guide confuses readers. Which results help locate the problem or check a fix?",
     "options": [
       [
         "The designer can complete the original route.",
@@ -824,7 +824,7 @@ const V21_TRANSFER = {
     "reason": "The guide or a museum expert gives you another source."
   },
   "6-A2": {
-    "context": "An AI tutor gives a younger child a difficult explanation of fractions.",
+    "context": "A younger child asks what a half means. The AI tutor uses words the child finds hard.",
     "prompt": "Which new prompt would help most?",
     "options": [
       [
@@ -844,7 +844,7 @@ const V21_TRANSFER = {
   },
   "6-A3": {
     "context": "Your class wants to waste less food at lunch.",
-    "prompt": "What could you do with an AI suggestion?",
+    "prompt": "How could you find out if the suggestion works at your school?",
     "options": [
       [
         "Use the most popular idea from another school.",
@@ -1110,7 +1110,7 @@ const V21_TRANSFER = {
   },
   "8-B2": {
     "context": "A school feed now rewards posts that get the most replies.",
-    "prompt": "How could you find out who gets less attention?",
+    "prompt": "How could you check whose posts are now harder to find?",
     "options": [
       [
         "Count all replies across the site.",
@@ -1706,7 +1706,7 @@ const V21_SYNTHESIS = {
         0
       ],
       [
-        "Compare groups, ask who missed out and test an appeal.",
+        "Compare waiting times by group, check who missed a class and test an appeal.",
         1
       ]
     ],
@@ -1731,7 +1731,7 @@ const V21_SYNTHESIS = {
     "reason": "Testing the message with viewers can reveal problems the team missed."
   },
   "9-B3": {
-    "prompt": "Which plan would support a decision about a hiring tool?",
+    "prompt": "Which plan would help you find unfair hiring decisions and test whether people can challenge them?",
     "options": [
       [
         "Compare costs and publish the supplier’s accuracy score.",
