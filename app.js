@@ -244,16 +244,16 @@ function coachingOptions(l,w,r){
  const guide=LEARNING_SCAFFOLDS[l.id];
  const needsSupport=!!(w.feedback&&!w.feedback.passed)||(r.attempts||0)>=2&&!r.practicePassed;
  const suggested=needsSupport?"support":r.practicePassed?"stretch":"independent";
- const messages={support:"A smaller step may help: use a clue, then try the challenge again.",stretch:"You passed. Try the idea in a harder situation.",independent:"Try it yourself or choose a clue."};
+ const messages={support:"Try a smaller step. Read the clue, then try again.",stretch:"You passed. Try the idea in a harder situation.",independent:"Try it yourself or choose a clue."};
  const choices=[["independent","Work it out"],["support","Use a clue"],["stretch","Go further"]];
  const selector='<div class="learning-coach-choices" role="group" aria-label="Choose your learning pathway">'+choices.map(([mode,label])=>'<button type="button" class="learning-coach-choice '+(w.coachMode===mode?"is-active":"")+'" data-action="coach-route" data-route="'+mode+'" aria-pressed="'+(w.coachMode===mode)+'">'+label+(suggested===mode?'<span class="learning-coach-suggested">Suggested</span>':"")+'</button>').join("")+'</div>';
  let panel='';
  if(w.coachMode==="support"){
-  panel='<div class="learning-coach-panel" id="coach-panel" tabindex="-1"><h4>A smaller step</h4><p>'+esc(guide.support)+'</p><p><strong>Check your thinking against this goal:</strong> '+esc(guide.criteria[0])+'</p><p><strong>Ask yourself:</strong> '+esc(guide.notice)+'</p><button type="button" class="btn btn-outline btn-small" data-action="coach-revisit">Look at the worked example again</button></div>';
+  panel='<div class="learning-coach-panel" id="coach-panel" tabindex="-1"><h4>A smaller step</h4><p>'+esc(guide.support)+'</p><p><strong>Your goal</strong><br>'+esc(guide.criteria[0])+'</p><p><strong>Ask yourself:</strong> '+esc(guide.notice)+'</p><button type="button" class="btn btn-outline btn-small" data-action="coach-revisit">Look at the worked example again</button></div>';
  }else if(w.coachMode==="stretch"){
-  panel='<div class="learning-coach-panel learning-coach-panel--stretch" id="coach-panel" tabindex="-1"><h4>Try a deeper challenge</h4><p>'+esc(guide.stretch)+'</p><p><strong>Make a connection elsewhere:</strong> '+esc(guide.transfer)+'</p><p class="small muted">Try this on your own or with a partner.</p></div>';
+  panel='<div class="learning-coach-panel learning-coach-panel--stretch" id="coach-panel" tabindex="-1"><h4>Try a deeper challenge</h4><p>'+esc(guide.stretch)+'</p><p><strong>Try another example</strong><br>'+esc(guide.transfer)+'</p><p class="small muted">Try this on your own or with a partner.</p></div>';
  }
- return '<section class="learning-coach" aria-label="Choose learning support"><div class="learning-coach-top"><h3>Need a hand?</h3><p class="small" id="coach-recommendation">'+esc(messages[suggested])+'</p></div>'+selector+panel+'</section>';
+ return '<section class="learning-coach" aria-label="Choose learning support"><div class="learning-coach-top"><h3>Want a clue?</h3><p class="small" id="coach-recommendation">'+esc(messages[suggested])+'</p></div>'+selector+panel+'</section>';
 }
 
 function labSettingChoices(key,label,values,current){
@@ -804,14 +804,14 @@ function gradeTo(g){
 function openLesson(id){if(studentMode){if(!LESSON_BY_ID[id]||LESSON_BY_ID[id].grade!==state.grade)return;state.lessonId=id;getPractice(id);checkpoint(id,getPractice(id).stage||0);goto("lesson");return;}if(!state.gradeChosen||!LESSON_BY_ID[id]){showNotice("Choose a starting grade first.");return;}if(LESSON_BY_ID[id].grade!==state.grade){if(window.AUTH_CONFIG?.deployment==="sharepoint"&&LESSON_BY_ID[id].grade!==state.recommendedGrade){showNotice("Your school controls stage access.");return;}state.grade=LESSON_BY_ID[id].grade;state.track="all";persist();}if(state.page!=="courses")state.track="all";state.lessonId=id;getPractice(id);checkpoint(id,getPractice(id).stage||0);goto("lesson");}
 function checkActivity(){
  const l=currentLesson(),a=ACTIVITIES[l.id],w=getPractice(l.id),r=getRecord(l.id),guide=LEARNING_SCAFFOLDS[l.id];
- if(LEARNING_LABS[l.id]&&(w.labModesSeen||[]).length<2&&!r.practicePassed){showNotice("Explore two laboratory conditions and compare the evidence before checking the guided challenge.");return;}
+ if(LEARNING_LABS[l.id]&&(w.labModesSeen||[]).length<2&&!r.practicePassed){showNotice("Try two options in the activity. Compare the results before you check your answer.");return;}
  let passed=false,feedback="",details=[],nextStep="";
  if(a.kind==="sort"){
   const selected=a.items.map((item,i)=>w.sort[i]);
   if(selected.some(x=>x===undefined)){w.feedback={passed:false,message:"Choose a category for every example before checking."};w.checked=false;render();return;}
   const missed=a.items.map((item,i)=>selected[i]===item[1]?null:{item,index:i}).filter(Boolean);
   passed=missed.length===0;
-  feedback=passed?"All your choices match. Look at the reasons next to each one.":(a.items.length-missed.length)+" of "+a.items.length+" match. Check the examples below and try again.";
+  feedback=passed?"All your choices match. Which one took the most thought?":(a.items.length-missed.length)+" of "+a.items.length+" match. Check the examples below and try again.";
   details=missed.map(({item,index})=>"Example "+(index+1)+": "+item[2]);
  }else if(a.kind==="sequence"){
   passed=a.steps.every((step,i)=>w.order[i]===i);

@@ -89,13 +89,13 @@ const workload = {
   "block": 10
  },
  "6-A1": {
-  "words": 1418,
+  "words": 1416,
   "checks": 4,
   "lab": true,
   "more": 2,
   "lo": 24,
   "hi": 56,
-  "mid": 41
+  "mid": 40
  },
  "6-A2": {
   "words": 1263,
@@ -134,7 +134,7 @@ const workload = {
   "mid": 36
  },
  "6-B3": {
-  "words": 1292,
+  "words": 1290,
   "checks": 5,
   "lab": false,
   "more": 2,
@@ -188,7 +188,7 @@ const workload = {
   "mid": 36
  },
  "7-B3": {
-  "words": 1317,
+  "words": 1315,
   "checks": 5,
   "lab": false,
   "more": 1,
@@ -197,7 +197,7 @@ const workload = {
   "mid": 38
  },
  "8-A1": {
-  "words": 1413,
+  "words": 1411,
   "checks": 4,
   "lab": true,
   "more": 1,
@@ -242,7 +242,7 @@ const workload = {
   "mid": 39
  },
  "8-B3": {
-  "words": 1365,
+  "words": 1363,
   "checks": 5,
   "lab": false,
   "more": 2,
@@ -296,7 +296,7 @@ const workload = {
   "mid": 36
  },
  "9-B3": {
-  "words": 1299,
+  "words": 1297,
   "checks": 5,
   "lab": false,
   "more": 2,
@@ -305,7 +305,7 @@ const workload = {
   "mid": 39
  },
  "10-A1": {
-  "words": 1252,
+  "words": 1250,
   "checks": 4,
   "lab": false,
   "more": 2,
@@ -350,7 +350,7 @@ const workload = {
   "mid": 36
  },
  "10-B3": {
-  "words": 1365,
+  "words": 1363,
   "checks": 5,
   "lab": false,
   "more": 2,
@@ -377,7 +377,7 @@ const workload = {
   "mid": 37
  },
  "11-A3": {
-  "words": 1402,
+  "words": 1400,
   "checks": 5,
   "lab": false,
   "more": 2,
@@ -404,7 +404,7 @@ const workload = {
   "mid": 40
  },
  "11-B3": {
-  "words": 1390,
+  "words": 1388,
   "checks": 5,
   "lab": false,
   "more": 1,
@@ -431,7 +431,7 @@ const workload = {
   "mid": 41
  },
  "12-A3": {
-  "words": 1406,
+  "words": 1404,
   "checks": 5,
   "lab": false,
   "more": 2,
@@ -449,7 +449,7 @@ const workload = {
   "mid": 37
  },
  "12-B2": {
-  "words": 1284,
+  "words": 1282,
   "checks": 4,
   "lab": false,
   "more": 1,

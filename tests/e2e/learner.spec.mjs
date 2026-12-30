@@ -140,7 +140,8 @@ test("specific mistakes open learner-controlled support, model review and option
   await page.locator('[data-action="next"]').click();
   await page.locator('[data-action="model-reveal"]').click();
   await page.locator('[data-action="next"]').click();
-  await expect(page.locator(".learning-coach")).toContainText("Choose your next learning step");
+  await expect(page.getByRole("heading",{name:"Want a clue?",exact:true})).toBeVisible();
+  await expect(page.locator('[data-action="coach-route"][data-route="support"]')).toBeEnabled();
   await page.locator('[data-action="lab-mode"][data-mode="timer"]').click();
   await page.locator('[data-action="lab-mode"][data-mode="classifier"]').click();
   for(const [i,answer] of [1,1,0,1].entries())await page.locator("#sort-"+i).selectOption(String(answer));
@@ -148,7 +149,7 @@ test("specific mistakes open learner-controlled support, model review and option
   await expect(page.locator("#activity-feedback")).toContainText("Example 1:");
   await expect(page.locator("#coach-recommendation")).toContainText("smaller step");
   await page.locator('[data-action="coach-route"][data-route="support"]').click();
-  await expect(page.locator("#coach-panel")).toContainText("Check your thinking against this goal");
+  await expect(page.locator("#coach-panel")).toContainText("Your goal");
   await page.locator('[data-action="coach-revisit"]').click();
   await expect(page.locator(".lesson-panel")).toContainText("Stage 2 of 5");
   await page.locator('[data-action="next"]').click();
@@ -157,7 +158,7 @@ test("specific mistakes open learner-controlled support, model review and option
   await expect(page.locator("#activity-feedback")).toContainText("Challenge passed");
   await expect(page.locator("#coach-recommendation")).toContainText("harder situation");
   await page.locator('[data-action="coach-route"][data-route="stretch"]').click();
-  await expect(page.locator("#coach-panel")).toContainText("Make a connection elsewhere");
+  await expect(page.locator("#coach-panel")).toContainText("Try another example");
   const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem("aicj-studio-v2")).records["6-A1"]);
   expect(saved.practicePassed).toBe(true);
   expect(saved.completed).toBe(false);
