@@ -1,8 +1,21 @@
 /* Read visible lesson text on request. Do not send learner input to a speech service. */
-let learningVoiceActive=false;
+// Both lesson renderers use the same controls and on-device speech lifecycle.
+function readingTools(words,large,early=false){
+ const button=(action,key,label,attrs="")=>'<button type="button" '+(early?"data-"+key:'data-action="'+action+'"')+attrs+'>'+label+'</button>';
+ return '<div class="reading-tools '+(early?'voice-tools':'learning-aid')+'" role="group" aria-label="Reading tools">'+
+ button("reading","reading","Text size",' aria-pressed="'+large+'" title="Larger text"')+
+ button("listen","listen","Listen")+
+ button("stop-listen","stop","Stop reading",' data-voice-stop hidden')+
+ words+'<span role="status" id="voice-status"></span></div>';
+}
+let learningVoiceActive=false,voiceRun=0;
+function voiceControls(active){
+ const stop=document.querySelector?.("[data-voice-stop]");
+ if(stop)stop.hidden=!active;
+}
 function stopLearningVoice(){
  if(!learningVoiceActive)return;
- learningVoiceActive=false;
+ learningVoiceActive=false;voiceRun++;voiceControls(false);
  window.speechSynthesis?.cancel();
  const status=document.getElementById("voice-status");
  if(status)status.textContent="";
@@ -19,18 +32,18 @@ function readLearningStep(section){
  if(!words.length)return;
  const voice=voices[0];
  let n=0;
- learningVoiceActive=true;
+ learningVoiceActive=true;const run=++voiceRun;voiceControls(true);
  status.textContent="Reading aloud…";
  function next(){
-  if(!learningVoiceActive||!status.isConnected)return;
-  if(n>=words.length){learningVoiceActive=false;status.textContent="";return;}
+  if(run!==voiceRun||!learningVoiceActive||!status.isConnected)return;
+  if(n>=words.length){learningVoiceActive=false;voiceControls(false);status.textContent="";return;}
   const part=new Voice(words[n++]);
   part.lang=voice.lang;
   part.voice=voice;
   part.rate=0.91;
   part.onend=next;
-  part.onerror=()=>{if(learningVoiceActive&&status.isConnected){learningVoiceActive=false;unavailable();}};
-  speech.speak(part);
+  part.onerror=()=>{if(run===voiceRun&&learningVoiceActive&&status.isConnected){learningVoiceActive=false;voiceControls(false);unavailable();}};
+  try{speech.speak(part);}catch(_){part.onerror();}
  }
  next();
 }

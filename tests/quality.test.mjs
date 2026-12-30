@@ -12,7 +12,7 @@ function app(seed={},hash=""){
  const hooks={},el={innerHTML:""},store={...seed},location={hash},listeners={};
  const focusable={focus(){},tabIndex:0};
  const document={documentElement:{dataset:{}},title:"",querySelector(q){if(q==="#app")return el;if(q==="#guest-name"||q==="#profile-name")return {value:"Learner"};if(q==="#main-content"||q.includes("feedback")||q.endsWith(":checked")||q.startsWith("[data-"))return focusable;return null},addEventListener(k,fn){hooks[k]=fn},body:{appendChild(){}},createElement(){return {click(){},remove(){}}}};
- const window={location,history:{pushState(a,b,p){location.hash=p},replaceState(a,b,p){location.hash=p}},addEventListener(k,fn){listeners[k]=fn},scrollTo(){},renderEducators(){return '<main id="main-content"><h1 id="main-title">My Learning</h1></main>'},educatorOpenOverview(){},renderTeacherGuides(){return '<main id="main-content"><h1 id="main-title">Teaching Guides</h1></main>'},teacherGuidesReset(){}};
+ const window={location,history:{pushState(a,b,p){location.hash=p},replaceState(a,b,p){location.hash=p}},addEventListener(k,fn){listeners[k]=fn},scrollTo(){},renderEducators(){return '<main id="main-content"><h1 id="main-title">Educator Course</h1></main>'},educatorOpenOverview(){},renderTeacherGuides(){return '<main id="main-content"><h1 id="main-title">Teaching Guides</h1></main>'},teacherGuidesReset(){}};
  const localStorage={getItem:k=>store[k]??null,setItem(k,v){store[k]=v},removeItem:k=>delete store[k]};
  const navigator={clipboard:{writeText:async()=>{}}};const URL={createObjectURL(){return "blob:test"},revokeObjectURL(){}};
  const ctx=createContext({window,document,localStorage,Date,console,Blob,URL,navigator,setTimeout:(fn)=>fn()});content(ctx);runInContext(read("content/student-mode.js"),ctx,{filename:"content/student-mode.js"});runInContext(read("app.js"),ctx,{filename:"app.js"});
@@ -137,7 +137,7 @@ test("A3 and B3 cannot complete until cumulative synthesis is passed",async()=>{
  h.change({name:"transfer-choice",value:String(DATA.V21_TRANSFER[l.id].options.findIndex(x=>x[1]))});await h.click({action:"check-transfer"});assert.notEqual(JSON.parse(h.storage["aicj-studio-v2"]).records[l.id].completed,true);
  h.change({name:"synthesis-choice",value:String(DATA.V21_SYNTHESIS[l.id].options.findIndex(x=>x[1]))});await h.click({action:"check-synthesis"});assert.equal(JSON.parse(h.storage["aicj-studio-v2"]).records[l.id].completed,true);
 });
-test("public curriculum and educator learning remain available before grade selection",async()=>{const h=app();await h.click({action:"educators"});assert.equal(h.hash,"#/educators");assert.match(h.html,/My Learning/);await h.click({action:"curriculum"});assert.equal(h.hash,"#/curriculum")});
+test("public curriculum and educator learning remain available before grade selection",async()=>{const h=app();await h.click({action:"educators"});assert.equal(h.hash,"#/educators");assert.match(h.html,/Educator Course/);await h.click({action:"curriculum"});assert.equal(h.hash,"#/curriculum")});
 test("progress backup stores checkpoints rather than response content",()=>{const appJs=read("app.js");assert.ok(appJs.includes('format:"AI-CJ-local-progress"'));assert.ok(!appJs.includes("LEARNING NOTES"));assert.ok(!appJs.includes("downloadPlan"))});
 test("V2.1 assets load before the application",()=>{const html=read("index.html"),v=html.indexOf("content/v21-interactions.js"),edu=html.indexOf("content/educators.js"),appPos=html.indexOf('src="./app.js');assert.ok(v>=0&&edu>v&&appPos>edu);assert.match(html,/content\/v21-interactions\.js\?v=[\w-]+/)});
 
@@ -212,7 +212,7 @@ test("Grade 6 student-only entry loads from a direct link and returns from a mod
  assert.match(h.html,/<article class="lesson-panel">/);
  await h.click({action:"courses"});
  assert.match(h.html,/<h1 id="main-title" tabindex="-1">My Learning<\/h1>/);
- assert.equal(h.hash,"#/student");
+ assert.equal(h.hash,"#/student/6");
 });
 test("teacher Student View preview returns without saving temporary progress",async()=>{
  const h=app();
@@ -236,18 +236,18 @@ test("five consistent primary navigation links appear on every teacher-facing pa
   assert.ok(match,"Missing desktop navigation on "+page);
   const actions=Array.from(match[1].matchAll(/class="navlink [^"]*" data-action="([^"]+)"/g),m=>m[1]);
   assert.deepEqual(actions,expected,"Inconsistent desktop navigation on "+page);
-  assert.ok(match[1].match(/data-action="educators"[^>]*>My Learning<\/button>/),"Teacher learning label missing on "+page);
+  assert.ok(match[1].match(/data-action="educators"[^>]*>Educator Course<\/button>/),"Teacher learning label missing on "+page);
   assert.ok(!match[1].includes('class="avatar"'),"Profile avatar should not clutter navigation");
   const mobile=h.html.match(/<nav class="mobile-menu-links" aria-label="Mobile navigation">([\s\S]*?)<\/nav>/);
   assert.ok(mobile,"Missing mobile navigation on "+page);
   const mobileActions=Array.from(mobile[1].matchAll(/data-action="([^"]+)"/g),m=>m[1]).filter(x=>x!=="reading");
   assert.deepEqual(mobileActions,expected,"Inconsistent mobile navigation on "+page);
-  assert.ok(mobile[1].match(/data-action="educators"[^>]*>My Learning<\/button>/),"Mobile teacher learning label missing on "+page);
+  assert.ok(mobile[1].match(/data-action="educators"[^>]*>Educator Course<\/button>/),"Mobile teacher learning label missing on "+page);
  }
  await h.click({action:"home"});
- assert.match(h.html,/data-action="courses">All modules in this stage/);
- assert.match(h.html,/data-action="snapshot">My learning progress/);
- assert.match(h.html,/data-action="explore-stages">Explore stages/);
+ assert.match(h.html,/data-action="courses">Choose a module/);
+ assert.match(h.html,/data-action="snapshot">My progress/);
+ assert.match(h.html,/data-action="switch-grade">Change grade/);
 });
 
 test("floating Student View grade picker previews every grade and restores teacher state",async()=>{
@@ -259,12 +259,13 @@ test("floating Student View grade picker previews every grade and restores teach
   await h.click({action:"student-preview-menu"});
   for(const option of [6,7,8,9,10,11,12])assert.ok(h.html.includes('data-student-grade="'+option+'"'));
   await h.click({action:"student-preview",studentGrade:String(grade)});
-  assert.equal(h.hash,grade===6?"#/student":"#/student/"+grade);
+  assert.equal(h.hash,"#/preview/"+grade);
   assert.ok(h.html.includes("Grade "+grade+" · Preview"));
   assert.ok(h.html.includes('data-lesson="'+grade+'-A1"'));
   assert.equal((h.html.match(/class="student-work-card /g)||[]).length,6);
   await h.click({lesson:grade+"-A1"});
-  assert.ok(h.html.includes("Grade "+grade+" · My Learning"));
+  assert.ok(h.html.includes('class="module-id">'+grade+"-A1<"));
+  assert.equal(h.hash,"#/preview/"+grade+"/A1");
   await h.click({action:"courses"});
   assert.ok(h.html.includes('id="main-title" tabindex="-1">My Learning</h1>'));
   await h.click({action:"student-exit"});
@@ -336,7 +337,7 @@ test("loading and recovery messages align logo and copy in a centred row",()=>{
 test("public curriculum includes nine grade levels, 50 modules and embedded elementary strands without changing learner state",async()=>{
  const h=app({}, "#/curriculum");assert.equal((h.html.match(/class="curriculum-year-tab /g)||[]).length,9);assert.match(h.html,/50<\/strong>/);assert.match(h.html,/AI or not AI\?/);assert.equal((h.html.match(/class="catalogue-module catalogue-module--/g)||[]).length,4);
  await h.click({action:"curriculum-grade",curGrade:"5"});assert.match(h.html,/How does AI learn\?/);assert.equal((h.html.match(/class="catalogue-module catalogue-module--/g)||[]).length,4);
- await h.click({action:"curriculum-strand",curStrand:"A3"});assert.match(h.html,/Embedded in A2/);assert.equal((h.html.match(/class="curriculum-progression-step /g)||[]).length,9);
+ await h.click({action:"curriculum-strand",curStrand:"A3"});assert.match(h.html,/Embedded in [45]-A2/);assert.equal((h.html.match(/class="curriculum-progression-step /g)||[]).length,9);
  await h.click({action:"curriculum-grade",curGrade:"6"});assert.equal((h.html.match(/class="catalogue-module catalogue-module--/g)||[]).length,6);assert.match(h.html,/trustworthy garden/);assert.equal(Object.keys(h.storage).length,0);
 });
 
@@ -368,6 +369,12 @@ test("all 50 guides have a class plan, an estimate and a separate application ta
  for (const id of ids){
    ctx.window.teacherGuidesAction("teacher-open",{dataset:{teacherId:id}});
    const guide=ctx.window.renderTeacherGuides();
+   const [grade,code]=id.split("-");
+   const link=Number(grade)<6?"./elementary.html?grade="+grade+"&amp;module="+code:"./#/student/"+grade+"/"+code;
+   assert.ok(guide.includes('data-link="'+link+'"'),id);
+   assert.ok(guide.includes("Preview as a student"),id);
+   assert.ok(guide.includes("guideModule="+id),id);
+   assert.ok(guide.includes(Number(grade)<6?"preview=1":"#/preview/"+grade+"/"+code),id);
    assert.ok(guide.includes("Plan a 40-minute lesson"),id);
    assert.match(guide,/Online estimate · [0-9]+–[0-9]+ minutes/);
    assert.doesNotMatch(guide,/undefined|NaN/);
@@ -389,12 +396,15 @@ test("every elementary lesson can resume, finish and reopen for review",()=>{
   const store={},key="aicj-elementary-v1-grade-"+m.grade;
   const start=()=>{
     const hooks={},el={innerHTML:"",querySelector:()=>null,addEventListener(k,fn){hooks[k]=fn}};
-    const ctx=createContext({window:{scrollTo(){}},URLSearchParams,location:{search:"?grade="+m.grade+"&module="+m.code},document:{getElementById:()=>el},localStorage:{getItem:k=>store[k],setItem:(k,v)=>store[k]=v},stopLearningVoice(){},MODULES:data.ELEMENTARY_MODULES});
+    const ctx=createContext({window:{scrollTo(){},addEventListener(){}},URLSearchParams,location:{search:"?grade="+m.grade+"&module="+m.code},document:{getElementById:()=>el},localStorage:{getItem:k=>store[k],setItem:(k,v)=>store[k]=v},stopLearningVoice(){},MODULES:data.ELEMENTARY_MODULES});
+    runInContext(read("content/read-aloud.js"),ctx);
     runInContext(source,ctx);
-    return {tap:dataset=>hooks.click({target:{closest:()=>({dataset})}}),get html(){return el.innerHTML}};
+    const verify=()=>verifyLesson(el.innerHTML,m.grade+"-"+m.code,true);
+    verify();
+    return {tap:dataset=>{hooks.click({target:{closest:()=>({dataset})}});verify()},get html(){return el.innerHTML}};
   };
   let ui=start();
-  assert.match(ui.html,/Listen to this step/);
+  assert.match(ui.html,/data-listen>Listen/);
   ui.tap({next:1});
   for(let n=0;n<3;n++)ui.tap({lab:n});
   ui.tap({next:1});ui.tap({next:1});
@@ -514,4 +524,127 @@ test("the park review accepts the missing butterfly total and keeps the learner�
  }
  await attemptCase(h,17,[0,1,slot]);
  assert.deepEqual(JSON.parse(h.storage[key]).records[id].project,{step:18,priorities:[[2,0],[0,1]]});
+});
+
+function verifyLesson(html,id,early=false){
+ assert.equal(html.split('class="reading-tools ').length,2,id);
+ for(const marker of ['>Text size<','>Listen<','data-voice-stop hidden','<summary>Key words</summary>','id="voice-status"','class="module-id">'+id+'<','aria-label="Lesson stages"']){
+  assert.ok(html.includes(marker),id+" missing "+marker);
+ }
+ assert.doesNotMatch(html,/undefined|NaN/);
+ if(!early){
+  assert.equal((html.match(/data-action="stage"/g)||[]).length,5,id);
+  assert.equal((html.match(/class="step-dot active"/g)||[]).length,1,id);
+ }
+}
+
+test("each shared module restores every idea without credit and keeps preview isolated",async()=>{
+ const key="aicj-studio-v2";
+ for(const l of DATA.LESSONS){
+  const url="#/student/"+l.grade+"/"+l.strand;
+  let h=app({},url);
+  for(let i=0;i<3;i++){
+   if(i)await h.click({action:"concept-next"});
+   h=app(h.storage,url);
+   verifyLesson(h.html,l.id);
+   assert.ok(h.html.includes("Idea "+(i+1)+" of 3"),l.id);
+   const r=JSON.parse(h.storage[key]).records[l.id];
+   assert.equal(r.topicIndex,i);assert.ok(!r.knowledgePassed&&!r.completed);
+   assert.ok(h.html.includes('data-stage="1" disabled'));
+   if(i===1&&l.id==="6-B2")assert.match(h.html,/What is a source[?]/);
+  }
+  await h.click({action:"concept",index:"1"});
+  await h.click({action:"courses"});
+  assert.ok(h.html.includes('class="student-next-button" data-lesson="'+l.id+'"'));
+  assert.ok(h.html.includes("Idea 2 of 3"));
+  const before=h.storage[key];
+  h=app(h.storage,url.replace("student","preview"));
+  await h.click({action:"concept-next"});await h.click({action:"concept-next"});
+  verifyLesson(h.html,l.id);
+  assert.equal(h.storage[key],before);
+  h=app(h.storage,url);
+  assert.match(h.html,/Idea 2 of 3/);
+  assert.ok(!h.html.includes('data-index="2" disabled'));
+ }
+});
+
+test("every action and answer keeps the lesson code, controls and stage on all secondary modules",async()=>{
+ for(const l of DATA.LESSONS){
+  const h=app({},"#/student/"+l.grade);
+  assert.ok(!h.html.includes("student-next-button"));
+  const check=()=>verifyLesson(h.html,l.id);
+  const traced={
+   get html(){return h.html}, get storage(){return h.storage},
+   async click(data){await h.click(data);check()},
+   change(data){h.change(data);check()}
+  };
+  await finish(traced,l);
+  await h.click({action:"courses"});
+  assert.ok(!h.html.includes("student-next-button"));
+ }
+});
+
+test("the nine grades, public courses and all 42 optional check-in questions share the controls",async()=>{
+ for(let grade=6;grade<=12;grade++){
+  const h=app();
+  assert.equal((h.html.match(/class="grade-entry-card"/g)||[]).length,9);
+  await h.click({action:"pick-grade",pick:String(grade)});
+  assert.equal((h.html.match(/class="module-id"/g)||[]).length,6);
+  assert.ok(!h.html.includes("course-featured"));
+  await h.click({action:"diagnostic"});
+  for(let i=0;i<6;i++){
+   assert.ok(h.html.includes("Question "+(i+1)+" of 6"));
+   h.change({name:"diagnostic-choice",value:"0"});
+   assert.match(h.html,/reading-tools/);assert.match(h.html,/Key words/);
+   await h.click({action:"diag-next"});
+  }
+  assert.equal(h.hash,"#/grade/"+grade+"/snapshot");
+ }
+});
+
+test("all 56 educator decisions keep the reading tools through choices, retries and completion",()=>{
+ const window={addEventListener(){},scrollTo(){}},hooks={},store={};
+ const document={documentElement:{dataset:{}},querySelector(){return null},addEventListener(k,f){hooks[k]=f}};
+ const ctx=createContext({window,document,localStorage:{getItem:k=>store[k],setItem:(k,v)=>store[k]=v}});
+ for(const name of ["read-aloud","educator-v4-data","educators"])runInContext(read("content/"+name+".js"),ctx);
+ let checks=0;
+ const show=()=>{
+  const html=window.renderEducators();
+  for(const marker of ["reading-tools",">Text size<",">Listen<","data-voice-stop hidden","<summary>Key words</summary>"])assert.ok(html.includes(marker),marker);
+  assert.equal((html.match(/data-edu-stage="/g)||[]).length,5);
+  return html;
+ };
+ const click=dataset=>{hooks.click({preventDefault(){},target:{closest:()=>({dataset})}});return show()};
+ const change=target=>{hooks.change({target});show()};
+ for(const course of window.EDUCATOR_V4.courses)for(const m of course.modules){
+  click({educatorOpen:m.id});
+  const tasks=m.tasks;
+  for(const [key,task] of [["learn",tasks.learn],["model",tasks.model],["p0",tasks.practice[0]],["p1",tasks.practice[1]],["apply",tasks.apply],["followup",tasks.followup],["transfer",tasks.transfer]]){
+   const base={eduTask:key};
+   if(task.kind==="single"){
+    click({...base,eduSingle:String(task.options.findIndex(x=>!x[1]))});
+    assert.match(click({eduCheck:key}),/Review and try again/);
+    click({...base,eduSingle:String(task.options.findIndex(x=>x[1]))});
+   }else if(task.kind==="multi"){
+    task.options.forEach((x,i)=>{if(x[1])change({dataset:{...base,eduMulti:String(i)},checked:true})});
+   }else if(task.kind==="classify"){
+    task.items.forEach((x,i)=>change({dataset:{...base,eduClassify:String(i)},value:String(x[1])}));
+   }else{
+    assert.equal(task.kind,"order");
+    const order=JSON.parse(store["aicj-educator-progress-v41"])[m.id].tasks[key].order;
+    for(let n=0;n<order.length;n++){
+     for(let i=order.indexOf(n);i>n;i--){
+      click({...base,eduMove:String(i),dir:"-1"});
+      [order[i-1],order[i]]=[order[i],order[i-1]];
+     }
+    }
+   }
+   click({eduCheck:key});
+   assert.ok(JSON.parse(store["aicj-educator-progress-v41"])[m.id].tasks[key].passed,m.id+" "+key);
+   checks++;
+   if(["learn","model","p1","followup"].includes(key))click({eduNext:"1"});
+  }
+  assert.ok(show().includes("✓ Module completed"),m.id);
+ }
+ assert.equal(checks,56);
 });

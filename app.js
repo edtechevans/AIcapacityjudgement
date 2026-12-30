@@ -67,18 +67,37 @@ function exitStudentPreview(){
 }
 
 function showNotice(message){notice=message;const el=$("#global-announcer");if(el){el.textContent=message;el.classList?.add("is-visible");}}
-function persist(){if(studentPreview)return;try{const data={schemaVersion:STORAGE_SCHEMA,name:state.name,grade:state.grade,recommendedGrade:state.recommendedGrade,gradeChosen:state.gradeChosen,track:state.track,reading:state.reading,records:state.records,diagnostics:state.diagnostics,legacyDone:state.legacyDone};localStorage.setItem(KEY,JSON.stringify(data))}catch(_){notice="Progress cannot be saved in this browser. Avoid private or restricted browsing modes.";}}
+let saveFailed=false;
+function persist(){if(studentPreview)return;try{const data={schemaVersion:STORAGE_SCHEMA,name:state.name,grade:state.grade,recommendedGrade:state.recommendedGrade,gradeChosen:state.gradeChosen,track:state.track,reading:state.reading,records:state.records,diagnostics:state.diagnostics,legacyDone:state.legacyDone};localStorage.setItem(KEY,JSON.stringify(data));saveFailed=false;}catch(_){saveFailed=true;notice="Progress cannot be saved in this browser. Avoid private or restricted browsing modes.";}}
 if(migratedLegacy)persist();
 function count(grade){const a=LESSONS.filter(l=>l.grade===+grade);return {done:a.filter(l=>state.records[l.id]?.completed).length,total:a.length}}
 function summary(grade){const k=count(grade);return Math.round(k.done/k.total*100)}
 function currentLesson(){return LESSON_BY_ID[state.lessonId]}
 function getRecord(id){if(!state.records[id])state.records[id]={attempts:0,practicePassed:false,reflected:false,completed:false,lastStage:0};return state.records[id]}
-function stageName(record){if(!record)return "Not started";if(record.completed)return "Completed";if(record.applied)return "Ready to transfer";if(record.practicePassed)return "Ready to apply";if(record.knowledgePassed&&record.modelSeen)return "Practising";if(record.knowledgePassed)return "Exploring examples";if(record.lastOpenedAt)return "Ready to begin";return "Not started";}
-function hasLearningCheckpoint(record){return !!(record&&(record.knowledgePassed||record.modelSeen||record.practicePassed||(record.lastStage||0)>=1));}
+function stageName(record){
+ if(!record)return "Not started";
+ if(record.completed)return "Completed";
+ if(record.currentStage===0&&Number.isInteger(record.topicIndex))return "Idea "+(record.topicIndex+1)+" of 3";
+ if(record.currentStage===1)return "Compare responses";
+ if(record.currentStage===2)return "Practice";
+ if(record.currentStage>=3){
+  const n=cleanProject(record.project).step;
+  if(record.currentStage===3)return !record.applied&&n<9?"Case 1 · Step "+(n+1)+" of 9":"Apply";
+  return n<18?"Case 2 · Step "+(Math.max(0,n-9)+1)+" of 9":"Final check";
+ }
+ if(record.applied)return "Ready to transfer";if(record.practicePassed)return "Ready to apply";if(record.knowledgePassed&&record.modelSeen)return "Practising";if(record.knowledgePassed)return "Exploring examples";if(Number.isInteger(record.topicIndex))return "Idea "+(record.topicIndex+1)+" of 3";return "Not started";}
+function hasLearningCheckpoint(record){return !!(record&&(Number.isInteger(record.topicIndex)||record.knowledgePassed||record.modelSeen||record.practicePassed||(record.lastStage||0)>=1));}
 function resumeLesson(grade){return LESSONS.filter(l=>{const record=state.records[l.id];return l.grade===+grade&&record&&!record.completed&&hasLearningCheckpoint(record);}).sort((a,b)=>(state.records[b.id].lastOpenedAt||0)-(state.records[a.id].lastOpenedAt||0))[0]||null;}
-function checkpoint(id,stage){const record=getRecord(id);record.lastStage=Math.max(record.lastStage||0,stage);record.lastOpenedAt=Date.now();persist();}
+function checkpoint(id,stage){const record=getRecord(id);record.lastStage=Math.max(record.lastStage||0,stage);
+ const w=practice[id];
+ if(w&&stage===0){record.topicIndex=w.topicIndex;record.maxTopic=w.maxTopic;}
+ if(!record.completed)record.currentStage=stage;
+ record.lastOpenedAt=Date.now();persist();}
 function gradeLane(grade,track){const n=pathInfo(grade,track);const pct=Math.round(n.done/n.total*100);return '<div class="lane lane-'+track+'"><div class="lane-top"><span>'+trackLabel(track)+'</span><strong>'+n.done+' / '+n.total+'</strong></div>'+progressBar(pct,trackLabel(track)+' modules practised')+'</div>';}
-function getPractice(id){if(!practice[id]){const act=ACTIVITIES[id];const r=state.records[id]||{};const maxStage=r.completed||r.applied?4:r.practicePassed?3:r.knowledgePassed?(r.modelSeen?2:1):0;const savedStage=Number.isInteger(r.lastStage)?r.lastStage:0;practice[id]={stage:Math.max(0,Math.min(savedStage,maxStage)),selected:null,sort:{},order:act&&act.kind==="sequence"?act.start.slice():[],checked:false,feedback:null,topicIndex:r.knowledgePassed?2:0,maxTopic:r.knowledgePassed?2:0,knowledgeAnswer:null,knowledgeFeedback:null,modelSeen:!!r.modelSeen,coachMode:"independent",labMode:null,labModesSeen:[],labTuning:{},seniorMilestones:{},knowledgeMisses:0,context:0,applyChoice:null,applyMulti:{},applySort:{},applyOrder:[],applyFeedback:null,transferChoice:null,transferFeedback:null,synthesisChoice:null,synthesisFeedback:null};}return practice[id]}
+function ideaIndex(n){return Number.isInteger(n)?Math.min(2,Math.max(0,n)):0;}
+function getPractice(id){if(!practice[id]){const act=ACTIVITIES[id];const r=state.records[id]||{};const maxStage=r.completed||r.applied?4:r.practicePassed?3:r.knowledgePassed?(r.modelSeen?2:1):0;const savedStage=Number.isInteger(r.currentStage)&&!r.completed?r.currentStage:Number.isInteger(r.lastStage)?r.lastStage:0;
+ const topic=Number.isInteger(r.topicIndex)?ideaIndex(r.topicIndex):r.knowledgePassed?2:0;
+ practice[id]={stage:Math.max(0,Math.min(savedStage,maxStage)),selected:null,sort:{},order:act&&act.kind==="sequence"?act.start.slice():[],checked:false,feedback:null,topicIndex:topic,maxTopic:r.knowledgePassed?2:Math.max(topic,ideaIndex(r.maxTopic)),knowledgeAnswer:null,knowledgeFeedback:null,modelSeen:!!r.modelSeen,coachMode:"independent",labMode:null,labModesSeen:[],labTuning:{},seniorMilestones:{},knowledgeMisses:0,context:0,applyChoice:null,applyMulti:{},applySort:{},applyOrder:[],applyFeedback:null,transferChoice:null,transferFeedback:null,synthesisChoice:null,synthesisFeedback:null};}return practice[id]}
 function pathInfo(grade,track){const a=LESSONS.filter(l=>l.grade===+grade && l.track===track);return {done:a.filter(l=>state.records[l.id]?.completed).length,total:a.length}}
 function score(grade){const d=state.diagnostics[grade];if(!d||!d.completed)return null;const correct={};d.answers.forEach((answer,i)=>{correct[DIAGNOSTICS[grade][i][0]]=answer===DIAGNOSTICS[grade][i][3]});const cap=["A1","A2","A3"].filter(s=>correct[s]).length;const jud=["B1","B2","B3"].filter(s=>correct[s]).length;return {correct,capacity:cap,judgement:jud};}
 function recs(grade){const s=score(grade);return ["capacity","judgement"].map(track=>{
@@ -98,7 +117,7 @@ const stageTitle=g=>GRADES[g]?.headline||"Learning stage";
 const stageLabel=g=>stageTitle(g)+" · Recommended Grade "+g;
 const BRAND_MARK='<img src="./assets/brand/mark.svg?v=aisg-grey-20261116f" alt="" class="brand-emblem" width="48" height="48" decoding="async">';
 // The same five primary links are used across every teacher-facing page.
-const PRIMARY_PAGES=[["home","Home"],["curriculum","Curriculum"],["teacher-guides","Teaching Guides"],["educators","My Learning"],["about","About"]];
+const PRIMARY_PAGES=[["home","Home"],["curriculum","Curriculum"],["teacher-guides","Teaching Guides"],["educators","Educator Course"],["about","About"]];
 function siteMenuItems(item){return PRIMARY_PAGES.map(([page,label])=>item(page,label)).join("");}
 function mobileMenu(){
  const item=(action,label)=>'<button type="button" data-action="'+action+'" '+(state.page===action?'aria-current="page"':'')+'>'+label+'</button>';
@@ -112,7 +131,7 @@ function nav(){
  return '<header class="topbar"><a href="'+(state.gradeChosen?"#/home":"#/welcome")+'" class="brand" data-action="'+(state.gradeChosen?"home":"enter")+'">'+BRAND_MARK+'<span class="brand-wordmark"><strong>AI Capacity <i>×</i> Judgement</strong></span><span class="brand-wordmark-short">AI C<span>×</span>J</span><span class="sr-only">Home</span></a><nav class="top-actions" aria-label="Primary navigation">'+siteMenuItems(item)+comfort+'</nav>'+mobileMenu()+'</header>';
 }
 function foot(){return '<footer class="footer"><div class="row">'+BRAND_MARK+'<span class="footer-signature"><strong>AI Capacity × Judgement</strong><small>Growing capacity. Practising judgement.</small></span></div><span class="license">© 2026 Tim Evans · CC BY-NC-SA 4.0</span></footer>';}
-function linkLesson(l,why){const record=state.records[l.id]||{},started=hasLearningCheckpoint(record),previously=!!state.legacyDone[l.id]&&!record.completed&&!started,stage=previously?"Previously explored":stageName(record),st=STRANDS.find(s=>s.id===l.strand),action=record.completed?"Revisit":started?"Continue":"Explore";return '<button type="button" class="lesson-card track-'+l.track+'" data-lesson="'+l.id+'"><div class="lesson-tag"><span>'+esc(st.id)+' · '+esc(st.name)+'</span><span class="lesson-status '+(record.completed?"complete":previously?"legacy":started?"in-progress":"")+'">'+(record.completed?"✓ ":"")+stage+'</span></div><h3>'+esc(l.title)+'</h3><p>'+esc(l.studentGoal || l.objective)+'</p>'+(why?'<p class="recommend-reason">'+esc(why)+'</p>':"")+'<div class="end"><span>'+trackLabel(l.track)+'</span><span aria-hidden="true">'+action+' module ↗</span></div></button>';}
+function linkLesson(l,why){const record=state.records[l.id]||{},started=hasLearningCheckpoint(record),previously=!!state.legacyDone[l.id]&&!record.completed&&!started,stage=previously?"Previously explored":stageName(record),st=STRANDS.find(s=>s.id===l.strand),action=record.completed?"Revisit":started?"Continue":"Explore";return '<button type="button" class="lesson-card track-'+l.track+'" data-lesson="'+l.id+'"><div class="lesson-tag"><span>'+'<b class="module-id">'+esc(l.id)+'</b> · '+esc(st.name)+'</span><span class="lesson-status '+(record.completed?"complete":previously?"legacy":started?"in-progress":"")+'">'+(record.completed?"✓ ":"")+stage+'</span></div><h3>'+esc(l.title)+'</h3><p>'+esc(l.studentGoal || l.objective)+'</p>'+(why?'<p class="recommend-reason">'+esc(why)+'</p>':"")+'<div class="end"><span>'+trackLabel(l.track)+'</span><span aria-hidden="true">'+action+' module ↗</span></div></button>';}
 
 
 function progressionBridgeHtml(l){
@@ -158,7 +177,7 @@ function seniorStudioBanner(){
  '<div class="senior-studio-heading"><div><div class="eyebrow">DIPLOMA PROGRAMME · DP'+(state.grade-10)+' · GRADE '+state.grade+'</div>'+
  '<h2>'+esc(GRADES[state.grade].headline)+': independent inquiry</h2>'+
  '<p>'+esc(GRADES[state.grade].subtitle)+' Investigate independently, make defensible choices and gather evidence of genuine work.</p></div>'+
- '<button class="btn btn-outline" data-lesson="'+project+'">'+label+' →</button></div>'+
+ '<button class="btn btn-outline" data-lesson="'+project+'">'+project+' · '+label+' →</button></div>'+
  '<div class="senior-milestone-strip" aria-label="Suggested inquiry stages">'+stages.map((name,i)=>'<span class="senior-milestone-chip"><small>'+(i+1)+'</small>'+esc(name)+'</span>').join("")+'</div>'+
  '<details class="senior-bridge"><summary>New to AI Capacity × Judgement? Start with the foundations</summary>'+
  '<p>You do not need to complete earlier grades. Begin by considering how AI can fail, how claims are verified and when human judgement or non-use matters. The six-question check-in can suggest where to focus, while lessons offer hints and offline alternatives.</p>'+
@@ -176,39 +195,30 @@ function seniorPortfolioHtml(l,w){
  '<p class="small muted">Keep your files and feedback in the place your school recommends.</p></section>';
 }
 function home(){
- const g=GRADES[state.grade],n=count(state.grade),pct=summary(state.grade),resume=resumeLesson(state.grade),suggest=pickNext(state.grade);
- const chosen=resume||suggest.lesson,record=state.records[chosen.id]||{},taken=score(state.grade),review=!!record.completed;
- const actionLabel=review?"Revisit a module":resume?"Resume your lesson":n.done===0?"Start your first lesson":"Start your next lesson";
- const nextStatus=review?"Ready to revisit":resume?stageName(record):"Ready to explore";
- const progressDisplay=n.done===0?
-  '<div class="progress-orbit progress-orbit--empty"><div class="orbit-inner"><span class="orbit-start-icon" aria-hidden="true">↗</span><span class="orbit-start-text">'+(resume?"Keep going":"Start here")+'</span></div></div>':
-  '<div class="progress-orbit" style="--progress:'+pct+'%"><div class="orbit-inner"><strong>'+n.done+'<span> / '+n.total+'</span></strong><small>Modules<br>practised</small></div></div>';
+ const n=count(state.grade),pct=summary(state.grade),resume=resumeLesson(state.grade),taken=score(state.grade);
+ const target=resume?'data-lesson="'+resume.id+'"':'data-action="courses"';
+ const label=resume?'Continue '+esc(resume.id):'Choose a module';
  return '<main id="main-content" class="page dashboard-home">'+
- '<section class="dashboard-hero max"><div class="dashboard-copy"><div class="eyebrow">Your learning journey · '+esc(stageLabel(state.grade))+'</div>'+
- '<h1 id="main-title" tabindex="-1">Build your <em>capacity.</em><br>Sharpen your <em>judgement.</em></h1>'+
- '<p class="hero-lead">Learn what AI can do, when it helps, and how to use it thoughtfully in real situations.</p>'+
- '<div class="hero-buttons"><button class="btn" data-lesson="'+chosen.id+'">'+actionLabel+' →</button></div><div class="dashboard-secondary-links" aria-label="Other learning routes"><button class="btn btn-text" data-action="courses">All modules in this stage ↗</button><button class="btn btn-text" data-action="explore-stages">Explore stages →</button><button class="btn btn-text" data-action="snapshot">My learning progress ↗</button><a class="btn btn-text" href="./?guideGrade=4#/teacher-guides">Grades 4–5 foundations ↗</a></div>'+
- '</div><a class="dashboard-meter dashboard-meter--action" href="#/lesson/'+chosen.id+'" data-lesson="'+chosen.id+'"><span class="sr-only">'+esc(actionLabel+": "+chosen.title)+'. </span><div class="eyebrow">YOUR JOURNEY</div>'+
- progressDisplay+
- '<p>Progress is practice—not a grade.</p><span class="dashboard-meter-action">'+(resume?'Continue learning':review?'Review the module':'Open the lesson')+' <span aria-hidden="true">↗</span></span></a></section>'+
- seniorStudioBanner()+'<section class="dashboard-main max" aria-label="Your next steps"><div class="dashboard-path-header"><div><div class="eyebrow">Keep moving forward</div><h2>One meaningful step at a time.</h2></div><div class="dashboard-switch dashboard-grade-locked"><span>Current stage</span><strong>'+esc(stageTitle(state.grade))+'</strong></div></div>'+
- '<div class="dashboard-next-grid"><article class="dashboard-next-card"><span class="workspace-step-label">YOUR NEXT ACTION</span><span class="eyebrow">'+(resume?"Continue your learning":review?"Revisit and transfer":"Suggested next module")+' · '+trackLabel(chosen.track)+'</span>'+
- '<div class="next-stage-indicator"><span class="pulse-dot" aria-hidden="true"></span>'+esc(nextStatus)+'</div>'+
- '<h3>'+esc(chosen.title)+'</h3><p>'+esc(chosen.studentGoal || chosen.objective)+'</p>'+
- '<button class="btn" data-lesson="'+chosen.id+'">'+actionLabel+' →</button></article>'+
- '<article class="dashboard-snapshot-card"><span class="eyebrow">Your decisions, your direction</span>'+
- '<h3>'+(taken?"Explore your starting evidence":"Find a useful starting point")+'</h3>'+
- '<p>'+(taken?"See where practising Capacity and Judgement may help. This isn't a permanent label.":"Six low-stakes questions can suggest next steps in Capacity and Judgement. No grades or labels.")+'</p>'+
- '<button class="btn btn-outline" data-action="'+(taken?"snapshot":"diagnostic")+'">'+(taken?"View my learning snapshot":"Try a short check-in")+' →</button></article></div>'+
- '<div class="dashboard-path-header pathway-heading"><div><div class="eyebrow">Two connected pathways</div><h2>Develop both, in different ways.</h2></div><button class="btn btn-text" data-action="about">How it works ↗</button></div>'+
+ '<section class="dashboard-hero max"><div class="dashboard-copy"><div class="eyebrow">Grade '+state.grade+'</div>'+
+ '<h1 id="main-title" tabindex="-1">My Learning</h1>'+
+ '<p class="hero-lead">'+(resume?esc(resume.title)+' · '+stageName(state.records[resume.id]):n.done===n.total?'All six modules are complete. You can open any of them again.':'Choose the module your teacher gave you.')+'</p>'+
+ '<div class="hero-buttons"><button class="btn" '+target+'>'+label+' →</button></div>'+
+ '<div class="dashboard-secondary-links" aria-label="Other learning routes">'+(resume?'<button class="btn btn-text" data-action="courses">All modules</button>':'')+
+ '<button class="btn btn-text" data-action="switch-grade">Change grade</button><button class="btn btn-text" data-action="snapshot">My progress</button></div></div>'+
+ '<a class="dashboard-meter dashboard-meter--action" href="'+(resume?'#/lesson/'+resume.id:'#/grade/'+state.grade)+'" '+target+'>'+
+ '<div class="progress-orbit" style="--progress:'+pct+'%"><div class="orbit-inner"><strong>'+n.done+'<span> / '+n.total+'</span></strong><small>Modules completed</small></div></div><span class="dashboard-meter-action">'+label+' →</span></a></section>'+
+ seniorStudioBanner()+'<section class="dashboard-main max" aria-label="Your modules">'+
  '<div class="dashboard-lanes"><button class="dashboard-lane capacity-lane" data-action="track" data-track="capacity"><span class="lane-tag">PATHWAY 01 <span aria-hidden="true">◇</span></span><h3>AI Capacity</h3><p>Understand, work with and create using AI.</p>'+gradeLane(state.grade,"capacity")+'<span class="lane-link">Explore Capacity →</span></button>'+
- '<button class="dashboard-lane judgement-lane" data-action="track" data-track="judgement"><span class="lane-tag">PATHWAY 02 <span aria-hidden="true">✳</span></span><h3>AI Judgement</h3><p>Question, evaluate and decide when AI belongs.</p>'+gradeLane(state.grade,"judgement")+'<span class="lane-link">Explore Judgement →</span></button></div></section>'+
- '<section class="dashboard-footer-note max"><p><strong>Learning is more than completion.</strong> Use what you discover in your subjects, create something worthwhile, and ask whose feedback could help you improve.</p></section></main>';
+ '<button class="dashboard-lane judgement-lane" data-action="track" data-track="judgement"><span class="lane-tag">PATHWAY 02 <span aria-hidden="true">✳</span></span><h3>AI Judgement</h3><p>Question, evaluate and decide when AI belongs.</p>'+gradeLane(state.grade,"judgement")+'<span class="lane-link">Explore Judgement →</span></button></div>'+
+
+ '<button class="btn btn-outline" data-action="'+(taken?"snapshot":"diagnostic")+'">'+(taken?"View my learning snapshot":"Optional check-in · 6 questions")+'</button></section></main>';
 }
 function trackCards(){return '<div class="track-grid">'+Object.entries(TRACKS).map(([track,t])=>'<div class="track-card '+t.color+'"><div class="track-label">Pathway '+(track==="capacity"?"01":"02")+'</div><h2>'+esc(t.name)+'</h2><p>'+esc(t.tagline)+'</p><button class="btn btn-small" data-action="track" data-track="'+track+'">Explore '+(track==="capacity"?"capacity":"judgement")+' →</button></div>').join("")+'</div>';}
-function courses(){const g=GRADES[state.grade],k=count(state.grade),s=score(state.grade),resuming=resumeLesson(state.grade),best=resuming&&(state.track==="all"||state.track===resuming.track)?{lesson:resuming,reason:"Resume from your most recent learning stage."}:pickNext(state.grade,state.track),review=!!state.records[best.lesson.id]?.completed,isResuming=!!(resuming&&best.lesson.id===resuming.id),all=LESSONS.filter(l=>l.grade===state.grade&&(state.track==="all"||l.track===state.track)),total=LESSONS.filter(l=>l.grade===state.grade).length;return '<main id="main-content" class="course-page max page"><section class="course-intro"><div class="course-heading-row"><div><div class="eyebrow">Modules · '+(state.grade>=11?'DP'+(state.grade-10):'MYP '+(state.grade-5))+'</div><h1 id="main-title" tabindex="-1" class="course-title">'+esc(g.headline)+'</h1><p class="stage-recommendation">Recommended Grade '+state.grade+' · '+(state.grade===state.recommendedGrade?"Your suggested start":"Explore at your own pace")+'</p><p>'+esc(g.focus)+'</p></div><div class="course-progress"><strong>'+k.done+' <small>/ '+total+'</small></strong><span>Modules practised</span>'+progressBar(summary(state.grade))+'</div></div><div class="course-grade-scope"><span aria-hidden="true">◈</span> Six modules · Allow about 40 minutes online for each</div><button type="button" class="btn btn-outline btn-small" data-action="explore-stages">Explore other stages →</button></section>'+seniorStudioBanner()+'<nav class="course-switcher" aria-label="Module pathways">'+[["all","All modules",total],["capacity","AI Capacity",LESSONS.filter(l=>l.grade===state.grade&&l.track==="capacity").length],["judgement","AI Judgement",LESSONS.filter(l=>l.grade===state.grade&&l.track==="judgement").length]].map(x=>'<button data-action="track" data-track="'+x[0]+'" class="course-filter '+(state.track===x[0]?"selected":"")+'" aria-pressed="'+(state.track===x[0])+'">'+x[1]+' <span>'+x[2]+'</span></button>').join("")+'</nav><section class="course-featured" aria-labelledby="featured-heading"><div class="featured-copy"><span class="eyebrow">'+(isResuming?"Pick up where you left off":review?"A skill worth revisiting":"A good place to begin")+' · '+trackLabel(best.lesson.track)+'</span><h2 id="featured-heading">'+esc(best.lesson.title)+'</h2><p>'+esc(best.lesson.objective)+'</p><p class="small featured-why">'+esc(best.reason)+'</p><button class="btn" data-lesson="'+best.lesson.id+'">'+(isResuming?"Resume this lesson":review?"Revisit lesson":"Start this lesson")+' →</button></div><aside class="featured-snapshot"><div class="eyebrow">Your learning check-in</div><h3>'+(s?"Your next focus is ready.":"Find your starting point.")+'</h3><p>'+(s?"See your separate Capacity and Judgement insights and how your recommendations are chosen.":"Try six short questions across both pathways. No grades, no labels—just a starting point.")+'</p><button class="btn btn-outline btn-small" data-action="'+(s?"snapshot":"diagnostic")+'">'+(s?"See my snapshot":"Try a check-in")+' →</button></aside></section><section class="course-library" aria-labelledby="all-lessons-heading"><div class="section-top compact"><div><div class="eyebrow">Your learning library</div><h2 id="all-lessons-heading" class="smaller-heading">'+(state.track==="all"?"All "+total+" modules":trackLabel(state.track))+'</h2></div><span class="small muted">'+all.filter(l=>state.records[l.id]?.completed).length+' of '+all.length+' practised</span></div>'+["capacity","judgement"].filter(track=>state.track==="all"||state.track===track).map(track=>'<div class="strand-heading">'+(track==="capacity"?"01 · AI Capacity":"02 · AI Judgement")+' <span class="strand-count">'+pathInfo(state.grade,track).done+' / 3 practised</span></div><div class="lesson-grid">'+all.filter(l=>l.track===track).map(l=>linkLesson(l)).join("")+'</div>').join("")+'</section>'+gradeMissionHtml(state.grade)+'<div class="course-privacy"><span class="privacy-icon" aria-hidden="true">⌁</span> Preview mode: your progress stays in this browser. Reflections are not saved or shared.</div></main>';}
+function courses(){const g=GRADES[state.grade],k=count(state.grade),s=score(state.grade),resuming=resumeLesson(state.grade),showResume=resuming&&(state.track==="all"||state.track===resuming.track),all=LESSONS.filter(l=>l.grade===state.grade&&(state.track==="all"||l.track===state.track)),total=LESSONS.filter(l=>l.grade===state.grade).length;return '<main id="main-content" class="course-page max page"><section class="course-intro"><div class="course-heading-row"><div><div class="eyebrow">Grade '+state.grade+(state.grade>=11?' · DP'+(state.grade-10):'')+'</div><h1 id="main-title" tabindex="-1" class="course-title">'+esc(g.headline)+'</h1><p class="stage-recommendation">Choose the module your teacher gave you.</p></div><div class="course-progress"><strong>'+k.done+' <small>/ '+total+'</small></strong><span>Modules practised</span>'+progressBar(summary(state.grade))+'</div></div><div class="course-grade-scope"><span aria-hidden="true">◈</span> Six modules · Allow about 40 minutes online for each</div><button type="button" class="btn btn-outline btn-small" data-action="switch-grade">Change grade →</button></section><nav class="course-switcher" aria-label="Module pathways">'+[["all","All modules",total],["capacity","AI Capacity",LESSONS.filter(l=>l.grade===state.grade&&l.track==="capacity").length],["judgement","AI Judgement",LESSONS.filter(l=>l.grade===state.grade&&l.track==="judgement").length]].map(x=>'<button data-action="track" data-track="'+x[0]+'" class="course-filter '+(state.track===x[0]?"selected":"")+'" aria-pressed="'+(state.track===x[0])+'">'+x[1]+' <span>'+x[2]+'</span></button>').join("")+'</nav>'+
+ (showResume?'<button type="button" class="btn resume-module" data-lesson="'+resuming.id+'">Continue '+resuming.id+' · '+esc(resuming.title)+' →</button>':'')+
+ '<section class="course-library" aria-labelledby="all-lessons-heading"><div class="section-top compact"><div><h2 id="all-lessons-heading" class="smaller-heading">'+(state.track==="all"?"All "+total+" modules":trackLabel(state.track))+'</h2></div><span class="small muted">'+all.filter(l=>state.records[l.id]?.completed).length+' of '+all.length+' practised</span></div>'+["capacity","judgement"].filter(track=>state.track==="all"||state.track===track).map(track=>'<div class="strand-heading">'+(track==="capacity"?"01 · AI Capacity":"02 · AI Judgement")+' <span class="strand-count">'+pathInfo(state.grade,track).done+' / 3 practised</span></div><div class="lesson-grid">'+all.filter(l=>l.track===track).map(l=>linkLesson(l)).join("")+'</div>').join("")+'</section><button class="btn btn-outline btn-small" data-action="'+(s?"snapshot":"diagnostic")+'">'+(s?"See my snapshot":"Optional check-in · 6 questions")+'</button>'+seniorStudioBanner()+gradeMissionHtml(state.grade)+'<div class="course-privacy"><span class="privacy-icon" aria-hidden="true">⌁</span> '+(saveFailed?"Your progress could not be saved.":"Your progress stays in this browser.")+'</div></main>';}
 function beginDiagnostic(){diagnosticRun={grade:state.grade,index:0,answers:Array(6).fill(null)};goto("diagnostic")}
-function diagnostic(){if(!diagnosticRun||diagnosticRun.grade!==state.grade){diagnosticRun={grade:state.grade,index:0,answers:Array(6).fill(null)}}const d=diagnosticRun,idx=d.index,q=DIAGNOSTICS[d.grade][idx],strand=STRANDS.find(s=>s.id===q[0]);return '<main id="main-content" class="lesson-layout page"><button class="back" data-action="courses">← Back to modules</button><div class="lesson-panel"><div class="eyebrow">Grade '+d.grade+' · Starting snapshot</div><h1 id="main-title" tabindex="-1">Find your next focus.</h1><p class="lead">Six short questions, one for each strand. This is a low-stakes starting point, not a score of your intelligence or a permanent position.</p><div class="check-progress"><span>Question '+(idx+1)+' of 6</span><span>'+trackLabel(strand.track)+'</span></div><div class="step-meter" role="progressbar" aria-label="Check-in question progress" aria-valuemin="0" aria-valuemax="6" aria-valuenow="'+(idx+1)+'"><div style="width:'+((idx+1)/6*100)+'%"></div></div><fieldset class="challenge-box"><legend id="diagnostic-question" tabindex="-1">'+esc(q[1])+'</legend><p class="small muted">Choose the response you think is strongest.</p><div class="option-list">'+q[2].map((option,i)=>'<label class="option '+(d.answers[idx]===i?"chosen":"")+'"><input type="radio" name="diagnostic-choice" value="'+i+'" '+(d.answers[idx]===i?"checked":"")+'><span class="option-letter">'+String.fromCharCode(65+i)+'</span><span>'+esc(option)+'</span></label>').join("")+'</div></fieldset><div class="step-controls"><button class="btn btn-outline" data-action="diag-prev" '+(idx===0?"disabled":"")+'>← Previous</button><button class="btn" data-action="diag-next" '+(d.answers[idx]===null?"disabled":"")+'>'+(idx===5?"See my learning snapshot →":"Continue →")+'</button></div><p class="privacy-note">Only your choices and the resulting practice suggestions are saved to this browser. You can retake the snapshot whenever you want.</p></div></main>';}
+function diagnostic(){if(!diagnosticRun||diagnosticRun.grade!==state.grade){diagnosticRun={grade:state.grade,index:0,answers:Array(6).fill(null)}}const d=diagnosticRun,idx=d.index,q=DIAGNOSTICS[d.grade][idx],strand=STRANDS.find(s=>s.id===q[0]);return '<main id="main-content" class="lesson-layout page"><button class="back" data-action="courses">← Back to modules</button><div class="lesson-panel"><div class="eyebrow">Grade '+d.grade+' · Starting snapshot</div><h1 id="main-title" tabindex="-1">Which ideas could you practise?</h1><div class="check-progress"><span>Question '+(idx+1)+' of 6</span><span>'+trackLabel(strand.track)+'</span></div><div class="step-meter" role="progressbar" aria-label="Check-in question progress" aria-valuemin="0" aria-valuemax="6" aria-valuenow="'+(idx+1)+'"><div style="width:'+((idx+1)/6*100)+'%"></div></div>'+readingTools(wordHelp(KNOWLEDGE[d.grade+"-"+q[0]]),state.reading==="comfortable")+'<div class="step-content"><fieldset class="challenge-box"><legend id="diagnostic-question" tabindex="-1">'+esc(q[1])+'</legend><p class="small muted">Choose one answer.</p><div class="option-list">'+q[2].map((option,i)=>'<label class="option '+(d.answers[idx]===i?"chosen":"")+'"><input type="radio" name="diagnostic-choice" value="'+i+'" '+(d.answers[idx]===i?"checked":"")+'><span class="option-letter">'+String.fromCharCode(65+i)+'</span><span>'+esc(option)+'</span></label>').join("")+'</div></fieldset></div><div class="step-controls"><button class="btn btn-outline" data-action="diag-prev" '+(idx===0?"disabled":"")+'>← Previous</button><button class="btn" data-action="diag-next" '+(d.answers[idx]===null?"disabled":"")+'>'+(idx===5?"See my learning snapshot →":"Continue →")+'</button></div><p class="privacy-note">Only your choices and the resulting practice suggestions are saved to this browser. You can retake the snapshot whenever you want.</p></div></main>';}
 function quadrant(){
  const areas=[
  ["low-high","Build practical capacity","Use thoughtful decisions as a springboard to experiment and create."],
@@ -372,9 +382,8 @@ function synthesisSpec(l){return V21_SYNTHESIS[l.id]||null}
 function talkPrompt(l){
  return '<section class="review-question"><strong>Take it further</strong><p>'+esc(STUDENT_READINGS[l.id].discuss)+'</p><p>Explain it in a language you know well. You can talk, point or draw.</p></section>';
 }
-function wordHelp(k,index){
- return '<details class="learning-support word-help"><summary>Key words</summary>'+k.glossary.map(([term,meaning])=>'<p><strong>'+esc(term)+'</strong> · '+esc(meaning)+'</p>').join("")+'</details>'+
-  (index===undefined?'':'<details class="learning-support word-help"><summary>Read more about this idea</summary><p>'+esc(k.more[index])+'</p></details>');
+function wordHelp(k){
+ return '<details class="learning-support word-help"><summary>Key words</summary>'+k.glossary.map(([term,meaning])=>'<p><strong>'+esc(term)+'</strong> · '+esc(meaning)+'</p>').join("")+'</details>';
 }
 function applicationReady(l,w){
  const a=applicationSpec(l);
@@ -597,20 +606,65 @@ function checkProject(step){
  $("#"+target)?.scrollIntoView?.({block:target==="case-retry"?"center":"start"});
 }
 
+// The first heading is the case title. These questions introduce the next two readings.
+const ideaHeadings={
+ "6-A1":["How does a camera turn light into numbers?", "What could AI get wrong?"],
+ "6-A2":["Who is the answer for?", "Which answer is clearer?"],
+ "6-A3":["Which ideas could you make?", "What did you change?"],
+ "6-B1":["How can a hint help?", "Can you do it on your own?"],
+ "6-B2":["What is a source?", "Do the numbers match?"],
+ "6-B3":["Who can say yes or no?", "What if a tool asks for private details?"],
+ "7-A1":["Is the model looking at the leaf or the light?", "How can you compare the models fairly?"],
+ "7-A2":["Which question can you investigate?", "Can you find the sources?"],
+ "7-A3":["What feedback would help?", "Does it still sound like you?"],
+ "7-B1":["Who is giving the reasons?", "Can you try it without a hint?"],
+ "7-B2":["Where did the claim come from?", "Does another record agree?"],
+ "7-B3":["What does the licence allow?", "How do you give credit?"],
+ "8-A1":["How does AI generate text?", "How can you compare the tools?"],
+ "8-A2":["How could you test the explanation?", "What needs checking?"],
+ "8-A3":["Where do people get stuck?", "Did your change help?"],
+ "8-B1":["What skill are you practising?", "Which parts should you do yourself?"],
+ "8-B2":["What changes when the rule changes?", "Whose views are harder to find?"],
+ "8-B3":["Who needs to use the service?", "What else could solve the problem?"],
+ "9-A1":["What might happen in an unusual case?", "Did the tool look anything up?"],
+ "9-A2":["How long does checking take?", "Which method would you choose?"],
+ "9-A3":["Who is missing from the picture?", "What does the audience see?"],
+ "9-B1":["What are the warning signs?", "Who can you talk to?"],
+ "9-B2":["Where is the full recording?", "What other evidence is there?"],
+ "9-B3":["Who is affected by errors?", "Who does the work and what does it cost?"],
+ "10-A1":["How often is each method wrong?", "Which errors matter most?"],
+ "10-A2":["How do the methods compare?", "When would you change your choice?"],
+ "10-A3":["Can everyone use the first version?", "What changed after testing?"],
+ "10-B1":["What help is allowed?", "How can you explain your work?"],
+ "10-B2":["Where do the studies agree?", "How strong is the conclusion?"],
+ "10-B3":["Who benefits and who pays?", "Who can review a decision?"],
+ "11-A1":["When might a benchmark mislead us?", "How can we check the predictions?"],
+ "11-A2":["Where did the reference come from?", "When should a step stop?"],
+ "11-A3":["Where can a person intervene?", "Who can use the prototype?"],
+ "11-B1":["What limits will you set?", "Can you defend the argument yourself?"],
+ "11-B2":["Is the evidence independent?", "How widely do the results apply?"],
+ "11-B3":["Who decides what counts as fair?", "What does the whole service use?"],
+ "12-A1":["What access does the task need?", "What did the tests actually show?"],
+ "12-A2":["What happens if a tool fails?", "Who takes over?"],
+ "12-A3":["Would a simpler option work?", "What belongs in the portfolio?"],
+ "12-B1":["How much help is appropriate?", "Which decisions are yours?"],
+ "12-B2":["What else could explain the link?", "How confident are you?"],
+ "12-B3":["How can people get help?", "Who decides when to restart?"]
+};
 function lesson(){const l=currentLesson();if(!l)return courses();const k=KNOWLEDGE[l.id],w=getPractice(l.id),r=getRecord(l.id),stage=Math.min(4,Number(w.stage)||0);if(!k)return '<main id="main-content" class="lesson-layout"><h1>Lesson not available</h1><button class="btn" data-action="courses">Return to courses</button></main>';
 const guide=LEARNING_SCAFFOLDS[l.id];
 const previous=LESSON_BY_ID[(l.grade-1)+"-"+l.strand],previousPractised=!!(previous&&state.records[previous.id]?.completed);
-const example=k.example,ct=k.contexts||[],labels=lessonSteps();const activeContext=ct[w.context]||ct[0];const nextSuggested=recs(l.grade).map(x=>x.lesson).find(x=>x.id!==l.id&&!state.records[x.id]?.completed)||LESSONS.find(x=>x.grade===l.grade&&x.id!==l.id&&!state.records[x.id]?.completed);let body="";
+const example=k.example,ct=k.contexts||[],labels=lessonSteps();const activeContext=ct[w.context]||ct[0];let body="";
 if(stage===0){
  const index=Math.min(2,w.topicIndex||0),part=k.core[index],story=STUDENT_PROJECTS[l.id];
- body='<div class="lesson-eyebrow"><span class="eyebrow">In this module</span><span class="lesson-subprogress">Idea '+(index+1)+' of 3</span></div>'+
- '<h2 id="stage-title" tabindex="-1">'+esc([story.title,k.glossary[0][0],k.glossary[1]?.[0]||"Your turn"][index])+'</h2>'+
+ body='<div class="lesson-eyebrow"><span class="lesson-subprogress">Idea '+(index+1)+' of 3</span></div>'+
+ '<h2 id="stage-title" tabindex="-1">'+esc(index===0?story.title:ideaHeadings[l.id][index-1])+'</h2>'+
 
  (index===0?'<p class="case-opening">'+esc(story.rounds[0].brief)+'</p>':'')+
  '<div class="knowledge-panel"><div class="knowledge-number">0'+(index+1)+'</div>'+teachingChunks(part)+'</div>'+
  (index===0&&previousPractised?'<details class="learning-support prior-learning"><summary>Connect with what you learned before</summary><p>In your earlier module, you explored: <strong>'+esc(previous.studentGoal)+'</strong></p><p>Without looking it up, what do you remember—and how could it help with today’s challenge?</p></details>':"")+
- (index===0&&guide?'<section class="lesson-success-criteria" aria-label="Learning intentions"><div class="eyebrow">Your goals</div><h3>What will I practise?</h3><ul>'+guide.criteria.map(t=>'<li>'+esc(t)+'</li>').join("")+'</ul></section>':"")+
- wordHelp(k,index)+
+ (index===0&&guide?'<details class="lesson-success-criteria"><summary>What will I practise?</summary><p>'+esc(l.studentGoal||l.objective)+'</p><ul>'+guide.criteria.map(t=>'<li>'+esc(t)+'</li>').join("")+'</ul></details>':"")+
+ '<details class="learning-support word-help"><summary>Read more about this idea</summary><p>'+esc(k.more[index])+'</p></details>'+
  (index===0&&!studentMode&&l.grade>=11&&l.strand==="A3"?classroomSupportHtml(l):"")+
  (index===0&&!studentMode?progressionBridgeHtml(l):"")+
  '<div class="concept-pips" aria-label="Teaching sections">'+k.core.map((c,i)=>'<button class="concept-pip '+(i===index?"selected":"")+'" data-action="concept" data-index="'+i+'" '+(i>Math.max(index,w.maxTopic||0)?"disabled":"")+' aria-current="'+(i===index?"step":"false")+'">Idea '+(i+1)+'</button>').join("")+'</div>'+
@@ -618,7 +672,7 @@ if(stage===0){
    '<fieldset class="challenge-box knowledge-check"><legend>'+esc(k.check[0])+'</legend><p class="small muted">Choose one answer.</p><div class="option-list">'+k.check[1].map((choice,i)=>'<label class="option '+(w.knowledgeAnswer===i?"chosen":"")+'"><input type="radio" name="knowledge-choice" value="'+i+'" '+(w.knowledgeAnswer===i?"checked":"")+'><span class="option-letter">'+String.fromCharCode(65+i)+'</span><span>'+esc(choice)+'</span></label>').join("")+'</div></fieldset>'+
    (w.knowledgeFeedback?'<div id="knowledge-feedback" tabindex="-1" class="feedback '+(w.knowledgeFeedback.passed?"feedback-good":"feedback-retry")+'" role="status"><strong>'+esc(w.knowledgeFeedback.passed?"Yes.":"Read the clue and try again.")+'</strong><p>'+esc(w.knowledgeFeedback.passed?k.core[2]:k.core[1])+'</p>'+(w.knowledgeFeedback.passed?"":'<p class="feedback-next"><strong>Try this next:</strong> '+esc(guide.criteria[0])+'</p><p class="feedback-next"><strong>Notice:</strong> '+esc(guide.notice)+'</p>'+(w.knowledgeMisses>=2?'<button type="button" class="btn btn-outline btn-small" data-action="concept" data-index="0">Revisit the first idea</button>':""))+'</div>':"")+
    (r.knowledgePassed?'<p class="mastery-note">✓ Next, compare two responses.</p>':'<button class="btn" data-action="knowledge-check" '+(w.knowledgeAnswer===null?"disabled":"")+' style="margin-top:18px">Check my understanding →</button>')
-  : '<div class="teaching-next"><button class="btn" data-action="concept-next">Continue reading →</button><span class="small muted">Read each idea at your own pace.</span></div>');
+  : '<div class="teaching-next"><button class="btn" data-action="concept-next">Next idea →</button></div>');
 }
 if(stage===1){
  body='<div class="eyebrow">Two responses</div><h2 id="stage-title" tabindex="-1">What would you change?</h2>'+
@@ -641,7 +695,7 @@ else if(stage===4){
   body='<div class="eyebrow">Module complete</div><h2 id="stage-title" tabindex="-1">You’ve finished this module.</h2>'+
   '<div class="completed-evidence"><div><strong>New situation</strong><span>'+esc(transferSpec(l).reason)+'</span></div>'+(synthesisSpec(l)?'<div><strong>Putting ideas together</strong><span>'+esc(synthesisSpec(l).reason)+'</span></div>':'')+'</div>'+
   projectRecap(l,r,true)+(cleanProject(r.project).step<18?'<section class="case-recap"><h3>'+esc(STUDENT_PROJECTS[l.id].title)+'</h3><p>You already have credit. You can try this new case for practice.</p><button class="btn" data-action="review-case">Open case →</button></section>':'')+talkPrompt(l)+
-  '<div class="hero-buttons">'+(nextSuggested?'<button class="btn" data-lesson="'+nextSuggested.id+'">Next: '+esc(nextSuggested.title)+' →</button>':'<button class="btn" data-action="courses">'+(studentMode?"Back to My Learning":"Explore more courses")+' →</button>')+(studentMode?"":'<button class="btn btn-outline" data-action="snapshot">Review my learning →</button>')+'</div>';
+  (studentMode?"":'<div class="hero-buttons"><button class="btn btn-outline" data-action="snapshot">Review my learning →</button></div>');
  }else{
   body='<h2 id="stage-title" tabindex="-1">One last message</h2><p class="case-opening">'+esc(STUDENT_PROJECTS[l.id].reply)+'</p><p>Use your choices below to work out a reply. You can say it in any language. There’s no microphone or text box.</p>'+projectRecap(l,r,true)+'<h3>Now try a different situation</h3>'+
   '<p>Choose one answer.'+(synthesisSpec(l)?' Then try one last question that connects the ideas.':'')+'</p>'+
@@ -652,7 +706,7 @@ if(!studentMode&&stage===3&&l.grade>=11&&l.strand==="A3"){
  body+='<details class="case-files"><summary>Optional class project · Planning and feedback</summary>'+seniorPortfolioHtml(l,w)+evidenceGuideHtml(l)+'</details>';
 }
 const canContinue=stage===0?!!r.knowledgePassed:stage===1?!!w.modelSeen:stage===2?!!r.practicePassed:stage===3?!!r.applied:false;
-return '<main id="main-content" class="lesson-layout page"><button class="back" data-action="courses">'+(studentMode?"← My Learning":"← Grade "+l.grade+" modules")+'</button><article class="lesson-panel"><div class="breadcrumb">'+trackLabel(l.track)+' <span aria-hidden="true">/</span> '+esc(l.strand)+' <span aria-hidden="true">/</span> Grade '+l.grade+'</div><h1 id="main-title" tabindex="-1">'+esc(l.title)+'</h1><p class="lead">'+esc(l.studentGoal || l.objective)+'</p><div class="lesson-progress-heading"><span>Stage '+(stage+1)+' of 5 · '+labels[stage]+'</span><span>'+(stage===4&&r.completed?'Journey steps 5 of 5':'')+'</span></div><div class="step-meter" role="progressbar" aria-label="Journey stages reached, not assessed mastery" aria-valuenow="'+(stage===4&&r.completed?5:stage)+'" aria-valuemin="0" aria-valuemax="5"><div style="width:'+(stage===4&&r.completed?100:stage/5*100)+'%"></div></div><nav class="step-track" aria-label="Lesson stages">'+labels.map((x,i)=>{const locked=(i===1&&!r.knowledgePassed)||(i===2&&!w.modelSeen)||(i===3&&!r.practicePassed)||(i===4&&!r.applied);return '<button class="step-dot '+(i===stage?"active":i<stage?"done":"")+'" data-action="stage" data-stage="'+i+'" '+(locked?"disabled":"")+' '+(i===stage?'aria-current="step"':"")+'><span class="step-number">'+(i<stage?"✓":i+1)+'</span><span>'+x+'</span></button>'}).join("")+'</nav><p class="step-scroll-hint" aria-hidden="true">Swipe to see all five stages →</p><div class="learning-aid"><button type="button" class="btn btn-outline btn-small" data-action="listen">Listen to this step</button><button type="button" class="btn btn-outline btn-small" data-action="stop-listen">Stop reading</button><span role="status" id="voice-status"></span></div>'+(stage?wordHelp(k):'')+'<section class="step-content" aria-label="Current learning stage">'+body+'</section><div class="step-controls">'+(stage>0?'<button class="btn btn-outline" data-action="prev">← Previous stage</button>':'<button class="btn btn-outline" data-action="courses">'+(studentMode?"Back to My Learning":"Exit lesson")+'</button>')+(stage===0&&!canContinue?'<span class="small muted continue-hint">Read all three ideas and pass the short check to continue.</span>':stage<3?'<div class="continue-stack"><button class="btn" data-action="next" '+(!canContinue?"disabled":"")+'>Continue →</button>'+(!canContinue?'<span class="small muted">'+(stage===0?"Read all three ideas and pass the short check.":stage===1?"Choose “Show another way” first.":"Complete the practice activity to continue.")+'</span>':"")+'</div>':stage===3?'<button class="btn btn-outline" data-action="courses">'+(studentMode?"Back to My Learning":"Return to courses")+'</button>':'<button class="btn btn-outline" data-action="courses">'+(studentMode?"Back to My Learning":"Back to courses")+'</button>')+'</div><div class="privacy-note">You can think through the choices in any language.</div></article></main>';}
+return '<main id="main-content" class="lesson-layout page"><button class="back" data-action="courses">'+(studentMode?"← My Learning":"← Grade "+l.grade+" modules")+'</button><article class="lesson-panel"><div class="breadcrumb"><b class="module-id">'+esc(l.id)+'</b> · '+trackLabel(l.track)+'</div><h1 id="main-title" tabindex="-1">'+esc(l.title)+'</h1><div class="sr-only">Stage '+(stage+1)+' of 5 · '+labels[stage]+'</div><nav class="step-track" aria-label="Lesson stages">'+labels.map((x,i)=>{const locked=(i===1&&!r.knowledgePassed)||(i===2&&!w.modelSeen)||(i===3&&!r.practicePassed)||(i===4&&!r.applied);return '<button class="step-dot '+(i===stage?"active":i<stage?"done":"")+'" data-action="stage" data-stage="'+i+'" '+(locked?"disabled":"")+' '+(i===stage?'aria-current="step"':"")+'><span class="step-number">'+(i<stage?"✓":i+1)+'</span><span>'+x+'</span></button>'}).join("")+'</nav>'+readingTools(wordHelp(k),state.reading==='comfortable')+'<section class="step-content" aria-label="Current learning stage">'+body+'</section><div class="step-controls">'+(stage>0?'<button class="btn btn-outline" data-action="prev">← '+labels[stage-1]+'</button>':'<button class="btn btn-outline" data-action="courses">'+(studentMode?"Back to My Learning":"Back to modules")+'</button>')+(stage===0&&(!canContinue||w.topicIndex<2)?'':stage<3?'<div class="continue-stack"><button class="btn" data-action="next" '+(!canContinue?"disabled":"")+'>Next · '+labels[stage+1]+' →</button>'+(!canContinue?'<span class="small muted">'+(stage===0?"Read all three ideas and pass the short check.":stage===1?"Choose “Show another way” first.":"Complete the practice activity to continue.")+'</span>':"")+'</div>':stage===3?'<button class="btn btn-outline" data-action="courses">'+(studentMode?"Back to My Learning":"Back to modules")+'</button>':'<button class="btn btn-outline" data-action="courses">'+(studentMode?"Back to My Learning":"Back to modules")+'</button>')+'</div><div class="privacy-note">You can think through the choices in any language.</div></article></main>';}
 
 function about(){
  const journey=[["01","Learn","Build understanding through clear explanations, examples and useful vocabulary."],["02","Model","Compare approaches and notice what makes a decision more thoughtful."],["03","Practise","Try an interactive challenge, use feedback and improve your reasoning."],["04","Apply","Use the idea in a new context through a structured decision, classification or workflow challenge."],["05","Transfer","Use the principle again in an unfamiliar situation and learn from immediate feedback."]];
@@ -704,6 +758,8 @@ async function importProgress(file){
     completed:!!r.completed&&knowledgePassed&&practicePassed&&applied,
     reflected:!!r.reflected,
     attempts:Math.min(1000,Math.max(0,Math.trunc(+r.attempts||0))),
+    ...(Number.isInteger(r.topicIndex)?{topicIndex:ideaIndex(r.topicIndex),maxTopic:ideaIndex(r.maxTopic)}:{}),
+    ...(Number.isInteger(r.currentStage)?{currentStage:Math.max(0,Math.min(4,r.currentStage))}:{}),
     lastStage:Math.min(4,Math.max(0,Math.trunc(+r.lastStage||0))),
     lastOpenedAt:Math.min(Date.now(),Math.max(0,Math.trunc(+r.lastOpenedAt||0)))
    };
@@ -730,25 +786,25 @@ function stageExplorer(){
 }
 function welcome(){
  const linked=pendingSharedLesson&&LESSON_BY_ID[pendingSharedLesson];
+ const cards=[4,5,6,7,8,9,10,11,12].map(g=>{
+  const tag=g<6?'a':'button',target=g<6?'href="./elementary.html?grade='+g+'"':'type="button" data-action="pick-grade" data-pick="'+g+'"';
+  return '<'+tag+' class="grade-entry-card" '+target+'><strong>Grade '+g+'</strong><span>'+(g<6?'4 modules':'6 modules')+'</span><span aria-hidden="true">→</span></'+tag+'>';
+ }).join("");
  return '<main id="main-content" class="welcome-panel grade-entry page">'+
- '<div class="welcome-brand">'+BRAND_MARK+'<span>AI CAPACITY × JUDGEMENT</span></div>'+
- '<div class="eyebrow">Your learning journey starts here</div>'+
- '<h1 id="main-title" tabindex="-1">Find your starting stage.</h1>'+
- '<p class="grade-entry-intro">Choose your grade. If your teacher gave you a module code, look for it on the next page.</p>'+
- '<button type="button" class="grade-curriculum-link" data-action="curriculum">Explore the complete Grades 4–12 curriculum →</button><section class="elementary-entry"><strong>Elementary foundations</strong><p>Four short modules per grade, designed for iPad.</p><a class="btn btn-outline" href="./elementary.html?grade=4">Grade 4 ↗</a> <a class="btn btn-outline" href="./elementary.html?grade=5">Grade 5 ↗</a></section>'+
- (linked?'<p class="welcome-deeplink" role="status">A Grade '+linked.grade+' lesson was shared with you: <strong>'+esc(linked.title)+'</strong>. Choose Grade '+linked.grade+' to open it.</p>':"")+
- '<div class="grade-entry-grid" role="group" aria-label="Choose your grade">'+Object.entries(GRADES).map(([g,details])=>
- '<button type="button" class="grade-entry-card" data-action="pick-grade" data-pick="'+g+'" aria-label="Enter Grade '+g+': '+esc(details.headline)+'">'+
- '<span class="grade-entry-number">Recommended Grade <strong>'+g+'</strong></span>'+
- '<strong class="grade-entry-title">'+esc(details.headline)+'</strong>'+
- '<span class="grade-entry-description">'+esc(details.subtitle)+'</span>'+
- '<span class="grade-entry-arrow">Explore Grade '+g+' <span aria-hidden="true">↗</span></span></button>').join("")+'</div>'+
- '<p class="grade-entry-footnote">Nine stages · Four modules per elementary grade · Six per secondary grade · Two connected pathways</p>'+
- '<p class="privacy-note grade-entry-privacy">Public preview: your selection is saved only in this browser. School login and verified grade access are not yet enabled.</p>'+
- '</main>';
+ '<h1 id="main-title" tabindex="-1">Choose your grade</h1>'+
+ '<p class="grade-entry-intro">Then choose the module your teacher gave you.</p>'+
+ (linked?'<p class="welcome-deeplink" role="status">Choose Grade '+linked.grade+' to open <strong>'+esc(linked.id)+' · '+esc(linked.title)+'</strong>.</p>':"")+
+ '<div class="grade-entry-grid" role="group" aria-label="Choose your grade">'+cards+'</div>'+
+ '<p class="grade-entry-footnote">Grades 4–5 have shorter activities for iPad. For Grades 6–12, allow about 40 minutes online per module.</p>'+
+ '<button type="button" class="grade-curriculum-link" data-action="curriculum">See the full curriculum →</button>'+
+ '<p class="privacy-note grade-entry-privacy">Your progress stays in this browser.</p></main>';
 }
 window.refreshEducators=function(){if(state.page==="educators")render(false)};
-function render(focus,targetId="main-title"){stopLearningVoice();if(document.documentElement?.dataset)document.documentElement.dataset.reading=state.reading;$("#app").innerHTML='<div class="site '+(studentMode?"student-simple":"")+'"><button type="button" class="skip-link" data-action="skip-main">Skip to main content</button>'+(studentMode?window.StudentModeUI.header(BRAND_MARK,studentPreview,state.grade):nav())+(studentMode?(studentActiveLesson?'<div class="student-lesson-label">Grade '+state.grade+' · My Learning</div>'+lesson():window.StudentModeUI.home(LESSONS,state.records,studentPreview,state.grade,GRADES[state.grade].headline)):state.page==="welcome"?welcome():state.page==="home"?home():state.page==="courses"?courses():state.page==="diagnostic"?diagnostic():state.page==="snapshot"?snapshot():state.page==="lesson"?lesson():state.page==="about"?about():state.page==="educators"?window.renderEducators():state.page==="teacher-guides"?window.renderTeacherGuides():state.page==="curriculum"?publicCurriculum({grade:curriculumView.grade,strand:curriculumView.strand,escape:esc,gradeChosen:state.gradeChosen,assignedGrade:state.grade}):state.page==="stages"?stageExplorer():profile())+(studentMode?'':studentPreviewPicker())+(studentMode?'':foot())+'<div id="global-announcer" class="site-toast '+(notice?"is-visible":"")+'" role="status" aria-live="polite">'+esc(notice)+'</div></div>';
+function render(focus,targetId="main-title"){stopLearningVoice();
+ const keepWords=!focus&&$(".reading-tools details[open]");
+ if(saveFailed&&!studentPreview&&!notice)notice="This browser could not save your progress.";
+ if(document.documentElement?.dataset)document.documentElement.dataset.reading=state.reading;$("#app").innerHTML='<div class="site '+(studentMode?"student-simple":"")+'"><button type="button" class="skip-link" data-action="skip-main">Skip to main content</button>'+(studentMode?window.StudentModeUI.header(BRAND_MARK,studentPreview,state.grade):nav())+(studentMode?(studentActiveLesson?lesson():window.StudentModeUI.home(LESSONS,state.records,studentPreview,state.grade,GRADES[state.grade].headline,hasLearningCheckpoint,stageName,saveFailed)):state.page==="welcome"?welcome():state.page==="home"?home():state.page==="courses"?courses():state.page==="diagnostic"?diagnostic():state.page==="snapshot"?snapshot():state.page==="lesson"?lesson():state.page==="about"?about():state.page==="educators"?window.renderEducators():state.page==="teacher-guides"?window.renderTeacherGuides():state.page==="curriculum"?publicCurriculum({grade:curriculumView.grade,strand:curriculumView.strand,escape:esc,gradeChosen:state.gradeChosen,assignedGrade:state.grade}):state.page==="stages"?stageExplorer():profile())+(studentMode?'':studentPreviewPicker())+(studentMode?'':foot())+'<div id="global-announcer" class="site-toast '+(notice?"is-visible":"")+'" role="status" aria-live="polite">'+esc(notice)+'</div></div>';
+if(keepWords){const words=$(".reading-tools details");if(words)words.open=true;}
 const track=$(".step-track");
 if(track?.querySelector){
   const active=track.querySelector(".step-dot.active");
@@ -757,18 +813,32 @@ if(track?.querySelector){
     track.scrollLeft=Math.max(0,left);
   }
 }
-const mainElement=$("#main-content");if(mainElement)mainElement.tabIndex=-1;const pageTitle=studentMode?(studentActiveLesson?(currentLesson()?.title||"Lesson"):"My Learning"):state.page==="lesson"?(currentLesson()?.title||"Lesson"):state.page==="courses"?"Grade "+state.grade+" modules":state.page==="snapshot"?"My learning":state.page==="diagnostic"?"Starting snapshot":state.page==="profile"?"My profile":state.page==="about"?"About":state.page==="educators"?"My Learning · Educator pathway":state.page==="teacher-guides"?"Teaching Guides":state.page==="curriculum"?"Curriculum and progression":state.page==="home"?"Home":state.page==="stages"?"Explore stages":"Welcome";document.title=state.page==="welcome"?"AI Capacity × Judgement":pageTitle+" · AI Capacity × Judgement";if(focus){const main=$("#"+targetId)||$("#main-title");if(main)main.focus({preventScroll:true})}}
-function routePath(page){if(studentMode)return "/student"+(state.grade===6?"":"/"+state.grade);if(page==="stages")return "/stages";if(page==="courses")return "/grade/"+state.grade+(state.track!=="all"?"/"+state.track:"");if(page==="snapshot")return "/grade/"+state.grade+"/snapshot";if(page==="diagnostic")return "/grade/"+state.grade+"/check-in";if(page==="lesson")return "/lesson/"+state.lessonId;return "/"+(page==="welcome"?"welcome":page);}
+const mainElement=$("#main-content");if(mainElement)mainElement.tabIndex=-1;const pageTitle=studentMode?(studentActiveLesson?(currentLesson()?.title||"Lesson"):"My Learning"):state.page==="lesson"?(currentLesson()?.title||"Lesson"):state.page==="courses"?"Grade "+state.grade+" modules":state.page==="snapshot"?"My learning":state.page==="diagnostic"?"Starting snapshot":state.page==="profile"?"My profile":state.page==="about"?"About":state.page==="educators"?"Educator Course":state.page==="teacher-guides"?"Teaching Guides":state.page==="curriculum"?"Curriculum and progression":state.page==="home"?"Home":state.page==="stages"?"Explore stages":"Welcome";document.title=state.page==="welcome"?"AI Capacity × Judgement":pageTitle+" · AI Capacity × Judgement";if(focus){const main=$("#"+targetId)||$("#main-title");if(main)main.focus({preventScroll:true})}}
+function routePath(page){if(studentMode)return (studentPreview?"/preview":"/student")+"/"+state.grade+(studentActiveLesson?"/"+currentLesson().strand:"");if(page==="stages")return "/stages";if(page==="courses")return "/grade/"+state.grade+(state.track!=="all"?"/"+state.track:"");if(page==="snapshot")return "/grade/"+state.grade+"/snapshot";if(page==="diagnostic")return "/grade/"+state.grade+"/check-in";if(page==="lesson")return "/lesson/"+state.lessonId;return "/"+(page==="welcome"?"welcome":page);}
 function writeRoute(replace){const url="#"+routePath(state.page);if(!window.location||window.location.hash===url)return;if(window.history&&typeof window.history.pushState==="function"){window.history[replace?"replaceState":"pushState"]({},"",url);}else{window.location.hash=url;}}
 function readRoute(){
  const hash=window.location?.hash||"";
- const studentRoute=hash.match(/^#\/student(?:\/(6|7|8|9|10|11|12))?$/);
+ const studentRoute=hash.match(/^#\/(student|preview)(?:\/(6|7|8|9|10|11|12)(?:\/([AB][123]))?)?$/);
  if(studentRoute){
-  const grade=Number(studentRoute[1]||6);
-  if(!studentMode)enterStudentView(false,grade);
-  else if(state.grade!==grade){state.grade=grade;state.lessonId="";studentActiveLesson=false;if(studentPreview){state.records={};practice={};}}
-  state.page="student";return true;
+  const grade=Number(studentRoute[2]||6),preview=studentRoute[1]==="preview";
+  if(studentMode&&studentPreview!==preview){window.location.reload();return true;}
+  if(!preview&&window.AUTH_CONFIG?.deployment==="sharepoint"&&state.gradeChosen&&state.recommendedGrade!==grade){
+   notice="Your school controls stage access.";state.page="courses";writeRoute(true);return true;
+  }
+  if(!studentMode){
+   enterStudentView(preview,grade);
+   if(preview){
+    const guide=/[?&]guideModule=/.test(window.location?.search||"")&&window.teacherGuidesAction;
+    studentViewBackup.hash=guide?"#/teacher-guides":studentViewBackup.state.gradeChosen?"#/home":"#/welcome";
+    if(guide)studentViewBackup.state.page="teacher-guides";
+   }
+  }else if(state.grade!==grade){state.grade=grade;if(studentPreview){state.records={};practice={};}}
+  state.page="student";state.lessonId=studentRoute[3]?grade+"-"+studentRoute[3]:"";
+  studentActiveLesson=!!LESSON_BY_ID[state.lessonId];
+  if(studentActiveLesson)checkpoint(state.lessonId,getPractice(state.lessonId).stage);
+  return true;
  }
+ if(studentPreview){exitStudentPreview();return false;}
  if(studentMode){studentActiveLesson=false;state.page="student";writeRoute(true);return true;}
  if(hash==="#/curriculum"){state.page="curriculum";return true;}if(hash==="#/educators"){state.page="educators";return true;}if(hash==="#/teacher-guides"){state.page="teacher-guides";return true;}if(hash==="#/about"){state.page="about";return true;}
  if(!state.gradeChosen||!hash.startsWith("#/"))return false;
@@ -797,7 +867,7 @@ function readRoute(){
  if(["/home","/about","/profile","/stages","/educators","/teacher-guides"].includes(path)){state.page=path.slice(1);return true;}
  return false;
 }
-function goto(page,opts={}){if(studentMode){studentActiveLesson=page==="lesson";state.page="student";notice="";render(true,opts.focusStage?"stage-title":"main-title");if(window.scrollTo)window.scrollTo({top:0,behavior:"auto"});return;}if(!state.gradeChosen&&!["welcome","curriculum","educators","teacher-guides","about"].includes(page))page="welcome";if(window.speechSynthesis?.speaking)window.speechSynthesis.cancel();if(page==="educators"&&typeof window.educatorOpenOverview==="function")window.educatorOpenOverview();if(page==="teacher-guides"&&typeof window.teacherGuidesReset==="function")window.teacherGuidesReset();if(page!=="profile")confirmClear=false;state.page=page;notice="";if(!opts.fromHistory)writeRoute(!!opts.replace);render(true,opts.focusStage?"stage-title":"main-title");if(window.scrollTo)window.scrollTo({top:0,behavior:"auto"});}
+function goto(page,opts={}){if(studentMode){studentActiveLesson=page==="lesson";state.page="student";notice="";writeRoute(!!opts.replace);render(true,opts.focusStage?"stage-title":"main-title");if(window.scrollTo)window.scrollTo({top:0,behavior:"auto"});return;}if(!state.gradeChosen&&!["welcome","curriculum","educators","teacher-guides","about"].includes(page))page="welcome";if(window.speechSynthesis?.speaking)window.speechSynthesis.cancel();if(page==="educators"&&typeof window.educatorOpenOverview==="function")window.educatorOpenOverview();if(page==="teacher-guides"&&typeof window.teacherGuidesReset==="function")window.teacherGuidesReset();if(page!=="profile")confirmClear=false;state.page=page;notice="";if(!opts.fromHistory)writeRoute(!!opts.replace);render(true,opts.focusStage?"stage-title":"main-title");if(window.scrollTo)window.scrollTo({top:0,behavior:"auto"});}
 function gradeTo(g){
  if(!Object.prototype.hasOwnProperty.call(GRADES,String(g)))return;
  if(state.gradeChosen&&window.AUTH_CONFIG?.deployment==="sharepoint"&&state.recommendedGrade!==+g){showNotice("Your school controls stage access.");return;}
@@ -848,9 +918,16 @@ const action=t.dataset.action;
 if(action==="student-preview-menu"){studentPickerOpen=!studentPickerOpen;render();$("#student-preview-trigger")?.focus?.({preventScroll:true});return;}
 if(action==="student-preview"){const chosen=Number(t.dataset.studentGrade||6);if(chosen===4||chosen===5){window.location.assign("./elementary.html?grade="+chosen+"&preview=1");return;}enterStudentView(true,chosen);writeRoute(false);render(true);if(window.scrollTo)window.scrollTo({top:0,behavior:"auto"});return;}
 if(action==="student-exit"){exitStudentPreview();return;}
-if(studentMode&&["home","courses","about","curriculum","teacher-guides","educators","snapshot","profile","stages","enter","explore-stages","diagnostic","retake"].includes(action)){studentActiveLesson=false;state.page="student";render(true);if(window.scrollTo)window.scrollTo({top:0,behavior:"auto"});return;}
+if(studentMode&&["home","courses","about","curriculum","teacher-guides","educators","snapshot","profile","stages","enter","explore-stages","diagnostic","retake"].includes(action)){studentActiveLesson=false;state.page="student";writeRoute(false);render(true);if(window.scrollTo)window.scrollTo({top:0,behavior:"auto"});return;}
 if(action==="skip-main"){const main=$("#main-content");if(main?.focus)main.focus({preventScroll:true});return}
 if(["home","courses","about","curriculum","teacher-guides","educators","snapshot","profile","stages"].includes(action)){goto(action);return}
+if(action==="copy-student"){
+ const status=$("#link-status"),field=$("#student-link");
+ const url=new URL(t.dataset.link,window.location.href).href;
+ try{await navigator.clipboard.writeText(url);status.textContent="Student link copied.";}
+ catch(_){field.hidden=false;field.value=url;field.focus();field.select();status.textContent="Copy the selected link.";}
+ return;
+}
 if(action.startsWith("teacher-")&&typeof window.teacherGuidesAction==="function"){if(window.teacherGuidesAction(action,t)){render();const main=$("#main-title");if(main)main.focus({preventScroll:true});if(window.scrollTo)window.scrollTo(0,0);}return}
 if(action==="curriculum-grade"){const g=Number(t.dataset.curGrade);if(publicCurriculumGrades().includes(g)){curriculumView.grade=g;render();const tab=$("#curriculum-grade-"+g);if(tab?.focus)tab.focus({preventScroll:true});}return}
 if(action==="curriculum-strand"){const id=t.dataset.curStrand;if(STRANDS.some(st=>st.id===id)){curriculumView.strand=id;render();const tab=$("#curriculum-strand-"+id);if(tab?.focus)tab.focus({preventScroll:true});}return}
@@ -865,15 +942,25 @@ if(action==="pick-grade"){gradeTo(t.dataset.pick);return}
 if(action==="guest"){if(!state.gradeChosen)gradeTo(state.grade);return}
 if(action==="switch-grade"){if(window.AUTH_CONFIG?.deployment==="sharepoint"){showNotice("Your grade is assigned by your school.");return;}state.gradeChosen=false;state.track="all";state.lessonId="";pendingSharedLesson="";persist();goto("welcome",{replace:true});return}
 if(action==="export-progress"){exportProgress();return}
-if(action==="reading"){state.reading=state.reading==="comfortable"?"standard":"comfortable";persist();render();return}
+if(action==="reading"){state.reading=state.reading==="comfortable"?"standard":"comfortable";persist();
+ if(t.closest?.(".reading-tools")){
+  document.documentElement.dataset.reading=state.reading;
+  const large=state.reading==="comfortable";
+  document.querySelectorAll('[data-action="reading"]').forEach(el=>{
+   el.setAttribute("aria-pressed",String(large));
+   if(el.matches(".comfort-toggle"))el.setAttribute("aria-label",large?"Use standard text size":"Use larger text for reading");
+   if(el.closest(".mobile-menu"))el.textContent=large?"Standard reading size":"Larger reading size";
+  });
+ }else render();
+ return}
 if(action==="track"){state.track=t.dataset.track;persist();goto("courses");return}
 if(action==="diagnostic"||action==="retake"){beginDiagnostic();return}
 if(action==="diag-prev"){if(diagnosticRun&&diagnosticRun.index>0){diagnosticRun.index--;render(true,"diagnostic-question")}return}
 if(action==="diag-next"){if(!diagnosticRun)return;let idx=diagnosticRun.index;if(diagnosticRun.answers[idx]===null)return;if(idx<5){diagnosticRun.index++;render(true,"diagnostic-question")}else{state.diagnostics[state.grade]={answers:diagnosticRun.answers.slice(),completed:true,updated:new Date().toISOString()};diagnosticRun=null;persist();goto("snapshot")}return}
-if(action==="listen"){readLearningStep(document.querySelector(".step-content"));return}
+if(action==="listen"){readLearningStep(document.querySelector(".step-content, .educator-stage-body"));return}
 if(action==="stop-listen"){stopLearningVoice();return}
-if(action==="concept-next"){const w=getPractice(state.lessonId);w.topicIndex=Math.min(2,(w.topicIndex||0)+1);w.maxTopic=Math.max(w.maxTopic||0,w.topicIndex);render(true,"stage-title");return}
-if(action==="concept"){const w=getPractice(state.lessonId),n=+t.dataset.index;if(n>=0&&n<=2&&n<=(w.maxTopic||0))w.topicIndex=n;render(true);return}
+if(action==="concept-next"){const w=getPractice(state.lessonId);w.topicIndex=Math.min(2,(w.topicIndex||0)+1);w.maxTopic=Math.max(w.maxTopic||0,w.topicIndex);checkpoint(state.lessonId,0);goto("lesson",{focusStage:true,replace:true});return}
+if(action==="concept"){const w=getPractice(state.lessonId),n=+t.dataset.index;if(n>=0&&n<=2&&n<=(w.maxTopic||0)){w.topicIndex=n;checkpoint(state.lessonId,0);}goto("lesson",{focusStage:true,replace:true});return}
 if(action==="knowledge-check"){const l=currentLesson(),w=getPractice(l.id),r=getRecord(l.id),k=KNOWLEDGE[l.id];if(w.topicIndex!==2||w.knowledgeAnswer===null)return;const passed=w.knowledgeAnswer===k.check[2];w.knowledgeFeedback={passed};if(passed){r.knowledgePassed=true;checkpoint(l.id,0);}else{w.knowledgeMisses=(w.knowledgeMisses||0)+1;persist();}render(true,"knowledge-feedback");return}
 if(action==="model-reveal"){const w=getPractice(state.lessonId);w.modelSeen=true;getRecord(state.lessonId).modelSeen=true;checkpoint(state.lessonId,1);render(true,"worked-model");return}
 if(action==="case-check"){checkProject(+t.dataset.step);return}
@@ -954,11 +1041,14 @@ document.addEventListener("keydown",(e)=>{
 function syncHistory(){if(elementaryRoute())return;if(!state.gradeChosen){if(!readRoute())state.page="welcome";render(true);return;}if(readRoute()){persist();if(state.page==="diagnostic"&&!diagnosticRun)diagnosticRun={grade:state.grade,index:0,answers:Array(6).fill(null)};render(true);if(window.scrollTo)window.scrollTo(0,0);}}
 window.addEventListener("popstate",syncHistory);
 window.addEventListener("hashchange",syncHistory);
-if(/^#\/student(?:\/(6|7|8|9|10|11|12))?$/.test(window.location?.hash||"")){readRoute();}else if(state.gradeChosen){if(!readRoute()||state.page==="welcome")state.page="home";}else{const initialHash=window.location?.hash||"";
+const directStudent=/^#\/(student|preview)(?:\/|$)/.test(window.location?.hash||"")&&readRoute();
+if(!directStudent){
+if(state.gradeChosen){if(!readRoute()||state.page==="welcome")state.page="home";}else{const initialHash=window.location?.hash||"";
 const shared=initialHash.match(/^#\/lesson\/(\d+)-([A-Z]\d+)$/);
 if(shared&&LESSON_BY_ID[shared[1]+"-"+shared[2]]){pendingSharedLesson=shared[1]+"-"+shared[2];state.grade=+shared[1];}
 else{const requested=initialHash.match(/^#\/(?:grade\/|lesson\/)(\d+)/);if(requested&&GRADES[requested[1]])state.grade=+requested[1];}
 state.page=initialHash==="#/curriculum"?"curriculum":initialHash==="#/educators"?"educators":initialHash==="#/teacher-guides"?"teacher-guides":initialHash==="#/about"?"about":"welcome";}
 if(state.page==="diagnostic"&&!diagnosticRun)diagnosticRun={grade:state.grade,index:0,answers:Array(6).fill(null)};
+}
 render();
 })();

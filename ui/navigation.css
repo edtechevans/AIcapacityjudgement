@@ -1,0 +1,194 @@
+/* Shared navigation and reading controls. Keep targets reachable on small screens. */
+.site .grade-entry {
+  max-width: 940px;
+  padding: clamp(24px,5vh,56px) clamp(14px,4vw,32px) 40px;
+}
+.site .grade-entry h1 {font-size:clamp(2rem,4vw,3.2rem); margin:0 auto 10px}
+.site .grade-entry .grade-entry-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(8px,1.5vw,16px);
+  margin:24px auto;
+}
+.site .grade-entry-grid .grade-entry-card {
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:center;
+  text-decoration:none;
+  font-family:inherit;
+  color:#172d4e;
+  background:white;
+  border:1px solid #b7c6d8;
+  border-radius:14px;
+  min-height:104px;
+  width:100%;
+  padding:16px 20px;
+  gap:4px;
+  text-align:left;
+}
+.site .grade-entry-grid .grade-entry-card:is(:hover,:focus-visible) {border-color:#172d4e;background:#f2f6fb}
+.grade-entry-grid .grade-entry-card strong {font-size:clamp(1.15rem,2.5vw,1.5rem);line-height:1.25}
+.grade-entry-grid .grade-entry-card span:first-of-type {grid-row:2;color:#455970;font-size:.94rem}
+.grade-entry-grid .grade-entry-card span:last-of-type {grid-area:1 / 2 / 3 / 3;color:#aa2030;font-size:1.45rem}
+.site .grade-entry .grade-entry-footnote {font-size:.98rem;line-height:1.55;color:#42556d;letter-spacing:normal;text-transform:none}
+.site .course-intro {padding:clamp(15px,2.2vw,26px);margin:0 0 15px}
+.site .course-title {font-size:clamp(1.6rem,3.5vw,2.35rem);margin:.3rem 0}
+.site .course-intro .stage-recommendation {font-size:1rem;letter-spacing:0;text-transform:none;margin:4px 0;color:#273f61}
+.site .course-intro .course-grade-scope {margin:8px 12px 8px 0;display:inline-block}
+.site .course-page .resume-module {margin-bottom:16px;white-space:normal;text-align:left}
+.site .course-page .lesson-tag {flex-wrap:wrap;row-gap:6px}
+.module-id,.site .student-work-card .student-work-code,.site .catalogue-module-code,.site .tg-code {
+  font-variant-numeric:tabular-nums;
+  font-size:1.03rem;
+  font-weight:800;
+  letter-spacing:0;
+  line-height:1.35;
+}
+.module-id,.site .student-work-card .student-work-code {white-space:nowrap}
+.site .student-main .student-next,#elementary .main .next-panel {padding:18px 22px;margin:0 0 22px}
+.site .student-next h2,#elementary .next-panel h2 {font-size:clamp(1.25rem,2vw,1.55rem);line-height:1.3;margin:.25rem 0}
+.site .student-next .student-next-status {margin-top:4px}
+#elementary .lesson-card .module-id {display:block;color:#284871;margin-bottom:6px}
+#elementary .lesson-card[data-pathway="judgement"] .module-id {color:#a82032}
+.site .lesson-layout.page {padding-top:10px}
+.site .lesson-layout .back,.site .educator-page .back {margin:0 0 6px;min-height:44px;padding-block:5px}
+.site .lesson-layout .lesson-panel {padding:clamp(14px,2.3vw,26px)}
+.site .lesson-layout .breadcrumb {margin:0 0 .25rem;line-height:1.45;color:#435771}
+.site .lesson-panel #main-title,.site .educator-page:has(.educator-stages) #main-title {
+  font-size:clamp(1.4rem,2.8vw,2rem);
+  line-height:1.22;
+  margin:0 0 10px;
+}
+.site .lesson-panel .step-track,.site .educator-page .educator-stages {
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  align-items:stretch;
+  gap:5px;
+  margin:14px 0 8px;
+  padding:0;
+  overflow:visible;
+}
+.site .lesson-panel .step-track .step-dot,.site .educator-page .educator-stage-pill {
+  display:flex;
+  align-items:center;
+  flex-direction:row;
+  justify-content:center;
+  gap:5px;
+  padding:6px 2px;
+  font-size:.88rem;
+  min-width:0;
+  min-height:44px;
+  width:auto;
+  line-height:1.3;
+  color:#243e5d;
+  background:#e7eff8;
+  border:1px solid transparent;
+}
+.site .lesson-panel .step-track .step-dot:disabled,.site .educator-page .educator-stage-pill:disabled {
+  color:#536278;background:#f3f5f7;opacity:1
+}
+.site .lesson-panel .step-track .step-dot.active,.site .educator-page .educator-stage-pill.current {
+  background:#172d4e;color:white;border-color:#172d4e;box-shadow:none
+}
+.site .lesson-panel .step-dot.active .step-number {background:#fff;color:#172d4e}
+.site .lesson-panel .step-dot.done .step-number {background:#1d5a43;color:white}
+.site .lesson-panel .step-content {padding-top:0;margin-top:0}
+.site .lesson-panel .lesson-eyebrow {margin:4px 0}
+.site .lesson-panel #stage-title {margin:.4rem 0 .65rem;font-size:clamp(1.32rem,2.4vw,1.8rem);line-height:1.28}
+.site .lesson-panel .knowledge-panel {margin-block:14px}
+.site .lesson-panel details.lesson-success-criteria {margin:12px 0;padding:14px}
+.lesson-success-criteria summary,.educator-purpose summary {cursor:pointer;color:#203f62;font-weight:700}
+.site .educator-purpose summary {padding-block:12px}
+.site .educator-page:has(.educator-stages) {padding-top:14px}
+.site .educator-page .educator-question {margin:.45rem 0}
+#elementary .main:has(.lesson-shell) {padding-top:10px}
+#elementary .lesson-shell .toolbar {margin-bottom:8px}
+#elementary .lesson-shell .lesson-banner {padding:12px 18px}
+#elementary .lesson-banner .module-title {margin:.25rem 0 0;font-size:clamp(1.3rem,2vw,1.7rem)}
+#elementary .lesson-shell .banner-icon {display:none}
+#elementary .lesson-shell .journey {margin-bottom:0}
+#elementary .lesson-shell .journey-stage {padding-block:8px}
+.site .reading-tools.learning-aid,#elementary .reading-tools.voice-tools {
+  display:flex;
+  flex-flow:row wrap;
+  align-items:center;
+  gap:6px;
+  margin:10px 0 14px;
+  padding:0;
+  background:transparent;
+  border:0;
+  color:#172d4e;
+}
+:is(.site,#elementary) .reading-tools :is(button,details>summary) {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-sizing:border-box;
+  border-radius:9px;
+  border:1px solid #9aadc4;
+  background:white;
+  color:#19395e;
+  font:inherit;
+  font-size:.95rem;
+  font-weight:650;
+  min-height:44px;
+  padding:7px 14px;
+  margin:0;
+  cursor:pointer;
+  width:auto;
+  line-height:1.3;
+  text-transform:none;
+  letter-spacing:0;
+}
+:is(.site,#elementary) .reading-tools :is(button,summary):hover {background:#eaf1f9}
+:is(.site,#elementary) .reading-tools button[aria-pressed=true] {background:#172d4e;color:white}
+:is(.site,#elementary) .reading-tools button[hidden],.guide-links input[hidden] {display:none}
+:is(.site,#elementary) .reading-tools details {
+  flex:0 1 auto;
+  min-width:0;
+  margin:0;
+  padding:0;
+  width:auto;
+  background:none;
+  border:none;
+}
+:is(.site,#elementary) .reading-tools details>summary::before {display:none}
+:is(.site,#elementary) .reading-tools details>summary::after {content:"+";margin-left:6px;position:static}
+:is(.site,#elementary) .reading-tools details[open]>summary::after {content:"−"}
+:is(.site,#elementary) .reading-tools details[open] {flex-basis:100%;background:#f2f6fa;border-radius:10px}
+:is(.site,#elementary) .reading-tools details :is(p,dl) {margin:.65rem 1rem;line-height:1.5;font-size:1rem;color:#172d4e}
+.reading-tools #voice-status:empty,.guide-links #link-status:empty {display:none}
+.reading-tools #voice-status:not(:empty) {flex-basis:100%;font-size:1rem;color:#213b58}
+:is(.reading-tools,.guide-links,.step-track) :focus-visible {outline:3px solid #1661ab;outline-offset:3px}
+html[data-reading="comfortable"] :is(.step-content,.lesson-workspace,.educator-stage-body,.reading-tools) :is(p,li,legend,label,button,summary,select,dt,dd,td,th,blockquote,.option span,.case-option span,.choice span,.edu-option span,.concept span,.answer-text,.case-choice span,.activity-instruction) {
+  font-size:max(1.22rem,100%);
+  line-height:1.6;
+  overflow-wrap:anywhere;
+}
+html[data-reading="comfortable"] :is(.step-content,.lesson-workspace,.educator-stage-body) :is(h1,h2,h3) {font-size:1.55rem;line-height:1.35}
+.site .tg-detail .guide-links {display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
+.site .tg-detail .guide-links :is(.tg-student-link,button) {display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;min-height:46px;font-size:.98rem;line-height:1.35;margin:0;border-radius:10px}
+.site .tg-detail .guide-links a.tg-student-link {background:#fff;border:1px solid #537095;color:#16355f;text-decoration:none}
+.guide-links input {width:100%;padding:10px;color:#172d4e;border:1px solid #7890aa;border-radius:6px}
+@media(max-width:700px) {
+  .site .grade-entry-grid .grade-entry-card {display:flex;align-items:center;justify-content:center;gap:5px;min-height:88px;padding:8px 2px;text-align:center}
+  .grade-entry-grid .grade-entry-card span:last-of-type {display:none}
+  .grade-entry-grid .grade-entry-card strong {font-size:1.04rem}
+  .grade-entry-grid .grade-entry-card span:first-of-type {font-size:.83rem}
+  .site .lesson-panel .step-track,.site .educator-page .educator-stages {gap:3px}
+  .site .lesson-panel .step-track .step-dot,.site .educator-page .educator-stage-pill {flex-direction:column;gap:3px;font-size:.78rem;overflow-wrap:anywhere}
+  .site .student-main .student-next,#elementary .main .next-panel {padding:14px}
+  .site .lesson-layout .lesson-panel {padding:14px 10px}
+  .site .reading-tools.learning-aid,#elementary .reading-tools.voice-tools {gap:5px}
+  :is(.site,#elementary) .reading-tools :is(button,details>summary) {padding:8px 10px;font-size:.9rem}
+}
+@media(max-width:390px) {
+  .site .lesson-panel .step-track .step-dot,.site .educator-page .educator-stage-pill {font-size:.71rem;letter-spacing:-.015em;padding-inline:0}
+  .site .grade-entry .grade-entry-grid {gap:6px}
+  :is(.site,#elementary) .reading-tools :is(button,details>summary) {padding-inline:7px;font-size:.84rem}
+}
+@media(max-width:330px) {
+  .site .grade-entry-grid .grade-entry-card strong {font-size:.95rem}
+  .site .lesson-layout .lesson-panel {padding-inline:7px}
+  .site .lesson-layout.page {padding-inline:7px}
+}

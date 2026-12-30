@@ -16,7 +16,7 @@ async function tryProject(page,part){
 }
 async function startGrade(page,grade=6){
   await page.goto("/#/welcome");
-  await expect(page.locator("#main-title")).toContainText("Find your starting stage.");
+  await expect(page.locator("#main-title")).toContainText("Choose your grade");
   await page.locator('[data-action="pick-grade"][data-pick="'+grade+'"]').click();
   await expect(page.locator(".course-intro")).toBeVisible();
 }
@@ -47,12 +47,14 @@ test("welcome, courses, home, learning, about, profile and lessons fit the scree
 test("the first learning action and journey card both work",async({page})=>{
   await startGrade(page);
   await page.goto("/#/home");
-  await expect(page.locator(".dashboard-hero")).toContainText("Build your");
-  await expect(page.locator(".dashboard-hero")).toContainText("Sharpen your");
+  await expect(page.locator(".dashboard-hero")).toContainText("My Learning");
+  await expect(page.locator(".dashboard-hero")).toContainText("Choose the module your teacher gave you");
   const journey=page.locator(".dashboard-meter--action");
-  await expect(journey).toHaveAttribute("href",/#\/lesson\/6-A1/);
-  await expect(journey).toHaveAccessibleName(/Start your first lesson/);
+  await expect(journey).toHaveAttribute("href",/#\/grade\/6$/);
+  await expect(journey).toHaveAccessibleName(/Choose a module/);
   await journey.click();
+  await expect(page).toHaveURL(/#\/grade\/6$/);
+  await page.locator('.lesson-card[data-lesson="6-A1"]').click();
   await expect(page).toHaveURL(/#\/lesson\/6-A1/);
   await expect(page.locator(".lesson-panel")).toContainText("Stage 1 of 5");
 });
@@ -109,7 +111,8 @@ test("complete a lesson including both project rounds and resume the completed s
   await tryProject(page,1);
   await page.locator('input[name="transfer-choice"][value="0"]').check();
   await page.locator('[data-action="check-transfer"]').click();
-  await expect(page.locator(".lesson-progress-heading")).toContainText("Journey steps 5 of 5");
+  await expect(page.locator("#stage-title")).toContainText("You’ve finished this module.");
+  await expect(page.locator('.step-dot[aria-current="step"]')).toContainText("Transfer");
   await expect(page.locator(".completed-evidence")).toContainText("The guide or a museum expert gives you another source.");
   await expect(page.locator("textarea")).toHaveCount(0);
   const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem("aicj-studio-v2")).records["6-A1"]);
@@ -165,9 +168,9 @@ test("specific mistakes open learner-controlled support, model review and option
 });
 
 
-test("welcome recommends a grade and supports exploration across stages",async({page})=>{
+test("welcome lists all nine grades and supports exploration across stages",async({page})=>{
   await page.goto("/#/welcome");
-  await expect(page.locator("#main-title")).toHaveText("Find your starting stage.");
+  await expect(page.locator("#main-title")).toHaveText("Choose your grade");
   await expect(page.locator('[data-action="pick-grade"]')).toHaveCount(7);
   await expect(page.locator("#guest-name")).toHaveCount(0);
   await expect(page.locator('[data-action="guest"]')).toHaveCount(0);
@@ -177,15 +180,15 @@ test("welcome recommends a grade and supports exploration across stages",async({
   await expect(page.locator(".course-grade-nav")).toHaveCount(0);
   await page.goto("/#/home");
   await expect(page.locator("#dashboard-grade")).toHaveCount(0);
-  await expect(page.locator(".dashboard-grade-locked")).toContainText("Design & Decide");
+  await expect(page.locator(".dashboard-hero")).toContainText("Grade 8");
   await page.goto("/#/lesson/9-A1");
   await expect(page).toHaveURL(/#\/lesson\/9-A1$/);
-  await expect(page.locator(".lesson-panel .breadcrumb")).toContainText("Grade 9");
+  await expect(page.locator(".lesson-panel .breadcrumb")).toContainText("9-A1");
   await page.goto("/#/profile");
   await expect(page.locator(".grade-scope-profile")).toContainText("Grade 8");
   await expect(page.locator('[data-action="switch-grade"]')).toBeVisible();
   await page.locator('[data-action="switch-grade"]').click();
-  await expect(page.locator("#main-title")).toHaveText("Find your starting stage.");
+  await expect(page.locator("#main-title")).toHaveText("Choose your grade");
   await page.locator('[data-action="pick-grade"][data-pick="7"]').click();
   await expect(page).toHaveURL(/#\/grade\/7$/);
 });

@@ -4,7 +4,7 @@ import {test,expect} from "@playwright/test";
 // They run in Chromium, Firefox and WebKit; the deeper suite runs in Chromium.
 async function enter(page,grade=6){
   await page.goto("/#/welcome");
-  await expect(page.locator("#main-title")).toContainText("Find your starting stage.");
+  await expect(page.locator("#main-title")).toContainText("Choose your grade");
   await page.locator('[data-action="pick-grade"][data-pick="'+grade+'"]').click();
   await expect(page.locator(".course-intro")).toBeVisible();
 }
@@ -49,5 +49,5 @@ test("school mode keeps the assigned grade when navigating by URL",async({page})
   await page.evaluate(()=>{window.AUTH_CONFIG.deployment="sharepoint";});
   await page.goto("/#/grade/10");
   await expect(page).toHaveURL(/#\/grade\/7$/);
-  await expect(page.locator(".course-intro")).toContainText("Recommended Grade 7");
+  await expect(page.locator(".course-intro")).toContainText("Grade 7");
 });

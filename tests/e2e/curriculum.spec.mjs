@@ -100,7 +100,7 @@ test("elementary grades are integrated with four modules, six strand connections
  }
  const keys=await page.evaluate(()=>Object.keys(localStorage));expect(keys).toEqual([]);
  await page.locator('.catalogue-module[data-module-id="5-A1"] a').filter({hasText:"Preview module"}).click();
- await expect(page.locator(".lesson-banner")).toContainText("Grade 5");
+ await expect(page.locator(".lesson-banner")).toContainText("5-A1");
  await expect(page.locator(".grade")).toContainText("Preview");
  await page.getByRole("link",{name:"Exit preview"}).click();
  await expect(page).toHaveURL(/curriculumGrade=5#\/curriculum$/);

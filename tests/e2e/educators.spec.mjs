@@ -3,7 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 
 async function openEducators(page){
  await page.goto("/#/educators");
- await expect(page.locator(".educator-page #main-title")).toHaveText("My Learning");
+ await expect(page.locator(".educator-page #main-title")).toHaveText("Educator Course");
  await expect(page.locator(".educator-page .educator-lead")).toContainText("Eight focused modules");
  await expect(page.locator('textarea, input[type="text"]')).toHaveCount(0);
 }
@@ -11,6 +11,9 @@ async function moduleData(page,id){
  return await page.evaluate(id=>window.EDUCATOR_V4.courses.flatMap(c=>c.modules).find(m=>m.id===id),id);
 }
 async function answer(page,key,task){
+ await expect(page.locator(".reading-tools")).toHaveCount(1);
+ await expect(page.locator(".reading-tools summary")).toHaveText("Key words");
+ await expect(page.locator("[data-voice-stop]")).toBeHidden();
  if(task.kind==="single"){
   const correct=task.options.findIndex(x=>x[1]===1);
   await page.locator('[data-edu-single="'+correct+'"][data-edu-task="'+key+'"]').click();

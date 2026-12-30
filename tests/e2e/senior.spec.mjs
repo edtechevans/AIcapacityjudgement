@@ -6,7 +6,7 @@ async function enter(page,grade){
  await expect(page.locator('[data-action="pick-grade"]')).toHaveCount(7);
  await page.locator('[data-action="pick-grade"][data-pick="'+grade+'"]').click();
  await expect(page).toHaveURL(new RegExp("#/grade/"+grade+"$"));
- await expect(page.locator(".course-intro")).toContainText("Recommended Grade "+grade);
+ await expect(page.locator(".course-intro")).toContainText("Grade "+grade);
  await expect(page.locator(".senior-studio")).toContainText("DP"+(grade-10));
 }
 async function practice(page,grade,id,correct){
