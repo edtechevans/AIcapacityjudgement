@@ -112,11 +112,15 @@ test("complete a lesson including both project rounds and resume the completed s
   const items=await page.evaluate(()=>STUDENT_PROJECTS["6-A1"].decision.items);
   for(const [i,q] of items.slice(0,2).entries())await page.locator('input[name="decision-'+i+'"][value="'+q.answer+'"]').check();
   await page.locator('[data-action="check-decision"]').click();
+  await page.locator('input[name="transfer-choice"][value="1"]').check();
+  await page.locator('[data-action="check-transfer"]').click();
+  await expect(page.locator("#transfer-feedback")).toContainText("Which record stays linked to the object’s number even if someone moves a label?");
+  await expect(page.locator('[data-action="complete-module"]')).toHaveCount(0);
   await page.locator('input[name="transfer-choice"][value="0"]').check();
   await page.locator('[data-action="check-transfer"]').click();
   await expect(page.locator("#stage-title")).toContainText("You’ve passed all the checks.");
   await expect(page.locator('.step-dot[aria-current="step"]')).toContainText("Transfer");
-  await expect(page.locator(".completed-evidence")).toContainText("The guide or a museum expert gives you another source.");
+  await expect(page.locator(".completed-evidence")).toContainText("The guide links number 126 to the object itself. A loose label could have moved.");
   await expect(page.locator("textarea")).toHaveCount(0);
   const record=()=>page.evaluate(()=>JSON.parse(localStorage.getItem("aicj-studio-v2")).records["6-A1"]);
   expect((await record()).completed).toBe(false);
