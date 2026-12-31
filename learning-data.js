@@ -124,43 +124,43 @@ const ACTIVITIES = {
 };
 const DIAGNOSTICS = {
 6:[
-["A1","Which example most clearly relies on AI?",["A digital timer","A tool generating a story from instructions","A calculator adding numbers"],1,"Generating new text from a model is a clear AI example."],
-["A2","What makes a prompt more useful for learning?",["A specific purpose and audience","As many unrelated words as possible","A demand for perfect answers"],0,"Purpose and audience help shape useful outputs."],
-["A3","What should you do with AI-generated ideas?",["Copy the first one","Choose and develop your own solution","Use every suggestion"],1,"Selection, adaptation and testing are human responsibilities."],
-["B1","When you need to practise a skill, what is usually best?",["Let AI do the practice","Try it yourself before asking for hints","Only read AI solutions"],1,"Protect the thinking you are learning to do."],
-["B2","An AI answer sounds confident but has no sources. What next?",["Believe it","Check an independent credible source","Share it immediately"],1,"Verification requires evidence."],
-["B3","Can you upload a classmate's personal information?",["Yes if the tool asks","Only if the teacher is busy","No—protect their privacy"],2,"Never expose other people's personal information."]
+["A1","Which tool most likely learned from examples?",["A timer that rings after five minutes","A tool that writes a new story from a few words","A calculator that adds two prices"],1,"A writing tool learns patterns from stories. A timer follows a fixed rule."],
+["A2","You want help explaining plants to a younger child. What would make your request clearer?",["Say who will read it and what they need to learn","Add more words about other topics","Ask for a perfect answer"],0,"Naming the reader and the task helps the tool choose useful words."],
+["A3","An AI tool suggests ten designs for a sign. What could you do with the ideas?",["Copy the first sign","Choose a useful part and build on my own idea","Put all ten designs on the sign"],1,"Choose a detail that helps people read your sign. Try it and make changes."],
+["B1","You need to practise adding prices. Where would you start?",["Let the tool do the sums","Try a sum before asking for a hint","Read the tool’s answers"],1,"Trying first helps you find the step you need help with."],
+["B2","A tool sounds sure about a park fact. It never says where the fact came from. What would you do?",["Believe it because it sounds sure","Check a park record or a reliable book","Share it with the class straight away"],1,"A separate record can help you check the fact before you share it."],
+["B3","An app asks for a classmate’s home address. What should you do?",["Type it because the app asked","Type it if the teacher is busy","Leave it blank and ask a trusted adult"],2,"An address can tell people where someone lives. Keep it private."]
 ],
 7:[
-["A1","A model labels a picture after training. The label is...",["A human decision","A model output","A training example"],1,"Classification is an output."],
-["A2","Which request best supports inquiry?",["Write my essay","Give research questions and suggest evidence to check","Invent convincing facts"],1,"AI can help plan, not replace an investigation."],
-["A3","How should you use AI feedback on a draft?",["Accept all suggestions","Reject all feedback automatically","Select changes that improve your own purpose"],2,"You remain accountable for meaning and voice."],
-["B1","A useful AI hint should...",["Take over the whole solution","Help you continue doing your own thinking","Give answers to memorise"],1,"Hints can support practice."],
-["B2","Several sites repeat one claim. What do you need?",["The original evidence and independent corroboration","More repetitions","A confident chatbot"],0,"Repetition alone is not independent proof."],
-["B3","A friend's portrait is useful for a project. What first?",["Upload it privately anyway","Get consent and check approved-tool rules","Remove their name only"],1,"Consent and privacy remain necessary."]
+["A1","A model has learned from leaf photos. It names a new leaf. What is that name?",["A decision made by a person","The model’s answer","A picture the model learned from"],1,"The training photos are examples. The name is the model’s guess about a new photo."],
+["A2","You want to investigate heat at school. Which request helps you start?",["Write my report","Suggest questions and ways to check them","Make up some temperatures that sound right"],1,"A question you can test gives you a reason to collect real readings."],
+["A3","An AI tool suggests edits to a message. How would you choose which to keep?",["Accept every edit","Reject every edit without reading it","Keep changes that make my meaning clearer"],2,"Compare each change with what you meant to say."],
+["B1","You’re stuck on a problem. What would a useful hint do?",["Solve the problem for you","Help you work out the next step","Give you answers to remember"],1,"A hint leaves you some thinking to do yourself."],
+["B2","Several sites repeat a story about a park. What would help you check it?",["The first report and a separate account","More copies of the story","A chatbot that sounds sure"],0,"Many posts can repeat one error. Look for someone who checked separately."],
+["B3","You want to use a friend’s photo in an image tool. What comes first?",["Upload it to a private chat","Ask your friend and check the school’s rules","Remove their name"],1,"A face can identify someone even without a name. Check permission for this use."]
 ],
 8:[
-["A1","Two models confidently disagree about a fact. What follows?",["Both are correct","Neither answer should be trusted without verification","The longer answer is right"],1,"Compare against independent evidence."],
-["A2","What belongs in an AI-assisted research workflow?",["Human checking before decisions","Immediate publication of output","No evidence review"],0,"Human review should be built in."],
-["A3","What is the strongest first step in an inclusive design?",["Pick an AI tool","Ask users about their actual needs","Create a glossy poster"],1,"Design starts with people and requirements."],
-["B1","You are practising mental maths. Best decision?",["Solve mentally first","Ask AI for every result","Copy another student's work"],0,"Independent practice serves the objective."],
-["B2","A generated cultural description is full of stereotypes. What helps?",["More of the same content","Multiple credible community perspectives","A more dramatic writing style"],1,"Representation requires diverse perspectives."],
-["B3","An AI service makes decisions about students. What matters?",["Speed alone","No explanation needed","Human oversight and fairness"],2,"People need protections and accountability."]
+["A1","Two tools give different bus times. Both sound sure. What can you conclude?",["Both times must be right","I need to check both against the timetable","The longer answer is more likely to be right"],1,"Check the route and date on the current timetable."],
+["A2","A tool drafts a report from your notes. What comes before you use the results?",["Check the draft against the original records","Publish the draft as it is","Skip the records and use the summary"],0,"A draft can turn a gap in the notes into a statement that looks like a fact."],
+["A3","You’re making a guide for new families. What would you do first?",["Choose an AI tool","Ask families what they need to find","Design the cover"],1,"Ask visitors about their journey before choosing the format."],
+["B1","Your goal is to add prices in your head. Where do you start?",["Try the sum in my head","Ask a tool for every total","Copy a friend’s sum"],0,"Doing the calculation first keeps the practice yours."],
+["B2","An AI post describes everyone in a community as if they all think alike. What would help?",["Show more copies of the post","Listen to different people from that community","Make the writing more dramatic"],1,"A wider range of voices can reveal what the post left out."],
+["B3","A tool assigns students to classes. Which plan helps protect students?",["Measure only how fast it works","Give each student a list without reasons","Check who loses out and let a person fix errors"],2,"A fast system can still give some students two lessons at once."]
 ],
 9:[
-["A1","Which result supports a reliability claim?",["One impressive example","Repeatable tests covering different relevant cases","A vendor slogan"],1,"Reliable evaluation needs appropriate tests."],
-["A2","What makes a workflow comparison fair?",["Testing both approaches on the same criteria","Letting AI write the conclusion first","Ignoring verification time"],0,"Compare quality and trade-offs consistently."],
-["A3","A generated poster stereotypes a community. What next?",["Publish anyway","Review, consult and redesign it","Hide the prompt"],1,"A creator must evaluate impact."],
-["B1","A student cannot start without AI. What might help?",["Practising an independent first draft","More automated drafts","Removing all planning"],0,"Agency includes independent thinking."],
-["B2","What is strongest evidence a viral clip is authentic?",["It looks realistic","It has many views","Original context and independent verification"],2,"Realism isn't provenance."],
-["B3","A tool is efficient but treats groups unfairly. What now?",["Deploy it","Examine harms, safeguards and alternatives","Ignore smaller groups"],1,"Fairness must inform adoption."]
+["A1","What gives you the strongest evidence that a school bot works reliably?",["One impressive answer","Repeated tests on different questions students ask","The supplier’s promise"],1,"Tests should include both everyday questions and unusual ones."],
+["A2","How could you compare two ways of writing a newsletter fairly?",["Judge both by the same standards","Ask AI to write the conclusion before testing","Leave out time spent checking"],0,"Give both teams the same task and count the work needed to finish it."],
+["A3","A poster shows everyone from one community doing the same job. What would you do?",["Publish the first version","Ask the people shown, revise the image and test it","Hide the instructions that made the image"],1,"Check what people actually do and how viewers understand their roles."],
+["B1","A student feels unable to start writing without AI. What could help them practise starting?",["Write a rough first draft independently","Collect more AI drafts","Skip planning the piece"],0,"A short first attempt shows where the writer needs support."],
+["B2","A video is spreading quickly. Which evidence best helps you check what happened?",["It looks real","It has many views","The full recording and a separate account"],2,"The full recording can reveal missing words. Another witness can help check the event."],
+["B3","A tool saves time but rejects qualified people from one group. What next?",["Use it for every decision","Find who lost out and test safer options","Leave smaller groups out of the results"],1,"Check the errors by group and give people a chance to challenge them."]
 ],
 10:[
-["A1","A tool advertises perfect accuracy. Best response?",["Request independent results and test boundaries","Trust its marketing","Use it in every task"],0,"Claims need external evidence."],
-["A2","Which approach best justifies tool selection?",["Choose AI because it's new","Compare alternatives using quality, effort and impact","Avoid non-AI tests"],1,"Choose according to evidence and purpose."],
-["A3","When should you test an authentic solution?",["Only after launch","Never, if AI created it","With intended users before adoption"],2,"Iterative testing supports meaningful improvement."],
-["B1","Choosing not to use AI can demonstrate...",["Poor capacity automatically","Sound judgement when justified","A refusal to learn"],1,"Thoughtful non-use is legitimate."],
-["B2","Credible studies disagree. What response is strongest?",["Explain evidence, limits and uncertainty","Choose the simplest headline","Claim all evidence is useless"],0,"Responsible conclusions acknowledge limitations."],
-["B3","What is necessary in a high-impact AI decision process?",["No human appeal","Opaque outcomes","Human review, fair testing and redress"],2,"Accountability requires safeguards."]
+["A1","A supplier promises perfect captions. How would you check?",["Look for independent tests and try difficult recordings","Trust the description on the package","Use it at every event straight away"],0,"Check the conditions behind the score against conditions at your events."],
+["A2","Which choice best supports a decision about using AI for a notice?",["Choose the newest tool","Compare quality, effort and effects on readers","Test only the AI method"],1,"The strongest comparison includes a simpler way to do the same job."],
+["A3","When should a team test a new visitor guide with the people who will use it?",["Only after everyone receives it","Skip testing if AI helped make it","Before deciding to use it widely"],2,"A trial can expose barriers while there is still time to make changes."],
+["B1","A student chooses to build an argument without AI. What might this show?",["They lack technical skill","They have a good reason to do the thinking themselves","They refuse to learn"],1,"A student may want to practise choosing evidence they can defend."],
+["B2","Two careful studies disagree. What should you report?",["What each found, its limits and what remains unclear","The simplest headline","That all the evidence is useless"],0,"Check who was tested, when and how before comparing conclusions."],
+["B3","A tool allocates places on a trip. Which protection matters if someone loses a place by mistake?",["No way to challenge the decision","Results without an explanation","Fair tests and a person who can correct errors in time"],2,"An appeal needs to reach someone who can act before departure."]
 ]};
 const CHALLENGE = Object.fromEntries(Object.entries(ACTIVITIES).map(([id,a])=>[id,a]));

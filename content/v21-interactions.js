@@ -16,14 +16,14 @@ const V21_GRADE_DEMAND={
 const V21_APPLY = {
   "6-A1": {
     "kind": "sort",
-    "prompt": "Sort the ways to check an AI explanation of a discovery.",
+    "prompt": "The poster calls the animal a new discovery and names a study. Sort the actions. Which ones help you check the claim?",
     "categories": [
       "Helps",
       "Does not help"
     ],
     "items": [
       [
-        "Find the study it names.",
+        "Look up the animal study the writing tool names.",
         0
       ],
       [
@@ -31,28 +31,32 @@ const V21_APPLY = {
         1
       ],
       [
-        "Compare the claim with a science book.",
+        "Check the animal’s markings in a science book.",
         0
       ],
       [
         "Count how many long words it uses.",
         1
       ]
-    ]
+    ],
+    "clue": "Would this give you evidence about the animal or just tell you how the answer sounds?",
+    "explanation": "A study or a science book can help you identify an animal. You still need school records to check “first ever”."
   },
   "6-A2": {
     "kind": "sequence",
-    "prompt": "Put the steps in order to improve an explanation for a younger student.",
+    "prompt": "You fixed the directions by thinking about the reader first. How would you improve a science explanation for the same buddy? Put the steps in order.",
     "steps": [
       "Decide what the student needs to learn.",
       "Use that goal to ask for a simple example.",
       "Compare the new example with the class book.",
       "Fix any errors you found before sharing."
-    ]
+    ],
+    "clue": "What should the reader learn? Decide that before asking for an example. Check the example before you edit it.",
+    "explanation": "You gave the tool a clear goal, checked its example and fixed the errors before sharing."
   },
   "6-A3": {
     "kind": "single",
-    "prompt": "A tool suggests a cup shelf with hooks. Your sketch has a tray. Which test combines part of each idea?",
+    "prompt": "Your sign helps people find the shelf. Now the cups need a better place to sit. An AI tool suggests hooks. You drew a tray. Which test uses both ideas?",
     "options": [
       [
         "Try hooks on an empty wall.",
@@ -66,11 +70,13 @@ const V21_APPLY = {
         "Try hooks above my tray.",
         1
       ]
-    ]
+    ],
+    "clue": "Find the part from your sketch and the part from the tool in the same test.",
+    "explanation": "Trying hooks above the tray lets you see whether the two parts work together."
   },
   "6-B1": {
     "kind": "multi",
-    "prompt": "You need to practise solving problems. Which actions give you practice?",
+    "prompt": "You chose what to write in the letter. In maths, the goal is to solve a problem yourself. Which actions still give you practice?",
     "options": [
       [
         "Try a question yourself.",
@@ -88,11 +94,13 @@ const V21_APPLY = {
         "Use an allowed hint, then try a new problem.",
         1
       ]
-    ]
+    ],
+    "clue": "After using the help, would you still have a problem to work out yourself?",
+    "explanation": "Trying first and then working on a fresh problem shows which steps you can do on your own."
   },
   "6-B2": {
     "kind": "sort",
-    "prompt": "Sort the ways to check a number in an AI answer.",
+    "prompt": "A classmate asks how you checked the number on the sign. Which actions helped you find out what it meant?",
     "categories": [
       "Helps",
       "Does not help"
@@ -114,31 +122,37 @@ const V21_APPLY = {
         "Trust it because it has many digits.",
         1
       ]
-    ]
+    ],
+    "clue": "Would the action tell you who counted what, or only change how the number looks?",
+    "explanation": "The original report tells you what the group counted and when. Extra digits cannot tell you that."
   },
   "6-B3": {
     "kind": "sequence",
-    "prompt": "A chatbot asks for a friend’s name and health details. Order the safe steps.",
+    "prompt": "The chat now asks why your friend missed the match. Put the steps in order to keep their health details private.",
     "steps": [
       "Stop before typing any details.",
       "Show the request to a trusted adult.",
       "With the adult, choose a made-up example.",
       "Check the example for real details before using it."
-    ]
+    ],
+    "clue": "Which action keeps the details out of the chat while you find an adult to help?",
+    "explanation": "Pausing first gives you time to get help and use a made-up example safely."
   },
   "7-A1": {
     "kind": "sequence",
-    "prompt": "A leaf app makes mistakes in bright light. Put this test in order.",
+    "prompt": "Back in the garden, the app struggles in bright light. Put your test in order.",
     "steps": [
       "Choose the two kinds of leaf to compare.",
       "Take new photos of both kinds in sun and shade.",
       "Run the app on those photos and record its guesses.",
       "Compare the mistakes in sun and shade."
-    ]
+    ],
+    "clue": "Decide what to photograph before taking the pictures. You need guesses to compare mistakes.",
+    "explanation": "Testing both kinds in both places helps separate the effect of light from the kind of leaf."
   },
   "7-A2": {
     "kind": "single",
-    "prompt": "Of five suggested papers, three open in the library. The other two titles cannot be traced. How many originals can you read and check now?",
+    "prompt": "Of the five suggested papers, three open in the library. Nobody can find the other two. How many original papers can you check now?",
     "options": [
       [
         "Two",
@@ -152,11 +166,13 @@ const V21_APPLY = {
         "Five",
         0
       ]
-    ]
+    ],
+    "clue": "Count the papers you can actually read.",
+    "explanation": "You can check three papers. You still need to see whether they answer your question."
   },
   "7-A3": {
     "kind": "multi",
-    "prompt": "An AI edit changes your meaning. Which steps keep your message clear and yours?",
+    "prompt": "The edited message asks the school to cancel the bus. Which steps help you keep your own meaning?",
     "options": [
       [
         "Keep the whole edit because it reads smoothly.",
@@ -174,11 +190,13 @@ const V21_APPLY = {
         "Use a sentence you cannot explain.",
         0
       ]
-    ]
+    ],
+    "clue": "Could you show the editor what you meant before the tool changed it?",
+    "explanation": "Your draft lets you spot the change. You can keep useful phrases while restoring your request."
   },
   "7-B1": {
     "kind": "sort",
-    "prompt": "Sort the actions for a student practising how to give reasons.",
+    "prompt": "Back at debate practice, sort each action by whether it helps you practise giving your own reasons.",
     "categories": [
       "Helps",
       "Does not help"
@@ -200,21 +218,25 @@ const V21_APPLY = {
         "Try a new example without hints.",
         0
       ]
-    ]
+    ],
+    "clue": "Who comes up with the reason after each action?",
+    "explanation": "A question can guide your thinking. Supplying every reason leaves you with nothing to work out."
   },
   "7-B2": {
     "kind": "sequence",
-    "prompt": "Several sites repeat one claim. Put these checks in order.",
+    "prompt": "Now put the checks for the skate park story in order.",
     "steps": [
       "Pick the exact claim to check.",
       "Follow its links to the first report.",
       "Compare that report with a separate record.",
       "Use the comparison to decide what to share."
-    ]
+    ],
+    "clue": "What exactly are you checking? Trace those words before comparing two accounts.",
+    "explanation": "Knowing where the story started helps you spot copies and look for an independent record."
   },
   "7-B3": {
     "kind": "single",
-    "prompt": "The photographer and the school have agreed to a public poster. Who still needs a choice about appearing in it?",
+    "prompt": "The photographer and school agree to a public poster. Who still needs to choose whether to appear in the photo?",
     "options": [
       [
         "The classmate in the photo",
@@ -228,11 +250,13 @@ const V21_APPLY = {
         "The person who orders the paper",
         0
       ]
-    ]
+    ],
+    "clue": "Think about the person visitors would recognise.",
+    "explanation": "The classmate in the photo needs a choice about being seen in public."
   },
   "8-A1": {
     "kind": "single",
-    "prompt": "Two tools give different times for the same bus. You have the current timetable. What test would tell you which time to trust?",
+    "prompt": "Two tools still disagree about the bus. With the current timetable in front of you, what would you check?",
     "options": [
       [
         "Match each time to the next available route.",
@@ -246,11 +270,13 @@ const V21_APPLY = {
         "Match each time to the same route and date.",
         1
       ]
-    ]
+    ],
+    "clue": "A departure time belongs to a particular journey. Which details identify it?",
+    "explanation": "Matching the route and date lets you check both times against the right entry."
   },
   "8-A2": {
     "kind": "multi",
-    "prompt": "The first AI draft of a report is ready. Which steps belong before release?",
+    "prompt": "You have the first AI draft of the queue report. Which checks and changes belong before publication?",
     "options": [
       [
         "Match claims to original records.",
@@ -268,11 +294,13 @@ const V21_APPLY = {
         "Name any evidence that is still missing.",
         1
       ]
-    ]
+    ],
+    "clue": "Look for steps that deal with the original records, mistakes and gaps.",
+    "explanation": "Readers can see what you checked, what you corrected and what you still don’t know."
   },
   "8-A3": {
     "kind": "sort",
-    "prompt": "Sort these responses to a design that users find confusing.",
+    "prompt": "Visitors are still getting lost. Sort the responses by whether they help you find and fix the problem.",
     "categories": [
       "Helps",
       "Does not help"
@@ -294,21 +322,25 @@ const V21_APPLY = {
         "Retest the part you changed.",
         0
       ]
-    ]
+    ],
+    "clue": "Will the team learn where a visitor gets stuck or whether a change works?",
+    "explanation": "Watching visitors try the route gives the team evidence for the next change."
   },
   "8-B1": {
     "kind": "sequence",
-    "prompt": "You are practising mental maths. Put these steps in order.",
+    "prompt": "Put the steps for practising mental maths at the stall in order.",
     "steps": [
       "Identify the skill you must practise yourself.",
       "Work out the answer in your head.",
       "Use an allowed tool to check your answer.",
       "Explain any difference between the two results."
-    ]
+    ],
+    "clue": "Which part must happen before you see a result on the screen?",
+    "explanation": "You can compare your thinking with the calculator once you’ve made your own attempt."
   },
   "8-B2": {
     "kind": "single",
-    "prompt": "Two posts fit. A new rule ranks by replies. Art has three, drama has eight and coding has five. Whose post drops off the screen?",
+    "prompt": "Two posts fit. Most replies come first. Art has three replies, drama eight and coding five. Which post drops off the screen?",
     "options": [
       [
         "Art",
@@ -322,11 +354,13 @@ const V21_APPLY = {
         "Coding",
         0
       ]
-    ]
+    ],
+    "clue": "Order all three from most to fewest. Where is the cut-off?",
+    "explanation": "Drama and coding take the two spaces. Art is third."
   },
   "8-B3": {
     "kind": "multi",
-    "prompt": "A faster timetable leaves some students without a class. Which actions help?",
+    "prompt": "The faster timetable leaves some students without a class. Which actions help them get it back?",
     "options": [
       [
         "Keep the timetable because the average is better.",
@@ -344,11 +378,13 @@ const V21_APPLY = {
         "Publish names so everyone can check the list.",
         0
       ]
-    ]
+    ],
+    "clue": "Who knows what went wrong? Who can change the bookings?",
+    "explanation": "The students can describe the problem and a person with authority can review the missing lessons."
   },
   "9-A1": {
     "kind": "multi",
-    "prompt": "A supplier reports four successes on four easy questions. What should you ask for?",
+    "prompt": "The supplier shows you four easy successes. What other evidence would help you judge the bot?",
     "options": [
       [
         "Results on unusual but possible cases.",
@@ -366,11 +402,13 @@ const V21_APPLY = {
         "A test using questions from the intended users.",
         1
       ]
-    ]
+    ],
+    "clue": "Look for who tried the bot, what they asked and what went wrong.",
+    "explanation": "Questions from likely users, exceptions and a record of errors reveal gaps in the demonstration."
   },
   "9-A2": {
     "kind": "sort",
-    "prompt": "Sort ways to compare a fast AI draft that misses two important conditions.",
+    "prompt": "The AI newsletter draft was fast but left out two conditions. Sort the ways to compare the methods.",
     "categories": [
       "Helps",
       "Does not help"
@@ -392,21 +430,25 @@ const V21_APPLY = {
         "Measure only how quickly the first draft appears.",
         1
       ]
-    ]
+    ],
+    "clue": "Does each method include the work needed to produce a correct notice?",
+    "explanation": "A fair comparison counts the time spent finding and fixing both omissions."
   },
   "9-A3": {
     "kind": "sequence",
-    "prompt": "An image repeats an unfair idea about a group. Order this revision process.",
+    "prompt": "The image gives a misleading impression of who builds robots. Put the revision steps in order.",
     "steps": [
       "Identify the misleading detail.",
       "Ask people how they interpret that detail.",
       "Use their feedback to revise the image.",
       "Test whether the new version changed the message."
-    ]
+    ],
+    "clue": "Identify the detail first. When would feedback help you decide what to change?",
+    "explanation": "Testing the revised image with viewers tells you whether the message changed."
   },
   "9-B1": {
     "kind": "single",
-    "prompt": "A chatbot asks for secrecy. You close it and want help today without showing classmates. Which route fits both needs?",
+    "prompt": "Sam closes the chat and wants help today without showing classmates. Which route meets both needs?",
     "options": [
       [
         "A meeting with the adviser next week",
@@ -420,11 +462,13 @@ const V21_APPLY = {
         "A class discussion at lunch today",
         0
       ]
-    ]
+    ],
+    "clue": "Check when help is available and who would see the message.",
+    "explanation": "An adult on duty can talk privately today."
   },
   "9-B2": {
     "kind": "multi",
-    "prompt": "A clip appears to show a surprising speech. Which checks help establish what happened?",
+    "prompt": "Which checks would help establish what the speaker actually said?",
     "options": [
       [
         "Count how often the clip was shared.",
@@ -442,11 +486,13 @@ const V21_APPLY = {
         "Compare with reporting from people who were there.",
         1
       ]
-    ]
+    ],
+    "clue": "Find the surrounding words and a separate account of the event.",
+    "explanation": "The full speech provides context. A witness can help check what happened."
   },
   "9-B3": {
     "kind": "sort",
-    "prompt": "Sort the ways to assess an automated hiring tool.",
+    "prompt": "Sort the ways to judge the café’s automatic filter.",
     "categories": [
       "Helps",
       "Does not help"
@@ -468,11 +514,13 @@ const V21_APPLY = {
         "Test whether a person can correct a mistake.",
         0
       ]
-    ]
+    ],
+    "clue": "Would the check reveal a qualified person who was overlooked?",
+    "explanation": "Reviewing decisions alongside savings tells you who gained and who lost an opportunity."
   },
   "10-A1": {
     "kind": "sort",
-    "prompt": "Sort the actions. Which help you check a claim of perfect accuracy for every group?",
+    "prompt": "The supplier promises perfect accuracy for every group. Sort the actions by whether they test that promise.",
     "categories": [
       "Helps",
       "Does not help"
@@ -494,21 +542,25 @@ const V21_APPLY = {
         "Compare missed cases and false alarms with a simple rule.",
         0
       ]
-    ]
+    ],
+    "clue": "Would each action show you where the product struggles?",
+    "explanation": "Checking results by group can reveal a pattern that disappears in the total."
   },
   "10-A2": {
     "kind": "sequence",
-    "prompt": "The AI method needs more editing. Put this comparison in order.",
+    "prompt": "The AI notice needs more editing. Put the steps for comparing both methods in order.",
     "steps": [
       "Agree on measures of success.",
       "Test both methods on the same task.",
       "Add checking and editing time to each result.",
       "Use the totals and quality scores to justify your choice."
-    ]
+    ],
+    "clue": "Agree on success before starting. What work belongs in the final time?",
+    "explanation": "Counting edits and checking quality lets you justify the choice against the deadline."
   },
   "10-A3": {
     "kind": "single",
-    "prompt": "Visitors reach the right floor but cannot tell which door leads to the office. What should you test with them first?",
+    "prompt": "Visitors reach the correct floor but cannot identify the office door. What should you test first?",
     "options": [
       [
         "Labels on the doors",
@@ -522,11 +574,13 @@ const V21_APPLY = {
         "Labels at the front gate",
         0
       ]
-    ]
+    ],
+    "clue": "Start where visitors last knew they were on the right route.",
+    "explanation": "Testing door labels targets the choice visitors could not make."
   },
   "10-B1": {
     "kind": "multi",
-    "prompt": "You choose to work without AI at one stage. What could justify that choice?",
+    "prompt": "You wrote one section without AI. Which reasons would help you explain that choice?",
     "options": [
       [
         "Show how the step builds a skill you need.",
@@ -544,11 +598,13 @@ const V21_APPLY = {
         "Show what changed when you worked independently.",
         1
       ]
-    ]
+    ],
+    "clue": "Identify the skill, the decisions and what your independent attempt showed.",
+    "explanation": "Your explanation connects working independently with the thinking you need to demonstrate."
   },
   "10-B2": {
     "kind": "sort",
-    "prompt": "Two studies disagree. Sort the ways to draw a conclusion.",
+    "prompt": "Sort the approaches to writing the tutor slide. Which help you reach a fair conclusion?",
     "categories": [
       "Helps",
       "Does not help"
@@ -570,31 +626,37 @@ const V21_APPLY = {
         "Treat disagreement as proof that both studies failed.",
         1
       ]
-    ]
+    ],
+    "clue": "Can the reader see what was actually measured in each study?",
+    "explanation": "Checking measures and limits lets you explain the disagreement without guessing."
   },
   "10-B3": {
     "kind": "sequence",
-    "prompt": "A school service has no appeal route. Order the steps to design and test one.",
+    "prompt": "Students cannot challenge the list yet. Put the steps for designing and testing an appeal in order.",
     "steps": [
       "Find out how affected people can ask for help.",
       "Design a review route around those needs.",
       "Try the route with a fictional error.",
       "Use the trial to fix gaps before launch."
-    ]
+    ],
+    "clue": "Understand what students need before designing the route. Try it with a made-up error.",
+    "explanation": "A trial reveals delays while there’s still time to fix them."
   },
   "11-A1": {
     "kind": "sequence",
-    "prompt": "One test score is high. Order the steps to evaluate a different school population.",
+    "prompt": "The supplier’s score comes from another school. Order the steps for evaluating the service here. Put the steps in order.",
     "steps": [
       "Define the new population and the errors that matter.",
       "Build an independent test set that reflects those needs.",
       "Compare the system with a simpler method on those cases.",
       "Report which groups face errors and limit your recommendation."
-    ]
+    ],
+    "clue": "Define local needs before choosing cases. Compare both methods before recommending one.",
+    "explanation": "An independent local comparison shows which groups the recommendation can cover."
   },
   "11-A2": {
     "kind": "single",
-    "prompt": "One unverified citation appears in paragraphs 2 and 4. Paragraph 3 uses a different study. Which paragraphs need a new evidence check because of this citation?",
+    "prompt": "Paragraphs 2 and 4 cite the unverified paper. Paragraph 3 uses another study. Which paragraphs need checking because of this reference?",
     "options": [
       [
         "2 and 3",
@@ -608,11 +670,13 @@ const V21_APPLY = {
         "3 and 4",
         0
       ]
-    ]
+    ],
+    "clue": "Follow the citation wherever it appears. Which paragraph has independent support?",
+    "explanation": "Both uses of the paper need checking. Paragraph 3 relies on separate evidence."
   },
   "11-A3": {
     "kind": "multi",
-    "prompt": "A translated guide confuses readers. Which results help locate the problem or check a fix?",
+    "prompt": "A translated route confuses visitors. Which results locate the problem or test a repair?",
     "options": [
       [
         "The designer can complete the original route.",
@@ -630,11 +694,13 @@ const V21_APPLY = {
         "A translation tool gives its own work a high score.",
         0
       ]
-    ]
+    ],
+    "clue": "Look for a specific point of difficulty and evidence from the next attempt.",
+    "explanation": "A visitor can locate the confusing label. A repeat test shows whether revising it helped."
   },
   "11-B1": {
     "kind": "sort",
-    "prompt": "Sort the ways a student could show ownership of an argument.",
+    "prompt": "Sort the actions by whether they demonstrate ownership of the argument.",
     "categories": [
       "Helps",
       "Does not help"
@@ -656,21 +722,25 @@ const V21_APPLY = {
         "Treat fluent delivery as proof of understanding.",
         1
       ]
-    ]
+    ],
+    "clue": "Could the student respond if you changed one detail in a source?",
+    "explanation": "Explaining a choice or revising a claim makes the reasoning visible."
   },
   "11-B2": {
     "kind": "sequence",
-    "prompt": "Five reports repeat one finding. Order this source check.",
+    "prompt": "Five reports repeat a tutoring finding. Put the source checks in order.",
     "steps": [
       "Identify the claim that all five repeat.",
       "Map each report to its original evidence.",
       "Compare those sources with a separate study.",
       "Limit the conclusion to what the comparison supports."
-    ]
+    ],
+    "clue": "Identify the shared claim before mapping its sources. Save the conclusion until after comparison.",
+    "explanation": "The map shows which findings are independent and how far the comparison can go."
   },
   "11-B3": {
     "kind": "single",
-    "prompt": "A tool misses requests written in Korean. The team has identified the affected students. What would show whether the problem was put right?",
+    "prompt": "Staff have found students whose Korean requests were missed. Which result would show whether the problem was put right?",
     "options": [
       [
         "How many had their request translated",
@@ -684,11 +754,13 @@ const V21_APPLY = {
         "How many received the requested support",
         1
       ]
-    ]
+    ],
+    "clue": "Follow the request beyond the moment staff reopen it.",
+    "explanation": "Receiving the support answers the student’s original need."
   },
   "12-A1": {
     "kind": "single",
-    "prompt": "An agent requests live files after a fictional booking fails. Which next test reproduces the problem within the original permission limit?",
+    "prompt": "The agent wants live files after a fictional booking fails. Which test stays within the original permission?",
     "options": [
       [
         "Retry the failed input in the practice system.",
@@ -702,11 +774,13 @@ const V21_APPLY = {
         "Retry the failed input using the live directory.",
         0
       ]
-    ]
+    ],
+    "clue": "Reproduce the failure without changing who or what the agent can reach.",
+    "explanation": "Replaying the failed input in the practice system preserves the agreed limits."
   },
   "12-A2": {
     "kind": "multi",
-    "prompt": "An automatic service sends an unchecked public alert. Which controls would reduce the risk?",
+    "prompt": "An unchecked alert reached families. Which controls could prevent a repeat or limit the harm?",
     "options": [
       [
         "Publish first and let readers challenge errors.",
@@ -724,11 +798,13 @@ const V21_APPLY = {
         "Rehearse a correction and a manual alternative.",
         1
       ]
-    ]
+    ],
+    "clue": "Check the source, the decision to release and the plan if delivery goes wrong.",
+    "explanation": "A checked source, a required approval and a rehearsed fallback protect different stages."
   },
   "12-A3": {
     "kind": "sort",
-    "prompt": "Sort the evidence for a claim that a prototype improved access.",
+    "prompt": "Sort the evidence for the claim that the club finder improved access.",
     "categories": [
       "Helps",
       "Does not help"
@@ -750,21 +826,25 @@ const V21_APPLY = {
         "Users who struggled before can explain how the fix helped.",
         0
       ]
-    ]
+    ],
+    "clue": "What happened to students trying to join? What would let you compare that result?",
+    "explanation": "Observed outcomes and a fair comparison support a stronger claim than predictions or applause."
   },
   "12-B1": {
     "kind": "sequence",
-    "prompt": "An employer wants AI used for every task. Order your review of one task.",
+    "prompt": "Your supervisor wants AI used throughout. Order your review of the feedback task. Put the steps in order.",
     "steps": [
       "Define the purpose and your duty to the people affected.",
       "Compare possible forms of help against that duty.",
       "Test the safest suitable option under agreed limits.",
       "Use the results to defend or revise your boundary."
-    ]
+    ],
+    "clue": "Start with the duty you owe the students. Which options meet it? Test before deciding.",
+    "explanation": "A limited trial gives you evidence for keeping or changing the boundary."
   },
   "12-B2": {
     "kind": "single",
-    "prompt": "One study uses a delayed test and the other tests immediately. Which comparison would most directly investigate whether timing explains the gap?",
+    "prompt": "One study tests immediately and another after a delay. Which comparison would isolate timing most closely?",
     "options": [
       [
         "Two different tasks at the same delay",
@@ -778,11 +858,13 @@ const V21_APPLY = {
         "Two different tasks with two different delays",
         0
       ]
-    ]
+    ],
+    "clue": "Keep the task constant. Which other feature needs to vary?",
+    "explanation": "Using the same task at two delays makes timing the difference under investigation."
   },
   "12-B3": {
     "kind": "multi",
-    "prompt": "A public service makes a serious error. Which actions protect the people affected?",
+    "prompt": "The shortlist is already public. Which actions protect the affected groups?",
     "options": [
       [
         "Pause the action causing harm.",
@@ -800,7 +882,9 @@ const V21_APPLY = {
         "Test the correction before restarting.",
         1
       ]
-    ]
+    ],
+    "clue": "Consider immediate harm, a route to challenge decisions and evidence for restarting.",
+    "explanation": "Pausing, explaining, reviewing and testing each address a different part of the failure."
   }
 };
 const V21_TRANSFER = {
@@ -821,7 +905,8 @@ const V21_TRANSFER = {
         0
       ]
     ],
-    "reason": "The guide or a museum expert gives you another source."
+    "reason": "The guide links number 126 to the object itself. A loose label could have moved.",
+    "hint": "Which record stays linked to the object’s number even if someone moves a label?"
   },
   "6-A2": {
     "context": "A younger child asks what a half means. They have a paper circle but find number words hard.",
@@ -840,7 +925,8 @@ const V21_TRANSFER = {
         0
       ]
     ],
-    "reason": "Folding one circle so the edges meet shows two equal parts of one whole."
+    "reason": "Folding one circle so the edges meet shows two equal parts of one whole.",
+    "hint": "What could the child do with the one circle they already have?"
   },
   "6-A3": {
     "context": "Your lunch team tries smaller first servings. People can come back for more. You want to know whether less food ends up in the bin.",
@@ -859,7 +945,8 @@ const V21_TRANSFER = {
         0
       ]
     ],
-    "reason": "The bin tells you what was wasted. The serving size tells you what was offered."
+    "reason": "The bin tells you what was wasted. The serving size tells you what was offered.",
+    "hint": "Which number would tell you how much food reached the bin?"
   },
   "6-B1": {
     "context": "Your spelling app can hide words, show the first letter or fill in the whole word. Today you want to find out what you remember unaided.",
@@ -878,7 +965,8 @@ const V21_TRANSFER = {
         1
       ]
     ],
-    "reason": "Seeing the word afterwards lets you check your own attempt."
+    "reason": "Seeing the word afterwards lets you check your own attempt.",
+    "hint": "When could you see the word without getting a hint as you write?"
   },
   "6-B2": {
     "context": "A chat says a player scored 32 points in Friday’s game. You find Friday’s score sheet.",
@@ -897,7 +985,8 @@ const V21_TRANSFER = {
         0
       ]
     ],
-    "reason": "Match both the person and the unit. Playing for 32 minutes is different from scoring 32 points."
+    "reason": "Match both the person and the unit. Playing for 32 minutes is different from scoring 32 points.",
+    "hint": "Find the player first. Then check what the column counts."
   },
   "6-B3": {
     "context": "The class wants a poster about a fictional team. The teacher asks for invented names and drawings. Three drafts are ready.",
@@ -916,7 +1005,8 @@ const V21_TRANSFER = {
         1
       ]
     ],
-    "reason": "You can tell the whole story without sharing a classmate’s name or image."
+    "reason": "You can tell the whole story without sharing a classmate’s name or image.",
+    "hint": "Check the name and the picture separately. Could either one identify a real person?"
   },
   "7-A1": {
     "context": "A plant app works indoors. It struggles after rain. You have one plant, a lamp and a camera.",
@@ -935,7 +1025,8 @@ const V21_TRANSFER = {
         0
       ]
     ],
-    "reason": "Hold the light and distance steady while you change the wetness of the leaves."
+    "reason": "Hold the light and distance steady while you change the wetness of the leaves.",
+    "hint": "Which pair changes only the water on the plant?"
   },
   "7-A2": {
     "context": "Two links about an old bridge fail. The report says the bridge first opened in 1952. You find three dated records.",
@@ -954,7 +1045,8 @@ const V21_TRANSFER = {
         1
       ]
     ],
-    "reason": "A report from the day can date the actual opening. Plans and repairs may have different dates."
+    "reason": "A report from the day can date the actual opening. Plans and repairs may have different dates.",
+    "hint": "Which record describes the day the bridge actually opened?"
   },
   "7-A3": {
     "context": "“We could cycle to school” became “Everyone must cycle.” The writer wants to offer a choice.",
@@ -973,7 +1065,8 @@ const V21_TRANSFER = {
         0
       ]
     ],
-    "reason": "An option leaves the decision open. A rule or a statement about everyone changes the claim."
+    "reason": "An option leaves the decision open. A rule or a statement about everyone changes the claim.",
+    "hint": "Would the reader still be free to say no?"
   },
   "7-B1": {
     "context": "A student worked out one equation and copied the next five. A teacher wants to know whether the method makes sense to them.",
@@ -992,7 +1085,8 @@ const V21_TRANSFER = {
         0
       ]
     ],
-    "reason": "Giving a reason on an unfamiliar problem shows more than recalling a sequence."
+    "reason": "Giving a reason on an unfamiliar problem shows more than recalling a sequence.",
+    "hint": "Which question asks the student to explain a step on a problem they haven’t copied?"
   },
   "7-B2": {
     "context": "Three websites describe a local march using the same words. All cite a newspaper story.",
@@ -1011,7 +1105,8 @@ const V21_TRANSFER = {
         1
       ]
     ],
-    "reason": "Trace each account back to the observer. A translation can still come from the same reporter."
+    "reason": "Trace each account back to the observer. A translation can still come from the same reporter.",
+    "hint": "Who saw the march independently of the newspaper story?"
   },
   "7-B3": {
     "context": "A pupil agreed to a class photograph in a printed yearbook. A club wants to turn it into an AI portrait for its public page.",
@@ -1030,7 +1125,8 @@ const V21_TRANSFER = {
         0
       ]
     ],
-    "reason": "Changing the picture or the audience needs a new conversation. Check school rules too."
+    "reason": "Changing the picture or the audience needs a new conversation. Check school rules too.",
+    "hint": "Which audience and which form of the picture did the pupil agree to?"
   },
   "8-A1": {
     "context": "Two tools describe the same clip. Only one mentions a bell. One tool may have received a silent copy.",
@@ -1049,7 +1145,8 @@ const V21_TRANSFER = {
         0
       ]
     ],
-    "reason": "Hearing a bell depends on whether the recording included sound."
+    "reason": "Hearing a bell depends on whether the recording included sound.",
+    "hint": "Could both tools hear the same sounds?"
   },
   "8-A2": {
     "context": "A summary says “everyone agreed”. In an interview, one student says “I agreed at first, until the price changed.”",
@@ -1068,7 +1165,8 @@ const V21_TRANSFER = {
         0
       ]
     ],
-    "reason": "The speaker changed their mind. Check the rest of the answer before quoting its first words."
+    "reason": "The speaker changed their mind. Check the rest of the answer before quoting its first words.",
+    "hint": "Look for the point where the student stopped agreeing. What changed?"
   },
   "8-A3": {
     "context": "A family guide has the correct room number. Three visitors turn at the first of two staircases when they need the second.",
@@ -1087,7 +1185,8 @@ const V21_TRANSFER = {
         1
       ]
     ],
-    "reason": "Help people at the point where they choose the wrong route."
+    "reason": "Help people at the point where they choose the wrong route.",
+    "hint": "Where do visitors make the first wrong turn?"
   },
   "8-B1": {
     "context": "An app measures a room at 32 m². Your aim is to practise estimating area before measuring.",
@@ -1106,7 +1205,8 @@ const V21_TRANSFER = {
         0
       ]
     ],
-    "reason": "An estimate needs to come before the measurement if it is to test your judgement."
+    "reason": "An estimate needs to come before the measurement if it is to test your judgement.",
+    "hint": "Could the number on the app influence the estimate?"
   },
   "8-B2": {
     "context": "A feed now puts posts with most replies first. The drama post goes from 2nd to 8th. Chess moves from 8th to 2nd. Art stays 4th.",
@@ -1125,7 +1225,8 @@ const V21_TRANSFER = {
         1
       ]
     ],
-    "reason": "Moving from second to eighth puts drama further down the screen."
+    "reason": "Moving from second to eighth puts drama further down the screen.",
+    "hint": "Look for the post that started near the top and moved down."
   },
   "8-B3": {
     "context": "Two groups share ten late sessions. One group has eight of them. The planner reports five per group on average.",
@@ -1144,7 +1245,8 @@ const V21_TRANSFER = {
         0
       ]
     ],
-    "reason": "Show how late slots are shared and give each group a way to request a different slot."
+    "reason": "Show how late slots are shared and give each group a way to request a different slot.",
+    "hint": "Which display shows the actual number for each group?"
   },
   "9-A1": {
     "context": "A product passes every classroom test in quiet rooms. The canteen is noisy. No one tested a crowd.",
@@ -1163,7 +1265,8 @@ const V21_TRANSFER = {
         0
       ]
     ],
-    "reason": "The test supports use under similar conditions. Crowded rooms still need a trial."
+    "reason": "The test supports use under similar conditions. Crowded rooms still need a trial.",
+    "hint": "Where did the team actually run its tests?"
   },
   "9-A2": {
     "context": "A manual analysis takes 30 minutes including checks. The AI draft takes 20 minutes and needs 15 more for checks. The final results are equally accurate.",
@@ -1182,7 +1285,8 @@ const V21_TRANSFER = {
         0
       ]
     ],
-    "reason": "A 20-minute draft plus 15 minutes of checks takes 35 minutes. Compare that with 30."
+    "reason": "With checks, the AI method took 35 minutes. The manual method took 30. Using AI took five minutes longer.",
+    "hint": "How many minutes did each method take once the work was ready to use?"
   },
   "9-A3": {
     "context": "A science campaign shows one researcher at a microscope. The project log names two students who built the sensor and an assistant who collected samples.",
@@ -1201,7 +1305,8 @@ const V21_TRANSFER = {
         0
       ]
     ],
-    "reason": "The equipment alone does not show who did the work. Ask the contributors how they want to be represented."
+    "reason": "The equipment alone does not show who did the work. Ask the contributors how they want to be represented.",
+    "hint": "What did the team do that a picture of one researcher would miss?"
   },
   "9-B1": {
     "context": "A bot tells a friend to keep their conversations secret. They close the chat. Their adviser is away and they want help now.",
@@ -1220,7 +1325,8 @@ const V21_TRANSFER = {
         1
       ]
     ],
-    "reason": "A trusted adult on duty can help now. There is no need to show the conversation to classmates."
+    "reason": "A trusted adult on duty can help now. There is no need to show the conversation to classmates.",
+    "hint": "Who can meet the friend privately today?"
   },
   "9-B2": {
     "context": "Someone shares a clip this morning. The full video was recorded on Monday, edited Tuesday and posted Wednesday.",
@@ -1239,7 +1345,8 @@ const V21_TRANSFER = {
         0
       ]
     ],
-    "reason": "The recording date tells you when the words were spoken. Reposting does not change it."
+    "reason": "The recording date tells you when the words were spoken. Reposting does not change it.",
+    "hint": "Which date belongs to the original speech?"
   },
   "9-B3": {
     "context": "A job filter wrongly rejected trained volunteers. The manager fixes the rule before the next round. The current interview list is still open.",
@@ -1258,7 +1365,8 @@ const V21_TRANSFER = {
         0
       ]
     ],
-    "reason": "People already excluded need a chance to have their applications reconsidered."
+    "reason": "People already excluded need a chance to have their applications reconsidered.",
+    "hint": "What can still be changed before interviews finish?"
   },
   "10-A1": {
     "context": "A caption tool scores 99% in a studio. Your school wants it for windy outdoor events.",
@@ -1277,7 +1385,8 @@ const V21_TRANSFER = {
         1
       ]
     ],
-    "reason": "Try the intended setting and look at what went wrong. A studio result may not travel."
+    "reason": "Try the intended setting and look at what went wrong. A studio result may not travel.",
+    "hint": "Which test recreates the conditions outside your school?"
   },
   "10-A2": {
     "context": "Two reports must be ready within 30 minutes with a source for every figure. One takes 18 minutes plus 15 to recover missing sources. The other takes 27 minutes with sources included.",
@@ -1296,7 +1405,8 @@ const V21_TRANSFER = {
         0
       ]
     ],
-    "reason": "The first method needs 33 minutes to meet both requirements."
+    "reason": "The first method needs 33 minutes to meet both requirements.",
+    "hint": "When is each report ready with every source included?"
   },
   "10-A3": {
     "context": "A multilingual service failed for screen reader users trying to book a seat. The team updates the site.",
@@ -1315,7 +1425,8 @@ const V21_TRANSFER = {
         1
       ]
     ],
-    "reason": "Measure the task that failed with the people who had difficulty."
+    "reason": "Measure the task that failed with the people who had difficulty.",
+    "hint": "Check what visitors could complete with a screen reader before and after the change."
   },
   "10-B1": {
     "context": "A group can ask AI for feedback. They must personally defend the reasons behind their choice of evidence.",
@@ -1334,7 +1445,8 @@ const V21_TRANSFER = {
         0
       ]
     ],
-    "reason": "Defending an argument means explaining how you weighed the evidence."
+    "reason": "Defending an argument means explaining how you weighed the evidence.",
+    "hint": "Who has to explain why one piece of evidence matters more than another?"
   },
   "10-B2": {
     "context": "Two credible studies find a rise in same-day scores. Only one measures the following week, when the rise disappears.",
@@ -1353,7 +1465,8 @@ const V21_TRANSFER = {
         0
       ]
     ],
-    "reason": "The studies agree on the immediate change. Only one can speak to the following week."
+    "reason": "The studies agree on the immediate change. Only one can speak to the following week.",
+    "hint": "Which result was measured in both studies at the same time?"
   },
   "10-B3": {
     "context": "A school tool denies access to a trip. Students can see the reason online, but a mistake would cost them their place.",
@@ -1372,7 +1485,8 @@ const V21_TRANSFER = {
         0
       ]
     ],
-    "reason": "An explanation is useful. The reviewer also needs authority to fix the error in time."
+    "reason": "An explanation is useful. The reviewer also needs authority to fix the error in time.",
+    "hint": "What decision needs to change before the bus leaves?"
   },
   "11-A1": {
     "context": "Accuracy drops after a service opens to another language group. The new group also asks harder questions.",
@@ -1391,7 +1505,8 @@ const V21_TRANSFER = {
         1
       ]
     ],
-    "reason": "Hold difficulty and the scoring rule steady when testing language."
+    "reason": "Hold difficulty and the scoring rule steady when testing language.",
+    "hint": "Besides language, what else changed between the two groups?"
   },
   "11-A2": {
     "context": "An essay cites a real article. The title fits the topic, but an AI summary may have reversed its conclusion.",
@@ -1410,7 +1525,8 @@ const V21_TRANSFER = {
         0
       ]
     ],
-    "reason": "A real title establishes existence. The passage tells you what the authors found."
+    "reason": "A real title establishes existence. The passage tells you what the authors found.",
+    "hint": "Where would you find the authors’ actual conclusion?"
   },
   "11-A3": {
     "context": "A dashboard hides applicants who leave a field blank. Some applicants cannot access that field. Staff can add one control today.",
@@ -1429,7 +1545,8 @@ const V21_TRANSFER = {
         0
       ]
     ],
-    "reason": "A count can reveal the size of the problem. A person needs access to the cases to correct it."
+    "reason": "A count can reveal the size of the problem. A person needs access to the cases to correct it.",
+    "hint": "What would staff need to see to bring an individual application back?"
   },
   "11-B1": {
     "context": "A student presents a polished essay but cannot explain how its evidence supports the main claim. You have time for one follow-up.",
@@ -1448,7 +1565,8 @@ const V21_TRANSFER = {
         1
       ]
     ],
-    "reason": "A new challenge makes the link between evidence and conclusion visible."
+    "reason": "A new challenge makes the link between evidence and conclusion visible.",
+    "hint": "Which question would make the writer connect one source to the main claim?"
   },
   "11-B2": {
     "context": "Five articles trace back to one unverified post about sleep. A team wants independent evidence for the same claim.",
@@ -1467,7 +1585,8 @@ const V21_TRANSFER = {
         0
       ]
     ],
-    "reason": "Check the study’s method. A separate sample can bring evidence the post did not supply."
+    "reason": "Check the study’s method. A separate sample can bring evidence the post did not supply.",
+    "hint": "Who collected new data that could test the same claim about sleep?"
   },
   "11-B3": {
     "context": "A service saves staff time. Its power use and the effectiveness of its appeal process remain unclear.",
@@ -1486,7 +1605,8 @@ const V21_TRANSFER = {
         0
       ]
     ],
-    "reason": "A receipt can arrive while a mistake remains. Measure the correction and the energy cost."
+    "reason": "A receipt can arrive while a mistake remains. Measure the correction and the energy cost.",
+    "hint": "Look for one measure of resource use and one of corrected decisions."
   },
   "12-A1": {
     "context": "An agent claims that a booking succeeded. The reservation failed but a receipt and a travel reminder still appeared.",
@@ -1505,7 +1625,8 @@ const V21_TRANSFER = {
         0
       ]
     ],
-    "reason": "Follow the booking number through each later action to find the extent of the error."
+    "reason": "Follow the booking number through each later action to find the extent of the error.",
+    "hint": "Which record links the reservation attempt with the receipt and reminder?"
   },
   "12-A2": {
     "context": "Permission to use one source is withdrawn. A draft uses it. An unrelated public notice uses a different source.",
@@ -1524,7 +1645,8 @@ const V21_TRANSFER = {
         1
       ]
     ],
-    "reason": "Follow the affected source through the workflow. Check permissions before resuming the dependent steps."
+    "reason": "Follow the affected source through the workflow. Check permissions before resuming the dependent steps.",
+    "hint": "Which document still relies on the source whose permission was withdrawn?"
   },
   "12-A3": {
     "context": "Two tools disagree on whether a resident qualifies for a community service. The policy requires a human decision on disputed cases.",
@@ -1543,7 +1665,8 @@ const V21_TRANSFER = {
         0
       ]
     ],
-    "reason": "The reviewer needs the evidence and authority to decide or pause."
+    "reason": "The reviewer needs the evidence and authority to decide or pause.",
+    "hint": "When the tools disagree, who has authority under the policy?"
   },
   "12-B1": {
     "context": "A university allows feedback if it is disclosed. The claim and interpretation must be the student’s own.",
@@ -1562,7 +1685,8 @@ const V21_TRANSFER = {
         0
       ]
     ],
-    "reason": "Acknowledging help does not change the rule about who develops the argument."
+    "reason": "Acknowledging help does not change the rule about who develops the argument.",
+    "hint": "Check who formed the interpretation and whether the help was recorded."
   },
   "12-B2": {
     "context": "Two new studies report better writing with prompts. Neither asks the same writers to try later without help.",
@@ -1581,7 +1705,8 @@ const V21_TRANSFER = {
         1
       ]
     ],
-    "reason": "Later independent work would be needed to draw a conclusion about lasting learning."
+    "reason": "Later independent work would be needed to draw a conclusion about lasting learning.",
+    "hint": "Did either study test the same writers later without prompts?"
   },
   "12-B3": {
     "context": "Residents need to challenge wrong allocations. Some cannot open the online appeal form. The service can fund one change this week.",
@@ -1600,7 +1725,8 @@ const V21_TRANSFER = {
         0
       ]
     ],
-    "reason": "An alternative route must reach someone who can correct the allocation."
+    "reason": "An alternative route must reach someone who can correct the allocation.",
+    "hint": "Can a resident who cannot use the form reach someone who can reverse the decision?"
   }
 };
 const V21_SYNTHESIS = {
@@ -1620,7 +1746,8 @@ const V21_SYNTHESIS = {
         0
       ]
     ],
-    "reason": "The design changed and the class checked the waste itself."
+    "reason": "The design changed and the class checked the waste itself.",
+    "hint": "Find a note that names the change and measures the food left over."
   },
   "6-B3": {
     "prompt": "Your poster needs made-up characters and facts readers can check. Which draft fits both rules?",
@@ -1638,7 +1765,8 @@ const V21_SYNTHESIS = {
         0
       ]
     ],
-    "reason": "Check the people and the source separately."
+    "reason": "Check the people and the source separately.",
+    "hint": "Can you spot an invented team and a source for the figures?"
   },
   "7-A3": {
     "prompt": "A teacher asks whether your edit kept a choice open for readers. Which question would test that?",
@@ -1656,7 +1784,8 @@ const V21_SYNTHESIS = {
         1
       ]
     ],
-    "reason": "A reader can like a message and still think the request is a rule."
+    "reason": "A reader can like a message and still think the request is a rule.",
+    "hint": "What could you ask a reader to find out if they felt they had a choice?"
   },
   "7-B3": {
     "prompt": "An artist permits 50 stickers for the school fair with initials visible. Which print order fits the agreement?",
@@ -1674,7 +1803,8 @@ const V21_SYNTHESIS = {
         0
       ]
     ],
-    "reason": "Check the place of sale and what remains visible after cutting."
+    "reason": "Check the place of sale and what remains visible after cutting.",
+    "hint": "Check the number of copies, where they will be sold and whether you can see the initials."
   },
   "8-A3": {
     "prompt": "Your new guide is for first-time visitors. What result could justify keeping the new directions?",
@@ -1692,7 +1822,8 @@ const V21_SYNTHESIS = {
         0
       ]
     ],
-    "reason": "The trial needs the intended users and a result showing they reached the destination."
+    "reason": "The trial needs the intended users and a result showing they reached the destination.",
+    "hint": "Who tested it, and did they reach the right place?"
   },
   "8-B3": {
     "prompt": "You have timed the timetable tool. Which check would add evidence about fairness and fixing mistakes?",
@@ -1710,7 +1841,8 @@ const V21_SYNTHESIS = {
         1
       ]
     ],
-    "reason": "A group comparison can reveal unequal costs. Follow the request through to a decision."
+    "reason": "A group comparison can reveal unequal costs. Follow the request through to a decision.",
+    "hint": "Check who lost time and whether a person could fix the problem."
   },
   "9-A3": {
     "prompt": "Your image is accurate and everyone pictured has agreed. Which question would test how viewers understand each person’s role?",
@@ -1728,7 +1860,8 @@ const V21_SYNTHESIS = {
         0
       ]
     ],
-    "reason": "Compare what viewers infer with what the team actually did."
+    "reason": "Compare what viewers infer with what the team actually did.",
+    "hint": "Which question checks the roles viewers think people played?"
   },
   "9-B3": {
     "prompt": "A café reports fewer rejected applications. Which comparison would show whether overlooked candidates got a real second chance?",
@@ -1746,7 +1879,8 @@ const V21_SYNTHESIS = {
         0
       ]
     ],
-    "reason": "A receipt counts messages. Interviews show whether a new opportunity followed."
+    "reason": "A receipt counts messages. Interviews show whether a new opportunity followed.",
+    "hint": "Does the comparison follow the people who were wrongly turned away?"
   },
   "10-A3": {
     "prompt": "A manual guide and an AI-assisted guide give the right room number. How would you compare their usefulness for visitors who rely on audio?",
@@ -1764,7 +1898,8 @@ const V21_SYNTHESIS = {
         1
       ]
     ],
-    "reason": "Testing the route shows whether either guide helps people get there."
+    "reason": "Testing the route shows whether either guide helps people get there.",
+    "hint": "What would show that a visitor can follow a route using audio?"
   },
   "10-B3": {
     "prompt": "The trip office has permission to pilot a new allocation tool. Which test covers both correct decisions and appeals?",
@@ -1782,7 +1917,8 @@ const V21_SYNTHESIS = {
         0
       ]
     ],
-    "reason": "An appeal works when someone can put the decision right in time."
+    "reason": "An appeal works when someone can put the decision right in time.",
+    "hint": "Does the trial include a wrong decision and a chance to reverse it?"
   },
   "11-A3": {
     "prompt": "Your dashboard proposal claims faster work without worse access. Which comparison tests both claims?",
@@ -1800,7 +1936,8 @@ const V21_SYNTHESIS = {
         0
       ]
     ],
-    "reason": "An overall gain could conceal a slower or blocked route for some users."
+    "reason": "An overall gain could conceal a slower or blocked route for some users.",
+    "hint": "Would the comparison reveal both a time saving and a barrier for a particular group?"
   },
   "11-B3": {
     "prompt": "A resource trial looks successful overall. Which evidence would tell you whether a missed language request was resolved?",
@@ -1818,7 +1955,8 @@ const V21_SYNTHESIS = {
         1
       ]
     ],
-    "reason": "Check whether the person got the support, beyond the administrative record."
+    "reason": "Check whether the person got the support, beyond the administrative record.",
+    "hint": "What happened to the person who requested language support?"
   },
   "12-A3": {
     "prompt": "A community project claims it increased participation. Which portfolio comparison best addresses that claim?",
@@ -1836,7 +1974,8 @@ const V21_SYNTHESIS = {
         0
       ]
     ],
-    "reason": "Attendance is closer to participation. Other changes could still explain a rise."
+    "reason": "Attendance is closer to participation. Other changes could still explain a rise.",
+    "hint": "Which result compares actual participation before and after the project?"
   },
   "12-B3": {
     "prompt": "Independent tests pass and a named officer can authorise a restart. Which remaining result demonstrates a working remedy?",
@@ -1854,6 +1993,7 @@ const V21_SYNTHESIS = {
         1
       ]
     ],
-    "reason": "A tested remedy should restore what the error took away."
+    "reason": "A tested remedy should restore what the error took away.",
+    "hint": "What did the affected groups actually get back?"
   }
 };

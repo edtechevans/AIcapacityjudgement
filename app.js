@@ -352,7 +352,7 @@ function coachingOptions(l,w,r){
  const selector='<div class="learning-coach-choices" role="group" aria-label="Choose your learning pathway">'+choices.map(([mode,label])=>'<button type="button" class="learning-coach-choice '+(w.coachMode===mode?"is-active":"")+'" data-action="coach-route" data-route="'+mode+'" aria-pressed="'+(w.coachMode===mode)+'">'+label+(suggested===mode?'<span class="learning-coach-suggested">Suggested</span>':"")+'</button>').join("")+'</div>';
  let panel='';
  if(w.coachMode==="support"){
-  panel='<div class="learning-coach-panel" id="coach-panel" tabindex="-1"><h4>A smaller step</h4><p>'+esc(guide.support)+'</p><p><strong>Your goal</strong><br>'+esc(guide.criteria[0])+'</p><p><strong>Ask yourself:</strong> '+esc(guide.notice)+'</p><button type="button" class="btn btn-outline btn-small" data-action="coach-revisit">Look at the worked example again</button></div>';
+  panel='<div class="learning-coach-panel" id="coach-panel" tabindex="-1"><h4>A smaller step</h4><p>'+esc(guide.support)+'</p><p><strong>Your goal</strong><br>'+esc(guide.criteria[0])+'</p><p><strong>Key word</strong><br> '+esc(guide.notice)+'</p><button type="button" class="btn btn-outline btn-small" data-action="coach-revisit">Look at the worked example again</button></div>';
  }else if(w.coachMode==="stretch"){
   panel='<div class="learning-coach-panel learning-coach-panel--stretch" id="coach-panel" tabindex="-1"><h4>Try a deeper challenge</h4><p>'+esc(guide.stretch)+'</p><p><strong>Try another example</strong><br>'+esc(guide.transfer)+'</p><p class="small muted">Try this on your own or with a partner.</p></div>';
  }
@@ -473,7 +473,7 @@ function applicationSpec(l){return V21_APPLY[l.id]}
 function transferSpec(l){return V21_TRANSFER[l.id]}
 function synthesisSpec(l){return V21_SYNTHESIS[l.id]||null}
 function talkPrompt(l){
- return '<section class="review-question"><strong>Take it further</strong><p>'+esc(STUDENT_READINGS[l.id].discuss)+'</p><p>Explain it in a language you know well. You can talk, point or draw.</p></section>';
+ return '<section class="review-question"><strong>Back to the story</strong><p>'+esc(STUDENT_READINGS[l.id].discuss)+'</p><p>Explain it in a language you know well. You can talk, point or draw.</p></section>';
 }
 function wordHelp(k){
  return '<details class="learning-support word-help"><summary>Key words</summary>'+k.glossary.map(([term,meaning])=>'<p><strong>'+esc(term)+'</strong> · '+esc(meaning)+'</p>').join("")+'</details>';
@@ -514,7 +514,7 @@ function checkApplication(){
  if(w.stage!==3||!r.practicePassed||onProject(r,w))return;
  if(!applicationReady(l,w)){showNotice("Complete each part of the challenge before checking.");return;}
  const passed=applicationPassed(l,w),read=STUDENT_READINGS[l.id];
- let clue=read.core[1];
+ let clue=a.clue||read.core[1];
  if(!passed){
    if(a.kind==="multi") {
      const pos=a.options.findIndex((opt,i)=>!!w.applyMulti[i]!==!!opt[1]);
@@ -526,10 +526,10 @@ function checkApplication(){
    }
    if(a.kind==="sequence"){
      const pos=w.applyOrder.findIndex((v,i)=>i!==v);
-     clue="Look at step "+(pos+1)+". What needs to happen before you can do this? "+read.core[0];
+     clue="Look at step "+(pos+1)+". "+clue;
    }
  }
- w.applyFeedback={passed,message:passed?read.core[2]:clue};
+ w.applyFeedback={passed,message:passed?(a.explanation||read.core[2]):clue};
  if(passed){r.applied=true;checkpoint(l.id,3);}
  persist();render(true,"application-feedback");
 }
@@ -537,7 +537,7 @@ function finalQuestion(spec,key,choice,result){
  const extra=key==="synthesis";
  const title=extra?"Put the ideas together":"A new situation";
  const options=spec.options.map(([answer],i)=>'<label class="option '+(choice===i?'chosen':'')+'"><input type="radio" name="'+key+'-choice" value="'+i+'" '+(choice===i?'checked':'')+'><span class="option-letter">'+String.fromCharCode(65+i)+'</span><span>'+esc(answer)+'</span></label>').join('');
- const feedback=result?'<div class="feedback '+(result.passed?'feedback-good':'feedback-retry')+'" role="status" id="'+key+'-feedback" tabindex="-1"><strong>'+(result.passed?'Yes.':'Try again.')+'</strong><p>'+esc(spec.reason)+'</p></div>':'';
+ const feedback=result?'<div class="feedback '+(result.passed?'feedback-good':'feedback-retry')+'" role="status" id="'+key+'-feedback" tabindex="-1"><strong>'+(result.passed?'Yes.':'Try again.')+'</strong><p>'+esc(result.passed?spec.reason:(spec.hint||spec.reason))+'</p></div>':'';
  return '<section class="'+(extra?'v21-synthesis':'unseen-transfer')+'"><div class="eyebrow">'+title+'</div>'+(spec.context?'<p>'+esc(spec.context)+'</p>':'')+'<h3 id="'+key+'-question">'+esc(spec.prompt)+'</h3><div class="option-list" role="radiogroup" aria-labelledby="'+key+'-question">'+options+'</div>'+feedback+(result?.passed?'':'<button class="btn" data-action="check-'+key+'" '+(choice===null?'disabled':'')+'>Check my answer →</button>')+'</section>';
 }
 function transferChallengeHtml(l,w){
@@ -578,10 +578,10 @@ function passedFinalCheck(l,r){
 function decisionHtml(l,w,r){
  const d=STUDENT_PROJECTS[l.id].decision, count=r.decisionRetry?3:2;
  const prompts=d.items.slice(0,count).map((q,i)=>
-  '<fieldset class="case-group"><legend>'+esc(q.ask)+'</legend><div class="case-choices case-line">'+q.options.map((v,j)=>
+  '<fieldset class="case-group"><legend>'+(i+1)+'. '+esc(q.ask)+'</legend><div class="case-choices case-line">'+q.options.map((v,j)=>
    '<label><input type="radio" name="decision-'+i+'" value="'+j+'" '+(w.decisionAnswers?.[i]===j?'checked':'')+'><span>'+esc(v)+'</span></label>').join("")+'</div></fieldset>').join("");
  return '<section class="case-work"><h2 id="stage-title" tabindex="-1">'+esc(d.title)+'</h2>'+
-  '<p class="case-opening">'+esc(d.brief)+'</p>'+prompts+
+  '<p class="case-opening">'+esc(d.brief)+'</p><p>Use the details above. Choose one answer for each question.</p>'+prompts+
   (w.decisionMessage?'<p class="case-retry" role="alert" id="decision-help" tabindex="-1">'+esc(w.decisionMessage)+'</p>':'')+
   '<div class="case-submit"><button class="btn" data-action="check-decision">Check my answers →</button></div></section>';
 }
@@ -594,7 +594,8 @@ function checkDecision(){
  }else if(items.every((q,i)=>w.decisionAnswers[i]===q.answer)){
   r.decisionPassed=true;w.decisionAnswers={};w.decisionMessage="";
  }else{
-  w.decisionMessage=(r.decisionRetry?"Try again. ":"One more question has appeared. Check all three. ")+d.hint;
+  const missed=items.flatMap((q,i)=>w.decisionAnswers[i]===q.answer?[]:[i+1]);
+  w.decisionMessage="Check "+(missed.length===1?"question ":"questions ")+(missed.length===3?"1, 2 and 3":missed.join(" and "))+" again. "+d.hint+(r.decisionRetry?"":" Then try the new third question.");
   r.decisionRetry=true;
  }
  checkpoint(l.id,4);
@@ -622,7 +623,7 @@ if(a.kind==="sort")body+='<div class="sort-list">'+a.items.map((item,i)=>'<div c
 if(["prompt","decision","evidence"].includes(a.kind))body+='<div class="option-list">'+a.options.map((item,i)=>'<label class="option '+(w.selected===i?"chosen":"")+'"><input type="radio" name="activity-choice" value="'+i+'" '+(w.selected===i?"checked":"")+'><span class="option-letter">'+String.fromCharCode(65+i)+'</span><span>'+esc(item[0])+'</span></label>').join("")+'</div>'+(w.checked&&a.kind==="prompt"&&w.selected!==null?'<div class="example-output"><strong>Example answer</strong><p>'+esc(a.options[w.selected][1])+'</p></div>':"");
 
 if(a.kind==="sequence")body+='<p class="small muted" style="margin-bottom:13px">Use the up and down buttons. Put the first step at the top, then check the order.</p><ol class="sequence-list">'+w.order.map((pos,i)=>'<li class="sequence-item"><span class="sequence-number">'+(i+1)+'</span><span class="sequence-text">'+esc(a.steps[pos])+'</span><div class="move-actions"><button class="move-btn" data-action="move" data-index="'+i+'" data-dir="-1" aria-label="Move '+esc(a.steps[pos])+' up" '+(i===0?"disabled":"")+'>↑</button><button class="move-btn" data-action="move" data-index="'+i+'" data-dir="1" aria-label="Move '+esc(a.steps[pos])+' down" '+(i===w.order.length-1?"disabled":"")+'>↓</button></div></li>').join("")+'</ol>';
-if(w.feedback)body+='<div id="activity-feedback" class="feedback '+(w.feedback.passed?"feedback-good":"feedback-retry")+'" role="status" tabindex="-1"><strong>'+(w.feedback.passed?"Challenge passed.":"Try again.")+'</strong><p>'+esc(w.feedback.message)+'</p>'+(w.feedback.details?.length?'<ul class="feedback-details">'+w.feedback.details.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>':"")+(w.feedback.nextStep?'<p class="feedback-next"><strong>Try this next:</strong> '+esc(w.feedback.nextStep)+'</p>':"")+(a.tip?'<p class="small">'+esc(a.tip)+'</p>':"")+'</div>';
+if(w.feedback)body+='<div id="activity-feedback" class="feedback '+(w.feedback.passed?"feedback-good":"feedback-retry")+'" role="status" tabindex="-1"><strong>'+(w.feedback.passed?"Challenge passed.":"Try again.")+'</strong><p>'+esc(w.feedback.message)+'</p>'+(w.feedback.details?.length?'<ul class="feedback-details">'+w.feedback.details.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>':"")+(w.feedback.nextStep?'<p class="feedback-next"><strong>Next</strong> · '+esc(w.feedback.nextStep)+'</p>':"")+(a.tip&&!w.feedback.passed?'<p class="small">'+esc(a.tip)+'</p>':"")+'</div>';
 if(!getRecord(l.id).practicePassed||w.retrying)body+='<button class="btn" data-action="check" style="margin-top:20px" '+(LEARNING_LABS[l.id]&&(w.labModesSeen||[]).length<2?'disabled aria-describedby="lab-prerequisite"':"")+'>Check my thinking →</button>'+(LEARNING_LABS[l.id]&&(w.labModesSeen||[]).length<2?'<p class="small muted" id="lab-prerequisite">Choose two different options in the activity above first.</p>':"");else body+='<div class="mastery-note">✓ Next up · '+esc(STUDENT_PROJECTS[l.id].title)+'</div><button class="btn btn-outline btn-small" data-action="retry" style="margin-top:15px">Try challenge again</button>';
 return body;}
 function teachingChunks(text){
@@ -686,34 +687,35 @@ function projectHtml(l,w,r){
  let body="";
  if(first){
   body=part?'<p class="case-source">'+cards[index]+'</p>'+
-   group("a","Which claim is about the same detail as this note?",round.edits.map(i=>esc(round.notes[i].claim)),"case-grid"):
+   group("a","Which claim can you check with this note, even if the claim is wrong?",round.edits.map(i=>esc(round.notes[i].claim)),"case-grid"):
    '<p class="case-claim">'+esc(note.claim)+'</p>'+
-   group("a","Which note would you use to check this claim?",cards,"case-grid",round.display);
-  body+=group("b","What does this note tell you about the claim?",caseVerdicts,"case-line")+
-   '<details class="case-files"><summary>How do I choose?</summary><p>A claim is something someone says is true. Imagine a note says, “Our team scored 3 goals on Monday.”</p>'+
-   '<ul><li><strong>Agrees</strong> — “We scored 3 goals on Monday.”</li><li><strong>Disagrees</strong> — “We scored 4 goals on Monday.”</li>'+
-   '<li><strong>Doesn’t say enough</strong> — “We scored 3 goals on Tuesday.” We only know about Monday.</li></ul></details>';
+   group("a","Which note is about this claim?",cards,"case-grid",round.display);
+  body+=group("b","Does the note support the whole claim?",caseVerdicts,"case-line")+
+   '<details class="case-files"><summary>How do I choose?</summary><p>Start with the same detail in both places. A claim is something someone says is true.</p>'+
+   '<ul><li><strong>Agrees</strong> means the note backs up every part of the claim.</li><li><strong>Disagrees</strong> means the note shows something in the claim is wrong.</li>'+
+   '<li><strong>Doesn’t say enough</strong> means a detail is missing. The claim could still be true or false.</li></ul></details>';
  }else if(!last&&part){
   body='<p class="case-claim">'+esc(note.reason)+'</p>'+
-   group("a","Both actions could help. Which one fits the reason above?",note.options.map(esc),"case-grid")+
-   group("b","Which note would you use to explain why?",round.reasons[index].map(i=>cards[i]),"case-grid");
+   group("a","Which action fits the reason above?",note.options.map(esc),"case-grid")+
+   group("b","Which note gives you evidence for that action?",round.reasons[index].map(i=>cards[i]),"case-grid");
  }else if(!last){
   body='<p class="case-source">'+cards[index]+'</p>'+
    group("a","Which choice fits this note?",note.options.map(esc),"case-grid")+
    group("b","Which reason best explains your choice?",round.reasons[index].map(i=>esc(round.notes[i].reason)),"case-grid");
  }else{
   const plans=round.notes.map(n=>esc(n.options[n.pick]));
-  body='<p>You can start with any two actions. Decide which matters most to you and which comes next.</p>'+
+  body='<p>Choose two different actions. You decide their order. Then find the claim that the notes leave open.</p>'+
    group("a","First",plans,"case-grid",round.display)+group("b","Next",plans,"case-grid",round.display)+
-   group("c","Which claim needs more evidence before you can decide?",round.claims.map(i=>esc(round.notes[i].claim)),"case-grid")+notes;
+   group("c","Which claim do the notes leave open?",round.claims.map(i=>esc(round.notes[i].claim)),"case-grid")+notes;
  }
  const feedback=w.caseMessage?'<p class="case-retry" tabindex="-1" id="case-retry" role="alert">'+esc(w.caseMessage)+'</p>':"";
  return '<div class="case-work"><div class="case-brow"><span>Fictional story · Part '+(part+1)+' of 2</span><span>'+(pos+1)+' of 9</span></div>'+
   '<h2 id="stage-title" tabindex="-1">'+esc(project.title)+'</h2>'+
   (pos===0?'<p class="case-opening">'+esc(round.brief)+'</p>':'<details class="case-files"><summary>'+(part?'What changed?':'The story so far')+'</summary><p>'+esc(round.brief)+'</p></details>')+
   (part&&pos===0?projectRecap(l,r):"")+
-  '<div id="case-task" tabindex="-1"><h3>'+esc(label)+'</h3>'+
-  (w.caseSuccess?'<p role="status" class="case-success">✓ '+esc(w.caseSuccess)+'</p>':"")+
+  '<div id="case-task" tabindex="-1">'+
+  (w.caseSuccess?'<p role="status" class="case-success">✓ Previous answer · '+esc(w.caseSuccess)+'</p>':"")+
+  '<h3>'+esc(label)+'</h3>'+
   body+feedback+'<div class="case-submit"><button class="btn" data-action="case-check" data-step="'+saved.step+'">'+
   (last?"Keep my choices":first?"Check my evidence":"Check my choice")+' →</button><span>'+
   (studentPreview?"Preview only. Progress here is temporary.":"You can pause after a check and return in this browser.")+'</span></div></div></div>';
@@ -728,13 +730,17 @@ function checkProject(step){
  if(a===undefined||b===undefined||(kind==="review"&&c===undefined)){
   w.caseMessage="Choose one answer in each group before you check.";
  }else if(kind==="source"){
-  if((part?round.edits[a]:a)!==index||b!==note.verdict){
-   w.caseMessage=note.hint||"Look at the words in “"+note.name+"”. Compare the claim with that note. Does it agree, show a mistake or leave a question open?";
+  if((part?round.edits[a]:a)!==index){
+   w.caseMessage=part?"Check your first choice. Which claim is about “"+note.name+"”? Look for the same event or detail.":"Check your first choice. Find the note about the same detail as the claim, even if it says something different.";
+  }else if(b!==note.verdict){
+   w.caseMessage="You found the right pair. "+(note.hint||"Read “"+note.name+"” again. Does it show the claim is true, show it is wrong or leave a detail out?");
   }
   else w.caseSuccess=note.name+" · "+caseVerdicts[b]+".";
  }else if(kind==="plan"){
-  if(a!==note.pick||round.reasons[index][b]!==index){
-   w.caseMessage="Read “"+note.name+"” again. "+(part?note.text:note.reason)+" Which two choices fit together?";
+  if(a!==note.pick){
+   w.caseMessage="Check your action first. "+(part?"Which action addresses the reason at the top?":"Read “"+note.name+"” again. "+note.reason);
+  }else if(round.reasons[index][b]!==index){
+   w.caseMessage="Keep your action. "+(part?"Which note is about the same detail as your action?":"Which reason explains how it helps with “"+note.name+"”?");
   }
   else w.caseSuccess="Added to your plan · "+note.options[a];
  }else{
@@ -757,48 +763,48 @@ function checkProject(step){
 
 // The first heading is the case title. These questions introduce the next two readings.
 const ideaHeadings={
- "6-A1":["How does a camera turn light into numbers?", "What could AI get wrong?"],
- "6-A2":["Who is the answer for?", "Which answer is clearer?"],
- "6-A3":["Which ideas could you make?", "What did you change?"],
- "6-B1":["How can a hint help?", "Can you do it on your own?"],
+ "6-A1":["How did the app guess?", "Can we trust the headline?"],
+ "6-A2":["What can your buddy see?", "How do you check the reply?"],
+ "6-A3":["Which idea could you make today?", "Can people read your sign?"],
+ "6-B1":["What would a useful hint sound like?", "Can you give your own reason?"],
  "6-B2":["How many different kinds?", "What does the number count?"],
- "6-B3":["Who can say yes or no?", "What if a tool asks for private details?"],
- "7-A1":["Is the model looking at the leaf or the light?", "How can you compare the models fairly?"],
- "7-A2":["Which question can you investigate?", "Can you find the sources?"],
- "7-A3":["What feedback would help?", "Does it still sound like you?"],
- "7-B1":["Who is giving the reasons?", "Can you try it without a hint?"],
- "7-B2":["Where did the claim come from?", "Does another record agree?"],
- "7-B3":["What does the licence allow?", "How do you give credit?"],
- "8-A1":["How does AI generate text?", "How can you compare the tools?"],
- "8-A2":["How could you test the explanation?", "What needs checking?"],
- "8-A3":["Where do people get stuck?", "Did your change help?"],
- "8-B1":["What skill are you practising?", "Which parts should you do yourself?"],
- "8-B2":["What changes when the rule changes?", "Whose views are harder to find?"],
- "8-B3":["Who needs to use the service?", "What else could solve the problem?"],
- "9-A1":["What might happen in an unusual case?", "Did the tool look anything up?"],
- "9-A2":["How long does checking take?", "Which method would you choose?"],
- "9-A3":["Who is missing from the picture?", "What does the audience see?"],
- "9-B1":["What are the warning signs?", "Who can you talk to?"],
- "9-B2":["Where is the full recording?", "What other evidence is there?"],
- "9-B3":["Who is affected by errors?", "Who does the work and what does it cost?"],
- "10-A1":["How often is each method wrong?", "Which errors matter most?"],
- "10-A2":["How do the methods compare?", "When would you change your choice?"],
- "10-A3":["Can everyone use the first version?", "What changed after testing?"],
- "10-B1":["What help is allowed?", "How can you explain your work?"],
- "10-B2":["Where do the studies agree?", "How strong is the conclusion?"],
- "10-B3":["Who benefits and who pays?", "Who can review a decision?"],
- "11-A1":["When might a benchmark mislead us?", "How can we check the predictions?"],
- "11-A2":["Where did the reference come from?", "When should a step stop?"],
- "11-A3":["Where can a person intervene?", "Who can use the prototype?"],
- "11-B1":["What limits will you set?", "Can you defend the argument yourself?"],
- "11-B2":["Is the evidence independent?", "How widely do the results apply?"],
- "11-B3":["Who decides what counts as fair?", "What does the whole service use?"],
- "12-A1":["What access does the task need?", "What did the tests actually show?"],
- "12-A2":["What happens if a tool fails?", "Who takes over?"],
- "12-A3":["Would a simpler option work?", "What belongs in the portfolio?"],
- "12-B1":["How much help is appropriate?", "Which decisions are yours?"],
- "12-B2":["What else could explain the link?", "How confident are you?"],
- "12-B3":["How can people get help?", "Who decides when to restart?"]
+ "6-B3":["What about a team photo?", "Who can help you decide?"],
+ "7-A1":["Which clue did it learn?", "How fair is our test?"],
+ "7-A2":["Where should we measure?", "Can we use those articles?"],
+ "7-A3":["What feedback would help?", "Did the meaning change?"],
+ "7-B1":["What kind of hint helps?", "Can you try a different topic?"],
+ "7-B2":["What did the first person see?", "Who else could check?"],
+ "7-B3":["What are the rules?", "Whose name goes on it?"],
+ "8-A1":["How did it write the answer?", "Which time can we trust?"],
+ "8-A2":["What does an empty box mean?", "Where did the number go?"],
+ "8-A3":["Where do people stop?", "What should change first?"],
+ "8-B1":["When would a tool help?", "What can you show?"],
+ "8-B2":["What if the rule changed?", "Whose story is missing?"],
+ "8-B3":["Who can fix a clash?", "What else does it cost?"],
+ "9-A1":["What might go wrong?", "Where did the mistake start?"],
+ "9-A2":["How long did checking take?", "Which method would you use?"],
+ "9-A3":["Who gets to build?", "What do viewers see?"],
+ "9-B1":["When should Sam stop?", "Who could help today?"],
+ "9-B2":["What came before and after?", "Can anyone confirm it?"],
+ "9-B3":["Who gets another look?", "What did the café save?"],
+ "10-A1":["What counts as an error?", "Who misses the most?"],
+ "10-A2":["Is the comparison fair?", "When would you change methods?"],
+ "10-A3":["What can visitors hear?", "Where did the route break?"],
+ "10-B1":["When would feedback help?", "Can you defend it?"],
+ "10-B2":["Where do the studies agree?", "What belongs on the slide?"],
+ "10-B3":["When should the office pause?", "Can a student get a place back?"],
+ "11-A1":["Who took the original test?", "What belongs in a model card?"],
+ "11-A2":["Does the paper support the sentence?", "What if you cannot verify it?"],
+ "11-A3":["Where can someone correct a mistake?", "Does it work across languages?"],
+ "11-B1":["What help will you accept?", "Can you respond without the tool?"],
+ "11-B2":["Is the next study independent?", "Who can the conclusion cover?"],
+ "11-B3":["What would count as fair?", "What does the service cost?"],
+ "12-A1":["What if the reply never arrives?", "Who can approve another attempt?"],
+ "12-A2":["Where must publication stop?", "How can the school recover?"],
+ "12-A3":["Would a simple list work?", "What can your portfolio prove?"],
+ "12-B1":["Which parts could you hand over?", "Where is your boundary?"],
+ "12-B2":["What else could explain the gap?", "How confident are you?"],
+ "12-B3":["Can people get a decision changed?", "Who can restart payments?"]
 };
 function lesson(){const l=currentLesson();if(!l)return courses();const k=KNOWLEDGE[l.id],w=getPractice(l.id),r=getRecord(l.id),stage=Math.min(4,Number(w.stage)||0);if(!k)return '<main id="main-content" class="lesson-layout"><h1>Lesson not available</h1><button class="btn" data-action="courses">Return to courses</button></main>';
 const guide=LEARNING_SCAFFOLDS[l.id];
@@ -829,15 +835,15 @@ if(stage===1){
  '<div class="case-situation"><strong>The situation</strong><p>'+esc(STUDENT_CASES[l.id])+'</p></div><p>Read the first response. Would you keep any of it?</p>'+
  '<div class="worked-contrast"><div class="weak-example"><span class="worked-label">First idea</span><p>'+esc(example[0])+'</p></div>'+
  (w.modelSeen?'<div id="worked-model" class="strong-example" tabindex="-1"><span class="worked-label">Another way</span><p>'+esc(example[1])+'</p></div>':'<div class="model-hidden"><button class="btn btn-outline" data-action="model-reveal">Show another way →</button></div>')+'</div>'+
- (w.modelSeen?'<div class="learning-principle"><div class="principle-symbol">✳</div><div><strong>Why this matters</strong><p>'+esc(k.core[2])+'</p></div></div><div class="learning-discuss"><strong>Discuss or reflect</strong><p>Which detail would you use to explain your choice?</p><details class="learning-support"><summary>Want a deeper challenge?</summary><p>'+esc(guide.stretch)+'</p></details></div>':'<p class="small muted">Compare your idea with the second response when you’re ready.</p>');
+ (w.modelSeen?'<div class="learning-principle"><div class="principle-symbol">✳</div><div><strong>Why this matters</strong><p>'+esc(STUDENT_READINGS[l.id].modelWhy||k.core[2])+'</p></div></div><div class="learning-discuss"><strong>Discuss or reflect</strong><p>Which detail would you use to explain your choice?</p><details class="learning-support"><summary>Want a deeper challenge?</summary><p>'+esc(guide.stretch)+'</p></details></div>':'<p class="small muted">Compare your idea with the second response when you’re ready.</p>');
 }
 if(stage===2){
-  body='<h2 id="stage-title" tabindex="-1">Your turn</h2>'+coachingOptions(l,w,r)+learningLabHtml(l,w)+activityHtml(l,w);
+  body='<h2 id="stage-title" tabindex="-1">Your turn</h2><p>'+esc(STUDENT_READINGS[l.id].practiceBridge||"")+'</p>'+coachingOptions(l,w,r)+learningLabHtml(l,w)+activityHtml(l,w);
  }
  if(onProject(r,w)){
  body=projectHtml(l,w,r);
 }else if(stage===3){
- body='<h2 id="stage-title" tabindex="-1">One more decision</h2>'+projectRecap(l,r)+
+ body='<h2 id="stage-title" tabindex="-1">'+esc(STUDENT_PROJECTS[l.id].title)+'</h2>'+projectRecap(l,r)+
  applicationInteractionHtml(l,w);
 }
 else if(stage===4){
@@ -850,7 +856,7 @@ else if(stage===4){
  }else if(!r.decisionPassed){
   body=decisionHtml(l,w,r);
  }else{
-  body='<h2 id="stage-title" tabindex="-1">'+esc(STUDENT_PROJECTS[l.id].title)+'</h2><p class="case-opening">'+esc(STUDENT_PROJECTS[l.id].reply)+'</p><p>Talk, draw or point to a detail that supports your answer. Use any language. Your explanation stays private.</p>'+projectRecap(l,r)+'<h3>Try it somewhere else</h3>'+
+  body='<h2 id="stage-title" tabindex="-1">'+esc(STUDENT_PROJECTS[l.id].title)+'</h2><p class="case-opening">'+esc(STUDENT_PROJECTS[l.id].reply)+'</p><p>Talk, draw or point to a detail that supports your answer. Use any language. Your explanation stays private.</p>'+projectRecap(l,r)+'<h3>Try it somewhere else</h3><p>'+esc(STUDENT_READINGS[l.id].transferBridge||"")+'</p>'+
   transferChallengeHtml(l,w);
  }
 }
@@ -1077,8 +1083,8 @@ function checkActivity(){
   if(passed){feedback="These steps work in this order. You can repeat a step when you learn something new.";}
   else{
    const first=w.order.findIndex((item,i)=>item!==i);
-   feedback="What needs to happen before step "+(first+1)+"?";
-   details=[a.steps[w.order[first]]];
+   feedback="Check step "+(first+1)+". Which action needs to come earlier?";
+   details=["You put “"+a.steps[w.order[first]]+"” here. What would you need before you could do that?"];
   }
  }else{
   if(w.selected===null){w.feedback={passed:false,message:"Choose an option first."};render();return;}
@@ -1086,7 +1092,9 @@ function checkActivity(){
   feedback=a.options[w.selected][a.kind==="prompt"?2:1];
 
  }
- nextStep=passed?guide.stretch:guide.support;
+ // The case reflection belongs after the evidence, which is still ahead.
+ nextStep=passed?"Back to the story. "+STUDENT_PROJECTS[l.id].rounds[0].task:
+  (a.kind==="sequence"?"Read the steps in your order. Can each one use what you have done so far?":"");
  w.checked=true;w.feedback={passed,message:feedback,nextStep,details};
  r.attempts=(r.attempts||0)+1;
  if(passed){r.practicePassed=true;w.retrying=false;}

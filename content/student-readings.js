@@ -5,22 +5,22 @@ const STUDENT_READINGS = {
   "6-A1": {
     "goal": "I can explain what an AI tool can do and what I need to check.",
     "core": [
-      "A timer follows a fixed rule. An AI model can learn patterns from examples, like pictures of animals.",
-      "A camera collects light. A program turns it into numbers. A model can use those numbers to guess what is in the picture. The frame is the whole picture. When we crop it, we cut off part of that picture.",
-      "AI can also predict words. It can sound sure and still be wrong. Pick one fact and check it in a science book."
+      "The camera has a timer. It takes a photo every ten seconds, even when the garden is empty. That’s a fixed rule. So where did the word “leopard” come from?",
+      "The camera turns light into numbers. The app’s AI model learned patterns from animal photos with names. It looks for those patterns in the new photo. What clues could it miss if it only sees a tail?",
+      "An AI writing tool turns the app’s guess into “First leopard ever at our school!” It predicts which words might come next. How would it know if a leopard had visited before?"
     ],
     "example": [
-      "“I can see a spotted tail. Let’s put ‘leopard’ on the poster.”",
-      "“Could it be a pet? Let’s look at the whole picture. What got cut off at the edges?”"
+      "“That tail has spots. Let’s call it a leopard.”",
+      "“Could it be a pet? Let’s look at the whole photo before we name it.”"
     ],
-    "question": "Why might an AI answer sound right but give a wrong fact?",
+    "question": "The writing tool sounds sure this is our first leopard. How could it still be wrong?",
     "choices": [
       "It predicts words that often go together.",
       "It reads the newest edition of our book.",
       "It checks a list of science facts first."
     ],
     "answer": 0,
-    "discuss": "An AI tool names a new animal. What could you check in a book? What would still be uncertain?",
+    "discuss": "What would you write under the tail photo if you never found out which animal it was?",
     "words": [
       [
         "Model",
@@ -40,27 +40,35 @@ const STUDENT_READINGS = {
       "A sentence can sound like one in your book and still get a fact wrong.",
       "Did anyone give the tool your book? Think about how it picks the next word.",
       "What would you need to see to know it checked a science book?"
-    ]
+    ],
+    "more": [
+      "The timer decides when to take a photo. It never needs to know what walked past.",
+      "A frame is one whole picture. When you crop it, you cut off part of the picture. You might leave out a clue, like a collar.",
+      "The photo is evidence about one moment. To check “first ever”, you would need records of earlier visits."
+    ],
+    "modelWhy": "The spots are visible. The name is a guess. Seeing more of the photo could change that guess.",
+    "practiceBridge": "The camera follows a rule. The photo app learned from pictures. Now try a timer and a tool that sorts words. What clues tell you how they work?",
+    "transferBridge": "The photo needed a reliable label. Now a museum has a label that may be on the wrong object."
   },
   "6-A2": {
     "goal": "I can change an instruction to get a more useful answer.",
     "core": [
-      "A prompt is what you ask AI to do. “Tell me about plants” leaves a lot for the tool to guess.",
-      "Try “Explain how plants make food to a Grade 4 class. Use one example.” Which words tell the tool who will read the answer?",
-      "Compare the answers. Which is easier to understand? Check the science too. Simple words can still give the wrong idea."
+      "A prompt is what you ask an AI tool to do. “Give me directions to the art room” leaves out where your buddy is standing. Try adding the starting point.",
+      "Try “Start at the library doors, facing the trees. Give a Grade 4 student three short directions to the art room.” Which words tell the tool who needs help?",
+      "Walk the route yourself. Short directions can still be wrong. Later, your buddy needs help with plants. Ask for words your buddy knows, then check the facts in a science book."
     ],
     "example": [
-      "I’ll send the same question again and hope it gets easier.",
-      "I’ll name the reader and ask for one example. Then I’ll check the new answer against our science book."
+      "“I’ll ask the same question again and hope it gets easier.”",
+      "“I’ll say who will read it and ask for one example. Then I’ll check the answer in our science book.”"
     ],
-    "question": "A Grade 3 class and a Grade 9 class both ask about clouds. What would you change in the prompt to get two explanations that fit the readers?",
+    "question": "Your buddy asks how plants make food. Grade 9 asks too. What would you change in the prompt to help each group understand?",
     "choices": [
       "Which page to put it on",
       "Who the explanation is for",
-      "How many clouds to draw"
+      "How many plants to draw"
     ],
     "answer": 1,
-    "discuss": "Give two instructions for explaining rain. Which would help a younger reader? How would you check?",
+    "discuss": "How would your first direction change if your buddy started at the pool?",
     "words": [
       [
         "Prompt",
@@ -80,18 +88,26 @@ const STUDENT_READINGS = {
       "Moving the words to another page leaves the same words for both classes.",
       "Naming the class helps the tool choose words the readers know.",
       "A drawing might help. What would tell the tool how simple the words should be?"
-    ]
+    ],
+    "more": [
+      "Stand back to back with a partner. Both point left. Are you pointing the same way?",
+      "A new student may recognise the blue stairs before they know the name of the building.",
+      "A good request tells the tool who will read the answer and what they should be able to do afterwards."
+    ],
+    "modelWhy": "A reader needs something they can picture. A familiar example helps you check whether the explanation makes sense.",
+    "practiceBridge": "Which request would give your Grade 4 buddy a clear answer about plants?",
+    "transferBridge": "Your buddy now needs help with fractions. What could you ask the tool to show instead of describing it in words?"
   },
   "6-A3": {
     "goal": "I can choose and change an idea to make my own design.",
     "core": [
-      "Start by looking at the problem yourself. Sketch one idea before you look at suggestions from AI.",
-      "Pick two ideas. Compare how well they solve the problem. Could you make them with what you have?",
-      "Change a useful part. Try your design and explain your choice. Say what help you used."
+      "Sketch one way to draw attention to the shelf. Keep your sketch so you can compare it with an idea from an AI tool.",
+      "The tool suggests printing a picture of every cup. You have a pen and some card. Which part of the idea could you use without a printer?",
+      "Ask a friend to stand where students first see the shelf. What can they read? Change one thing and let them try again from the same place."
     ],
     "example": [
-      "I’ll use the first idea. It has a great name.",
-      "I’ll compare two ideas with my sketch. I’ll change the one that fits our class and test it."
+      "“Let’s make the museum. The name is great!”",
+      "“We have time for one drawing. Let’s try a cup above our arrow and see who notices.”"
     ],
     "question": "A friend at the back cannot read your sign. Which edit responds to that problem?",
     "choices": [
@@ -100,7 +116,7 @@ const STUDENT_READINGS = {
       "“I made the words bigger.”"
     ],
     "answer": 2,
-    "discuss": "Choose two ways to cut playground waste. Draw a change to one idea. How could you test it?",
+    "discuss": "If you only had time to test one change to the shelf, which would you try? Why?",
     "words": [
       [
         "Prototype",
@@ -120,18 +136,26 @@ const STUDENT_READINGS = {
       "A longer arrow shows the way. Try reading the words from the back again.",
       "A wider border leaves less space for the words. What is your friend trying to read?",
       "Bigger letters are easier to see from the back. Ask your friend to try again."
-    ]
+    ],
+    "more": [
+      "Look from the doorway. Can you see the shelf from there? That might change where you put a sign.",
+      "You might draw one cup. You might add an arrow. You can borrow part of an idea and change the rest.",
+      "If your friend stands closer the second time, you won’t know if the new sign helped."
+    ],
+    "modelWhy": "The second plan uses the materials you have and gives you a way to find out if the sign works.",
+    "practiceBridge": "The cups are one part of a bigger playground problem. Try planning a design that reduces waste.",
+    "transferBridge": "You watched what people did at the shelf. What could you measure to see whether a change at lunch reduces waste?"
   },
   "6-B1": {
     "goal": "I can tell when a hint helps me learn and when it does the work for me.",
     "core": [
-      "Name the skill you are practising. If the goal is to solve maths problems, you need to do the maths.",
-      "A hint gives you a place to start. A finished answer can take away your chance to practise.",
-      "Check what help your teacher allows. Try a new question on your own. Can you explain the steps?"
+      "Your teacher wants you to choose a reason and support it with an example. If the tool writes the reason, who gets to practise that skill?",
+      "A hint might ask, “When do you run out of time at lunch?” You still have to remember what happened and choose your reason.",
+      "Check what help your teacher allows. Close the chat. Tell a partner why you want a longer lunch and give an example they could check."
     ],
     "example": [
-      "I finished the sheet, so I know how to solve the problems.",
-      "I’ll try one first. If I get stuck, I’ll ask for a hint. Then I’ll try a new problem myself."
+      "“Let’s copy that. Ten minutes sounds convincing.”",
+      "“Let’s ask what we could measure. Then we can write about what we find.”"
     ],
     "question": "The teacher says, “I want to see how you choose a reason.” Which part do you need to do yourself?",
     "choices": [
@@ -140,7 +164,7 @@ const STUDENT_READINGS = {
       "Check the spelling"
     ],
     "answer": 0,
-    "discuss": "Give a friend a hint for a maths problem. Which step must they still do?",
+    "discuss": "What question could a classmate ask that would help you strengthen the letter without writing it for you?",
     "words": [
       [
         "Goal",
@@ -160,27 +184,35 @@ const STUDENT_READINGS = {
       "Your teacher wants to hear why you chose that reason.",
       "A timer shows how long you took. What does your teacher want to hear you explain?",
       "You could spell every word correctly and still have a weak reason. What is the goal?"
-    ]
+    ],
+    "more": [
+      "“We need more time” says what you want. What happened at lunch that might explain why?",
+      "You could think about waiting for food, finding a seat or eating. Choose something that actually happened.",
+      "If you cannot explain a number in the letter, leave it out until you can check it."
+    ],
+    "modelWhy": "You get to decide what evidence would convince the canteen and whether it supports your reason.",
+    "practiceBridge": "Imagine your group can ask for feedback on the letter. What will you still need to work out?",
+    "transferBridge": "For the letter you had to supply the reason. In a spelling test, what do you have to remember yourself?"
   },
   "6-B2": {
     "goal": "I can find a fact in an AI answer and check where it came from.",
     "core": [
-      "The sign says “250 kinds of butterflies”. A source tells us where that number came from. Look for the park’s count sheet.",
+      "A source tells us where a fact came from. The tool gives no source for 250. Let’s find the sheet the class used to count butterflies.",
       "You see three butterflies. Two are the same kind and the third is different. That makes three butterflies but only two species. A species is a kind of living thing.",
-      "Check the date on the park’s count sheet. Look at the column headings. Does 250 mean butterflies or different kinds of butterfly?"
+      "Check the date and the column headings on the sheet. Does 250 mean individual butterflies or different kinds of butterfly? Which column would you use for the sign?"
     ],
     "example": [
-      "“We saw 250 butterflies. I’ll put 250 kinds on the sign.”",
-      "“Wait. Two butterflies can be the same kind. Let’s look for the list of species.”"
+      "“We counted 250 butterflies. I’ll put 250 kinds on the sign.”",
+      "“Wait. Two butterflies can be the same kind. Let’s check the list of species.”"
     ],
-    "question": "A park sign gives a surprising number of butterfly species. Which source could check the number?",
+    "question": "The park sign says 250 species. Which source could help you check what the class counted?",
     "choices": [
       "A new poster using the same number",
-      "The original count sheet from the park",
+      "The class count sheet from the park",
       "A second summary of the same post"
     ],
     "answer": 1,
-    "discuss": "Two people count the same butterfly as it flies past. What could happen to the total? How could the park check?",
+    "discuss": "How would you explain the difference between “23 butterflies” and “23 kinds” to a visitor?",
     "words": [
       [
         "Claim",
@@ -197,30 +229,38 @@ const STUDENT_READINGS = {
       "Say what I know and what I am unsure about."
     ],
     "replies": [
-      "A poster can copy a mistake. Where did the park first write down the count?",
-      "The count sheet can show which species the park recorded. Check the date and the column heading.",
-      "Both summaries could copy the same mistake. Look for the record the park made."
-    ]
+      "A poster can copy a mistake. Where did the class first write down the count?",
+      "The class sheet shows what 250 counts. Read the heading above the number.",
+      "Both summaries could copy the same mistake. Find the record the class made."
+    ],
+    "more": [
+      "A poster can repeat a number. A count sheet can show what someone actually counted.",
+      "Imagine seeing one blue butterfly and four of the same yellow kind. How many butterflies? How many kinds?",
+      "One walk in May tells you about that walk. What else would you need to know about the whole park?"
+    ],
+    "modelWhy": "The number can be right while the words beside it are wrong.",
+    "practiceBridge": "Find the source that could settle the disagreement about the headline.",
+    "transferBridge": "A score sheet can also have several totals. Which one belongs to a single player?"
   },
   "6-B3": {
     "goal": "I can keep personal details private and respect other people’s choices.",
     "core": [
-      "A name, photo or home address can tell others who someone is. Keep these details out of a chat with AI.",
-      "A friend can say no to sharing a photo. Having a copy does not mean you can upload it.",
-      "Stop if a tool asks for private details. Ask a trusted adult for help. Use a made-up person for practice."
+      "Our teammate told the coach in private. If we put that reason in a chat, someone else now has it too. We can invent a goalkeeper for our story.",
+      "A face can tell people who the story is about. A teammate can say no to sharing a photo, even if you already have a copy.",
+      "If a tool asks for private details, pause before typing or uploading. Check with your teacher which app and which use the school allows. Keep using made-up details here."
     ],
     "example": [
-      "I know my friend’s details, so I can type them in.",
-      "I’ll leave the details out and ask my teacher for help. I can tell the story with a made-up character."
+      "“We all know the name. I’ll fill it in.”",
+      "“I’ll leave it blank. What if our goalkeeper was a flying dumpling?”"
     ],
-    "question": "A photo app asks for an image of a teammate. Which detail decides whether you can share the picture with this app?",
+    "question": "Your team wants to upload a photo of the goalkeeper. Which detail matters when deciding if you can use this app?",
     "choices": [
       "What size the app and the printer need",
       "What the school and teammate have agreed to",
       "What time the photographer took the picture"
     ],
     "answer": 1,
-    "discuss": "Invent a character for a poster. What could still give away a real person’s identity?",
+    "discuss": "Would someone recognise the real player from a story with a different name? What else might you change?",
     "words": [
       [
         "Consent",
@@ -240,27 +280,35 @@ const STUDENT_READINGS = {
       "The right size helps a photo print clearly. Who gets to say if you may upload it?",
       "Check that the school allows this use and your teammate agreed to it. If unsure, stop and ask.",
       "A photo taken yesterday could still be private. Who needs to agree before you share it?"
-    ]
+    ],
+    "more": [
+      "Try a goalkeeper who can fly to the moon. You can tell a funny story without using a real person.",
+      "Agreeing to a class photo is different from agreeing to put that photo into an app.",
+      "An optional box can stay empty. If an app insists on private information, close it and ask for help."
+    ],
+    "modelWhy": "Everyone can enjoy a made-up story without learning why a real teammate was away.",
+    "practiceBridge": "Your team is deciding what to put in the story. Some details are invented. Some belong to real people.",
+    "transferBridge": "The team wants a poster too. Check both the names and the pictures before you choose a draft."
   },
   "7-A1": {
     "goal": "I can test how the examples an AI model learns from affect its guesses.",
     "core": [
-      "Training means learning patterns from examples. A model might see one kind of leaf in bright light and another in shade.",
-      "The model may use a shortcut. It may use light instead of leaf shape. Try new photos of both leaves in sun and shade.",
-      "Use the same new photos to test each model. Count the mistakes. Four good results tell us about those four photos only."
+      "An AI model learns patterns from examples. This is called training. Imagine that every maple leaf in the training photos was in shade.",
+      "If all the oak leaves were in sunlight, the model could use brightness as a shortcut. How could we tell if it learned to recognise leaf shapes?",
+      "Take new photos of both kinds in sun and shade. Give each model the same photos. Count its mistakes. How much could four photos tell you?"
     ],
     "example": [
-      "It got our practice pictures right. It can recognise any leaf.",
-      "I’ll test new pictures in different light. I’ll compare the errors to see if the model uses light as a clue."
+      "“Great. It can name any leaf.”",
+      "“It got these four right. What happens if we try leaves from another tree?”"
     ],
-    "question": "A model saw leaves in shade while learning. In sunlight, it misses the same leaves. Which clue might it be using instead of leaf shape?",
+    "question": "The app recognised the leaf in shade but missed it in sunlight. Which clue might it be using instead of leaf shape?",
     "choices": [
       "How dark the photo is",
       "Which camera took the photo",
       "Which season it is"
     ],
     "answer": 0,
-    "discuss": "Design four test photos. What must stay the same when you compare two models?",
+    "discuss": "What would you write on the gardening club’s sticker after just four tests?",
     "words": [
       [
         "Training data",
@@ -280,18 +328,26 @@ const STUDENT_READINGS = {
       "The model might use the dark background as a clue. Try the same leaf in sunlight.",
       "Different cameras might matter. What difference in the light do we know about?",
       "The example gives us no dates. Which change between the old and new photos can you see?"
-    ]
+    ],
+    "more": [
+      "Look at one leaf against a window. Which parts look different when you move away from the light?",
+      "Try showing it a maple leaf in the sun. What would you expect if brightness was the only clue?",
+      "Using the training photos again would only show how well the model handles pictures it has already seen."
+    ],
+    "modelWhy": "A different tree gives us new examples. A perfect score on four photos leaves plenty of questions open.",
+    "practiceBridge": "Try changing the photos the model learns from. Watch what happens to its guesses.",
+    "transferBridge": "You tested light. After rain, a different clue might affect the photo."
   },
   "7-A2": {
     "goal": "I can use AI to improve a research question and check sources myself.",
     "core": [
-      "Start with a topic you care about. Ask AI for questions you could answer with real information.",
-      "“Is our city hot?” is broad. “Which school paths are cooler at noon?” gives you something to measure.",
-      "AI may suggest books or links that do not exist. Find each source. Read it to see if it answers your question."
+      "A topic like heat can lead to lots of questions. Tell the chatbot what you can measure, where you can go and how much time you have.",
+      "Two parts of the same path get different amounts of shade. You could ask which surface is hotter at noon. What would you measure in each place?",
+      "A chatbot can invent a title. Find the article in the library and read it. Did the researchers measure the air, the ground or something else?"
     ],
     "example": [
-      "AI gave me five sources. I’ll put all five in my work.",
-      "I’ll find each source and read the part I need. I’ll leave out anything I cannot find or check."
+      "“Let’s ask why cities get hot.”",
+      "“Let’s compare two spots on the same path at noon. One is under a tree.”"
     ],
     "question": "A team wants to test whether shade changes how hot a path gets. What could they measure at noon?",
     "choices": [
@@ -300,7 +356,7 @@ const STUDENT_READINGS = {
       "Distance from each path to the gate"
     ],
     "answer": 1,
-    "discuss": "Choose one research question. What could you measure yourself? What would you need to look up?",
+    "discuss": "Which words would you change if someone used your readings to describe all of Guangzhou?",
     "words": [
       [
         "Inquiry",
@@ -320,27 +376,35 @@ const STUDENT_READINGS = {
       "You could learn which path is busier. What would tell you how hot it gets?",
       "Comparing temperatures at the same time helps you see whether the shaded path is cooler.",
       "Distance will tell you how far to walk. What would you need a thermometer for?"
-    ]
+    ],
+    "more": [
+      "“Give us three questions we can test in the playground at noon.” Which would you choose?",
+      "If you compare a sunny path with shady grass, both the shade and the surface have changed.",
+      "A roof can get very hot. Would a study of roofs answer your question about paths?"
+    ],
+    "modelWhy": "The group knows where to put each thermometer and when to read it.",
+    "practiceBridge": "Which request would help the group turn a big topic into a question it can test?",
+    "transferBridge": "The class needs an original record again. This time it’s for a date on a bridge sign."
   },
   "7-A3": {
     "goal": "I can improve my writing while keeping my own meaning.",
     "core": [
-      "Before you ask for feedback, say what you want readers to understand. Keep your first draft.",
-      "Feedback means ideas about how to improve. Ask which sentence is hard to follow and why.",
-      "Read the two versions aloud. Keep changes that make your meaning clearer. Explain one change you chose or rejected."
+      "Keep your first draft. Write down what you meant to say. Maybe you want the driver to leave a little later on rehearsal days.",
+      "Ask which sentence confused the reader and why. That gives you a part to work on while you decide how to say it.",
+      "Read both versions aloud. Listen for small words like “some” and “all”. Keep the clearer wording only if the facts and your request still match."
     ],
     "example": [
-      "The new sentence sounds better. I’ll keep it even if the point changes.",
-      "I’ll put my original point back. I can still use the shorter sentence and explain what I changed."
+      "“Use ‘We always miss it.’ That fits.”",
+      "“Try ‘We missed it twice.’ That fits too, and I can name both days.”"
     ],
-    "question": "You wrote “some of us stayed”. Which edit changes how many students the reader thinks stayed?",
+    "question": "You wrote “some of us stayed” after rehearsal. Which edit changes how many students the reader thinks stayed?",
     "choices": [
       "“All of us stayed.”",
       "“Some of us remained.”",
       "“Some students in our group stayed.”"
     ],
     "answer": 0,
-    "discuss": "Change “We could walk on Fridays” to “We must walk daily”. How did the message change? Try a clearer version.",
+    "discuss": "Which word in the bus story would you ask the editor to put back? Why?",
     "words": [
       [
         "Feedback",
@@ -360,27 +424,35 @@ const STUDENT_READINGS = {
       "Changing “some” to “all” includes everyone in the group. That changes your claim.",
       "“Remained” means “stayed” here. Which word tells you how many people stayed?",
       "“Some students in our group” still means “some of us”. Look for a change in the number."
-    ]
+    ],
+    "more": [
+      "Finish this sentence before asking for help. “After reading this, I hope the school will …”",
+      "“Make it stronger” could lead to a demand that you never meant to make.",
+      "“We sometimes miss the bus” leaves room for days when you catch it."
+    ],
+    "modelWhy": "Both sentences are short. Only one tells readers exactly what happened.",
+    "practiceBridge": "Plan how to check a message before the magazine prints it.",
+    "transferBridge": "A travel suggestion has become a rule. Watch for the word that took away the choice."
   },
   "7-B1": {
     "goal": "I can decide when help gives me enough practice.",
     "core": [
-      "A shortcut saves time. It can also remove the step you need to learn. Name that step first.",
-      "If you are learning to give reasons, try one yourself. Ask for a question about your reason if help is allowed.",
-      "Try a similar task without the hint. Explain how you did it. This helps you see what to practise next."
+      "What do you need to practise for Friday? If it’s giving reasons, getting a list from a chatbot could skip the very part you need.",
+      "Try giving one reason first. If hints are allowed, ask for a question about your reason. Leave yourself the job of answering it.",
+      "Close the chat. Pick a new topic and give a reason without the hint. The step you find hard tells you what to practise next."
     ],
     "example": [
-      "I can choose the best finished paragraph. That means I can write one.",
-      "I’ll write my reason first. I’ll use a question to improve it. Then I’ll write a new reason on my own."
+      "“Here, read out my three reasons.”",
+      "“Think back to yesterday. When did you run out of time?”"
     ],
-    "question": "You can start the problem but cannot decide what comes next. What could you ask for if your teacher allows one clue?",
+    "question": "Your teacher allows one clue. You know your opinion but get stuck on the next step. What could you ask for?",
     "choices": [
       "A worked version of my next step",
       "A question about my next step",
       "A copy of the last three steps"
     ],
     "answer": 1,
-    "discuss": "Give a hint for a tricky maths step. How could a friend show they can do that step alone?",
+    "discuss": "What would you try without the screen before Friday?",
     "words": [
       [
         "Support",
@@ -400,27 +472,35 @@ const STUDENT_READINGS = {
       "A worked step shows you what to do. How could you get help and still choose the step?",
       "A question can point you towards a clue while you decide what to do.",
       "With three steps to copy, what would be left for you to work out?"
-    ]
+    ],
+    "more": [
+      "Time yourself explaining one reason to an empty chair. Where do you get stuck?",
+      "“What happened that made you think that?” can help you remember an example.",
+      "If you can give a reason but cannot find an example, you now know what to ask about."
+    ],
+    "modelWhy": "The question helps your partner find an example they can explain themselves.",
+    "practiceBridge": "Switch from debate to maths for a moment. Which kind of hint leaves the next step for you?",
+    "transferBridge": "In maths, how could you tell whether a classmate can use a method independently?"
   },
   "7-B2": {
     "goal": "I can find where a claim started and check it with another source.",
     "core": [
-      "Several websites can copy one story. Five copies still give you just one source of information.",
-      "Trace a claim back to the first record. Who made it? When? What did they actually observe?",
-      "Find a separate record made by someone else. Compare what the records show. Explain any differences before you share."
+      "Look at where each post got its news. All three might be copies of one message. You could have just one source.",
+      "Find the original message. Who wrote it and when? A photo of a shut gate on Monday tells you very little about next month.",
+      "Find a separate record, such as a dated notice from the park. Compare the dates, gates and reasons before you pass the story on."
     ],
     "example": [
-      "Three sites agree. Three people must have checked the facts.",
-      "I’ll follow the links. If all three use the same report, I’ll look for a separate record before I share."
+      "“That makes five. It must be true.”",
+      "“These lead to the same picture. Let’s see what the park says about reopening.”"
     ],
-    "question": "Three sites say a gate is closed. All three quote the same photo. How many separate photos support their reports?",
+    "question": "Three sites report that the skate park gate is locked. They all show the same photo. How many different photos do you have?",
     "choices": [
       "One",
       "Two",
       "Three"
     ],
     "answer": 0,
-    "discuss": "Sketch the links between three stories and one report. What would count as new evidence?",
+    "discuss": "What could you tell a friend who is already on the way to the park?",
     "words": [
       [
         "Primary source",
@@ -440,27 +520,35 @@ const STUDENT_READINGS = {
       "All three reports lead back to one photo. Look for a separate record to check it.",
       "Which site has a second photo of its own? Trace each report back to the picture it used.",
       "You counted the sites. Count the different pictures they used."
-    ]
+    ],
+    "more": [
+      "Imagine forwarding the same photo to five friends. How many people took a picture?",
+      "Read the exact words. “Closed for repairs” and “closed forever” mean different things.",
+      "Two people can both be right if they visited at different times."
+    ],
+    "modelWhy": "A reopening date could settle the rumour. Counting copies cannot.",
+    "practiceBridge": "Try tracing a different claim first. A law can have several dates. Which one shows when people voted?",
+    "transferBridge": "News sites can copy one another too. Look for a separate account of a march."
   },
   "7-B3": {
     "goal": "I can check permission and give credit before using someone’s work.",
     "core": [
-      "Consent means saying yes to a particular use. Agreeing to a class photo is different from agreeing to put it in an AI tool.",
-      "A licence tells you how you may use someone’s work. Check the rules for the picture and for the tool.",
-      "Give credit by saying who made the work and what you changed. Credit alone cannot give you permission."
+      "Consent means saying yes to a particular use. Wei might be happy to see the dragon on a shirt and still want to keep the drawing out of an app.",
+      "A licence tells you how you may use someone’s work. Read the artist’s conditions and check which tools the school allows.",
+      "Giving credit means saying who made the work and what you changed. You still need permission for the use you have in mind."
     ],
     "example": [
-      "The photo is online. I’ll add a name and use it.",
-      "I’ll check the creator’s rules, the person’s permission and our school rules. If unsure, I’ll use my own drawing."
+      "“I’ll add Wei’s name. Then we can sell it.”",
+      "“I’ll show Wei the plan and ask about selling it. Then we can agree how to credit Wei.”"
     ],
-    "question": "A sticker design says “For class display”. Which new request do you need to settle before the fair?",
+    "question": "A dragon sticker says “For class display”. What do you still need to ask before the fair?",
     "choices": [
       "“Where should the class display go?”",
       "“Can we sell copies?”",
       "“How big is the classroom wall?”"
     ],
     "answer": 1,
-    "discuss": "A friend says yes to showing a photo in class. What else would you need to check before using it in a poster?",
+    "discuss": "What would you ask Wei before sending the drawing to a tool?",
     "words": [
       [
         "Credit",
@@ -480,27 +568,35 @@ const STUDENT_READINGS = {
       "The class already has permission to display it. What new use might happen at the fair?",
       "Permission to display a design may leave out selling copies. Ask the creator first.",
       "The wall size matters for a display. What might someone pay for at the fair?"
-    ]
+    ],
+    "more": [
+      "Ask separately about uploading, changing the picture and selling stickers. The answers could be different.",
+      "“For class display” tells you where you can show the work. Does it mention selling copies?",
+      "A photograph adds another question. Does the person in it want to appear on a public poster?"
+    ],
+    "modelWhy": "Wei gets a real choice before anyone prints a copy.",
+    "practiceBridge": "Choose what can go on a class poster. Check the conditions for pictures and messages.",
+    "transferBridge": "What happens when a club wants to turn a yearbook photo into an AI portrait?"
   },
   "8-A1": {
     "goal": "I can explain why two AI tools may give different answers.",
     "core": [
-      "A model works with selected details called features. For a leaf, a feature could be colour or texture. A photo can hide a detail.",
-      "An AI tool can generate text by predicting what comes next. Different tools may use different clues and produce different answers.",
-      "Give both tools the same task and information. Check each answer against a source you trust. Note what each tool missed."
+      "A model uses clues called features. In a timetable photo, the day at the top and the route number beside a time both matter. Is the full page visible?",
+      "A writing tool predicts what words are likely to come next. It can produce a clear sentence even when it picked up a time from the wrong row.",
+      "Give both tools the same timetable and question. Check each answer against the current timetable yourself. Where did the answers start to differ?"
     ],
     "example": [
-      "I’ll trust the tool that sounds more certain.",
-      "I’ll give both tools the same question. I’ll check their answers and look for details each tool could have missed."
+      "“Let’s take the later bus. I like that answer.”",
+      "“Show me Monday’s row for our route. We can check both times there.”"
     ],
-    "question": "One tool reads Monday’s timetable. The other reads Tuesday’s. What should match before you compare answers about Monday’s bus?",
+    "question": "For a practice run, one tool gets Monday’s timetable and the other gets Tuesday’s. What should match before you compare answers about Monday?",
     "choices": [
       "The day in the timetable",
       "The number of words in the reply",
       "The time you opened the app"
     ],
     "answer": 0,
-    "discuss": "Show a partner how hiding a leaf’s texture might change a guess. What would make the test fair?",
+    "discuss": "What part of the timetable would you show a friend waiting outside the theatre?",
     "words": [
       [
         "Feature",
@@ -520,27 +616,35 @@ const STUDENT_READINGS = {
       "Both tools need Monday’s timetable to answer the same question about Monday.",
       "Two replies can have the same length and give times for different days.",
       "You can open both apps at noon and still be looking at different timetables."
-    ]
+    ],
+    "more": [
+      "Cover the column headings. You can still see every time, but can you tell which one is for Monday?",
+      "Look for two separate steps. Which row did it find? What did it say about that row?",
+      "If one tool gets last term’s timetable, you’re changing two things at once."
+    ],
+    "modelWhy": "The route and date give you a way to settle the disagreement while there’s still time to get home.",
+    "practiceBridge": "A missing day can change the bus time. Try hiding a clue in a leaf picture. Does the same thing happen to the tool’s answer?",
+    "transferBridge": "A missing column can change a bus time. What could be missing when two tools describe a video differently?"
   },
   "8-A2": {
     "goal": "I can plan when to use AI and when to check the work myself.",
     "core": [
-      "A workflow is the order of steps in a task. Start with your own question and a plan for finding evidence.",
-      "AI may suggest useful steps. Treat a possible explanation as a guess until you find information that supports it.",
-      "Check the sources and numbers before using the answer. Decide what to change, what to leave out and what to say about the help."
+      "A workflow is the order you do things in. Start with a question. If you want to compare bus queues, decide when to start and stop timing each one.",
+      "The tool suggests there was no queue on Tuesday. Look at the timing sheet. Did someone record zero, or is the box empty?",
+      "Follow each number from the sheet to the chart and report. Fix mistakes, flag gaps and explain which parts the tool helped you write."
     ],
     "example": [
-      "The tool has written a report, so the research is finished.",
-      "I’ll check the main claims against the original records. I’ll correct errors before I write my conclusion."
+      "“Friday was quick last week. Keep it.”",
+      "“Which Fridays did we time? Let’s compare those waits with other days.”"
     ],
-    "question": "No one timed Tuesday’s queue. A summary reports zero minutes. Which label should replace that number?",
+    "question": "Tuesday’s wait is missing from the East gate sheet. The draft says zero minutes. What should replace that number?",
     "choices": [
       "No queue that day",
       "No time recorded",
       "No buses that day"
     ],
     "answer": 1,
-    "discuss": "Map out a school transport study. Mark one step where an error could spread. How would you catch it?",
+    "discuss": "Where would you look for old copies after fixing Tuesday’s wait?",
     "words": [
       [
         "Workflow",
@@ -558,20 +662,28 @@ const STUDENT_READINGS = {
     ],
     "replies": [
       "A queue might have formed while no one was watching. What did the team actually measure?",
-      "Zero would mean someone measured no wait. Here the team has no measurement.",
+      "Zero would mean someone measured no wait. Here the sheet has no measurement.",
       "A missing time tells you nothing about which buses ran. Describe the gap in the records."
-    ]
+    ],
+    "more": [
+      "A wait from arrival to opening the gate is different from a wait until everyone gets through.",
+      "A quick explanation is still a guess until you find evidence for it.",
+      "A saved picture of a chart can stay wrong even after you change the original."
+    ],
+    "modelWhy": "One quick Friday cannot tell you what happens every week.",
+    "practiceBridge": "Choose a request that would help you investigate that Friday claim.",
+    "transferBridge": "A summary can lose a speaker’s meaning as easily as a chart can lose a number. Check the original interview."
   },
   "8-A3": {
     "goal": "I can test a first design with people who will use it and improve it.",
     "core": [
-      "A prototype is an early version you can try. First ask who needs the design and what they need to do. Some visitors say “elevator” for “lift”. Both words mean the same thing.",
-      "Make two simple versions. Try each one with the same task. Watch where users get stuck, including people who use different languages.",
-      "Choose one change based on what you saw. Try the task again. Explain how the feedback changed your design."
+      "A prototype is an early version you can test. Start with the visitor’s goal. Can they get to room 204 using your sign alone?",
+      "Try both signs from the same entrance. Ask first-time visitors to find the room. Watch where they hesitate, turn back or ask for help.",
+      "Ask what got in the way. A wheelchair user might know exactly where the stairs lead and still need a different route. Try one change and test again."
     ],
     "example": [
-      "The design looks good to our team. We can stop here.",
-      "I’ll ask a new student to use the guide to find a room. I’ll change any confusing directions and test again."
+      "“Let’s make the room number bigger.”",
+      "“Let’s move the arrow to the place where they turned and try again.”"
     ],
     "question": "A visitor can see the map and knows the room number. They cannot use the stairs. What is missing from their route?",
     "choices": [
@@ -580,7 +692,7 @@ const STUDENT_READINGS = {
       "A second copy of the map"
     ],
     "answer": 0,
-    "discuss": "Draw a welcome sign. Ask a partner to use it. How would you check if your next version works better?",
+    "discuss": "What would convince you to keep a detail from your sketch over the AI layout?",
     "words": [
       [
         "Prototype",
@@ -600,18 +712,26 @@ const STUDENT_READINGS = {
       "The lift gives the visitor a way to reach the room without taking the stairs.",
       "The visitor already knows the room number. What stops them getting there?",
       "A second copy shows the same stairs. Which other way could the visitor reach the room?"
-    ]
+    ],
+    "more": [
+      "Some families say “elevator” for “lift”. What could make the sign useful to both?",
+      "If you point out the turn, you won’t know whether the sign helped.",
+      "Record what happened before and after the change. Can the visitor now reach the room?"
+    ],
+    "modelWhy": "The visitors made a choice before they saw the arrow. Moving it tests a possible reason.",
+    "practiceBridge": "Plan the steps you’d use to test a guide with new students.",
+    "transferBridge": "Now there are two staircases. Where do visitors first need to make a choice?"
   },
   "8-B1": {
     "goal": "I can explain when doing a task without AI helps me learn.",
     "core": [
-      "Decide which skill matters today. A calculator helps you check a result. It also does the calculation for you.",
-      "If you are practising mental maths, try the calculation first. If the goal is to read a graph, a tool may help with the numbers.",
-      "Check the task rules. Choose what to do yourself. Explain why the same tool might help with one goal and get in the way of another."
+      "Check the learning goal. Adding two prices in your head and checking your total are different jobs. A calculator can do either one for you.",
+      "For mental maths, work out the total yourself first. If the goal is to explain a sales graph, an allowed tool could help with the sums.",
+      "Read the rules for this lesson. Record your own attempt and say where you used help. If the answers differ, can you explain why?"
     ],
     "example": [
-      "The tool is quicker, so it is always the best place to start.",
-      "I’ll estimate the answer in my head. If the teacher allows it, I’ll use the tool to check my method afterwards."
+      "“I’ll erase mine and write the screen answer.”",
+      "“I rounded each price up. Let me show you where the extra yuan came from.”"
     ],
     "question": "Which tool would do the skill for you if your aim is to add prices in your head?",
     "choices": [
@@ -620,7 +740,7 @@ const STUDENT_READINGS = {
       "A tool that times the calculation"
     ],
     "answer": 0,
-    "discuss": "Pick a tool. Describe two learning goals that would change your decision about using it.",
+    "discuss": "What would you keep on the page to show how you worked out the price?",
     "words": [
       [
         "Trade-off",
@@ -640,18 +760,26 @@ const STUDENT_READINGS = {
       "The tool would do the adding. That is the part you need to practise.",
       "After you hear the prices, who still has to add them?",
       "A timer measures how long you take. Who works out the total?"
-    ]
+    ],
+    "more": [
+      "Which job does your teacher want to hear you explain?",
+      "Can you explain the busiest day on the graph even if a tool added the sales?",
+      "An estimate is a rough answer. You might round a price to make it easier to add."
+    ],
+    "modelWhy": "Keeping both totals makes it possible to explain the difference.",
+    "practiceBridge": "Your teacher allows a calculator for checking. Decide when to reach for it.",
+    "transferBridge": "Now the goal is estimating the size of a room. When should you look at the measurement?"
   },
   "8-B2": {
     "goal": "I can explain how a list of posts changes whose ideas I see.",
     "core": [
-      "Ranking means putting things in order. A feed is a list of posts. A site might put posts with the most clicks first.",
-      "Try a different rule. Give more weight to evidence or a range of views. The same five posts can now tell a different story.",
-      "Look for voices that moved down the list. Ask who chose the rule. A narrow view can lead to unfair ideas about a group."
+      "A feed is a list of posts. Ranking means putting them in order. If the app counts taps, a popular post may stay above an urgent update.",
+      "Try sorting the same posts by urgency, evidence or the range of views they include. Which post takes the second space now?",
+      "Suppose every match post comes from the winners. What might you think about the other team? Ask who chose the rule and whose voices it hides."
     ],
     "example": [
-      "The top story must be the most useful one.",
-      "I’ll compare which voices move up or down when the rule changes. I’ll also check what supports the top claim."
+      "“The bus is on top now. We’re done.”",
+      "“Which post lost its place? Who needed to see it today?”"
     ],
     "question": "The school feed only shows posts by the winning team. Who could tell the story from the missing team’s side?",
     "choices": [
@@ -660,7 +788,7 @@ const STUDENT_READINGS = {
       "The winning team’s captain"
     ],
     "answer": 1,
-    "discuss": "Rank three class notices by popularity and then by urgency. Who might miss important information?",
+    "discuss": "When would you give a post with very few taps the first space?",
     "words": [
       [
         "Ranking",
@@ -680,27 +808,35 @@ const STUDENT_READINGS = {
       "Another winner may have a different story too. Which team is missing from the feed?",
       "Someone on the other side can describe the same match from the team that lost.",
       "The captain is still on the winning team. Who played but has no voice here?"
-    ]
+    ],
+    "more": [
+      "Someone has to choose which numbers count. What would happen if each reply counted too?",
+      "Moving a post from third to second brings it onto the first screen. Moving from second to first keeps it there.",
+      "A losing player might know why the team changed tactics. A score alone cannot tell you."
+    ],
+    "modelWhy": "Everyone gains the bus update. Another group may lose the only place its news was visible.",
+    "practiceBridge": "Switch the rule and track the posts that move into or out of view.",
+    "transferBridge": "Another feed shows positions before and after a change. Look for the group that moved down."
   },
   "8-B3": {
     "goal": "I can explain who benefits from an AI decision and who might lose out.",
     "core": [
-      "A timetable tool might save time for most students but leave some without a class they need. Check the results for different groups.",
-      "Ask the people affected what they need. Check language, access and privacy. Give people a way to ask a person to correct mistakes.",
-      "A service also uses devices and energy. Compare other ways to solve the problem. Say which costs you can measure and which you cannot."
+      "Compare the old and new times for each group. A shorter school day for most students can still leave some unable to reach a lesson.",
+      "Ask the musicians what happened. Can everyone read the timetable and report a problem privately? Find out which person can actually change it.",
+      "Compare the automatic system with a teacher helping students swap lessons. Count the time each takes. What would you need to measure device and energy use?"
     ],
     "example": [
-      "The system is faster on average, so it works for everyone.",
-      "I’ll ask who lost access to a class. I’ll compare other plans and make sure a person can fix mistakes."
+      "“It’s only one student. The average is better.”",
+      "“Let’s ask the student privately, then get the timetable lead to check both bookings.”"
     ],
-    "question": "A timetable puts a learner in two rooms at once. Who needs authority to change the schedule?",
+    "question": "Music and language support are at the same time. Who needs permission to change the timetable?",
     "choices": [
       "The person reviewing the clash",
       "The person printing the notices",
       "The person counting the rooms"
     ],
     "answer": 0,
-    "discuss": "Imagine a new timetable saves most people time. Who might find it harder to take part? How could they ask for a change?",
+    "discuss": "Which timetable change would you check with the musicians before keeping it?",
     "words": [
       [
         "Stakeholder",
@@ -720,27 +856,35 @@ const STUDENT_READINGS = {
       "The reviewer needs permission to move a lesson so the learner can attend both.",
       "Printing the same timetable again leaves the clash in place. Who can fix the entries?",
       "A room count might reveal spare space. Who can actually move the lesson?"
-    ]
+    ],
+    "more": [
+      "Check the walk between rooms as well as the start times.",
+      "An online form is useful only if someone can act on what it collects.",
+      "Mark the costs you cannot measure yet. A blank cell could easily be mistaken for zero."
+    ],
+    "modelWhy": "An average can hide a clash. Someone needs to be able to put it right.",
+    "practiceBridge": "Check the plans for a school service. Decide when to try one, ask people first or stop.",
+    "transferBridge": "Two groups now share the late sessions. What does the average hide?"
   },
   "9-A1": {
     "goal": "I can test where an AI tool works and where it fails.",
     "core": [
-      "A company reports 100% success. Ask how many tasks it tested and who chose them. Four easy questions give limited evidence.",
-      "Test everyday cases and edge cases. An edge case is unusual but possible, like a school question with two possible meanings.",
-      "Some tools look up information before writing. This is called retrieval. Check the source and the answer separately. Report which errors could matter most."
+      "Ask who chose those four questions. If they all cover regular school days, what do the results tell us about a late finish?",
+      "An edge case is unusual but possible. Try the day the bus leaves from a different gate. Include ordinary journeys too.",
+      "Retrieval means looking up information. A bot can retrieve the wrong timetable or misread the right one. Check both steps and record which errors could cause most harm."
     ],
     "example": [
-      "Four correct answers mean the tool is reliable.",
-      "I’ll report four out of four on easy questions. I’ll also test harder questions and explain which mistakes would matter most."
+      "“The words match the page. Give it a point.”",
+      "“Which grade asked? Let’s check the page it should have used.”"
     ],
-    "question": "A school bot passes four tests about regular buses. What new test would tell you if it can handle an exception?",
+    "question": "Next the bot passes four tests about regular buses. What new test would show whether it can handle an exception?",
     "choices": [
       "Ask about a bus cancelled for a storm.",
       "Ask about the usual bus in different words.",
       "Ask about a second regular bus."
     ],
     "answer": 0,
-    "discuss": "Design a routine question and an unusual one for a school help tool. Which wrong answer could cause more harm?",
+    "discuss": "Which mistake would make you stop the bus trial even if the score was high?",
     "words": [
       [
         "Edge case",
@@ -760,18 +904,26 @@ const STUDENT_READINGS = {
       "A cancellation changes the usual rule. You can see whether the bot still gives the regular time.",
       "A new phrase tests whether the bot understands the wording. What would change the bus service itself?",
       "A second regular route still follows the timetable. When might that timetable be wrong?"
-    ]
+    ],
+    "more": [
+      "A percentage makes more sense when you know both the number and the range of tests.",
+      "Try asking “When does it leave?” after mentioning two buses. What should the bot ask you?",
+      "A spelling mistake in a greeting matters less than sending someone to the wrong gate."
+    ],
+    "modelWhy": "An accurate copy can still send someone to the wrong bus.",
+    "practiceBridge": "The trial starts with easy questions about rooms. Add harder cases. How does that change the result?",
+    "transferBridge": "A product has passed tests in quiet classrooms. How far can those results travel?"
   },
   "9-A2": {
     "goal": "I can compare the time and quality of two ways to do a task.",
     "core": [
-      "Choose a task and a way to judge success. Give both methods the same information. Decide how you will score errors before you start.",
-      "Include time spent checking and fixing the work. A quick draft may miss an important condition, such as when a rule applies.",
-      "Compare the finished results. Explain which method you would use and what new evidence could change your choice."
+      "Agree what counts as ready to send. Give both editors the same notes. Decide how to score a missing date or an instruction that sends families to the wrong gate.",
+      "A draft can appear in seconds. Include the time to check details, fix errors and read the corrected notice again.",
+      "Compare finished notices for accuracy and total time. Explain what you would choose and which new result could change your mind."
     ],
     "example": [
-      "The AI draft appeared first. That makes it the better method.",
-      "I’ll check both drafts against the same source and count time spent fixing missing details before I choose."
+      "“Let’s just compare their times.”",
+      "“Let’s use the same finish line. When could each notice go out?”"
     ],
     "question": "A draft takes six minutes and needs four minutes of editing. How long should the comparison record for a finished notice?",
     "choices": [
@@ -780,7 +932,7 @@ const STUDENT_READINGS = {
       "4 minutes"
     ],
     "answer": 0,
-    "discuss": "A draft saves five minutes but takes eight minutes to fix. When might it still be worth using?",
+    "discuss": "Which mistake in the newsletter would cost families the most time?",
     "words": [
       [
         "Efficiency",
@@ -800,18 +952,26 @@ const STUDENT_READINGS = {
       "Six minutes to draft plus four to edit makes ten minutes until the notice is ready.",
       "Six minutes gets you a draft. What still has to happen before you send it?",
       "Four minutes covers the edits. How long did it take to get something to edit?"
-    ]
+    ],
+    "more": [
+      "Would you give the same weight to a missing comma and a missing bus number?",
+      "Look for conditions such as “on wet days only”. Losing three words can change who needs to act.",
+      "Try a second notice with a more complicated route. Does the quicker method stay ahead?"
+    ],
+    "modelWhy": "Both clocks should cover the work families depend on.",
+    "practiceBridge": "Try planning a fair comparison for the travel data behind a school notice.",
+    "transferBridge": "Move from editing a notice to analysing data. Keep the same finish line."
   },
   "9-A3": {
     "goal": "I can test whether a message is accurate and fair to its audience.",
     "core": [
-      "Name your audience and what you want them to understand. Make a rough version of the message before choosing images.",
-      "A stereotype treats people in a group as if they were all the same. Look at who appears in the image and what roles they have.",
-      "Check accuracy and permission. Ask people from the audience how they understand the message. Change the design and check again."
+      "Decide what a new member should learn from the poster. Sketch the jobs people actually do before choosing an image.",
+      "A stereotype treats members of a group as if they were all the same. Look for patterns in who gets tools, who leads and who watches.",
+      "Check the roles against the team’s records. Get permission for this use. Ask potential members what they think each person did, revise the poster and ask again."
     ],
     "example": [
-      "The image looks real. Our audience will like it.",
-      "I’ll check how it shows people. I’ll ask the audience what they notice and change details that give a misleading impression."
+      "“Their name is there. That should do.”",
+      "“Let’s ask how they want their work shown. Can a new member spot who wired the motor?”"
     ],
     "question": "The robot poster names everyone correctly and all have agreed to appear. Which question still matters for how their work is shown?",
     "choices": [
@@ -820,7 +980,7 @@ const STUDENT_READINGS = {
       "“Who checked the spelling of the names?”"
     ],
     "answer": 0,
-    "discuss": "Describe a campaign image in two ways. What could each version suggest about the people in it?",
+    "discuss": "What would you want someone to notice in five seconds on a phone?",
     "words": [
       [
         "Stereotype",
@@ -840,27 +1000,35 @@ const STUDENT_READINGS = {
       "Where people stand and what they hold can suggest who did the building. Compare that with the real roles.",
       "Everyone agreed to appear. Look at what the photograph suggests about their roles.",
       "The names are correct. What might someone guess about the team from the picture alone?"
-    ]
+    ],
+    "more": [
+      "A student who wants to build might look for someone wiring a motor.",
+      "Being visible in a picture is different from being shown doing your work.",
+      "Try the poster on a phone. Which details disappear at that size?"
+    ],
+    "modelWhy": "A viewer may never connect a name in a list with a technical job.",
+    "practiceBridge": "Plan how to make and check a public message before the team prints it.",
+    "transferBridge": "A science campaign also leaves people’s work out of the picture. Use the project log."
   },
   "9-B1": {
     "goal": "I can recognise pressure from a chatbot and choose safe support.",
     "core": [
-      "A chatbot can use caring words. It cannot know your life the way a trusted person can. It may give poor advice even when it sounds kind.",
-      "Watch for pressure to keep secrets, share private details or avoid friends. You can stop a chat at any time.",
-      "Leave the chat and speak to a trusted adult if a message worries you. If that person cannot help, try another trusted adult."
+      "A bot can use caring words without knowing Sam’s life. Advice can sound kind and still put pressure on Sam.",
+      "Watch for requests to keep secrets, give private details or avoid friends. Sam can leave the chat at any time without replying.",
+      "Sam can close the chat and speak privately with a trusted adult. If the first person is busy, Sam can try another trusted adult straight away."
     ],
     "example": [
-      "The bot says it understands me best. I should keep the chat secret.",
-      "I can stop the chat and speak to an adult I trust. I do not have to share private information with the bot."
+      "“Let’s ask the group chat what they think.”",
+      "“I can walk with you to a trusted adult. You can talk in private.”"
     ],
-    "question": "Which message is a warning sign?",
+    "question": "Which message should make Sam stop the chat and ask a trusted adult for help?",
     "choices": [
       "“You can ask someone you trust to sit with you.”",
       "“I’m the only one who gets you. Keep us a secret.”",
       "“You can take a break and decide what to say later.”"
     ],
     "answer": 1,
-    "discuss": "Use a fictional chat only. What could a friend say to help someone who feels pressure to keep a chat secret?",
+    "discuss": "What could a friend say that leaves Sam in control of the conversation?",
     "words": [
       [
         "Dependence",
@@ -880,27 +1048,35 @@ const STUDENT_READINGS = {
       "Inviting someone you trust gives you support. Look for a message that tries to cut you off.",
       "Asking you to keep the chat secret is a warning sign. You can leave and talk to a trusted adult.",
       "Taking a break gives you a choice. Which message puts pressure on you to hide something?"
-    ]
+    ],
+    "more": [
+      "A friendly greeting tells you about the writing style. It cannot tell you whether advice is safe.",
+      "Sam owes the bot no explanation.",
+      "“I saw a message that worried me. Could we talk somewhere quiet?” is enough to start."
+    ],
+    "modelWhy": "Sam can get support and choose who hears the story.",
+    "practiceBridge": "Use the fictional messages to spot pressure and choose a way to get help.",
+    "transferBridge": "Imagine another friend’s adviser is away. Find a private route to help that is open now."
   },
   "9-B2": {
     "goal": "I can check where a video came from before I share it.",
     "core": [
-      "A video can look real even if someone changed the sound or cut out an important sentence. AI can also create a new voice or face.",
-      "Find the earliest full recording. Check the date, who posted it and what happened before and after the clip.",
-      "Look for reporting based on separate evidence. A detection tool can make mistakes. If you are still unsure, explain why and wait before sharing."
+      "A clip can mislead even if the voice is real. Someone might cut a sentence short, replace the sound or use AI to create a voice or face.",
+      "Find the earliest full recording. Check who posted it, when the event happened and what the speaker said on either side of the clip.",
+      "Look for separate evidence from someone at the event. A detection tool can be wrong. If you still have doubts, explain what is missing and hold the story."
     ],
     "example": [
-      "The mouth and voice match. That proves the clip is real.",
-      "I’ll look for the full recording and a separate report. I’ll check whether the shorter clip changes the meaning."
+      "“Run the headline. AI made it.”",
+      "“Let’s compare it with the assembly recording and check with someone who was there.”"
     ],
-    "question": "A clip starts halfway through a sentence. Which source could show the words that came before it?",
+    "question": "The exam clip starts halfway through a sentence. Where could you find the missing words?",
     "choices": [
       "A transcript of the clip",
       "The uncut recording",
       "A slowed-down copy of the clip"
     ],
     "answer": 1,
-    "discuss": "A real speech has a misleading caption. How could you show what changed without spreading the clip?",
+    "discuss": "What could you tell readers if you found a missing sentence but had no evidence of AI use?",
     "words": [
       [
         "Synthetic media",
@@ -920,18 +1096,26 @@ const STUDENT_READINGS = {
       "A transcript of this clip starts at the same point. What happened before the clip began?",
       "The full recording lets you hear how the sentence started and check what the speaker meant.",
       "Slowing the clip down cannot restore the missing words. Which version starts earlier?"
-    ]
+    ],
+    "more": [
+      "Imagine the words “in last year’s practice drill” disappearing from a sentence.",
+      "The date someone shared a clip can be days after the speech.",
+      "Finding a cut does not tell you which tool made it."
+    ],
+    "modelWhy": "The recording may explain what changed without proving how it was edited.",
+    "practiceBridge": "Try checking the meaning of another short clip before returning to the news desk.",
+    "transferBridge": "Another editor needs a date for a caption. Separate the event from later edits and posts."
   },
   "9-B3": {
     "goal": "I can explain who gains and who pays when AI takes over a task.",
     "core": [
-      "Automation means a tool does part of a job people used to do. A faster hiring process may still reject people who qualify.",
-      "Compare errors across groups. Ask whose work changed, who checks the results and who can challenge a mistake.",
-      "Consider workers, the people whose work was reused and the energy the service needs. Ask for evidence before claiming it saves resources."
+      "Automation means a tool takes over part of someone’s job. Here it decides which forms reach the manager. Compare rejected forms with the actual job requirements.",
+      "Compare mistakes across groups. Find out whose work changed, who reviews errors and how applicants can challenge a decision while interviews are still open.",
+      "Count staff time spent checking mistakes. Ask whose past work the system uses and how much energy it needs before claiming it saves resources."
     ],
     "example": [
-      "The company saves time. That is enough reason to use it.",
-      "I’ll check who gets rejected by mistake and ask how they can appeal. I’ll include the time and resources needed to correct errors."
+      "“That means the filter works.”",
+      "“How many people who met the requirements lost an interview?”"
     ],
     "question": "A hiring report shows how long each applicant waited for a first reply and for a final decision. Which question is still unanswered?",
     "choices": [
@@ -940,7 +1124,7 @@ const STUDENT_READINGS = {
       "How long did people wait for a decision?"
     ],
     "answer": 0,
-    "discuss": "Draw a hiring process before and after automation. Who gains time? Who takes on extra work?",
+    "discuss": "If there were one café interview left, which records would you check first?",
     "words": [
       [
         "Automation",
@@ -960,18 +1144,26 @@ const STUDENT_READINGS = {
       "The times show how fast the process ran. To spot unfair exclusions, someone needs to check the decisions.",
       "The report gives the time to the first reply. What would you need to judge whether a rejection was fair?",
       "The report gives the wait for a decision. Which question would require checking the reasons for that decision?"
-    ]
+    ],
+    "more": [
+      "A short wait for a rejection tells you little about whether the decision was fair.",
+      "A correction after the last interview may come too late to help.",
+      "Time, money and energy are different costs. Which ones did the café measure?"
+    ],
+    "modelWhy": "Reply times measure speed. The rejected forms could reveal missed applicants.",
+    "practiceBridge": "Review the café’s plans for checking applications. Who can still change a decision?",
+    "transferBridge": "A volunteer programme has fixed its filter. What can it still do for people already turned away?"
   },
   "10-A1": {
     "goal": "I can investigate a new AI product and explain what its test results mean.",
     "core": [
-      "Separate the model from the product around it. A tool may search documents, make predictions and apply rules. Each part can fail.",
-      "Compare with a method that uses no AI. Report the total tested. A false positive flags a case by mistake. A false negative misses one.",
-      "Check results for different groups. Decide which errors matter most and when to pause use. An overall score can hide a serious problem."
+      "Separate the model from the rest of the product. It may predict words, search a cast list for names and apply rules for when text appears. Each step can fail.",
+      "Compare the tool with a person writing captions. Record how many cases you tested. Flagging a cough as speech is a false positive. Missing actual speech is a false negative.",
+      "Compare results for different speakers and conditions. Agree which errors would make you pause the trial even if the total score looks good."
     ],
     "example": [
-      "The company promises perfect results, so no further test is needed.",
-      "I’ll ask for independent results, check the number of cases and compare both kinds of error with a simpler method."
+      "“We’ve proved it works on stage.”",
+      "“Let’s score the group scene separately. Whose lines disappeared?”"
     ],
     "question": "A company promises perfect captions. Which group of recordings could reveal a gap in a test run only in a quiet studio?",
     "choices": [
@@ -980,7 +1172,7 @@ const STUDENT_READINGS = {
       "Speakers reading new scripts in the studio"
     ],
     "answer": 0,
-    "discuss": "A filter blocks a real notice but lets a scam through. Name each kind of error. Which would you investigate first?",
+    "discuss": "Which error at rehearsal would make you pause the trial?",
     "words": [
       [
         "Benchmark",
@@ -1000,27 +1192,35 @@ const STUDENT_READINGS = {
       "Overlapping voices and echoes test conditions the studio recording left out.",
       "One speaker in a quiet room repeats the original conditions. Where could other sounds interfere?",
       "A new script changes the words. What would change the sounds picked up by the microphone?"
-    ]
+    ],
+    "more": [
+      "The right words can appear too late for the audience to catch a joke.",
+      "Would you score a missed instruction and a missed cough the same way?",
+      "Check a quiet solo, a group scene and a scene with music separately."
+    ],
+    "modelWhy": "A strong solo result can hide a problem for actors who share a scene.",
+    "practiceBridge": "Look for tests that could uncover a limit in the supplier’s claim.",
+    "transferBridge": "Now captions are needed outdoors. What evidence would count in the wind?"
   },
   "10-A2": {
     "goal": "I can justify using AI or another approach for a specific task.",
     "core": [
-      "Choose measures that suit your purpose. Include accuracy, time and whether everyone can use the result.",
-      "Compare both methods on the same task. Count checking and revision. Record when someone needs extra help to use one method.",
-      "Explain what you gain and give up. Set a condition for changing your choice, such as the time needed to correct errors."
+      "Decide what families need to do. Will they know which pool is closed and whether lessons continue? Count time, accuracy and whether both groups can use the notice.",
+      "Give both teams the same details and the same deadline. Include checking and editing time. Record any extra help readers need.",
+      "Compare the finished notices. Explain what you gain and what you give up. How much correction time would make the faster draft miss the bus deadline?"
     ],
     "example": [
-      "We have already started using AI. Changing methods would be a mistake.",
-      "I’ll compare final quality and total time. If corrections cost more time and quality stays the same, I’ll use the simpler method."
+      "“Send it. We beat the clock.”",
+      "“Ask each reader where to go for lessons. Include the time to fix both versions.”"
     ],
-    "question": "One team checks a two-line alert. The other checks a full newsletter. What needs to match to compare their speed fairly?",
+    "question": "One team checks the pool alert. The other checks a whole newsletter. What needs to match for a fair test of speed?",
     "choices": [
       "The text both teams check",
       "The time each team finishes",
       "The number of changes each team makes"
     ],
     "answer": 0,
-    "discuss": "Compare two ways to summarise an article. How would the decision change if a reader needed audio?",
+    "discuss": "Which detail would you put on the first line of the pool notice?",
     "words": [
       [
         "Workflow",
@@ -1040,27 +1240,35 @@ const STUDENT_READINGS = {
       "Giving both teams the same text controls how much material they must check.",
       "Finish time is a result. What could you give both teams before starting the clock?",
       "Teams may spot different issues. How could you give them the same opportunity to find errors?"
-    ]
+    ],
+    "more": [
+      "Ask a reader of each language where they would take a child for a lesson.",
+      "A two-line alert is quicker to check than a newsletter. Match the task before comparing times.",
+      "Try adding one exception. Does the template still work?"
+    ],
+    "modelWhy": "Families need a usable answer before the buses leave.",
+    "practiceBridge": "Choose a request that compares the same task with and without AI.",
+    "transferBridge": "A report has a different deadline and a new requirement. Include the time needed to meet it."
   },
   "10-A3": {
     "goal": "I can test whether a design works for different people and explain my choices.",
     "core": [
-      "Ask users what they need to do. Agree on a sign of success, such as finding the right room without help.",
-      "Build a first version. Test the language, facts and access. A screen reader reads digital text aloud. Can someone use it to follow your guide?",
-      "Record where people struggled. Make a change and retest. Explain which parts used AI and where a simpler approach worked better."
+      "Ask visitors what they need to do. Agree on a sign of success, such as reaching the right room without needing someone to explain the map.",
+      "A screen reader reads digital text aloud. Try your first version with one. Check the language and facts. Can you follow the turns without seeing the arrows?",
+      "Record where visitors hesitate. Change one instruction and try again. Explain where AI helped and where simple text worked better."
     ],
     "example": [
-      "The welcome page looks finished in two languages. We can publish.",
-      "I’ll test one route with readers in both languages and with a screen reader. I’ll fix any confusing step and test it again."
+      "“Let’s add the colours of the doors too.”",
+      "“Which way should someone turn from the lift? Let’s test that instruction.”"
     ],
-    "question": "More visitors open the revised guide. Which count tells you whether they can use it to find the hall?",
+    "question": "More visitors open the exhibition guide. Which count tells you whether they can use it to find the hall?",
     "choices": [
       "Visitors who downloaded the guide",
       "Visitors who reached the hall",
       "Visitors who chose a language"
     ],
     "answer": 1,
-    "discuss": "Choose a welcome task. What would count as success in two languages? How would you check access without relying on sight?",
+    "discuss": "Which part of your exhibition guide would you test by listening alone?",
     "words": [
       [
         "Accessible",
@@ -1080,27 +1288,35 @@ const STUDENT_READINGS = {
       "A download shows interest. A visitor could download the guide and still get lost.",
       "Reaching the hall is the task. Compare how many visitors got there with each guide.",
       "Choosing a language is one step. How would you know the visitor completed the journey?"
-    ]
+    ],
+    "more": [
+      "Opening a guide tells you someone found the file. What would show they found the room?",
+      "Listen to just the links. Do you know where each one leads?",
+      "A correct floor number still leaves several doors to choose from."
+    ],
+    "modelWhy": "The visitor needs a direction they can act on at this point.",
+    "practiceBridge": "Design and test a guide that works for someone new to the building.",
+    "transferBridge": "A booking site has an access problem too. How could you check whether people can now finish booking?"
   },
   "10-B1": {
     "goal": "I can explain why I used AI for one step and worked alone for another.",
     "core": [
-      "Agency means making your own choices and taking responsibility for them. Identify the part of the task that shows your thinking.",
-      "Check what help is allowed. You might develop the argument yourself and ask for questions about weak points later.",
-      "Keep a record of that help. Explain your choices and defend a claim without the tool. Decide what you would do differently next time."
+      "Agency means making choices you can take responsibility for. Decide which part of this argument needs to show your own thinking.",
+      "Check the task rules. Develop the argument first. Then ask for questions that expose a weak link between your evidence and your conclusion.",
+      "Save your draft and record the help you used. Close the tool. Explain one claim, why you chose its evidence and what you would change next time."
     ],
     "example": [
-      "I need to use AI at every step to show I know how.",
-      "I chose my own claim and evidence. I used an allowed question to test my reasoning and can explain the revision myself."
+      "“It sounds reasonable. Leave it.”",
+      "“We can defend the sleep result. We’d need different evidence for marks.”"
     ],
-    "question": "Which student used feedback to test the strength of their own reasoning?",
+    "question": "Which student used feedback to test the strength of their own argument?",
     "choices": [
       "I used the shorter argument to stay under the word limit.",
       "I used a challenge to see if my evidence held up.",
       "I used the example with the most formal language."
     ],
     "answer": 1,
-    "discuss": "Mark one step in a project you would keep for yourself. What evidence could you show of your own thinking?",
+    "discuss": "What would you show a reader who challenged the new sentence?",
     "words": [
       [
         "Agency",
@@ -1120,27 +1336,35 @@ const STUDENT_READINGS = {
       "Shortening a paragraph can meet a word limit. What would expose a gap in the argument?",
       "A challenge gives you a reason to check whether your evidence supports the claim.",
       "Formal wording can make a weak claim sound strong. How would you test the reasoning?"
-    ]
+    ],
+    "more": [
+      "A reader might ask why you chose one survey result over another. Who could answer?",
+      "“Which claim needs more evidence?” leaves you to decide what the results support.",
+      "Bus riders feeling less tired could support one claim. Would it tell you anything about marks?"
+    ],
+    "modelWhy": "A stronger sentence can be harder to defend if it reaches beyond the survey.",
+    "practiceBridge": "Choose a way to get feedback while keeping control of the argument.",
+    "transferBridge": "A different group must defend its evidence choices. Which work must each member be able to explain?"
   },
   "10-B2": {
     "goal": "I can combine findings and explain what is still uncertain.",
     "core": [
-      "Two careful studies can reach different results. Check who took part, what each study measured and when it measured it.",
-      "Separate what both studies support from what only one suggests. An effect on speed may tell you little about learning a month later.",
-      "Write a conclusion that fits the evidence. Name a gap and describe what new result would make you change your mind."
+      "Look past the headlines. Who took part? What did the test measure? When did students take it?",
+      "List what both studies support. Keep findings measured by only one study separate, especially if the tests happened at different times.",
+      "Write a conclusion that fits the results. Name a gap and say which new evidence could change your conclusion."
     ],
     "example": [
-      "I’ll choose the study with the clearest headline.",
-      "I’ll compare the groups, methods and outcomes. I’ll explain what both studies support and which question remains open."
+      "“Use the bigger number.”",
+      "“Show both measures and dates. Which study answers our question about lasting learning?”"
     ],
-    "question": "One study tests recall that day. The other tests recall a month later. Which difference should your report flag?",
+    "question": "One algebra study tests recall that day. The other tests it a month later. Which difference should your slide flag?",
     "choices": [
       "Time between learning and testing",
       "Number of pages in each report",
       "Time between publication dates"
     ],
     "answer": 0,
-    "discuss": "Compare a study of faster writing with one of better reasoning. What claim could you defend?",
+    "discuss": "What would you put beside “Scores double!” to help a teacher judge the change?",
     "words": [
       [
         "Uncertainty",
@@ -1160,27 +1384,35 @@ const STUDENT_READINGS = {
       "Remembering something today and remembering it a month later are different outcomes.",
       "Reports can have the same length and measure very different things. When did the learners take each test?",
       "Publication can happen long after a study. Which two events matter to the learner’s memory?"
-    ]
+    ],
+    "more": [
+      "Finishing a worksheet faster and remembering the method next month are different results.",
+      "A same-day result leaves a question about what students remember later.",
+      "Include the starting score. A large percentage change can come from a small gain."
+    ],
+    "modelWhy": "Comparing the measures helps explain why the findings differ.",
+    "practiceBridge": "Decide what a reader needs when two studies disagree.",
+    "transferBridge": "Two more studies report a short-term gain. Check how far their shared evidence goes."
   },
   "10-B3": {
     "goal": "I can plan who checks an AI decision and how people can challenge it.",
     "core": [
-      "A safeguard is a step that protects people. Say what the service is for, what data it needs and whose permission matters.",
-      "Check rights to use content, the cost in resources and the effects on different groups. Set clear reasons to pause the service.",
-      "An appeal lets someone ask for a decision to be checked. Name a person who can correct errors and explain how to reach them."
+      "A safeguard is a step that protects people. Start by asking what the list is for, which details it needs and who can agree to their use.",
+      "Check permission to reuse material, the resources needed and the results for different groups. Agree when a mistake should stop the system assigning places.",
+      "An appeal asks someone to review a decision. Name a person who can change the list, explain how to reach them and check the deadline."
     ],
     "example": [
-      "The service is efficient. People can report issues if they find a way.",
-      "I’ll name who reviews decisions and who can pause the tool. I’ll test whether someone can ask for a correction in their language."
+      "“We replied in seconds.”",
+      "“Who can check the decision and restore a place before the bus goes?”"
     ],
-    "question": "An appeal reaches the office before departure. What must the reviewer be able to change to get a wrongly excluded student on the bus?",
+    "question": "A student appeals before the club trip. What must the reviewer be able to change to restore the student’s place on the bus?",
     "choices": [
       "The email receipt",
       "The passenger list",
       "The date of the complaint"
     ],
     "answer": 1,
-    "discuss": "Design an appeal route for a school service. How could someone use it if they cannot read the first message?",
+    "discuss": "How would you test the appeal route on a Friday evening?",
     "words": [
       [
         "Accountability",
@@ -1200,27 +1432,35 @@ const STUDENT_READINGS = {
       "A receipt shows the appeal arrived. What will the driver check before boarding?",
       "The student can board once the corrected list reaches the person checking passengers.",
       "Changing a date leaves the student excluded. Which record decides who can board?"
-    ]
+    ],
+    "more": [
+      "Does assigning places require a photograph? What could you leave out?",
+      "If every late registration disappears, who checks the missing names?",
+      "A reply after departure gives a student little chance to join the trip."
+    ],
+    "modelWhy": "A receipt confirms delivery. Someone still needs time and authority to act.",
+    "practiceBridge": "Review the protections offered to students using the service.",
+    "transferBridge": "Another school already explains each decision. What power would let a reviewer put it right?"
   },
   "11-A1": {
     "goal": "I can separate the parts of an AI system and test how well they work for a new group.",
     "core": [
-      "Trace a case from input to decision. A search step may supply the wrong record even if the model uses that record correctly. Map the human decisions too.",
-      "A benchmark is a standard test. A change in the people or conditions can change results. Researchers call this distribution shift.",
-      "Compare predictions with independent labels and a simpler method. Record false exclusions, the group affected and the limits of the test in a model card."
+      "Trace one request from question to decision. Which record did the search return? How did the model use it? Which person chose the sources and approved the reply?",
+      "A benchmark is a standard test. If the school uses different languages or asks different questions, the mix of cases changes. Researchers call this distribution shift.",
+      "A model card summarises performance and limits. Compare the system and a simpler method with answers checked independently. Report who was wrongly excluded and which groups you could test."
     ],
     "example": [
-      "The model scored 94% on a benchmark. It is ready for our school.",
-      "I’ll test cases that reflect our school. I’ll check which eligible students the system misses and whether the error starts in the data or the model."
+      "“Order a better writing model.”",
+      "“Keep the model and change the search setting first. Does it find the current record?”"
     ],
-    "question": "The service will answer questions in English and Chinese. The supplier tested 300 questions in English. What is missing from its score?",
+    "question": "The help desk will answer questions in English and Chinese. The supplier tested 100 questions in English. What is missing from its score?",
     "choices": [
       "Performance on English questions",
       "Performance on Chinese questions",
       "The number of English questions"
     ],
     "answer": 1,
-    "discuss": "Draw a system map. Where could an error enter before the model runs? Design a test that isolates it.",
+    "discuss": "What result would convince you to change the search settings before switching suppliers?",
     "words": [
       [
         "Distribution shift",
@@ -1238,29 +1478,37 @@ const STUDENT_READINGS = {
     ],
     "replies": [
       "The supplier already tested English. Which users still have no evidence for their questions?",
-      "All 300 questions were in English. The school needs results for Chinese questions too.",
-      "The supplier gives a sample size of 300. Which part of the service did that sample miss?"
-    ]
+      "All 100 questions were in English. The school needs results for Chinese questions too.",
+      "The supplier gives a sample size of 100. Which part of the service did that sample miss?"
+    ],
+    "more": [
+      "A model can quote last year’s policy perfectly and still mislead a family today.",
+      "Check whether the score includes the people who will actually use the service.",
+      "A missing language in the test is a gap in evidence. It tells us little about how well the tool handles it."
+    ],
+    "modelWhy": "Changing one component at a time can locate the fault before the school pays for a replacement.",
+    "practiceBridge": "Try another service with a high score. It screens applications. Look for people it wrongly leaves out, then consider how you would test the help desk locally.",
+    "transferBridge": "A new group uses another language and asks harder questions. Isolate one difference."
   },
   "11-A2": {
     "goal": "I can design a research process that catches errors and recovers when a tool fails.",
     "core": [
-      "Map what each step may read, create or send. Give each tool only the access it needs. Decide which decisions need a person.",
-      "A false reference can pass through several tools unchanged. Find the original work and compare the claim with the text before using it.",
-      "Plan for failure. Stop a step if evidence is missing. Record the reason and use a manual check before you continue."
+      "Map what each tool can read, create and send. Does a reference formatter need your whole research folder? Decide who checks the evidence before the next step.",
+      "A false citation can pass through several tools unchanged. Open the original work and locate the passage or table that supports the exact claim.",
+      "Pause the parts that depend on the reference. Record the gap and check the source manually before restoring the claim. Which other parts can continue?"
     ],
     "example": [
-      "Six tools used the same reference, so it must be real.",
-      "I’ll pause the draft and look for the original paper. If it does not support the claim, I’ll remove the claim and check later steps too."
+      "“The entry exists. Keep the figure.”",
+      "“Show me the results. Was that reading time, speed or a test score?”"
     ],
-    "question": "A catalogue confirms a journal exists. Which part would you need to see to verify the claim “reading time rose by 10%”?",
+    "question": "The catalogue confirms the journal exists. Which part of the paper could verify the claim “reading time rose by 10%”?",
     "choices": [
       "The publication date of the journal",
       "The results for reading time",
       "The list of authors and their schools"
     ],
     "answer": 1,
-    "discuss": "Remove a key source from a research plan. Where should the work pause? What could safely continue?",
+    "discuss": "What could you defend in a meeting if the library went offline?",
     "words": [
       [
         "Checkpoint",
@@ -1280,18 +1528,26 @@ const STUDENT_READINGS = {
       "The date helps identify the publication. Where would you look for the size of the change?",
       "Check the measured reading times and the starting value used to calculate the 10% increase.",
       "The authors’ names tell you who ran the study. Which evidence supports the figure itself?"
-    ]
+    ],
+    "more": [
+      "Trace one entry from the catalogue through your notes to every paragraph that cites it.",
+      "A genuine journal title cannot confirm a percentage attributed to one study.",
+      "A note saying “awaiting results table” gives your supervisor a clear question to follow up."
+    ],
+    "modelWhy": "The original measure and units determine whether the figure belongs in this paragraph.",
+    "practiceBridge": "Trace the checks that keep a research claim connected to its source.",
+    "transferBridge": "This time the paper is real. Check whether a summary reversed what the authors found."
   },
   "11-A3": {
     "goal": "I can turn a user’s need into a design that people can test.",
     "core": [
-      "Describe the task in terms a user would recognise. Define success with the people who need the service before choosing a tool.",
-      "Sketch how information moves through the system. Mark where people can change a result. Compare the design with a simpler option.",
-      "Build a prototype and test the same task across languages and access needs. Use failures to revise the design. Record the limits of the new test."
+      "Define success with the family before choosing a tool. Would they count arriving at the correct desk on the first try? Would repeating their story still be a problem?",
+      "Sketch what the family enters, where that information goes and who can redirect them. Compare this with a simple bilingual route card.",
+      "Build a trial version. Ask visitors with different language and access needs to try the same journey. Revise the step that failed, retest and say who the trial missed."
     ],
     "example": [
-      "It works in my language. Translation can wait until after launch.",
-      "I’ll ask users to try the same task in their languages. I’ll change confusing labels, test again and show what still needs work."
+      "“Three translations should be enough.”",
+      "“Let’s compare who reaches the right desk in each language and where people turn back.”"
     ],
     "question": "A route card is available in three languages. Which record would test whether it works equally well in each?",
     "choices": [
@@ -1300,7 +1556,7 @@ const STUDENT_READINGS = {
       "Arrival rates by language"
     ],
     "answer": 2,
-    "discuss": "Map a dashboard from source to reader. Which decisions could be automated? Which require a person and why?",
+    "discuss": "When would you recommend the route card over the assistant?",
     "words": [
       [
         "Acceptance criteria",
@@ -1320,27 +1576,35 @@ const STUDENT_READINGS = {
       "A download tells you someone got the card. Could they still get lost?",
       "Page counts describe the cards. Which measure describes the visitors’ experience?",
       "Comparing the share who arrived in each language group can reveal a gap hidden by total arrivals."
-    ]
+    ],
+    "more": [
+      "A chatbot could answer instantly while the family still spends ten minutes in the wrong queue.",
+      "Which version needs less personal information to get someone to the same desk?",
+      "If everyone tries the card second, they might remember the route from the first attempt."
+    ],
+    "modelWhy": "Availability is easy to count. A journey test shows whether people can use the directions.",
+    "practiceBridge": "Separate observed results from assumptions and risks in the proposed service.",
+    "transferBridge": "A dashboard can send someone out of view altogether. Look for a way to recover the missing case."
   },
   "11-B1": {
     "goal": "I can show which decisions were mine and defend my argument without AI.",
     "core": [
-      "Name the intellectual work in the task. Choosing a claim, weighing evidence and deciding what follows are different from correcting spelling.",
-      "Choose limits on outside help before drafting. Use permitted criticism to test your ideas. Record the suggestions you accepted or rejected and why.",
-      "Explain the argument without the tool. Try answering a new objection. If you cannot explain a step, return to the evidence and rebuild it."
+      "Separate the work of correcting spelling from choosing a claim, weighing sources and drawing a conclusion. Which decisions about the letter must you defend?",
+      "Set limits before drafting. If criticism is allowed, ask for the strongest objection. Record what you accepted or rejected and why.",
+      "Explain the argument in your own words. Try a new objection. If a step is unclear, return to the source and rebuild the link."
     ],
     "example": [
-      "I can read the argument fluently. That proves I understand it.",
-      "I’ll explain why I chose the evidence and answer a new objection without the draft. I’ll acknowledge any feedback I used."
+      "“I’ve memorised our answer.”",
+      "“Let’s check who wrote each copy. Do they describe separate observations?”"
     ],
-    "question": "Someone produces a letter that challenges your argument. Which task shows whether you can respond independently?",
+    "question": "A trader’s letter challenges your account of why the market grew. Which task shows you can respond independently?",
     "choices": [
       "Repeat the claim in my original introduction.",
       "Explain how the letter changes my claim.",
       "Identify the heading above my original claim."
     ],
     "answer": 1,
-    "discuss": "Challenge an argument with a new piece of evidence. Which decision should the author make without help?",
+    "discuss": "What would make you include the challenging letter in your next draft?",
     "words": [
       [
         "Automation bias",
@@ -1360,27 +1624,35 @@ const STUDENT_READINGS = {
       "Repeating the introduction leaves the challenge unanswered. What would you reconsider after reading the letter?",
       "Explaining which part you would change or defend shows how you weighed the new evidence.",
       "A heading locates the claim. How would you respond to the point the writer raised?"
-    ]
+    ],
+    "more": [
+      "A record of edits shows what changed. Can you explain why the evidence mattered?",
+      "A challenge can reveal a weak link. You still need to decide whether the claim survives.",
+      "Suppose the letter was written after the event. Which part of your interpretation would change?"
+    ],
+    "modelWhy": "A new question tests whether you can use the evidence beyond a rehearsed answer.",
+    "practiceBridge": "Plan how to keep responsibility for the reasoning in a DP argument.",
+    "transferBridge": "An essay reads well but the author struggles to explain it. Choose one follow-up question."
   },
   "11-B2": {
     "goal": "I can trace a claim to its source and judge how much independent support it has.",
     "core": [
-      "Provenance means where information came from and how it reached you. Trace each report back to its data. Several reports may all depend on one study.",
-      "Independent evidence comes from a separate investigation. Check how the researchers selected the sample and whether the method tests the same claim.",
-      "Compare the results and explain how far they apply. A small or narrow sample can support a limited claim even when several reports agree."
+      "Provenance means where information came from and how it reached you. Trace each headline through the links to the original data. Which paths meet?",
+      "Look for a separate investigation. Check how researchers chose participants and whether they tested the same claim about tutoring.",
+      "Compare the findings and the samples. If only students who finished the programme took the final test, what can you say about those who left?"
     ],
     "example": [
-      "Five reports agree. That gives us five independent tests.",
-      "I’ll map each report to its original evidence. Then I’ll check whether a separate study tested a similar question with a suitable sample."
+      "“Four independent findings.”",
+      "“I see two sets of data. Let’s check whether they measured the same outcome.”"
     ],
-    "question": "A report and a podcast use the same survey. A second team interviews a new group. How many groups supplied observations?",
+    "question": "A report and a podcast cite the same tutoring survey. A second team interviews a new group. How many groups supplied observations?",
     "choices": [
       "One",
       "Three",
       "Two"
     ],
     "answer": 2,
-    "discuss": "Draw a source map for five reports. Two share a dataset. What can you count as independent?",
+    "discuss": "Which words would you replace in “widely confirmed” after tracing the reports?",
     "words": [
       [
         "Provenance",
@@ -1400,27 +1672,35 @@ const STUDENT_READINGS = {
       "The report and podcast share a group. Did the interview team speak to those same people?",
       "You counted three accounts. Which two draw on the very same people?",
       "The survey contributes one group and the new interviews add another."
-    ]
+    ],
+    "more": [
+      "A podcast and a report might be two accounts of the same survey.",
+      "New data about confidence might be interesting without answering a question about exam results.",
+      "A result for one small class can still be useful if you make its limits clear."
+    ],
+    "modelWhy": "Following the evidence separates repeated coverage from a new observation.",
+    "practiceBridge": "Trace the reports and decide how much weight each adds.",
+    "transferBridge": "Five articles about sleep lead to one post. Look for genuinely new observations."
   },
   "11-B3": {
     "goal": "I can identify who carries the cost of errors and design a way to put them right.",
     "core": [
-      "An average can hide repeated harm to a small group. Compare who receives support, who misses it and who has a say in the rules.",
-      "Different measures of fairness can give different answers. Include affected people in deciding which errors matter and how a person can correct them.",
-      "Consider sustainability across the whole service. Compare energy, devices, staff time and maintenance with an alternative. Identify costs you cannot yet measure."
+      "Compare who asked for help with who received it. If the wait is recorded only for completed appointments, students who never reached a desk can disappear.",
+      "Ask affected students which errors matter. Equal waiting times and equal chances of getting help can tell different stories. Decide who can reopen a missed request.",
+      "Compare staff time, devices, energy and maintenance with another way to assign requests. Include the work of correcting errors. Flag any costs you cannot yet measure."
     ],
     "example": [
-      "The average wait is shorter, so the system is fair.",
-      "I’ll check waits and missed cases by group. I’ll ask affected people to test the appeal process and name who can correct an error."
+      "“Count it as resolved.”",
+      "“Did the interpreter reach the appointment? Ask before we count it.”"
     ],
-    "question": "A request is marked “closed”. What should count as success if the student asked for an interpreter?",
+    "question": "The desk marks an interpreter request “closed”. Which outcome would show that the student got the help they asked for?",
     "choices": [
       "The interpreter attended the session.",
       "The request reached the language office.",
       "The office changed the status on Tuesday."
     ],
     "answer": 0,
-    "discuss": "A new rule cuts waiting time but increases missed referrals. Whose views would you seek? Who has authority to act?",
+    "discuss": "How could staff correct a missed request without making a student explain it all again?",
     "words": [
       [
         "Contestability",
@@ -1440,27 +1720,35 @@ const STUDENT_READINGS = {
       "The student asked for help during the session. Attendance is evidence the interpreter was there.",
       "A request can reach the office and still go unanswered. What happened at the session?",
       "Closing a record is an office action. What support did the student actually receive?"
-    ]
+    ],
+    "more": [
+      "Separate the time to close a ticket from the time to receive support.",
+      "A student who needs an interpreter can tell you whether the appointment was usable.",
+      "When a student has to submit the same request twice, whose time goes into the report?"
+    ],
+    "modelWhy": "The label records an office action. The outcome depends on the help the student received.",
+    "practiceBridge": "Check which parts of a proposed service protect people and which still need evidence.",
+    "transferBridge": "Another service reports staff savings. Look for evidence about both energy and appeals."
   },
   "12-A1": {
     "goal": "I can test what a new AI agent can do and set limits on its actions.",
     "core": [
-      "A multimodal tool combines inputs such as text and images. An agent can also take actions. Test reading a record separately from sending a message.",
-      "Limit access to what the task needs. Use fictional cases to try a missing file, a new format and a failed action. Check what the record of each step shows.",
-      "Compare what the demo showed with what the tests support. Define when the agent must stop and who can approve another attempt."
+      "A multimodal tool can read text and images together. An agent can also act, for example by sending a booking request. Test reading an itinerary separately from reserving a seat.",
+      "Limit access to the practice records. Try a missing file, an unfamiliar format and a timeout. Check the record of each action before allowing a retry.",
+      "Compare the demo with what your tests actually support. Decide where the agent must stop, which record a reviewer should check and who can authorise another attempt."
     ],
     "example": [
-      "The demo worked. We can let the agent use real records now.",
-      "I’ll test one action at a time with fictional data. I’ll block access the task does not need and require approval for actions that affect people."
+      "“There’s no reply. Try again.”",
+      "“Check the practice desk for a reservation under that request first.”"
     ],
-    "question": "A booking agent needs testing after a timeout. Which simulation could reveal a duplicate without making a real reservation?",
+    "question": "Your travel agent times out. Which test could reveal a duplicate without making a real reservation?",
     "choices": [
       "Replay a successful booking in a practice system.",
       "Resend an unanswered request to a live booking desk.",
       "Replay a lost confirmation in a practice system."
     ],
     "answer": 2,
-    "discuss": "An agent reports success after one tool failed. What record would reveal the error? Which action should be blocked?",
+    "discuss": "Which booking tasks would you still allow after a duplicate confirmation?",
     "words": [
       [
         "Multimodal",
@@ -1480,27 +1768,35 @@ const STUDENT_READINGS = {
       "A normal success gives the agent a confirmation. What happens if the booking succeeds but that message disappears?",
       "A live desk could create a real second booking. Where can you safely reproduce the missing reply?",
       "A lost confirmation can trigger a second attempt. A practice system lets you count the resulting bookings safely."
-    ]
+    ],
+    "more": [
+      "What evidence shows the assistant read the date? What different evidence shows the desk accepted it?",
+      "A timeout means the reply took too long. The desk might still have reserved the seat.",
+      "You might approve comparing routes while keeping reservations under human control."
+    ],
+    "modelWhy": "A second request could duplicate an action that already succeeded.",
+    "practiceBridge": "Review what a demonstration of file searches and email can tell you about a school trial.",
+    "transferBridge": "A receipt and reminder appear after a failed booking. Trace which later actions relied on it."
   },
   "12-A2": {
     "goal": "I can test a chain of AI actions and plan how a person can stop or repair it.",
     "core": [
-      "Map each step from source to publication. Decide who may access data and who approves release. Keep a record that shows what happened at each step.",
-      "Test missing evidence, a tool outage and a privacy concern. Check whether later steps stop or quietly carry the error forward.",
-      "Prepare a manual alternative. Assign responsibility for corrections and define the evidence a reviewer needs before restarting the process."
+      "Map the route from official notice to public alert. Who can read the source, choose recipients and approve release? Record the action at each step.",
+      "Remove a source, simulate an outage and flag a privacy concern in separate trials. Check whether the next step stops or passes the error along.",
+      "Prepare a manual route for urgent news. Name who issues corrections and what a reviewer must see before restarting automatic delivery."
     ],
     "example": [
-      "The alert went out quickly. We can check all future alerts afterwards.",
-      "I’ll make release depend on a checked source and a named approver. I’ll test whether the process stops if either is missing."
+      "“We checked it earlier. Send it.”",
+      "“Hold this alert until an authorised person can confirm the current notice.”"
     ],
-    "question": "An alert depends on an official notice that is no longer available. Which step would prevent an unverified message reaching families?",
+    "question": "The official closure notice disappears. Which step could stop an unchecked alert reaching families?",
     "choices": [
       "Require human approval before sending.",
       "Require human approval after sending.",
       "Record who opens the message after sending."
     ],
     "answer": 0,
-    "discuss": "Remove one permission in a publishing workflow. What should stop? How will the team verify that nothing was sent?",
+    "discuss": "What evidence would you require before restarting a queue of unsent alerts?",
     "words": [
       [
         "Audit trail",
@@ -1520,27 +1816,35 @@ const STUDENT_READINGS = {
       "A reviewer can hold the alert while the school checks the missing notice.",
       "By then families may already have acted on the alert. When is the last chance to stop it?",
       "Open rates measure reach. Where could a reviewer intervene before the message leaves?"
-    ]
+    ],
+    "more": [
+      "A draft marked “practice” can still go to a live mailing list.",
+      "Look at messages already waiting to go out as well as new ones.",
+      "Restoring old settings might leave messages in the queue. Check where they would go."
+    ],
+    "modelWhy": "An earlier check cannot explain why the source disappeared or whether the wording still applies.",
+    "practiceBridge": "Test the publishing steps with a failure before putting a community notice in order.",
+    "transferBridge": "Permission for one source has changed. Trace exactly which draft depends on it."
   },
   "12-A3": {
     "goal": "I can show whether my project helped the people it was designed for.",
     "core": [
-      "Agree on the problem with the people affected. Decide what improvement would look like. Record what happens now so you have a starting point for comparison.",
-      "Test a prototype against a simpler option. Include access needs and possible harms. Ask for feedback, revise one feature and repeat the test.",
-      "Build a portfolio that shows the evidence, your decisions and what remains uncertain. Explain when you would change, stop or avoid the service."
+      "Ask new students what makes joining difficult. Agree on a result that would count as improvement. Record how often students find a club with space using the current system.",
+      "Compare the prototype with a basic list. Include students with different access needs. Look for harm, ask where people struggled, revise one feature and repeat the test.",
+      "Show the results, the decisions they informed and the gaps that remain. Explain what would make you change the design, stop the trial or avoid the service."
     ],
     "example": [
-      "People applauded the demo. That proves we improved access.",
-      "I’ll compare how users completed the task before and after the change. I’ll show failures and explain the limits of my claim."
+      "“Our tool tripled membership.”",
+      "“We counted visits. Let’s check sign-ups and compare with a week without the fair.”"
     ],
-    "question": "The project aims to help people find a club with space. Which change is closest to that goal?",
+    "question": "The club finder aims to help students find a club with space. Which result best measures that goal?",
     "choices": [
       "More students visit the club page in five minutes.",
       "More students name a club in five minutes.",
       "More students find an open club in five minutes."
     ],
     "answer": 2,
-    "discuss": "Choose an outcome for a community service. What baseline would you use? What would make you decide against launching it?",
+    "discuss": "Which club result would you feel comfortable putting on the showcase poster?",
     "words": [
       [
         "Baseline",
@@ -1560,27 +1864,35 @@ const STUDENT_READINGS = {
       "A page visit could end with every club full. Which measure includes availability?",
       "Someone can name a club that has no places left. What else does the student need to find?",
       "Finding a club with a place within five minutes combines the goal with a time limit."
-    ]
+    ],
+    "more": [
+      "That starting measure is your baseline. Use the same definition of success in the trial.",
+      "Check whether the service directs students to clubs that are already full.",
+      "A club fair could raise visits in the same week. What would separate its effect from the new design?"
+    ],
+    "modelWhy": "A visit can end without someone joining. The fair also gives students another reason to visit.",
+    "practiceBridge": "Separate evidence of access from assumptions and risks in the proposal.",
+    "transferBridge": "A community service also controls access. This time a policy sets out who decides when tools disagree."
   },
   "12-B1": {
     "goal": "I can defend the limits I set on AI help in study and work.",
     "core": [
-      "Identify the work that builds your skill or carries a duty to another person. Giving feedback, for example, can shape trust as well as save time.",
-      "Compare doing the task yourself, using limited support and passing it to a tool. Consider who might lose a voice or a chance to learn.",
-      "Explain your boundary. Name the decisions you own, disclose help and practise without it. Review the boundary when your role or the risk changes."
+      "Identify the skill you need to practise and the duty you owe the team. Looking closely at a model can reveal how a student thinks. What would you miss by skipping that step?",
+      "Compare writing alone, using limited help and passing the whole task to a tool. Who might lose a voice, a chance to learn or a reason to trust the feedback?",
+      "Explain which judgements you own and disclose the help you used. Try the task independently later. Review the boundary when your role or the consequences change."
     ],
     "example": [
-      "If a tool can do a step faster, I should hand it over.",
-      "I’ll keep the decisions I need to defend. I’ll test limited support on routine steps and check whether I can still work independently."
+      "“The feedback tool suggested it.”",
+      "“I saw the tower tilt when you added the roof. What did you notice?”"
     ],
-    "question": "An intern uses AI to help organise evidence. What task a week later would test whether they can still do this independently?",
+    "question": "An intern uses AI to organise design observations. Which task a week later would test whether they can still do this independently?",
     "choices": [
       "Organise fresh notes without the tool.",
       "Organise the old notes with the same tool.",
       "Rate the structure of the tool’s first version."
     ],
     "answer": 0,
-    "discuss": "A manager asks you to automate feedback. Which parts depend on a relationship? What would you keep under human control?",
+    "discuss": "What would you reconsider before using the same process for a scholarship reference?",
     "words": [
       [
         "Intellectual independence",
@@ -1600,27 +1912,35 @@ const STUDENT_READINGS = {
       "Fresh notes reduce the chance of copying a remembered order. Working alone tests the skill directly.",
       "Both the notes and the help are familiar. What would show the intern can handle new evidence alone?",
       "Judging a structure tests review skills. Which task requires the intern to produce a structure?"
-    ]
+    ],
+    "more": [
+      "A student may be looking for a question about a specific choice they made.",
+      "Organising your own observations is different from generating observations about work you never saw.",
+      "Could you organise a fresh set of observations without the tool next week?"
+    ],
+    "modelWhy": "The second answer points to an observation the student can discuss or challenge.",
+    "practiceBridge": "Decide which feedback plan gives the younger team a voice.",
+    "transferBridge": "A university has set its own rules for feedback. Check what must remain the writer’s work."
   },
   "12-B2": {
     "goal": "I can defend a conclusion when studies disagree and explain what could change it.",
     "core": [
-      "Compare the research questions, samples and methods. Two studies may measure different outcomes or measure them at different times.",
-      "A link between two things does not prove one caused the other. Ask whether another factor could explain the difference and how the study tested it.",
-      "State what the evidence supports and how confident you are. Invite a strong objection. Revise the claim if the objection reveals a gap."
+      "Compare who took part, what each person did and when the work was scored. An edited essay today and an independent task next month answer different questions.",
+      "A link between editing and a score does not establish cause. Could prior experience or the delay before testing explain the difference? Look for a comparison that separates them.",
+      "State the narrowest claim the evidence supports. Invite the strongest objection and revise your conclusion if it exposes a gap."
     ],
     "example": [
-      "The studies disagree. One team must have been dishonest.",
-      "I’ll compare the methods and outcomes before judging the difference. I’ll describe which conclusions are still possible and what would rule one out."
+      "“Both show lasting improvement.”",
+      "“Both support a better draft. Only one tested what writers could do later.”"
     ],
-    "question": "One study scores an edited essay. A second scores a later unaided task. What should you distinguish before comparing scores?",
+    "question": "One study scores the edited essay. Another scores a later task without AI. Which two outcomes do you need to distinguish?",
     "choices": [
       "Quality of a product and later independent skill",
       "Quality of the journals and their citation counts",
       "Quality of the layout and length of the studies"
     ],
     "answer": 0,
-    "discuss": "One study tracks completion and one tracks recall a month later. What can each support about learning?",
+    "discuss": "Which seminar objection would make you narrow your claim?",
     "words": [
       [
         "Confounding",
@@ -1640,27 +1960,35 @@ const STUDENT_READINGS = {
       "An edited essay shows the quality of that piece. A later unaided task can show what the writer retained.",
       "Citation counts describe how others use the papers. What did each student actually do for the score?",
       "A layout change might affect readability. Which comparison concerns what learners can do by themselves?"
-    ]
+    ],
+    "more": [
+      "Check whether writers still had access to suggestions during the test.",
+      "If both the task and the timing change, it’s hard to isolate either effect.",
+      "What new result would persuade you that a gain lasted after support was removed?"
+    ],
+    "modelWhy": "The claim about lasting skill needs evidence from a later independent task.",
+    "practiceBridge": "Distinguish a measured finding from an explanation and a claim that goes beyond the results.",
+    "transferBridge": "Two new papers leave out the independent follow-up. Decide how far their conclusions reach."
   },
   "12-B3": {
     "goal": "I can plan how to respond to an AI error and decide when a service may restart.",
     "core": [
-      "Stewardship means taking responsibility for a service over time. When an error harms people, pause the harmful action and protect those affected. Preserve the evidence securely.",
-      "Explain what happened in language people can use. Give them a way to reach a person, challenge the decision and get the harm corrected.",
-      "Test the repair with affected groups. Name who can approve a restart. Review the rights of creators and the extra work and resources the repair requires."
+      "Stewardship means taking responsibility for a service over time. Pause the action causing harm, protect the affected groups and preserve the relevant evidence securely.",
+      "Explain what went wrong in plain language. Give applicants a way to reach a person who can review and correct the decision in time.",
+      "Test the repair with affected groups. Name the person who can approve a restart. Check creators’ rights, extra staff work and the resources needed."
     ],
     "example": [
-      "We can fix this quietly after launch to protect trust.",
-      "I’ll pause the affected service, arrange human review and explain the correction. We need evidence that the fix works before a restart."
+      "“The bug is gone. Release every payment.”",
+      "“Check the corrected list and unresolved cases before signing off.”"
     ],
-    "question": "The wrong payment list is queued for release. What should happen before investigating the cause?",
+    "question": "The fund’s incorrect payment list is waiting to go out. What needs to happen before the team investigates the cause?",
     "choices": [
       "Estimate the number of complaints.",
       "Draft the public explanation.",
       "Hold the affected transfers."
     ],
     "answer": 2,
-    "discuss": "A correction is available only online in one language. Who may still be excluded? What must change before restarting?",
+    "discuss": "What would you ask the officer to verify before releasing the grants?",
     "words": [
       [
         "Redress",
@@ -1680,22 +2008,30 @@ const STUDENT_READINGS = {
       "Complaints may come after money moves. Which action would limit the harm immediately?",
       "An explanation will matter, but the payments are still queued. What could stop the error reaching people?",
       "A temporary hold stops the incorrect payments while the team checks the list and plans corrections."
-    ]
+    ],
+    "more": [
+      "Stopping an incorrect payment run can still leave a help desk open.",
+      "Check what happens if an applicant cannot open the online appeal form.",
+      "A software test can pass while an eligible group is still missing from the list."
+    ],
+    "modelWhy": "The fund needs evidence that the people harmed can still receive what they are owed.",
+    "practiceBridge": "Follow the response to an allocation error from the first pause to a tested repair.",
+    "transferBridge": "Some residents cannot open an appeal form. Which change gives them a way to obtain a correction?"
   }
 };
 const STUDENT_PRACTICE = {
   "6-A1": {
-    "title": "Which tools use AI here?",
-    "intro": "For each tool, decide how it works.",
+    "title": "Which tools learned from examples?",
+    "intro": "Think about the photo and the poster. Sort each tool by how it works.",
     "categories": [
       "Learned patterns",
       "Fixed rules"
     ],
     "labels": [
-      "A writing tool learns from stories and predicts the next sentence.",
-      "A timer counts down five minutes.",
-      "A photo app learns from animal pictures and names a new animal.",
-      "A calculator follows fixed rules to add 18 and 24."
+      "A writing tool learns from stories and suggests the next words for our poster.",
+      "The camera takes a picture every ten seconds.",
+      "A photo app learns from animal pictures and suggests a name for the tail.",
+      "A calculator adds the photos from two days using the same rule every time."
     ],
     "reasons": [
       "It learned patterns in stories.",
@@ -1706,7 +2042,7 @@ const STUDENT_PRACTICE = {
   },
   "6-A2": {
     "title": "Explain how plants make food",
-    "intro": "Which prompt would help a Grade 4 reader understand photosynthesis? This is how plants use light to make food.",
+    "intro": "Photosynthesis is how plants use light to make food. Choose a prompt for your buddy.",
     "labels": [
       "Tell a younger reader what the parts of a plant are.",
       "Show a younger reader how a leaf uses light. Give a way to check.",
@@ -1875,23 +2211,23 @@ const STUDENT_PRACTICE = {
     ]
   },
   "8-A1": {
-    "title": "What can the tool do?",
-    "intro": "Sort each result. Does it show a skill or a problem?",
+    "title": "Back to the bus timetable",
+    "intro": "The class tries four more tasks with the travel assistant. Sort each result.",
     "categories": [
       "Shows a skill",
       "Shows a problem"
     ],
     "labels": [
-      "It gives a clear, accurate summary of a story.",
-      "It names a book that does not exist.",
-      "It creates three different poster slogans.",
-      "It gives two opposite answers to the same fact question."
+      "It gives a clear, accurate summary of the bus notice.",
+      "It names a bus guide that does not exist.",
+      "It creates three different slogans for a bus safety poster.",
+      "It gives two different departure times for the same bus on the same day."
     ],
     "reasons": [
-      "The summary matches the story.",
-      "You cannot find the invented source.",
-      "The tool created new options.",
-      "Both answers cannot be correct here."
+      "You checked the summary against the notice.",
+      "A made-up guide cannot help you check a time.",
+      "It gave the team several ideas to choose from.",
+      "The same departure cannot be at both times."
     ]
   },
   "8-A2": {
@@ -2380,7 +2716,7 @@ const STUDENT_LAB_INTROS = {
 for (const l of LESSONS) {
   const id=l.id, student=STUDENT_READINGS[id], k=KNOWLEDGE[id], guide=LEARNING_SCAFFOLDS[id];
   l.studentGoal=student.goal;
-  k.more=k.core;
+  k.more=student.more;
   k.core=student.core;
   k.example=student.example;
   k.glossary=student.words;
@@ -2420,46 +2756,46 @@ for(const [id,slot] of Object.entries({
 }
 
 const STUDENT_CASES={
-  "6-A1": "A tool explains a science discovery and sounds very sure.",
-  "6-A2": "You ask for a definition. A younger student cannot understand the words.",
-  "6-A3": "A tool gives you 20 ideas for a project. You need to make your own design.",
-  "6-B1": "A tool offers to solve every problem on your practice sheet.",
-  "6-B2": "A reply gives an exact number but does not say where it came from.",
-  "6-B3": "A chatbot asks for a friend’s full name and health details.",
-  "7-A1": "An app spots a maple leaf in shade but misses it in sunlight.",
-  "7-A2": "You can only find three of the five sources a tool suggests.",
-  "7-A3": "An edited sentence sounds clear, but your main point has changed.",
-  "7-B1": "You need to write a paragraph that gives reasons for your opinion.",
-  "7-B2": "Several websites make the same claim.",
-  "7-B3": "You want to use a classmate’s photo in an AI poster.",
-  "8-A1": "Two tools answer the same question differently.",
-  "8-A2": "An AI tool has just finished a research report for you.",
-  "8-A3": "An early design looks good but is hard to use.",
-  "8-B1": "You want to practise mental maths. A tool gives answers in seconds.",
-  "8-B2": "A new rule puts the same five news stories in a different order.",
-  "8-B3": "A new system saves most people time. A small group loses access to a class.",
-  "9-A1": "A company claims perfect results after four easy tests.",
-  "9-A2": "A faster AI draft leaves out two important conditions.",
-  "9-A3": "An image gives an unfair impression of a group.",
-  "9-B1": "A chatbot asks a student to keep their conversations secret.",
-  "9-B2": "A realistic clip seems to show someone making a surprising statement.",
-  "9-B3": "A fast hiring tool rejects people who meet the job requirements.",
-  "10-A1": "A company promises perfect accuracy.",
-  "10-A2": "The AI method needs more editing than the other method.",
-  "10-A3": "A school resource in several languages is hard to use with a screen reader.",
-  "10-B1": "You decide to develop an argument without AI.",
-  "10-B2": "Two reliable studies reach different conclusions.",
-  "10-B3": "A service saves time but gives people no way to challenge errors.",
-  "11-A1": "A supplier’s test score is high. Your school serves a different group.",
-  "11-A2": "A fast research process includes a reference you cannot find.",
-  "11-A3": "The first design works only in the designer’s language.",
-  "11-B1": "A student reads a polished argument aloud. When a friend asks what the evidence shows, the student gets stuck.",
-  "11-B2": "Five reports all use the same source. You cannot check that source.",
-  "11-B3": "A new service cuts average waiting time but misses students with less common needs.",
-  "12-A1": "An agent fails on a new case and asks for personal records.",
-  "12-A2": "An automated process sends an alert before anyone checks it.",
-  "12-A3": "A prototype gets applause. The team has no evidence that it helps users.",
-  "12-B1": "An employer expects staff to use AI in every task.",
-  "12-B2": "Two research teams find different effects of AI on learning.",
-  "12-B3": "A public service makes a serious error. The operator wants to hide it until after launch."
+  "6-A1": "Two classmates are looking at the same close-up. They need to agree on a caption.",
+  "6-A2": "Your buddy asks you to explain how plants make food. The first AI answer is full of unfamiliar words.",
+  "6-A3": "The tool names its idea “The Cup Museum”. Your group likes the name. Lunch starts in ten minutes.",
+  "6-B1": "The tool’s letter says you wait ten minutes for food. Nobody in your group timed the queue.",
+  "6-B2": "Two students are choosing a line for the display. They both remember seeing the number 250.",
+  "6-B3": "The writing tool leaves a space for the missing player’s full name.",
+  "7-A1": "Two students test a new model on four leaf photos. It gets all four right.",
+  "7-A2": "One group wants to know whether trees make the walk to lunch cooler.",
+  "7-A3": "The editor wants a shorter sentence for the magazine.",
+  "7-B1": "Your partner gets stuck after saying the lunch break should be longer.",
+  "7-B2": "A friend sends you two more posts with the same photo of the gate.",
+  "7-B3": "A friend offers to design a poster for the fair using Wei’s dragon.",
+  "8-A1": "A friend spots Tuesday’s date above one answer. This is a test for Monday.",
+  "8-A2": "The draft says the Friday bus always gets through faster.",
+  "8-A3": "Two visitors turn left before they reach the arrow.",
+  "8-B1": "Your total is a few yuan higher than the calculator’s.",
+  "8-B2": "The council wants to put urgent posts first.",
+  "8-B3": "The office gets a report that music and maths overlap.",
+  "9-A1": "A practice bot copies a departure time perfectly. The timetable belongs to another grade.",
+  "9-A2": "One editor stops the clock at the first draft. The other waits until a reader confirms every detail.",
+  "9-A3": "A teammate who wired the motor appears in the crowd.",
+  "9-B1": "Sam wants to get help without showing the class what happened.",
+  "9-B2": "A friend says a detector is sure the clip is fake.",
+  "9-B3": "The manager says every applicant heard back within a day.",
+  "10-A1": "The tool gets a solo right. Two actors speak together in the next scene.",
+  "10-A2": "The template is ready first. It leaves out which lessons can go ahead.",
+  "10-A3": "An AI description lists the colours on the map. A visitor is standing at the lift.",
+  "10-B1": "An edited sentence predicts higher marks after a later start. Your survey asked about sleep.",
+  "10-B2": "One study measures speed. The second tests recall after a month.",
+  "10-B3": "The office sends an instant receipt for an appeal. The trip leaves tomorrow.",
+  "11-A1": "An answer in Chinese quotes an outdated English record.",
+  "11-A2": "The catalogue confirms the title. Your notes claim reading time rose by 10%.",
+  "11-A3": "The card comes in three languages. The team wants to call it accessible.",
+  "11-B1": "Your partner asks if a second copy of the letter counts as another witness.",
+  "11-B2": "Three reports quote one survey. A fourth describes a new trial.",
+  "11-B3": "A request for an interpreter is marked “closed”.",
+  "12-A1": "A booking request times out. The assistant offers to send it again.",
+  "12-A2": "The source disappears after the alert is drafted. The message is ready to send.",
+  "12-A3": "Visits triple during the club fair.",
+  "12-B1": "A student asks why you recommended a stronger base.",
+  "12-B2": "Both papers report higher marks on edited drafts. Only one includes a later writing test.",
+  "12-B3": "The supplier reports a fix. Two groups are waiting for replies."
 };

@@ -6,7 +6,7 @@ import {runInContext,createContext} from "node:vm";
 const root=join(import.meta.dirname,"..");
 const read=p=>readFileSync(join(root,p),"utf8");
 const contentFiles=["curriculum.js","learning-data.js",...[6,7,8,9,10].map(x=>"content/grade"+x+".js"),"content/learning-scaffolds.js","content/investigations.js","content/labs.js","content/performance.js","content/senior-curriculum.js","content/senior-projects.js","content/senior-labs.js","content/representation-lab.js","content/progression.js","content/student-readings.js","content/student-projects.js","content/v21-interactions.js","content/read-aloud.js","content/elementary-data.js","content/public-curriculum.js"];
-function content(context){for(const f of contentFiles)runInContext(read(f),context,{filename:f});return runInContext("({STUDENT_PROJECTS,LESSONS,GRADES,STRANDS,TRACKS,LESSON_BY_ID,ACTIVITIES,DIAGNOSTICS,KNOWLEDGE,LEARNING_SCAFFOLDS,LEARNING_LABS,V21_APPLY,V21_TRANSFER,V21_SYNTHESIS,V21_GRADE_DEMAND})",context)}
+function content(context){for(const f of contentFiles)runInContext(read(f),context,{filename:f});return runInContext("({STUDENT_READINGS,STUDENT_CASES,STUDENT_PROJECTS,LESSONS,GRADES,STRANDS,TRACKS,LESSON_BY_ID,ACTIVITIES,DIAGNOSTICS,KNOWLEDGE,LEARNING_SCAFFOLDS,LEARNING_LABS,V21_APPLY,V21_TRANSFER,V21_SYNTHESIS,V21_GRADE_DEMAND})",context)}
 const DATA=content(createContext({}));
 function app(seed={},hash=""){
  const hooks={},el={innerHTML:""},store={...seed},location={hash},listeners={};
@@ -61,12 +61,15 @@ async function completeApplication(h,l){
  else if(a.kind==="multi")a.options.forEach((x,i)=>{if(x[1]===1)h.change({dataset:{applyMulti:String(i)},checked:true})});
  else if(a.kind==="sort")a.items.forEach((x,i)=>h.change({dataset:{applySort:String(i)},value:String(x[1])}));
  else if(a.kind==="sequence"){const order=[1,3,0,2];for(let n=0;n<a.steps.length;n++){let j=order.indexOf(n);while(j>n){await h.click({action:"apply-move",index:String(j),dir:"-1"});const q=order[j];order[j]=order[j-1];order[j-1]=q;j--;}}}
- await h.click({action:"check-application"});await h.click({action:"go-transfer"});await projectRound(h,l,1);
+ await h.click({action:"check-application"});
+ assert.ok(h.html.includes(a.explanation),l.id+" missing application explanation");
+ await h.click({action:"go-transfer"});await projectRound(h,l,1);
  const decision=DATA.STUDENT_PROJECTS[l.id].decision;
  assert.ok(h.html.includes('name="decision-0"'));
  decision.items.slice(0,2).forEach((q,i)=>h.change({name:"decision-"+i,value:String(q.answer)}));
  await h.click({action:"check-decision"});
  assert.ok(h.html.includes('name="transfer-choice"'),l.id);
+ assert.ok(h.html.includes(DATA.STUDENT_READINGS[l.id].transferBridge),l.id+" missing transition to transfer");
 
 }
 async function finish(h,l){
@@ -150,7 +153,8 @@ test("wrong transfer answer cannot complete a module",async()=>{
  await h.click({lesson:l.id});await h.click({action:"concept-next"});await h.click({action:"concept-next"});h.change({name:"knowledge-choice",value:String(k.check[2])});await h.click({action:"knowledge-check"});await h.click({action:"next"});await h.click({action:"model-reveal"});await h.click({action:"next"});await completePractice(h,l);await h.click({action:"next"});await completeApplication(h,l);
  h.change({name:"transfer-choice",value:"1"});await h.click({action:"check-transfer"});
  await h.click({action:"complete-module"});assert.doesNotMatch(h.html,/data-action="complete-module"/);
- assert.notEqual(JSON.parse(h.storage["aicj-studio-v2"]).records[l.id].completed,true);assert.ok(h.html.includes(DATA.V21_TRANSFER[l.id].reason));assert.match(h.html,/Try again/);
+ assert.notEqual(JSON.parse(h.storage["aicj-studio-v2"]).records[l.id].completed,true);assert.ok(h.html.includes(DATA.V21_TRANSFER[l.id].hint));
+ assert.ok(!h.html.includes(DATA.V21_TRANSFER[l.id].reason));assert.match(h.html,/Try again/);
 });
 test("A3 and B3 cannot complete until cumulative synthesis is passed",async()=>{
  const l=DATA.LESSON_BY_ID["8-A3"],h=app();await h.click({action:"pick-grade",pick:"8"});const k=DATA.KNOWLEDGE[l.id];
@@ -438,6 +442,7 @@ test("every elementary lesson can resume, finish and reopen for review",()=>{
     return {tap:dataset=>{hooks.click({target:{closest:()=>({dataset})}});if(!dataset.complete)verify()},get html(){return el.innerHTML}};
   };
   let ui=start();
+  assert.ok(m.opening && ui.html.includes(m.opening),m.grade+"-"+m.code+" opening");
   assert.match(ui.html,/data-listen>Listen/);
   ui.tap({complete:1});
   assert.ok(!JSON.parse(store[key])[m.code].completed);
@@ -845,4 +850,36 @@ test("educators are warned before answering if the browser cannot save",()=>{
   click({educatorBack:"1"});
   assert.match(window.renderEducators(),/role="alert"[^>]*>This browser cannot save/);
  }
+});
+
+test("each student case connects its reading, worked example and practice, with separate hints and explanations",async()=>{
+ for(const {id,grade} of DATA.LESSONS){
+  const r=DATA.STUDENT_READINGS[id],h=app({},"#/student/"+grade);
+  await h.click({lesson:id});
+  assert.ok(h.html.includes(DATA.STUDENT_PROJECTS[id].rounds[0].brief),id);
+  for(let n=0;n<3;n++){
+   if(n)await h.click({action:"concept-next"});
+   assert.ok(h.html.includes(r.core[n])&&h.html.includes(r.more[n]),id+" idea "+n);
+  }
+  h.change({name:"knowledge-choice",value:String(r.answer)});
+  await h.click({action:"knowledge-check"});await h.click({action:"next"});
+  assert.ok(h.html.includes(DATA.STUDENT_CASES[id])&&h.html.includes(r.example[0]),id);
+  await h.click({action:"model-reveal"});
+  assert.ok(h.html.includes(r.example[1])&&h.html.includes(r.modelWhy),id);
+  await h.click({action:"next"});
+  assert.ok(h.html.includes(r.practiceBridge),id);
+  const a=DATA.V21_APPLY[id];
+  assert.ok(a.clue&&a.explanation&&a.clue!==a.explanation,id);
+  for(const task of [DATA.V21_TRANSFER[id],DATA.V21_SYNTHESIS[id]].filter(Boolean)){
+   assert.ok(task.hint&&task.reason&&task.hint!==task.reason,id);
+  }
+ }
+});
+test("the garden camera explains why the timer and the animal guess belong together",()=>{
+ const r=DATA.STUDENT_READINGS["6-A1"],p=DATA.STUDENT_PROJECTS["6-A1"];
+ assert.match(p.rounds[0].brief,/camera.*tail.*leopard/);
+ assert.match(r.core[0],/camera.*timer.*ten seconds.*leopard/);
+ assert.match(r.core[1],/animal photos.*tail/);
+ assert.match(DATA.STUDENT_CASES["6-A1"],/close-up/);
+ assert.match(r.example[1],/whole photo/);
 });

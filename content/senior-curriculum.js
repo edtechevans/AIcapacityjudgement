@@ -34,7 +34,7 @@ const SENIOR_MODULES={
    ["Approve immediately; the advertised percentage exceeds the school's target.","A vendor percentage is incomplete without representative use-case evaluation and costs of error."],
    ["Create held-out tests with distribution shifts, independent labels, error costs and a non-AI baseline.","This distinguishes what was observed from what remains uncertain before considering deployment."],
    ["Change the threshold until overall accuracy looks highest, and suppress the subgroup breakdown.","Optimising a headline can conceal consequential errors and unequal outcomes."]],correct:1,tip:"An honest model card needs scope, test cases, limitations, failure consequences and conditions for use."},
-  diag:["A system performs well on familiar cases but fails accessibility requests. What follows?",["The familiar result proves reliability for everyone.","Only the accessible cases matter.","Its intended-use evaluation and failure analysis must expand."],2,"Test relevant conditions, not a single convenient sample."]
+  diag:["A help desk handles routine cases well but misses requests for access support. What follows?",["The routine score covers all users","Only the access cases matter","Expand the tests and investigate the failures"],2,"Check the full range of requests the school expects to receive."]
  },
  "11-A2":{
   title:"Designing Intelligent Workflows",
@@ -62,7 +62,7 @@ const SENIOR_MODULES={
    "Ask a human to evaluate uncertainty, revise and approve conclusions",
    "Record decisions, attribution and an appropriate failure-recovery route"
   ],start:[2,0,4,1,3],tip:"The sequence is a starting architecture; real inquiry must revisit earlier steps when evidence contradicts assumptions."},
-  diag:["An automated pipeline invents a reference but keeps running. Which design is strongest?",["Independent source checkpoints and a safe stop route.","More automatic stages.","No documentation."],0,"Verification should interrupt propagation of an unsupported claim."]
+  diag:["A research tool invents a reference. The next step still uses it. Which change would help most?",["Verify the source separately and pause if it is missing","Add more automatic steps","Stop recording how the reference was used"],0,"A source check can stop an error spreading to more paragraphs."]
  },
  "11-A3":{
   title:"From Problem to System",
@@ -88,7 +88,7 @@ const SENIOR_MODULES={
    ["The colour palette looks polished, so newcomers will understand it.",1,"Visual polish does not demonstrate comprehension or inclusive access."],
    ["The draft uses authentic personal records in an unapproved tool.",2,"Private data must not enter an unapproved development workflow."],
    ["A second language group reported a confusing label and the prototype was revised.",0,"Feedback followed by a documented change is evidence of iteration."]],tip:"Do not confuse design intentions, attractive screens and observations from real or teacher-simulated testing."},
-  diag:["An AI prototype looks attractive but one target user cannot access it. What matters most?",["Faster publishing.","A verified redesign with the affected user's needs.","More animations."],1,"Authentic usefulness is demonstrated through evaluation and revision."]
+  diag:["A welcome assistant looks good but a visitor cannot use it. What matters most?",["Launching it sooner","Revising it with the visitor and testing the change","Adding more animation"],1,"Ask the visitor to try the same task again to check whether the barrier is gone."]
  },
  "11-B1":{
   title:"The Architecture of Choice",
@@ -113,7 +113,7 @@ const SENIOR_MODULES={
    ["Delegate the thesis and evidence to a model; rehearse its paragraphs word for word.","Polished recitation is not evidence of independent research or subject mastery."],
    ["Write a claim from independently reviewed sources, seek limited critique and then defend the revised reasoning unaided.","Support remains bounded; the learner retains evidence, interpretation and responsibility."],
    ["Ask a model to invent the references, then cite them as original research.","Invented sourcing is not responsible scholarship."]],correct:1,tip:"The goal is defensible learning, not maximum tool use or complete prohibition."},
-  diag:["A polished AI-supported essay cannot be defended by its student. What is missing?",["More formatting.","Independent understanding and evidence ownership.","Longer prompts."],1,"Authorship and agency must be supported by demonstrable independent reasoning."]
+  diag:["A student submits a polished essay but cannot explain its claims. What is missing?",["Better formatting","An understanding of how the evidence supports the argument","Longer instructions for the tool"],1,"Ask the writer to defend a choice or respond to a new objection."]
  },
  "11-B2":{
   title:"Evidence, Knowledge & Uncertainty",
@@ -138,7 +138,7 @@ const SENIOR_MODULES={
    ["The three copies count as three independent confirmations.","Shared provenance means repetitions are not independent corroborations."],
    ["The original post and every AI summary are equally reliable because they use the same words.","Matching wording does not establish evidence or method quality."],
    ["The three copies form one evidence chain; the independent study can add support if its method is relevant and credible.","Traceable, independent evidence strengthens a claim without erasing uncertainty."]],correct:2,tip:"Source-trace first; evaluate method and independence rather than simply counting agreeing headlines."},
-  diag:["Three articles cite the same original claim. How many independent checks have been shown?",["None beyond the original unless separate methods are demonstrated.","Three because there are three websites.","Every mention is an independent check."],0,"Count independent investigations, not repetitions."]
+  diag:["Three articles repeat one claim. None describe new research. How many extra independent checks can you confirm?",["None so far","Three, one for each site","One for every mention"],0,"Count separate investigations. Several reports can use the same data."]
  },
  "11-B3":{
   title:"Systems, Power & Fairness",
@@ -164,7 +164,7 @@ const SENIOR_MODULES={
    ["The supplier claims its system has no group disparities but provides no breakdown.",1,"A fairness claim needs defined and independently testable evidence."],
    ["Automatic adverse decisions are final and cannot be challenged.",2,"No-review consequential decisions prevent meaningful redress."],
    ["Representatives of affected groups help define the pilot's review criteria.",0,"Consultation can improve how risk and success are defined."]],tip:"Translate ethical intentions into governance processes that someone can actually use."},
-  diag:["A system repeatedly disadvantages a small group despite a high average score. What now?",["Dismiss the small group.","Test distributional harm and provide a meaningful route to appeal.","Lower transparency."],1,"Averages cannot replace analysis of affected groups and actual safeguards."]
+  diag:["A service scores well overall but repeatedly fails one group. What should the team do?",["Leave the group out of the report","Compare errors across groups and offer a way to challenge decisions","Share fewer details about the results"],1,"A high average can hide a recurring loss of access."]
  },
  "12-A1":{
   title:"AI at the Frontier",
@@ -189,7 +189,7 @@ const SENIOR_MODULES={
    ["Unrestricted permission demonstrates confidence in the technology.","Excessive permissions expose people and resources to unnecessary risk."],
    ["A controlled test with explicit permissions, independent results, stop rules and a human approver.","Test realistic performance while restricting consequential actions and preserving accountability."],
    ["One flawless scripted demonstration without any failure-case testing.","A scripted success is not evidence of dependable operation across unfamiliar conditions."]],correct:1,tip:"The design of the test and the safety of tool access matter more than an impressive demonstration."},
-  diag:["An agent succeeds in one scripted demonstration. What can we conclude?",["It is ready for unsupervised deployment.","Only that it performed the demonstrated task in those conditions.","It has human intent."],1,"Performance needs scope, independent tests and permissions."]
+  diag:["An AI agent completes one scripted booking. What have you established?",["It can handle bookings without supervision","It completed this task under these conditions","It understands what travellers intend"],1,"Test exceptions and failed actions before expanding its permissions."]
  },
  "12-A2":{
   title:"Orchestrate, Verify, Govern",
@@ -217,7 +217,7 @@ const SENIOR_MODULES={
    "Obtain a human review for accuracy, access and permission",
    "Publish only after approval and prepare a correction route"
   ],start:[2,0,4,1,3],tip:"In practice, a failed verification should stop the pipeline and route it back to a human. The sequence is not automatic certification."},
-  diag:["An agent sends an unverified public notice. What design change matters?",["More automatic sending.","An independent source checkpoint and accountable approval before publication.","Removing audit logs."],1,"High-impact actions must depend on verified evidence and a human approval route."]
+  diag:["An agent sends an unchecked public notice. Which change would address the problem?",["Send more notices automatically","Verify the source and require a named person to approve release","Delete the record of who acted"],1,"A source check and an approval step cover different risks."]
  },
  "12-A3":{
   title:"The Impact Project",
@@ -243,7 +243,7 @@ const SENIOR_MODULES={
    ["The design looks modern, so it will improve every family's access.",1,"Appearance does not prove universal usefulness or benefit."],
    ["The prototype contains actual student records in an unapproved service.",2,"Real private records must not be placed in unapproved tools or this public demo."],
    ["A second test found a translation error, prompting a documented revision.",0,"Evidence-linked revision strengthens the account of actual learning and design."]],tip:"Distinguish a documented test from the claim that a system benefits all users."},
-  diag:["A prototype is polished but nobody has tested whether it helps its users. What next?",["Present it as proven success.","Collect authentic feedback, test success criteria and revise.","Add more AI features."],1,"Impact needs evidence tied to people and outcomes."]
+  diag:["Your prototype looks finished. Nobody has tested whether it helps users. What next?",["Present it as a proven success","Test agreed goals with users, get feedback and revise","Add more AI features"],1,"Compare what users can do before and after the change."]
  },
  "12-B1":{
   title:"Human Intelligence in an AI World",
@@ -268,7 +268,7 @@ const SENIOR_MODULES={
    ["Automate all personal feedback without oversight because it saves time.","The time benefit does not replace personal context, consent and accountable care."],
    ["First ask what learning and relationship the feedback serves, then decide what limited support is appropriate and keep human responsibility.","The decision begins with human purpose and makes support proportionate to the situation."],
    ["Refuse to evaluate alternatives because every tool is inherently unacceptable.","Thoughtful non-use needs reasons and evidence, not an automatic blanket rule."]],correct:1,tip:"A decision can involve use, limited use or non-use; the strength lies in its justification and defence."},
-  diag:["An employer wants maximum automation. Which response demonstrates mature judgement?",["Automate everything regardless of context.","Explain task-specific limits, alternatives and human responsibility.","Avoid learning the technology."],1,"Accountability and purpose determine responsible use."]
+  diag:["An employer wants to automate as much work as possible. Which response shows sound judgement?",["Hand every task to a tool","Explain where help fits, what else could work and who remains responsible","Avoid learning how the tool works"],1,"The right limit depends on the task and your duty to the people affected."]
  },
  "12-B2":{
   title:"Defending What We Know",
@@ -294,7 +294,7 @@ const SENIOR_MODULES={
    ["Study B included a different age range, which may contribute to different results.",1,"Differences in populations are a plausible hypothesis requiring examination."],
    ["These two studies prove AI helps every student learn in every subject.",2,"Neither a sample nor two selected studies justify a universal causal claim."],
    ["The measured outcome and design of each study are specified in its methods.",0,"Methods are part of the evidence needed to interpret the claim."]],tip:"Ask whether a sentence describes an observation, a testable interpretation or an inference beyond the evidence."},
-  diag:["Two credible studies disagree. What should the conclusion do?",["Ignore the inconvenient one.","Explain methods, limits, uncertainty and possible reasons for different results.","Claim no evidence is useful."],1,"Calibrate claims to what the research actually examined."]
+  diag:["Two credible studies reach different conclusions. What should your review do?",["Leave out the result that challenges your view","Compare methods, explain possible differences and state what remains uncertain","Discard all the evidence"],1,"Different tests, groups or time periods can lead to different findings."]
  },
  "12-B3":{
   title:"Stewardship & Accountability",
@@ -322,7 +322,7 @@ const SENIOR_MODULES={
    "Investigate root causes and make a genuine correction or remedy",
    "Retest safeguards, consult stakeholders and authorise a justified restart"
   ],start:[2,4,0,3,1],tip:"Incident severity changes urgency and practical steps, but privacy, truthful communication and correction remain central."},
-  diag:["A consequential AI error is discovered. Which response is responsible?",["Pause harm, document the issue, notify appropriately and provide review/remedy.","Hide it to avoid criticism.","Deploy the same model without tests."],0,"Accountability needs transparent response and a practical route to correction."]
+  diag:["A serious error in an automated decision affects people’s access to funding. How should you respond?",["Pause the harmful action, keep a record, inform people and offer a way to correct errors","Keep the problem quiet","Restart without testing"],0,"People need a route to a corrected decision alongside the technical repair."]
  }
 };
 const SENIOR_GRADE_ORDER=[11,12];

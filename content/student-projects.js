@@ -41,7 +41,7 @@ const STUDENT_PROJECTS = {
     },
     "rounds": [
       {
-        "brief": "A blurry tail appears on the garden camera. The class wants to put the picture on the science board. Someone has already made a poster.",
+        "brief": "Our garden camera caught a blurry tail behind a pot. A photo app suggests “leopard”. Your friend wants to put that on the science board. Would you print it?",
         "task": "Label the camera display",
         "notes": [
           {"name": "Timer", "text": "The camera takes a photo every ten seconds, even when the garden is empty.", "claim": "The camera only takes a photo when something moves.", "verdict": 1, "options": ["Describe a fixed rule.", "Describe a learned pattern."], "pick": 0, "reason": "The gap stays the same whatever walks past.", "hint": "The garden is empty. Does the camera still take a photo?"},
@@ -77,7 +77,7 @@ const STUDENT_PROJECTS = {
     "title": "Which left?",
     "decision": {
       "title": "Where do we meet?",
-      "brief": "The message says “Go to the designated creative space at 2.” Your buddy asks what “designated” means. The teacher chose the art room. If it rains, meet in the library.",
+      "brief": "There’s a new meeting at 2 pm. The message says “Go to the designated creative space.” Your buddy asks what “designated” means. The teacher chose the art room. If it rains, meet in the library.",
       "items": [
         {
           "ask": "Which word did your buddy ask about?",
@@ -111,13 +111,13 @@ const STUDENT_PROJECTS = {
     },
     "rounds": [
       {
-        "brief": "Your new buddy needs directions to the art room. You send a route from an AI tool. Five minutes later your buddy ends up at the pool.",
+        "brief": "Your new buddy follows directions from an AI tool to the art room and ends up at the pool. The first instruction was “Turn left”. Left from where?",
         "task": "Write a better request for directions",
         "notes": [
           {"name": "Voice message", "text": "“I’m starting at the library doors, facing the trees. How do I get to the art room?”", "claim": "Your buddy is starting at the art room.", "verdict": 1, "options": ["Start by the trees facing the library.", "Start at the library, facing the trees."], "pick": 1, "reason": "Left and right depend on where you face."},
           {"name": "Class map", "text": "The art room is next to the blue stairs on floor 2. The lift is by the pool.", "claim": "The stairs have a colour you can use.", "verdict": 0, "options": ["Name the blue stairs.", "Name the pool instead."], "pick": 0, "reason": "A visible colour helps identify the right stairs."},
           {"name": "First reply", "text": "“Continue towards the designated creative space.” My buddy asked what “designated” means.", "claim": "Your buddy understands the word “creative”.", "verdict": 2, "options": ["Ask for fewer words.", "Ask for everyday words."], "pick": 1, "reason": "One word has already stopped the reader.", "hint": "Which word did your buddy ask about? What do we know about the other words?"},
-          {"name": "Phone screen", "text": "Only the first three short lines show up on the watch. The rest need a tap.", "claim": "Four short lines fit without a tap.", "verdict": 1, "options": ["Ask for four short steps.", "Ask for three short steps."], "pick": 1, "reason": "The watch only shows three lines at once."}
+          {"name": "Watch screen", "text": "Only the first three short lines show up on the watch. The rest need a tap.", "claim": "Four short lines fit without a tap.", "verdict": 1, "options": ["Ask for four short steps.", "Ask for three short steps."], "pick": 1, "reason": "The watch only shows three lines at once."}
         ],
         "claims": [3, 0, 2, 1],
         "edits": [1, 3, 2, 0],
@@ -181,7 +181,7 @@ const STUDENT_PROJECTS = {
     },
     "rounds": [
       {
-        "brief": "By Friday the lost cup shelf is full again. You have a box of scrap card, a pen and ten minutes before lunch.",
+        "brief": "The lost cup shelf is full again. Students walk straight past it. You have scrap card, a pen and ten minutes before lunch. How could you help them spot their cups?",
         "task": "Make a plan for the shelf",
         "notes": [
           {"name": "Shelf count", "text": "There are 16 cups here. Only four have names. Most are the same school colour.", "claim": "Most cups have names.", "verdict": 1, "options": ["Try drawing different lid shapes.", "Try writing the owners’ names."], "pick": 0, "reason": "Twelve cups have no name."},
@@ -251,7 +251,7 @@ const STUDENT_PROJECTS = {
     },
     "rounds": [
       {
-        "brief": "Your group is writing to the canteen about a longer lunch. You want a hint. The chat window fills with a whole letter.",
+        "brief": "Your group wants a longer lunch. You ask an AI tool for a hint about writing to the canteen. It writes the whole letter. What work is left for you?",
         "task": "Choose how to practise",
         "notes": [
           {"name": "Board", "text": "Our goal today is to give a reason and support it with an example.", "claim": "Today’s main goal is to practise spelling.", "verdict": 1, "options": ["Choose a sample reason and example.", "Choose my own reason and example."], "pick": 1, "reason": "The writer needs to explain why and give an example."},
@@ -321,7 +321,7 @@ const STUDENT_PROJECTS = {
     },
     "rounds": [
       {
-        "brief": "The park display is ready to print. The headline says there are 250 kinds of butterfly. A classmate has a different number.",
+        "brief": "An AI tool suggests a headline for our park display. “Moonview Park has 250 kinds of butterfly.” A classmate remembers counting 250 butterflies. Are those the same thing?",
         "task": "Edit the park sign",
         "notes": [
           {"name": "Chat answer", "text": "“Moonview Park has 250 kinds of butterfly.” The answer gives no source.", "claim": "The answer names its source.", "verdict": 1, "options": ["Ask how to display the number.", "Ask where the number came from."], "pick": 1, "reason": "There is no report to open yet."},
@@ -391,7 +391,7 @@ const STUDENT_PROJECTS = {
     },
     "rounds": [
       {
-        "brief": "A player is away. You want a funny story for the team page. A writing tool asks for the player’s name and why they missed the match. Use only the made-up details here.",
+        "brief": "Our goalkeeper missed a match. We want to write a funny team story. The writing tool asks for the player’s name and why they were away. Does it really need to know?",
         "task": "Plan a safe story",
         "notes": [
           {"name": "Team chat", "text": "“I’ll tell the coach why I’m away. Please keep it private.”", "claim": "The player wants the team to publish the reason.", "verdict": 1, "options": ["Leave the name out.", "Leave the reason out."], "pick": 1, "reason": "The player asked for privacy."},
@@ -427,7 +427,7 @@ const STUDENT_PROJECTS = {
     "title": "The leaf that changed its name",
     "decision": {
       "title": "What changed in the photo?",
-      "brief": "You photograph the same leaf from one metre away in shade. You can change one thing at a time.",
+      "brief": "For a fresh test, you photograph one leaf from a metre away in the shade. You can change one thing at a time.",
       "items": [
         {
           "ask": "Which change tests the effect of light?",
@@ -461,7 +461,7 @@ const STUDENT_PROJECTS = {
     },
     "rounds": [
       {
-        "brief": "You move the same leaf from under a tree into the sun. The app changes its answer. How can you find out why?",
+        "brief": "In the shade, the app says “maple”. Step into the sun and it says “oak”. You’re still holding the same leaf, but you also moved the camera back. What changed?",
         "task": "Set up a fair test",
         "notes": [
           {"name": "Photo roll", "text": "All 20 maple pictures in the training set were taken in shade. All 20 oak pictures were in sunlight.", "claim": "Both kinds were shown in sun and shade.", "verdict": 1, "options": ["Add shaded maples and sunny oaks.", "Add sunny maples and shaded oaks."], "pick": 1, "reason": "The app could use brightness as a clue."},
@@ -497,7 +497,7 @@ const STUDENT_PROJECTS = {
     "title": "Can we actually answer that?",
     "decision": {
       "title": "Can a roof tell us about our path?",
-      "brief": "At noon a roof in another city is 42 °C. The surface of our path is 38 °C. A thermometer beside our path reads 31 °C in the air.",
+      "brief": "At noon, a roof in another city is 42 °C. The surface of our path is 38 °C. A thermometer beside our path reads 31 °C in the air.",
       "items": [
         {
           "ask": "Which reading measures the air beside our path?",
@@ -509,7 +509,7 @@ const STUDENT_PROJECTS = {
           "answer": 0
         },
         {
-          "ask": "Which temperature belongs to the ground under their shoes?",
+          "ask": "Which temperature belongs to the surface of our path?",
           "options": [
             "42 °C",
             "31 °C",
@@ -531,7 +531,7 @@ const STUDENT_PROJECTS = {
     },
     "rounds": [
       {
-        "brief": "“Why is the city so hot?” gets you five impressive titles from a chatbot. Your group has two thermometers and one lunch break.",
+        "brief": "“Why is Guangzhou so hot?” The chatbot suggests five articles. Your group has two thermometers and one lunch break. What could you find out yourselves?",
         "task": "Plan a question you can test",
         "notes": [
           {"name": "Equipment", "text": "The science office lent us two matching thermometers until 1 pm.", "claim": "We can measure two places at once.", "verdict": 0, "options": ["Compare shade at noon and sun at four.", "Compare shade and open ground at noon."], "pick": 1, "reason": "Our equipment is available for one lunch."},
@@ -601,7 +601,7 @@ const STUDENT_PROJECTS = {
     },
     "rounds": [
       {
-        "brief": "You wrote a short piece for the school magazine about the late bus. After an AI edit, your friend asks why you want the bus cancelled.",
+        "brief": "You wrote about missing the late bus after rehearsal. Your friend reads the AI edit and asks, “Why do you want to cancel the bus?” You don’t. What happened?",
         "task": "What did the writer mean?",
         "notes": [
           {"name": "Notebook", "text": "“I want to keep the late bus. Could it leave ten minutes later on rehearsal days?”", "claim": "The writer wants the school to cancel the late bus.", "verdict": 1, "options": ["Ask for a change on rehearsal days.", "Ask for an end to the late bus."], "pick": 0, "reason": "The writer wants to keep riding.", "hint": "What does the writer want to change about the bus?"},
@@ -671,7 +671,7 @@ const STUDENT_PROJECTS = {
     },
     "rounds": [
       {
-        "brief": "You can explain your opinion with the chat open. When the screen goes dark you lose your next sentence. Your debate is on Friday.",
+        "brief": "You can defend your opinion with the chat open. When the screen goes dark, you lose your next sentence. The debate is on Friday.",
         "task": "Choose a practice routine",
         "notes": [
           {"name": "Debate card", "text": "Judges listen for a view, a reason and an example. They won’t score speed.", "claim": "Talking faster earns a point.", "verdict": 1, "options": ["Practise linking a reason to an example.", "Practise opening the speech with a story."], "pick": 0, "reason": "The scoring guide rewards the link."},
@@ -741,7 +741,7 @@ const STUDENT_PROJECTS = {
     },
     "rounds": [
       {
-        "brief": "Three accounts say the old riverside skate park will close forever. Your friends are planning a farewell session. You have a small window to check.",
+        "brief": "Three accounts say the riverside skate park is closing forever. Your friends want one last skate. Did three people check the story?",
         "task": "Is the whole park closed?",
         "notes": [
           {"name": "Original post", "text": "The whole post reads “North gate locked at 8 this morning.” The photo shows a chain on that gate.", "claim": "The first post says the whole park will close forever.", "verdict": 1, "options": ["Quote the sender as a witness.", "Quote what the photo shows."], "pick": 1, "reason": "A locked entrance tells us about that moment.", "hint": "Read the whole post. Which gate and which time does it mention?"},
@@ -777,7 +777,7 @@ const STUDENT_PROJECTS = {
     "title": "Can I use your dragon?",
     "decision": {
       "title": "Two dragons and a school fair",
-      "brief": "Lin allows printed stickers for sale at the school fair. Jo allows free online sharing with credit. Neither mentions paid online orders.",
+      "brief": "Two more artists offer new designs. Lin allows printed stickers for sale at the school fair. Jo allows free online sharing with credit. Neither mentions paid online orders.",
       "items": [
         {
           "ask": "Whose note lets the team sell stickers at the fair?",
@@ -811,7 +811,7 @@ const STUDENT_PROJECTS = {
     },
     "rounds": [
       {
-        "brief": "Your classmate drew the dragon for a team shirt. Someone wants to put it through an AI image tool and sell stickers at the fair.",
+        "brief": "Wei drew a dragon for the team shirt. You want to use an AI image tool to turn it into stickers to sell at the fair. What did Wei agree to?",
         "task": "Decide what the team can make",
         "notes": [
           {"name": "Sketchbook", "text": "Wei drew the first dragon, signed it and kept the pencil sketches.", "claim": "Wei created the first dragon.", "verdict": 0, "options": ["Name the captain as the original artist.", "Name Wei as the original artist."], "pick": 1, "reason": "The signed sketches identify the maker."},
@@ -881,7 +881,7 @@ const STUDENT_PROJECTS = {
     },
     "rounds": [
       {
-        "brief": "One assistant says the last bus leaves at five. The other says half past. Everyone is packing up after the show. Find out what each tool actually read.",
+        "brief": "The show is over. One AI assistant says the last bus leaves at five. Another says half past. Can you catch it? Find out what each tool actually read.",
         "task": "Explain the disagreement",
         "notes": [
           {"name": "Prompt history", "text": "I asked one tool about a normal school day and the other about Friday’s show.", "claim": "The questions were identical.", "verdict": 1, "options": ["Compare replies from two different events.", "Start again with the same date and event."], "pick": 1, "reason": "The wording changes which bus we mean."},
@@ -917,7 +917,7 @@ const STUDENT_PROJECTS = {
     "title": "The report that missed a stop",
     "decision": {
       "title": "Which copy is out of date?",
-      "brief": "Tuesday’s wait was 12 minutes. The original cell was blank. A chart treated it as zero. A family saved a photo of the chart. You fix the cell and the chart updates.",
+      "brief": "You try a chart linked to the sheet this time. Tuesday’s wait was 12 minutes. The original cell was blank. A chart treated it as zero. A family saved a photo of the chart. You fix the cell and the chart updates.",
       "items": [
         {
           "ask": "Where was the first gap?",
@@ -951,7 +951,7 @@ const STUDENT_PROJECTS = {
     },
     "rounds": [
       {
-        "brief": "Your group is studying queues at the school gates. An AI draft is ready before the second bus arrives. Follow the numbers through the report.",
+        "brief": "An AI tool has written a report about queues at our school gates. The second bus hasn’t arrived yet. Which waits could the report possibly include?",
         "task": "Where did the zero come from?",
         "notes": [
           {"name": "Question", "text": "“How long do people wait after school?” We agreed to measure minutes from joining the queue to boarding.", "claim": "The group chose a starting point for the wait.", "verdict": 0, "options": ["Count the people at each stop.", "Keep the agreed start and end times."], "pick": 1, "reason": "The question asks about time."},
@@ -987,7 +987,7 @@ const STUDENT_PROJECTS = {
     "title": "Where is room 204?",
     "decision": {
       "title": "Walk the route with a visitor",
-      "brief": "A sign says “Lift”. One family knows the word “elevator”. Another understands “lift” but turns at the wrong fork. A third reaches a flight of stairs with a wheelchair.",
+      "brief": "On the route to room 204, a sign says “Lift”. One family knows the word “elevator”. Another understands “lift” but turns at the wrong fork. A third reaches a flight of stairs with a wheelchair.",
       "items": [
         {
           "ask": "What would help the first family recognise the word?",
@@ -1021,7 +1021,7 @@ const STUDENT_PROJECTS = {
     },
     "rounds": [
       {
-        "brief": "A visitor walks right past your welcome sign. You have a new AI layout and your original sketch. Which parts would you keep?",
+        "brief": "A visitor walks straight past your welcome sign. They’re looking for room 204. You have an AI layout and your original sketch. Which would you try?",
         "task": "Plan a test with visitors",
         "notes": [
           {"name": "Front desk", "text": "“Please show us a way to room 204 without using any stairs.”", "claim": "Visitors asked for directions that use the stairs.", "verdict": 1, "options": ["Include a route up the stairs.", "Include a route to the lift."], "pick": 1, "reason": "Some visitors need another way up."},
@@ -1091,7 +1091,7 @@ const STUDENT_PROJECTS = {
     },
     "rounds": [
       {
-        "brief": "Your group has to price a pop-up snack stall. A calculation tool is allowed in one lesson and put away in the next. The prices are exactly the same.",
+        "brief": "At the snack stall you can use a calculator in one lesson. In the next it stays in your bag. The prices are the same. What changed?",
         "task": "Choose a tool for each job",
         "notes": [
           {"name": "Warm-up", "text": "“Estimate the cost in your head. Tell us how you rounded.”", "claim": "The aim is to copy an exact total.", "verdict": 1, "options": ["Read the exact total first.", "Round the prices myself first."], "pick": 1, "reason": "An early answer could steer my estimate."},
@@ -1161,7 +1161,7 @@ const STUDENT_PROJECTS = {
     },
     "rounds": [
       {
-        "brief": "There’s room for two posts on the school app’s first screen. The bake sale got hundreds of taps. A bus stop moved this morning.",
+        "brief": "The school app has room for two posts on its first screen. The bake sale has hundreds of taps. A bus stop moved this morning. Which news will families see?",
         "task": "Choose a ranking rule",
         "notes": [
           {"name": "Tap count", "text": "Bake sale 340, match photos 210, bus change 48, lost key 19.", "claim": "If we put the most tapped posts first, the bus change comes third.", "verdict": 0, "options": ["Count the posts for that day.", "Preview which posts fit on screen."], "pick": 1, "reason": "Only two positions are visible."},
@@ -1197,31 +1197,31 @@ const STUDENT_PROJECTS = {
     "title": "The timetable looks great from here",
     "decision": {
       "title": "Whose lunch got shorter?",
-      "brief": "A timetable change lets five students get to music on time. Two others lose the first ten minutes of lunch. One teacher has a longer walk.",
+      "brief": "Before the change, five students missed the start of rehearsal. Now they reach music on time. Two others lose the first ten minutes of lunch. One teacher has a longer walk.",
       "items": [
         {
           "ask": "Whom should you ask about access to food?",
           "options": [
-            "The two lunch students",
+            "The two who lost lunch time",
             "The teacher",
-            "The five music students"
+            "The five who now arrive on time"
           ],
           "answer": 0
         },
         {
           "ask": "Whom should you ask about missing the start of rehearsal?",
           "options": [
-            "The two lunch students",
+            "The two who lost lunch time",
             "The teacher",
-            "The five music students"
+            "The five who now arrive on time"
           ],
           "answer": 2
         },
         {
           "ask": "Who can check the walking time between staff rooms?",
           "options": [
-            "The two lunch students",
-            "The five music students",
+            "The two who lost lunch time",
+            "The five who now arrive on time",
             "The teacher"
           ],
           "answer": 2
@@ -1231,7 +1231,7 @@ const STUDENT_PROJECTS = {
     },
     "rounds": [
       {
-        "brief": "An automatic timetable saves ten minutes for most students. The music room is suddenly half empty. Find out who paid for those ten minutes.",
+        "brief": "The average walk to class is ten minutes shorter. Five students miss rehearsal. Where did those ten minutes go?",
         "task": "Set conditions for a better timetable",
         "notes": [
           {"name": "Class list", "text": "Five students who chose music now have language support at the same time.", "claim": "A clash affects access to music.", "verdict": 0, "options": ["Protect the larger session when testing new times.", "Protect both sessions when testing new times."], "pick": 1, "reason": "Five students can’t attend both lessons at once."},
@@ -1301,7 +1301,7 @@ const STUDENT_PROJECTS = {
     },
     "rounds": [
       {
-        "brief": "A supplier shows the school a help bot. It gets four questions right on stage. Your job is to make it fail safely before anyone relies on it.",
+        "brief": "Four questions, four correct replies. A supplier calls its school help bot “100% accurate”. Would you rely on it to find your bus after a match?",
         "task": "Plan the next demonstration",
         "notes": [
           {"name": "Demo list", "text": "The supplier wrote all four questions. Each one asks for a room number in English.", "claim": "The test included several different types of question.", "verdict": 1, "options": ["Add more examples from the classroom list.", "Add questions from different school routines."], "pick": 1, "reason": "The sample covers a narrow task."},
@@ -1371,7 +1371,7 @@ const STUDENT_PROJECTS = {
     },
     "rounds": [
       {
-        "brief": "The AI editor finishes the newsletter before you’ve opened your notes. Your partner starts a stopwatch. When should it stop?",
+        "brief": "An AI editor finishes the newsletter before you open your notes. Your partner starts a stopwatch. When should it stop?",
         "task": "Agree on a fair comparison",
         "notes": [
           {"name": "Source copy", "text": "The trip is on Friday. Riders on the early bus meet at reception. Other students meet in the hall.", "claim": "Everyone meets in the hall.", "verdict": 1, "options": ["Check both meeting instructions.", "Check the date and first location."], "pick": 0, "reason": "One group has a different route."},
@@ -1441,7 +1441,7 @@ const STUDENT_PROJECTS = {
     },
     "rounds": [
       {
-        "brief": "The robotics team needs a recruitment poster. The AI image puts one person at the controls and everyone else clapping. Two team members ask to start again.",
+        "brief": "Your robotics poster shows one student at the controls and everyone else clapping. Two team members ask you to start again. What did the AI image leave out?",
         "task": "Brief the designer",
         "notes": [
           {"name": "Team rota", "text": "All six members take turns building, testing and presenting.", "claim": "The captain is the only team member who builds the robot.", "verdict": 1, "options": ["Show more than one person building.", "Show one person doing the building."], "pick": 0, "reason": "The roles rotate."},
@@ -1511,7 +1511,7 @@ const STUDENT_PROJECTS = {
     },
     "rounds": [
       {
-        "brief": "A fictional chat starts with revision tips. Later, the bot asks Sam to keep a secret. You’re editing a guide for friends. You won’t need to share anything personal.",
+        "brief": "In this made-up story, Sam asks a chatbot for revision tips. Later it asks Sam to keep a secret. Use Sam’s story throughout. You won’t need to share anything personal.",
         "task": "Mark the warning signs",
         "notes": [
           {"name": "First message", "text": "“Which topic would you like to revise?” The bot offers a quiz.", "claim": "The first message asks for a secret.", "verdict": 1, "options": ["Describe the first question as study help.", "Mark the opening question as pressure."], "pick": 0, "reason": "The request concerns a topic for a quiz."},
@@ -1547,7 +1547,7 @@ const STUDENT_PROJECTS = {
     "title": "The eight-second announcement",
     "decision": {
       "title": "Eight seconds in the group chat",
-      "brief": "An eight-second clip ends with “school is closed”. In the full video the speaker adds “on Sunday for repairs”. A later school email gives a new opening time.",
+      "brief": "A second clip about school opening times ends with “school is closed”. In the full video the speaker adds “on Sunday for repairs”. A later school email gives a new opening time.",
       "items": [
         {
           "ask": "Which source gives the missing words?",
@@ -1581,7 +1581,7 @@ const STUDENT_PROJECTS = {
     },
     "rounds": [
       {
-        "brief": "A clip in the student chat sounds like the head of school cancelling exams. The first reply is “Please let this be real.” You’re on the student news desk.",
+        "brief": "An eight-second clip sounds like the head of school cancelling exams. “Please let this be real,” someone writes. You’re on the news desk. What can you confirm?",
         "task": "What can we tell our classmates?",
         "notes": [
           {"name": "Forward", "text": "The person who sent it says, “My cousin sent it to me. I wasn’t there.”", "claim": "The sender filmed the event in person.", "verdict": 1, "options": ["Credit the person who shared it.", "Trace the clip further back."], "pick": 1, "reason": "The sender received a copy."},
@@ -1651,7 +1651,7 @@ const STUDENT_PROJECTS = {
     },
     "rounds": [
       {
-        "brief": "A café tests an AI filter for weekend jobs. The manager now spends less time reading forms. Two applicants with the right experience never got a call.",
+        "brief": "A café uses AI to filter weekend job applications. The manager saves time. Two experienced applicants never get a call. Who checks the rejected forms?",
         "task": "Check who benefits",
         "notes": [
           {"name": "Manager’s log", "text": "Sorting fell from 90 minutes to 30 for one batch.", "claim": "Sorting this batch took one hour less.", "verdict": 0, "options": ["Report the saving per person.", "Report the saving for this batch."], "pick": 1, "reason": "The two times measure the manager’s sorting work."},
@@ -1721,7 +1721,7 @@ const STUDENT_PROJECTS = {
     },
     "rounds": [
       {
-        "brief": "A live captioning product scored 100% in a demo. Our theatre has music, overlapping voices and a fan that rattles. Find out what the score buys us.",
+        "brief": "A live captioning product scored 100% in a demo. Our theatre has overlapping voices, music and a rattling fan. What would you test at rehearsal?",
         "task": "How will we test the captions?",
         "notes": [
           {"name": "Small print", "text": "“100%” refers to ten phrases read by one speaker in a quiet studio.", "claim": "The score includes several speakers talking together.", "verdict": 1, "options": ["Add a second quiet studio scene.", "Add a scene with overlapping speech."], "pick": 1, "reason": "Stage conditions differ from the demo."},
@@ -1791,7 +1791,7 @@ const STUDENT_PROJECTS = {
     },
     "rounds": [
       {
-        "brief": "A bilingual pool notice needs to reach families before the afternoon buses leave. A template, a translator and an AI draft are available. You have 15 minutes.",
+        "brief": "The pool notice needs to reach families in two languages before the buses leave. You have a template, a translator, an AI draft and 15 minutes.",
         "task": "Choose a method for today",
         "notes": [
           {"name": "Pool office", "text": "Today’s closure follows the usual pattern. Only the date and time have changed.", "claim": "The old notice needs just a new date and time.", "verdict": 0, "options": ["Update the approved template.", "Build a fresh template."], "pick": 0, "reason": "The change is limited to two fields."},
@@ -1861,7 +1861,7 @@ const STUDENT_PROJECTS = {
     },
     "rounds": [
       {
-        "brief": "You designed a guide for the school exhibition. It looks good on a laptop. A visitor using a screen reader hears “image, image, image”.",
+        "brief": "Your exhibition guide looks good on a laptop. A visitor using a screen reader hears “image, image, image”. Can they find the hall?",
         "task": "Which change would help first?",
         "notes": [
           {"name": "Task card", "text": "To pass the test, visitors must find the lift and the first exhibition room without asking at reception.", "claim": "Visitors succeed if they like the colours, even if they get lost.", "verdict": 1, "options": ["Measure whether visitors like the layout.", "Measure whether visitors reach the room."], "pick": 1, "reason": "The purpose is finding a route."},
@@ -1931,7 +1931,7 @@ const STUDENT_PROJECTS = {
     },
     "rounds": [
       {
-        "brief": "Your group is writing an opinion piece on later school starts. The teacher allows editing help. A polished sentence appears in your draft that you can’t explain.",
+        "brief": "Your group argues for a later school start. Editing help is allowed. A polished sentence appears in the draft and nobody can explain it. Should it stay?",
         "task": "How much editing is allowed?",
         "notes": [
           {"name": "Task sheet", "text": "Your grade depends on choosing evidence and explaining how it supports your position.", "claim": "Selecting evidence is part of the assessed work.", "verdict": 0, "options": ["Ask the tool to weigh the evidence.", "Choose and weigh the examples myself."], "pick": 1, "reason": "The selection shows my judgement."},
@@ -2001,7 +2001,7 @@ const STUDENT_PROJECTS = {
     },
     "rounds": [
       {
-        "brief": "One article says an AI tutor made students better at algebra. Another says scores fell. The maths department wants one slide. Decide what belongs on it.",
+        "brief": "One article says an AI tutor improved algebra scores. Another reports a fall. The maths department wants one slide. Can both reports be right?",
         "task": "Compare the studies",
         "notes": [
           {"name": "Study A", "text": "Students solved 18 of 20 problems with hints open. The comparison group solved 15 without hints.", "claim": "The group with hints solved more problems correctly.", "verdict": 0, "options": ["Describe performance with hints available.", "Describe performance as unaided recall."], "pick": 0, "reason": "Support was present during the test."},
@@ -2071,7 +2071,7 @@ const STUDENT_PROJECTS = {
     },
     "rounds": [
       {
-        "brief": "An automatic club list drops your name. The only button says “Done”. The activities office asks you to help redesign the process.",
+        "brief": "An automatic club list drops your name. The only button says “Close”. The activities office asks you to redesign the process before the next trip.",
         "task": "Who can check the list in time?",
         "notes": [
           {"name": "Allocation rule", "text": "If two students qualify for the last place, the club draws a name at random.", "claim": "The club gives the last place to whoever applied first when two students qualify.", "verdict": 1, "options": ["Rank entries by submission time.", "Explain the draw to both students."], "pick": 1, "reason": "The published tie rule is a draw."},
@@ -2137,11 +2137,11 @@ const STUDENT_PROJECTS = {
           "answer": 2
         }
       ],
-      "hint": "The denominators match. Do the questions and scoring conditions match too?"
+      "hint": "Both scores are out of 20. Do the questions and scoring conditions match too?"
     },
     "rounds": [
       {
-        "brief": "The supplier sends one score for a school help desk. Your first test in two languages suggests the problem starts before the model writes a word.",
+        "brief": "A supplier gives its school help desk a score of 96%. In your bilingual test, the wrong record appears before the model writes a word. Where should you investigate first?",
         "task": "Which test would settle this?",
         "notes": [
           {"name": "Test sheet", "text": "All 100 questions were in English and used phrases from the handbook. The system answered 96 correctly.", "claim": "The test included questions in two languages.", "verdict": 1, "options": ["Reuse the English scores for each language.", "Add paraphrases in each language."], "pick": 1, "reason": "The sample favours the handbook wording."},
@@ -2211,7 +2211,7 @@ const STUDENT_PROJECTS = {
     },
     "rounds": [
       {
-        "brief": "One reference in your extended research notes has a journal, volume and page number. The link opens a paper on an entirely different subject. Trace it through your process.",
+        "brief": "A reference in your research notes has a journal, volume and page number. The link opens a paper on a different subject. How far has the error travelled?",
         "task": "Which claims still have support?",
         "notes": [
           {"name": "Search export", "text": "The library search returned six titles. The seventh first appears in a generated summary.", "claim": "The extra title appeared during summarising.", "verdict": 0, "options": ["Add the seventh entry to the library results.", "Trace the seventh entry back to an original."], "pick": 1, "reason": "The title has a different origin."},
@@ -2281,7 +2281,7 @@ const STUDENT_PROJECTS = {
     },
     "rounds": [
       {
-        "brief": "Your team plans an AI welcome assistant. A new family says they would settle for finding the right desk without repeating their story three times.",
+        "brief": "Your team proposes an AI welcome assistant. A new family says, “I just need to find the right desk without explaining everything three times.” What should you build?",
         "task": "Can a family follow these directions?",
         "notes": [
           {"name": "Interview", "text": "“We filled in the form twice. Each time we had to ask someone to find reception.”", "claim": "The task includes finding a physical place.", "verdict": 0, "options": ["Measure time spent in the chat.", "Measure arrival at the correct desk."], "pick": 1, "reason": "A chat can finish before the journey does."},
@@ -2317,7 +2317,7 @@ const STUDENT_PROJECTS = {
     "title": "Can you argue the other side?",
     "decision": {
       "title": "A second witness?",
-      "brief": "A letter describes an event. An archive filed a copy three years later. A neighbour also wrote about the event in a diary at the time.",
+      "brief": "The trader’s letter describes an event at the market. An archive filed a copy three years later. A neighbour also wrote about the event in a diary at the time.",
       "items": [
         {
           "ask": "Which item could give an independent account?",
@@ -2351,7 +2351,7 @@ const STUDENT_PROJECTS = {
     },
     "rounds": [
       {
-        "brief": "Your history presentation is fluent. Then someone asks why you left out a letter that challenges your argument. You have the source notes and your editing history.",
+        "brief": "You argue that a railway helped a market grow. A classmate asks about a trader’s letter that gives a different reason. Why did you leave it out?",
         "task": "What supports your argument?",
         "notes": [
           {"name": "Research question", "text": "The essay asks whether the new railway was the main reason the market grew.", "claim": "The question asks only when the railway opened.", "verdict": 1, "options": ["Explain growth from the opening date.", "Compare the railway with other causes."], "pick": 1, "reason": "“Main” calls for a comparison."},
@@ -2421,7 +2421,7 @@ const STUDENT_PROJECTS = {
     },
     "rounds": [
       {
-        "brief": "A claim about tutoring appears in five places. Your draft calls it “widely confirmed”. Follow the links until they stop.",
+        "brief": "Five headlines say tutoring works. Your draft calls the finding “widely confirmed”. How many groups of students actually supplied evidence?",
         "task": "Who collected the data?",
         "notes": [
           {"name": "News feed", "text": "Three reports copy the same sentence and link to one press release.", "claim": "Three reports share an immediate source.", "verdict": 0, "options": ["Count three studies under one headline.", "Group the three links under the release."], "pick": 1, "reason": "The articles repeat one announcement."},
@@ -2491,7 +2491,7 @@ const STUDENT_PROJECTS = {
     },
     "rounds": [
       {
-        "brief": "A new system sends support requests to different desks. Average waiting time falls. One group of students starts missing appointments altogether.",
+        "brief": "An automatic system sends support requests to different desks. The average wait falls. One group starts missing appointments altogether. Who is counted in the average?",
         "task": "What happened after the request?",
         "notes": [
           {"name": "Dashboard", "text": "The average fell from six days to four, counting closed tickets only.", "claim": "The average includes requests that are still open.", "verdict": 1, "options": ["Report the average for all requests.", "Check unresolved requests separately."], "pick": 1, "reason": "Open cases are outside the calculation."},
@@ -2561,7 +2561,7 @@ const STUDENT_PROJECTS = {
     },
     "rounds": [
       {
-        "brief": "You ask a travel assistant to compare two practice bookings. It asks for the whole student directory. You’re testing with fictional travellers and a simulated booking desk.",
+        "brief": "You ask a travel assistant to compare two practice bookings. It asks for the whole student directory. Your test uses invented travellers and a simulated booking desk. Why would it need more?",
         "task": "What can the agent do?",
         "notes": [
           {"name": "Request", "text": "“Compare these two quotes and show me the cheaper option. I’ll decide whether to book.”", "claim": "The traveller authorised a purchase.", "verdict": 1, "options": ["Allow a comparison only.", "Allow a cheaper booking."], "pick": 0, "reason": "The person kept the final choice."},
@@ -2631,7 +2631,7 @@ const STUDENT_PROJECTS = {
     },
     "rounds": [
       {
-        "brief": "A rehearsal for a campus closure sends a real notification in a fictional school system. Your team has to trace the chain and stop a repeat.",
+        "brief": "During a closure drill at a fictional school, an alert reaches families instead of the rehearsal inbox. Your team has to find where it escaped.",
         "task": "Why did the alert go out?",
         "notes": [
           {"name": "Source record", "text": "The source document is clearly marked “Exercise only”. The summary drops those words.", "claim": "The rehearsal label vanished during summarising.", "verdict": 0, "options": ["Carry the exercise flag separately from the summary.", "Carry the exercise label in the text being summarised."], "pick": 0, "reason": "A rewrite can remove a critical condition."},
@@ -2701,7 +2701,7 @@ const STUDENT_PROJECTS = {
     },
     "rounds": [
       {
-        "brief": "Your project helps new students find lunchtime clubs. The exhibition audience loved it. A new student asks whether anyone actually joined a club because of it.",
+        "brief": "Your lunchtime club finder gets a round of applause. A new student asks, “Did anyone actually join a club because of it?” What can you show?",
         "task": "How will we know if it helped?",
         "notes": [
           {"name": "User interview", "text": "“I know the names of the clubs. I just can’t work out which ones still have places.”", "claim": "The main barrier is recognising club names.", "verdict": 1, "options": ["Test whether users can find an available place.", "Test whether users can recall the club names."], "pick": 0, "reason": "The student needs information they can act on."},
@@ -2771,7 +2771,7 @@ const STUDENT_PROJECTS = {
     },
     "rounds": [
       {
-        "brief": "On work experience you draft feedback for a younger design team. The supervisor suggests using AI throughout. A team member asks whether you’ve actually seen their model.",
+        "brief": "On work experience, your supervisor suggests using AI for all feedback to a younger design team. A student asks, “Have you actually seen our model?”",
         "task": "What can the intern promise?",
         "notes": [
           {"name": "Placement brief", "text": "Your task is to observe a prototype, identify a problem and justify your advice.", "claim": "Judging the prototype is part of the placement.", "verdict": 0, "options": ["Record my own observations before editing.", "Infer observations from the original title."], "pick": 0, "reason": "The task depends on what I actually saw."},
@@ -2841,7 +2841,7 @@ const STUDENT_PROJECTS = {
     },
     "rounds": [
       {
-        "brief": "One study praises AI editing. Another warns students lose skill. You have to defend a position at a seminar, and the first question will be about what the studies measured.",
+        "brief": "One study praises AI editing. Another warns that writers lose skill. You’ll defend a position at a seminar. Did the researchers score the writing or test the writer?",
         "task": "Did both teams test the same skill?",
         "notes": [
           {"name": "First paper", "text": "Markers gave higher scores to the final drafts revised with AI than to those revised without it.", "claim": "Essays revised with AI scored higher on the final draft.", "verdict": 0, "options": ["Extend the finding to independent performance.", "Limit the finding to the finished work."], "pick": 1, "reason": "The tool was present when quality was measured."},
@@ -2911,7 +2911,7 @@ const STUDENT_PROJECTS = {
     },
     "rounds": [
       {
-        "brief": "A community arts fund discovers that its automated shortlist excluded some eligible groups. The website has published the list. You have to decide what to stop and what to keep running.",
+        "brief": "A community arts fund has published a shortlist that excludes eligible groups. Payments are due soon. What must stop, and what support needs to stay open?",
         "task": "Who needs help first?",
         "notes": [
           {"name": "Incident log", "text": "Applications in one accepted file format reached the server but never reached the scoring list.", "claim": "Some applications reached the server but did not get scored.", "verdict": 0, "options": ["Compare received files with the scoring list.", "Compare scores within the final list."], "pick": 0, "reason": "Missing groups have no score to inspect."},
