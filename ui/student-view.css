@@ -115,7 +115,7 @@
  max-height:min(72vh,420px);overflow-y:auto;
 }
 .student-preview-options::after{content:"";position:absolute;top:100%;left:0;right:0;height:10px}
-.student-preview-picker:is(:hover,:focus-within,.is-open) .student-preview-options{
+.student-preview-picker.is-open .student-preview-options{
  opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0);
 }
 .student-preview-caption{

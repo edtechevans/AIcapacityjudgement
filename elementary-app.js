@@ -7,7 +7,23 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 let records={},memoryOnly=false,active=null,step=-3,chosen=null,feedback=false,review=false,labChoice=null,labVisited=new Set();
 if(!preview&&!guide)try{const saved=JSON.parse(localStorage.getItem(key)||"{}");if(saved&&typeof saved==="object"&&!Array.isArray(saved))records=saved;}catch(e){memoryOnly=true;}
 function record(m){let r=records[m.code];if(!r||!Array.isArray(r.passed)||!Array.isArray(r.attempts)){r={started:false,passed:[],attempts:[],completed:false};records[m.code]=r;}return r;}
-function save(){if(preview||guide)return;try{localStorage.setItem(key,JSON.stringify(records));}catch(e){memoryOnly=true;}}
+// Keep the other modules current when an assignment opens in a new tab.
+function syncProgress(){
+ const stored=JSON.parse(localStorage.getItem(key)||"{}");
+ for(const {code} of modules){
+  if(code===active?.code&&!stored[code]?.completed)continue;
+  if(stored[code])records[code]=stored[code];
+ }
+}
+function save(){
+ if(preview||guide)return;
+ try{syncProgress();localStorage.setItem(key,JSON.stringify(records));memoryOnly=false;}catch(e){memoryOnly=true;}
+}
+if(!preview&&!guide)window.addEventListener?.("storage",event=>{
+ if(event.key!==key&&event.key!==null)return;
+ if(event.newValue===null){window.location.replace?.(path(grade));return;}
+ try{syncProgress();if(!active&&!document.querySelector?.("dialog[open]"))home(false);}catch(_){memoryOnly=true;}
+});
 function complete(m){return record(m).completed===true&&m.questions.every((q,i)=>record(m).passed[i]===true);}
 const names={capacity:"AI Capacity",judgement:"AI Judgement"},stages={4:"Notice & Explore",5:"Explore & Choose"};
 const path=g=>"./elementary.html?grade="+g;
@@ -28,7 +44,7 @@ function art(m){return '<div class="concept-art" aria-hidden="true">'+theme(m).m
 
 function shell(content,focus=true,focusId="heading"){stopLearningVoice();
  const keepWords=!focus&&root.querySelector(".reading-tools details[open]");
- root.innerHTML='<header><div class="bar"><div class="brand"><img src="./assets/brand/mark.svg" alt="">'+(guide?"AI Capacity × Judgement":"My Learning")+'</div><span class="grade">'+(guide?"Teaching guide":'Grade '+grade+(preview?' · Preview':''))+'</span>'+(preview||guide?'<a class="action" href="'+(guide?"./?guideGrade=4#/teacher-guides":params.get("returnGuide")==="1"?guidePath(params.get("module")):params.get("returnCurriculum")==="1"?"./?curriculumGrade="+grade+"#/curriculum":"./#/home")+'">Exit '+(guide?"guide":"preview")+'</a>':'')+'</div></header><main class="main" id="main" tabindex="-1">'+content+'</main>';
+ root.innerHTML='<header><div class="bar"><div class="brand"><img src="./assets/brand/mark.svg" alt="">'+(guide?"AI Capacity × Judgement":"My Learning")+'</div><span class="grade">'+(guide?"Teaching guide":'Grade '+grade+(preview?' · Preview':''))+'</span>'+(preview||guide?'<a class="action" href="'+(guide?"./?guideGrade="+grade+"#/teacher-guides":params.get("returnGuide")==="1"?guidePath(params.get("module")||params.get("guideModule")?.split("-")[1]):params.get("returnCurriculum")==="1"?"./?curriculumGrade="+grade+"#/curriculum":"./#/home")+'">Exit '+(guide?"guide":"preview")+'</a>':'')+'</div></header><main class="main" id="main" tabindex="-1">'+content+'</main>';
  if(keepWords){const words=root.querySelector(".reading-tools details");if(words)words.open=true;}
  document.title=(guide?"Elementary teaching guide":'Grade '+grade+' · My Learning')+' · AI Capacity × Judgement';if(focus){root.querySelector("#"+focusId)?.focus({preventScroll:true});window.scrollTo(0,0);}}
 function note(){return '<p class="note">'+(preview?"Teacher preview: progress is temporary.":memoryOnly?"This browser cannot save progress. Keep this page open and tell your teacher.":"Progress is saved in this browser only. No accounts, names or work are uploaded.")+' This is practice. Take your time.</p>';}
@@ -94,4 +110,4 @@ root.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)retur
  const missing=active.questions.findIndex((q,i)=>r.passed[i]!==true);
  if(missing>=0)next=missing;
 }move(next);}});
-if(guide)location.replace("./?guideGrade=4#/teacher-guides");else if(params.get("module")&&modules.some(m=>m.code===params.get("module")))open(params.get("module"));else home(false);
+if(guide)location.replace("./?guideGrade="+grade+"#/teacher-guides");else if(params.get("module")&&modules.some(m=>m.code===params.get("module")))open(params.get("module"));else home(false);

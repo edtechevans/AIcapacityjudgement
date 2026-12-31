@@ -517,6 +517,22 @@ window.renderTeacherGuides=function(){
  const modules=[...Object.keys(elementaryIndex),...Object.keys(index)].map(full).filter(Boolean),visible=modules.filter(m=>(grade==="all"||String(m.grade)===grade)&&(track==="all"||m.strand[0]===track));const current=selected?full(selected):null;
  return '<main id="main-content" class="tg-page"><div class="tg-shell">'+(current?guide(current):'<header class="tg-heading"><h1 id="main-title" tabindex="-1">Teaching Guides</h1><p>In Grades 6–12, allow about 40 minutes online per module. Grades 4–5 combine a shorter online activity with partner work and discussion. Times are estimates.</p><p class="tg-eyebrow">Grades 4–12 · One connected curriculum</p></header><div class="tg-controls"><div class="tg-grade-nav" role="group" aria-label="Filter by grade">'+["all",4,5,6,7,8,9,10,11,12].map(g=>'<button type="button" data-action="teacher-grade" data-teacher-grade="'+g+'" aria-pressed="'+(String(g)===grade)+'" class="'+(String(g)===grade?"selected":"")+'">'+(g==="all"?"All grades":"Grade "+g)+'</button>').join("")+'</div><div class="tg-strand-nav" role="group" aria-label="Filter by pathway">'+[["all","All modules"],["A","Capacity"],["B","Judgement"]].map(([k,v])=>'<button type="button" data-action="teacher-track" data-teacher-track="'+k+'" aria-pressed="'+(k===track)+'" class="'+(k===track?"selected":"")+'">'+v+'</button>').join("")+'</div></div><div class="tg-count">'+visible.length+' guides · Suggested unit placements</div>'+(grade==="4"||grade==="5"?'<section class="tg-intro"><strong>Elementary foundations</strong><p>Four short modules per grade, with visual exploration, partner activities and three touch-based checks. No student AI accounts. Suggested PYP connections are not a confirmed unit map.</p><details class="tg-foundation-references"><summary>Curriculum design references</summary><p>Foundational activities informed by these frameworks; no endorsement or full standards mapping is claimed.</p><p><a href="https://www.oecd.org/en/publications/empowering-learners-for-the-age-of-ai_65cd27d4-en.html">OECD / European Commission AI Literacy Framework</a> · <a href="https://www.unesco.org/en/articles/ai-competency-framework-students">UNESCO AI Competency Framework for Students</a> · <a href="https://www.unicef.org/innocenti/reports/policy-guidance-ai-children">UNICEF Guidance on AI and Children</a></p></details></section>':'')+'<div class="tg-list">'+visible.map(card).join("")+'</div>')+'</div></main>';
 };
-window.teacherGuidesAction=function(action,t){if(action==="teacher-grade"){grade=t.dataset.teacherGrade||"all";selected="";return true}if(action==="teacher-track"){track=t.dataset.teacherTrack||"all";selected="";return true}if(action==="teacher-open"){selected=t.dataset.teacherId||"";return true}if(action==="teacher-back"){selected="";return true}return false};
+function updateGuideAddress(){
+ if(!window.history?.replaceState||window.location?.hash!=="#/teacher-guides")return;
+ const query=new URLSearchParams(window.location.search);
+ query.set("guideGrade",grade);
+ query.set("guideTrack",track);
+ if(selected)query.set("guideModule",selected);else query.delete("guideModule");
+ window.history.replaceState({},"","?"+query.toString()+"#/teacher-guides");
+}
+window.teacherGuidesAction=function(action,t){
+ if(action==="teacher-grade"){grade=t.dataset.teacherGrade||"all";selected="";}
+ else if(action==="teacher-track"){track=t.dataset.teacherTrack||"all";selected="";}
+ else if(action==="teacher-open")selected=t.dataset.teacherId||"";
+ else if(action==="teacher-back")selected="";
+ else return false;
+ updateGuideAddress();
+ return true;
+};
 window.teacherGuidesReset=function(){selected="";};
 })();

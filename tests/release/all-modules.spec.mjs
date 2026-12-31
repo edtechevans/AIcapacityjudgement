@@ -22,11 +22,15 @@ async function checkPage(page,label){
    }
   }
   if(/\b(undefined|NaN)\b|\[object Object\]/.test(document.body.innerText))problems.push("broken text");
+  // Hidden disclosures may have a layout box but no innerText. Check their
+  // underlying labels too, and use accessible names for exposed controls below.
   for(const el of document.querySelectorAll("button,a,summary")){
-   if(el.getClientRects().length&&!el.getAttribute("aria-label")&&!el.innerText.trim()&&!el.querySelector("img[alt]"))problems.push("unnamed "+el.tagName);
+   if(!el.getAttribute("aria-label")&&!el.getAttribute("aria-labelledby")&&!el.textContent.trim()&&!el.querySelector("img[alt]"))problems.push("missing label "+el.outerHTML.slice(0,150));
   }
   return problems;
  });
+ const unnamed=page.getByRole("button",{name:/^$/}).or(page.getByRole("link",{name:/^$/}));
+ issues.push(...await unnamed.evaluateAll(els=>els.map(el=>el.outerHTML.slice(0,150))));
  expect.soft(issues,label).toEqual([]);
 }
 
@@ -161,6 +165,20 @@ for(let grade=4;grade<=12;grade++){
    await moduleCard.locator('a[href*="teacher-guides"]').click();
    await expect(page.locator(".tg-detail-head")).toContainText(id);
    await checkPage(page,id+" guide");
+   const picker=page.locator("#student-preview-trigger");
+   await picker.focus();
+   await page.keyboard.press("Enter");
+   await expect(page.locator("#student-preview-options")).toBeVisible();
+   await checkPage(page,"grade picker");
+   await page.keyboard.press("Escape");
+   await expect(page.locator("#student-preview-options")).toBeHidden();
+   await expect(picker).toBeFocused();
+   const menu=page.locator(".mobile-menu summary");
+   if(await menu.isVisible()){
+    await menu.click();
+    await checkPage(page,"navigation");
+    await menu.click();
+   }
    const link=page.locator('[data-action="copy-student"]');
    const path=await link.getAttribute("data-link");
    expect(path).toBe(grade<6?"./elementary.html?grade="+grade+"&module="+code:"./#/student/"+grade+"/"+code);
@@ -192,9 +210,15 @@ for(let grade=4;grade<=12;grade++){
    await expect(page.locator("#finished-note")).toContainText("Wait for your teacher");
    await expect(page.locator(".student-next-button,.next-panel,[data-lesson]:visible,[data-open]:visible,[data-certificate]")).toHaveCount(0);
    await checkPage(page,"returned home");
+   const catalogue=page.locator(".assigned-modules > summary");
+   await catalogue.click();
+   await expect(page.locator(".assigned-modules button:visible")).toHaveCount(grade<6?3:5);
+   await checkPage(page,"modules opened explicitly");
+   await catalogue.click();
    await page.reload();
    await expect(page.locator("#finished-title")).toContainText(id);
    await page.locator(grade<6?".completed summary":".student-completed summary").click();
+   await checkPage(page,"completed modules opened explicitly");
    await page.locator(grade<6?'[data-open="'+code+'"]':'[data-lesson="'+id+'"]').click();
    await expect(page.locator(".module-id")).toHaveText(id);
    await expect(finish).toHaveCount(0);

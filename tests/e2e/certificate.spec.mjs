@@ -1,6 +1,6 @@
 import {test,expect} from "@playwright/test";
 
-for(const grade of [4,6,12])test("Grade "+grade+" certificate is private and downloadable on return",async({page})=>{
+for(const grade of [4,5,6,7,8,9,10,11,12])test("Grade "+grade+" certificate is private and downloadable on return",async({page})=>{
  const elementary=grade<6;
  await page.addInitScript(g=>{
   const all=g<6?["A1","A2","B1","B2"]:["A1","A2","A3","B1","B2","B3"];

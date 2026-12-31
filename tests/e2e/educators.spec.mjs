@@ -77,6 +77,11 @@ test("Capacity pathway supports all five stages, seven checks and changing evide
  test.setTimeout(60000);
  await openEducators(page);
  await completeModule(page,"c1");
+ await page.locator('[data-edu-stage="0"]').click();
+ await page.locator('[data-edu-single="0"][data-edu-task="learn"]').click();
+ await page.locator('[data-edu-check="learn"]').click();
+ await expect(page.locator(".feedback-retry")).toBeVisible();
+ await expect(page.locator(".educator-finish")).toContainText("Module completed");
  await page.locator('[data-educator-back]').click();
  await expect(page.locator(".educator-finish")).toContainText("1 / 8 modules completed");
 });

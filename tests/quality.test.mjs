@@ -773,3 +773,31 @@ test("finishing one assignment suppresses a different, older unfinished module, 
  assert.match(shared.html,/Idea 2 of 3/);
  assert.ok(JSON.parse(shared.storage[key]).records["6-A1"].completed);
 });
+
+test("a separate teacher link cannot roll back another module's progress",async()=>{
+ const key="aicj-studio-v2", a=app({},"#/student/6/A1"), b=app(a.storage,"#/student/6/B3");
+ await b.click({action:"concept-next"});
+ a.storage[key]=b.storage[key];
+ await a.click({action:"concept-next"});
+ const records=JSON.parse(a.storage[key]).records;
+ assert.equal(records["6-A1"].topicIndex,1);
+ assert.equal(records["6-B3"]?.topicIndex,1);
+});
+test("an unreadable backup cannot erase valid work and a valid one keeps older activity",async()=>{
+ const key="aicj-studio-v2",original={grade:6,gradeChosen:true,records:{"6-A2":{topicIndex:1},"7-A1":{topicIndex:2}}};
+ const h=app({[key]:JSON.stringify(original)},"#/profile");
+ const restore=async records=>{
+  const data={format:"AI-CJ-local-progress",schemaVersion:3,grade:6,records,legacyDone:{"6-B1":true}};
+  h.change({id:"import-progress",files:[{size:500,text:async()=>JSON.stringify(data)}],dataset:{}});
+  await new Promise(resolve=>setImmediate(resolve));
+  return JSON.parse(h.storage[key]);
+ };
+ for(const bad of [[],{"6-B2":null},{"7-A1":{}},{"6-B1":{completed:"false"}}]){
+  const saved=await restore(bad);
+  assert.deepEqual(saved.records,original.records);
+ }
+ const restored=await restore({"6-A1":{topicIndex:2}});
+ assert.equal(restored.legacyDone["6-B1"],true);
+ assert.equal(restored.records["7-A1"].topicIndex,2);
+ assert.equal(restored.records["6-A1"].topicIndex,2);
+});

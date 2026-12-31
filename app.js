@@ -24,6 +24,7 @@ const esc=(value)=>String(value??"").replace(/[&<>"']/g,(c)=>({"&":"&amp;","<":"
 function saved(key){try{return JSON.parse(localStorage.getItem(key))||{}}catch(_){return {}}}
 const legacy=saved(OLD_KEY);
 const previously=saved(KEY);
+let lastSaved=JSON.stringify(previously);
 const defaults={name:"",grade:6,recommendedGrade:6,gradeChosen:false,track:"all",records:{},diagnostics:{},legacyDone:legacy.done||{},reading:"standard",page:"welcome",lessonId:""};
 const state=Object.assign({},defaults,previously);
 // Existing learners keep their previously selected grade.
@@ -44,7 +45,14 @@ let diagnosticRun=null;
 let notice="";
 let confirmClear=false;
 let pendingSharedLesson="";
-let curriculumView={grade:Number((window.location?.search||"").match(/[?&]curriculumGrade=(4|5|6|7|8|9|10|11|12)(?:&|$)/)?.[1]||4),strand:"A1"};
+let curriculumView={grade:Number((window.location?.search||"").match(/[?&]curriculumGrade=(4|5|6|7|8|9|10|11|12)(?:&|$)/)?.[1]||4),strand:(window.location?.search||"").match(/[?&]curriculumStrand=([AB][1-3])(?:&|$)/)?.[1]||"A1"};
+function updateCurriculumAddress(){
+ if(!window.history?.replaceState||!window.location?.pathname)return;
+ const query=new URLSearchParams(window.location.search);
+ query.set("curriculumGrade",String(curriculumView.grade));
+ query.set("curriculumStrand",curriculumView.strand);
+ window.history.replaceState({},"","?"+query.toString()+"#/curriculum");
+}
 // The student view is a single-purpose UI; real account entitlements require school SSO.
 let studentMode=false,studentPreview=false,studentActiveLesson=false,studentViewBackup=null,studentPickerOpen=false;
 function enterStudentView(fromTeacherButton=false,grade=6){
@@ -59,17 +67,39 @@ function enterStudentView(fromTeacherButton=false,grade=6){
 }
 function studentPreviewPicker(){
  return '<div class="student-preview-picker '+(studentPickerOpen?'is-open':'')+'">'+
- '<button type="button" id="student-preview-trigger" class="student-preview-fab" data-action="student-preview-menu" aria-haspopup="true" aria-controls="student-preview-options" aria-expanded="'+studentPickerOpen+'" aria-label="Choose the grade for Student View">Student View <span aria-hidden="true">⌃</span></button>'+
+ '<button type="button" id="student-preview-trigger" class="student-preview-fab" data-action="student-preview-menu" aria-controls="student-preview-options" aria-expanded="'+studentPickerOpen+'" aria-label="Choose the grade for Student View">Student View <span aria-hidden="true">⌃</span></button>'+
  '<div class="student-preview-options" id="student-preview-options" role="group" aria-label="Select grade to preview">'+
  '<div class="student-preview-caption">Preview student learning</div>'+
  [4,5,6,7,8,9,10,11,12].map(g=>'<button type="button" class="student-preview-option" data-action="student-preview" data-student-grade="'+g+'">Grade '+g+' <span aria-hidden="true">↗</span></button>').join('')+
  '</div></div>';
 }
+// Keep the disclosure and its announced state in sync, including after
+// Escape. Changing the picker must not rebuild the lesson or an open menu.
+function displayPicker(visible){
+ $(".student-preview-picker")?.classList?.toggle("is-open",visible);
+ $("#student-preview-trigger")?.setAttribute?.("aria-expanded",String(visible));
+}
+function dismissPicker(){
+ studentPickerOpen=false;
+ displayPicker(false);
+}
+document.addEventListener("pointerover",e=>{
+ const box=e.target.closest?.(".student-preview-picker");
+ if(box&&e.pointerType==="mouse"&&!box.contains(e.relatedTarget))displayPicker(true);
+});
+document.addEventListener("pointerout",e=>{
+ const box=e.target.closest?.(".student-preview-picker");
+ if(box&&!studentPickerOpen&&e.pointerType==="mouse"&&!box.contains(e.relatedTarget)&&!$("#student-preview-options")?.contains(document.activeElement))displayPicker(false);
+});
+document.addEventListener("focusin",e=>{
+ if(!e.target.closest?.(".student-preview-picker"))dismissPicker();
+});
 function exitStudentPreview(){
  if(!studentPreview||!studentViewBackup)return;
  const backup=studentViewBackup;
  Object.assign(state,backup.state);practice=backup.practice;diagnosticRun=backup.diagnosticRun;
  studentMode=false;studentPreview=false;studentActiveLesson=false;studentViewBackup=null;notice="";
+ try{syncProgress();}catch(_){saveFailed=true;}
  const hash=backup.hash||"#/home";
  if(window.history?.replaceState)window.history.replaceState({},"",hash);
  else if(window.location)window.location.hash=hash;
@@ -78,7 +108,55 @@ function exitStudentPreview(){
 
 function showNotice(message){notice=message;const el=$("#global-announcer");if(el){el.textContent=message;el.classList?.add("is-visible");}}
 let saveFailed=false;
-function persist(){if(studentPreview)return;try{const data={schemaVersion:STORAGE_SCHEMA,name:state.name,grade:state.grade,recommendedGrade:state.recommendedGrade,gradeChosen:state.gradeChosen,track:state.track,reading:state.reading,records:state.records,diagnostics:state.diagnostics,legacyDone:state.legacyDone};localStorage.setItem(KEY,JSON.stringify(data));saveFailed=false;}catch(_){saveFailed=true;notice="Progress cannot be saved in this browser. Avoid private or restricted browsing modes.";}}
+// A teacher link often opens a second tab. Merge only the checkpoints that
+// changed there, keeping this tab's lesson, focus and unsaved answers intact.
+function syncProgress(){
+ const raw=localStorage.getItem(KEY);
+ if(!raw||raw===lastSaved)return false;
+ const newer=JSON.parse(raw),before=JSON.parse(lastSaved);
+ let changed=false;
+ for(const key of ["records","diagnostics","legacyDone"]){
+  const old=before[key]||{},fresh=newer[key]||{};
+  for(const id of new Set([...Object.keys(old),...Object.keys(fresh)])){
+   const prior=JSON.stringify(old[id]),incoming=fresh[id],here=state[key][id];
+   if(JSON.stringify(incoming)===prior)continue;
+   if(JSON.stringify(here)!==prior&&!(incoming?.completed&&!here?.completed))continue;
+   if(incoming===undefined)delete state[key][id];else state[key][id]=incoming;
+   if(key==="records"&&id!==state.lessonId)delete practice[id];
+   changed=true;
+  }
+ }
+ if(newer.name!==before.name&&state.name===before.name)state.name=newer.name||"Learner";
+ lastSaved=raw;
+ return changed;
+}
+function persist(){
+ if(studentPreview)return;
+ try{
+  syncProgress();
+  const data={schemaVersion:STORAGE_SCHEMA,name:state.name,grade:state.grade,recommendedGrade:state.recommendedGrade,gradeChosen:state.gradeChosen,track:state.track,reading:state.reading,records:state.records,diagnostics:state.diagnostics,legacyDone:state.legacyDone};
+  const raw=JSON.stringify(data);
+  localStorage.setItem(KEY,raw);lastSaved=raw;saveFailed=false;
+ }catch(_){saveFailed=true;notice="Progress cannot be saved in this browser. Avoid private or restricted browsing modes.";}
+}
+window.addEventListener("storage",event=>{
+ if(event.key!==KEY&&event.key!==null)return;
+ if(event.newValue===null){
+  // Do not let a stale tab put cleared work back on a shared device.
+  // Changing only the hash would let the student router save the old state.
+  lastSaved="{}";
+  if(!studentPreview)resetLocalProfile();
+  else if(studentViewBackup){
+   Object.assign(studentViewBackup.state,{...defaults,records:{},legacyDone:{},diagnostics:{}});
+   studentViewBackup.practice={};studentViewBackup.diagnosticRun=null;studentViewBackup.hash="#/welcome";
+  }
+  return;
+ }
+ if(studentPreview)return;
+ try{
+  if(syncProgress()&&(!studentActiveLesson&&state.page==="student"||state.page==="home"||state.page==="courses")&&!$("dialog[open]"))render(false);
+ }catch(_){saveFailed=true;}
+});
 if(migratedLegacy)persist();
 function count(grade){const a=LESSONS.filter(l=>l.grade===+grade);return {done:a.filter(l=>state.records[l.id]?.completed).length,total:a.length}}
 function summary(grade){const k=count(grade);return Math.round(k.done/k.total*100)}
@@ -792,14 +870,20 @@ function about(){
  '<section class="snapshot-map about-quadrant"><div class="eyebrow">Room to grow</div><h2>Different learning needs, not fixed labels.</h2><p>You may be confident using AI in one situation and still need to question its role in another. These are possibilities for your next step—not categories of students.</p>'+quadrant()+'</section>'+
  '<div class="app-banner"><div><h2>Ready to explore?</h2><p>Choose a Grade 4–12 course and start with a learning experience that matters to you.</p></div><button class="btn" data-action="courses">Explore modules →</button></div></main>';
 }
+function resetLocalProfile(){
+ Object.assign(state,{...defaults,records:{},diagnostics:{},legacyDone:{}});
+ studentMode=false;studentActiveLesson=false;studentPickerOpen=false;pendingSharedLesson="";
+ practice={};confirmClear=false;diagnosticRun=null;saveFailed=false;
+ goto("welcome",{replace:true});
+}
 function profile(){const d=state.diagnostics[state.grade],n=count(state.grade);return '<main id="main-content" class="max page"><section class="profile-panel"><div class="eyebrow">Local learner profile</div><h1 id="main-title" tabindex="-1" class="course-title">Your learning, in your hands.</h1><p class="small muted">This prototype has no school accounts or central student records. This browser saves your progress, check-in choices and the actions you put first in each case. You do not need to type a response.</p><div class="field"><label for="profile-name">Display alias (avoid full names)</label><input id="profile-name" maxlength="40" autocomplete="off" value="'+esc(state.name)+'"></div><div class="profile-summary"><div><span class="eyebrow">Your current grade</span><strong>Grade '+state.grade+'</strong><small>'+esc(GRADES[state.grade].headline)+'</small></div><div><span class="eyebrow">Learning explored</span><strong>'+n.done+' / '+n.total+'</strong><small>Modules practised, not mastery grades</small></div></div>'+gradeLane(state.grade,"capacity")+gradeLane(state.grade,"judgement")+
  '<div class="profile-section grade-scope-profile"><h2>Your learning stages</h2><p>Recommended starting grade: <strong>Grade '+state.recommendedGrade+'</strong>. Current stage: <strong>'+esc(stageTitle(state.grade))+'</strong>. Each stage keeps its own progress.</p>'+
  (window.AUTH_CONFIG?.deployment==="sharepoint"?'<p class="small muted">In a school deployment, grade access must be assigned and enforced by the school sign-in and content service.</p>':'<button type="button" class="btn btn-outline btn-small" data-action="switch-grade">Change recommended starting grade →</button>')+
  '</div>'+
  '<div class="profile-section"><h2>Reading comfort</h2><p>Choose a larger reading size for the teaching sections. Your preference stays on this device.</p><button class="btn btn-outline btn-small" data-action="reading">'+(state.reading==="comfortable"?"Use standard text size":"Use more spacious text")+' →</button></div>'+
- '<div class="profile-section"><h2>Keep a copy of your progress</h2><p>You can download a small JSON backup containing your module checkpoints and check-in selections, then import it on another device. It does not include your alias or any lesson content. Keep the backup private.</p><div class="backup-actions"><button class="btn btn-outline" data-action="export-progress">Download my progress</button><div class="import-control"><input type="file" class="import-input" id="import-progress" accept=".json,application/json" aria-label="Choose a learning progress backup to import"><label class="import-label" for="import-progress">Choose a backup to import</label></div></div><p class="small muted">Importing replaces the saved progress for your current grade only. A backup is not a secure student account or verified assessment record.</p></div>'+
- '<div class="profile-section"><h2>Privacy on shared devices</h2><p>Finished on a shared computer? You can clear the display alias, saved learning progress and check-in choices from this browser.</p>'+(confirmClear?
-'<div id="clear-warning" class="profile-clear-confirm" role="group" aria-label="Confirm clearing local progress" tabindex="-1"><strong>Clear all progress on this device?</strong><p>This cannot be undone unless you already downloaded a backup. Your learning progress and starting snapshot choices on this browser will be erased.</p><div class="profile-confirm-actions"><button class="btn btn-outline" data-action="cancel-clear">Keep my progress</button><button class="btn btn-danger" data-action="confirm-clear">Yes, clear this device</button></div></div>':
+ '<div class="profile-section"><h2>Keep a copy of your progress</h2><p>Download your Grade '+state.grade+' checkpoints and check-in choices as a JSON file. You can import this grade on another device. It does not include your alias or any lesson content. Keep the backup private.</p><div class="backup-actions"><button class="btn btn-outline" data-action="export-progress">Download my progress</button><div class="import-control"><input type="file" class="import-input" id="import-progress" accept=".json,application/json" aria-label="Choose a learning progress backup to import"><label class="import-label" for="import-progress">Choose a backup to import</label></div></div><p class="small muted">Importing replaces the saved progress for your current grade only. A backup is not a secure student account or verified assessment record.</p></div>'+
+ '<div class="profile-section"><h2>Privacy on shared devices</h2><p>You can clear your alias, progress and check-in choices for Grades 6–12 in this browser. This leaves elementary and educator progress in place.</p>'+(confirmClear?
+'<div id="clear-warning" class="profile-clear-confirm" role="group" aria-label="Confirm clearing local progress" tabindex="-1"><strong>Clear Grades 6–12 in this browser?</strong><p>Each backup saves just one grade. Save a copy for each grade you want to keep before you clear your progress.</p><div class="profile-confirm-actions"><button class="btn btn-outline" data-action="cancel-clear">Keep my progress</button><button class="btn btn-danger" data-action="confirm-clear">Yes, clear this device</button></div></div>':
 '<button class="btn btn-small btn-outline" data-action="logout">Review clearing my local profile</button>')+'</div>'+
  (notice?'<div class="profile-feedback" role="status">'+esc(notice)+'</div>':"")+
  '<div class="hero-buttons"><button class="btn" data-action="saveprofile">Save alias</button><button class="btn btn-outline" data-action="courses">Return to courses</button></div></section></main>';}
@@ -819,12 +903,14 @@ async function importProgress(file){
  if(!file||file.size>250000){notice="Choose a progress JSON file smaller than 250 KB.";render();return;}
  try{
   const data=JSON.parse(await file.text());
-  if(data.format!=="AI-CJ-local-progress"||data.schemaVersion!==STORAGE_SCHEMA||typeof data.records!=="object"||data.records===null||!GRADES[data.grade])throw Error("Unsupported backup format");
+  if(data.format!=="AI-CJ-local-progress"||data.schemaVersion!==STORAGE_SCHEMA||typeof data.records!=="object"||data.records===null||Array.isArray(data.records)||!Number.isInteger(data.grade)||!GRADES[data.grade])throw Error("Unsupported backup format");
   if(+data.grade!==state.grade){notice="This backup belongs to Grade "+data.grade+". You are currently in Grade "+state.grade+". Change your preview grade first to import it.";render();return;}
-  if(window.confirm&&!window.confirm("Import this backup and replace the progress saved in this browser?"))return;
   const cleanRecords={};
   for(const [id,r] of Object.entries(data.records)){
-   if(!LESSON_BY_ID[id]||LESSON_BY_ID[id].grade!==state.grade||!r||typeof r!=="object")continue;
+   if(LESSON_BY_ID[id]?.grade!==state.grade||!r||typeof r!=="object"||Array.isArray(r))throw Error("Invalid module");
+   for(const key of ["knowledgePassed","practicePassed","modelSeen","applied","completed","reflected","transferPassed","decisionPassed","caseFlow","decisionRetry"]){
+    if(key in r&&typeof r[key]!=="boolean")throw Error("Invalid checkpoint");
+   }
    const knowledgePassed=!!r.knowledgePassed,practicePassed=!!r.practicePassed,modelSeen=!!r.modelSeen,applied=!!r.applied;
    cleanRecords[id]={
     knowledgePassed,practicePassed,modelSeen,applied,
@@ -845,11 +931,19 @@ async function importProgress(file){
    const d=data.diagnostics?.[grade];
    if(d?.completed&&Array.isArray(d.answers)&&d.answers.length===6&&d.answers.every(n=>Number.isInteger(n)&&n>=0&&n<=2)){cleanDiagnostics[grade]={answers:d.answers.slice(),completed:true};}
   }
+  const cleanLegacy={};
+  for(const [id,done] of Object.entries(data.legacyDone||{})){
+   if(LESSON_BY_ID[id]?.grade!==state.grade||typeof done!=="boolean")throw Error("Invalid legacy activity");
+   if(done)cleanLegacy[id]=true;
+  }
+  if(!Object.keys(cleanRecords).length&&!Object.keys(cleanDiagnostics).length&&!Object.keys(cleanLegacy).length)throw Error("Empty backup");
+  if(window.confirm&&!window.confirm("Replace the Grade "+state.grade+" progress saved in this browser with this backup? Other grades will stay the same."))return;
+  syncProgress();
   const otherRecords=Object.fromEntries(Object.entries(state.records).filter(([id])=>LESSON_BY_ID[id]?.grade!==state.grade));
   const otherDiagnostics=Object.fromEntries(Object.entries(state.diagnostics).filter(([grade])=>+grade!==state.grade));
   const otherLegacy=Object.fromEntries(Object.entries(state.legacyDone).filter(([id])=>LESSON_BY_ID[id]?.grade!==state.grade));
-  state.records={...otherRecords,...cleanRecords};state.diagnostics={...otherDiagnostics,...cleanDiagnostics};state.legacyDone=otherLegacy;practice={};persist();goto("profile");
-  notice="Your progress has been imported for this browser. No student work was uploaded.";render();
+  state.records={...otherRecords,...cleanRecords};state.diagnostics={...otherDiagnostics,...cleanDiagnostics};state.legacyDone={...otherLegacy,...cleanLegacy};practice={};persist();goto("profile");
+  if(!saveFailed)notice="Your progress has been imported for this browser. No student work was uploaded.";render();
  }catch(_){notice="We couldn't read that progress file. Your existing progress is unchanged.";render();}
 }
 
@@ -892,7 +986,19 @@ if(track?.querySelector){
 }
 const mainElement=$("#main-content");if(mainElement)mainElement.tabIndex=-1;const pageTitle=studentMode?(studentActiveLesson?(currentLesson()?.title||"Lesson"):"My Learning"):state.page==="lesson"?(currentLesson()?.title||"Lesson"):state.page==="courses"?"Grade "+state.grade+" modules":state.page==="snapshot"?"My learning":state.page==="diagnostic"?"Starting snapshot":state.page==="profile"?"My profile":state.page==="about"?"About":state.page==="educators"?"Educator Course":state.page==="teacher-guides"?"Teaching Guides":state.page==="curriculum"?"Curriculum and progression":state.page==="home"?"Home":state.page==="stages"?"Explore stages":"Welcome";document.title=state.page==="welcome"?"AI Capacity × Judgement":pageTitle+" · AI Capacity × Judgement";if(focus){const main=$("#"+targetId)||$("#main-title");if(main)main.focus({preventScroll:true})}}
 function routePath(page){if(studentMode)return (studentPreview?"/preview":"/student")+"/"+state.grade+(studentActiveLesson?"/"+currentLesson().strand:"");if(page==="stages")return "/stages";if(page==="courses")return "/grade/"+state.grade+(state.track!=="all"?"/"+state.track:"");if(page==="snapshot")return "/grade/"+state.grade+"/snapshot";if(page==="diagnostic")return "/grade/"+state.grade+"/check-in";if(page==="lesson")return "/lesson/"+state.lessonId;return "/"+(page==="welcome"?"welcome":page);}
-function writeRoute(replace){const url="#"+routePath(state.page);if(!window.location||window.location.hash===url)return;if(window.history&&typeof window.history.pushState==="function"){window.history[replace?"replaceState":"pushState"]({},"",url);}else{window.location.hash=url;}}
+function writeRoute(replace){
+ const hash="#"+routePath(state.page);
+ if(!window.location||window.location.hash===hash)return;
+ if(!window.history?.pushState){window.location.hash=hash;return;}
+ let url=hash;
+ // Do not carry a previously viewed guide into unrelated student links.
+ if(window.location.pathname&&window.location.search&&!studentPreview){
+  const query=new URLSearchParams(window.location.search);
+  for(const key of ["guideGrade","guideTrack","guideModule","curriculumGrade","curriculumStrand"])query.delete(key);
+  url=window.location.pathname+(query.toString()?"?"+query.toString():"")+hash;
+ }
+ window.history[replace?"replaceState":"pushState"]({},"",url);
+}
 function readRoute(){
  const hash=window.location?.hash||"";
  const studentRoute=hash.match(/^#\/(student|preview)(?:\/(6|7|8|9|10|11|12)(?:\/([AB][123]))?)?$/);
@@ -988,12 +1094,12 @@ function checkActivity(){
 }
 document.addEventListener("click",async(e)=>{
 if(e.target.closest("[data-certificate]")?.dataset?.certificate!==undefined){window.GradeCertificate?.open(state.grade,gradeRecords());return;}
-if(studentPickerOpen&&!e.target.closest(".student-preview-picker")){studentPickerOpen=false;if(!e.target.closest("[data-action],[data-grade],[data-lesson]")){render();return;}}
+if(studentPickerOpen&&!e.target.closest(".student-preview-picker"))dismissPicker();
 const t=e.target.closest("[data-action],[data-grade],[data-lesson]");if(!t)return;if(t.tagName==="A"&&typeof e.preventDefault==="function")e.preventDefault();
 if(t.dataset.grade){gradeTo(t.dataset.grade);return;}
 if(t.dataset.lesson){openLesson(t.dataset.lesson);return;}
 const action=t.dataset.action;
-if(action==="student-preview-menu"){studentPickerOpen=!studentPickerOpen;render();$("#student-preview-trigger")?.focus?.({preventScroll:true});return;}
+if(action==="student-preview-menu"){studentPickerOpen=!studentPickerOpen;displayPicker(studentPickerOpen);$("#student-preview-trigger")?.focus?.({preventScroll:true});return;}
 if(action==="student-preview"){const chosen=Number(t.dataset.studentGrade||6);if(chosen===4||chosen===5){window.location.assign("./elementary.html?grade="+chosen+"&preview=1");return;}enterStudentView(true,chosen);writeRoute(false);render(true);if(window.scrollTo)window.scrollTo({top:0,behavior:"auto"});return;}
 if(action==="student-exit"){exitStudentPreview();return;}
 if(studentMode&&["home","courses","about","curriculum","teacher-guides","educators","snapshot","profile","stages","enter","explore-stages","diagnostic","retake"].includes(action)){studentActiveLesson=false;state.page="student";writeRoute(false);render(true);if(window.scrollTo)window.scrollTo({top:0,behavior:"auto"});return;}
@@ -1007,8 +1113,8 @@ if(action==="copy-student"){
  return;
 }
 if(action.startsWith("teacher-")&&typeof window.teacherGuidesAction==="function"){if(window.teacherGuidesAction(action,t)){render();const main=$("#main-title");if(main)main.focus({preventScroll:true});if(window.scrollTo)window.scrollTo(0,0);}return}
-if(action==="curriculum-grade"){const g=Number(t.dataset.curGrade);if(publicCurriculumGrades().includes(g)){curriculumView.grade=g;render();const tab=$("#curriculum-grade-"+g);if(tab?.focus)tab.focus({preventScroll:true});}return}
-if(action==="curriculum-strand"){const id=t.dataset.curStrand;if(STRANDS.some(st=>st.id===id)){curriculumView.strand=id;render();const tab=$("#curriculum-strand-"+id);if(tab?.focus)tab.focus({preventScroll:true});}return}
+if(action==="curriculum-grade"){const g=Number(t.dataset.curGrade);if(publicCurriculumGrades().includes(g)){curriculumView.grade=g;updateCurriculumAddress();render();const tab=$("#curriculum-grade-"+g);if(tab?.focus)tab.focus({preventScroll:true});}return}
+if(action==="curriculum-strand"){const id=t.dataset.curStrand;if(STRANDS.some(st=>st.id===id)){curriculumView.strand=id;updateCurriculumAddress();render();const tab=$("#curriculum-strand-"+id);if(tab?.focus)tab.focus({preventScroll:true});}return}
 if(action==="curriculum-open-grade"){const g=Number(t.dataset.curGrade);if(GRADES[g])gradeTo(g);return}
 if(action==="curriculum-jump"){const heading=$("#curriculum-explorer-heading");if(heading?.focus){heading.tabIndex=-1;heading.focus({preventScroll:true});}const target=$("#curriculum-explorer");if(target?.scrollIntoView)target.scrollIntoView({behavior:"smooth",block:"start"});return}
 if(action==="copy-curriculum"){const link="https://edtechevans.github.io/AIcapacityjudgement/#/curriculum";if(navigator.clipboard?.writeText){try{await navigator.clipboard.writeText(link);showNotice("Public curriculum link copied.");}catch(_){showNotice("Share this link: "+link)}}else showNotice("Share this link: "+link);return}
@@ -1087,10 +1193,14 @@ if(action==="check"){checkActivity();return}
  if(action==="coach-revisit"){const id=state.lessonId;if(!getRecord(id).knowledgePassed)return;const w=getPractice(id);w.stage=1;checkpoint(id,1);goto("lesson",{focusStage:true});return}
 if(action==="retry"){const w=getPractice(state.lessonId);w.checked=false;w.feedback=null;w.retrying=true;render();return}
 if(action==="move"){const w=getPractice(state.lessonId),i=+t.dataset.index,j=i+(+t.dataset.dir);if(j<0||j>=w.order.length)return;const temp=w.order[i];w.order[i]=w.order[j];w.order[j]=temp;w.checked=false;w.feedback=null;render();return}
-if(action==="saveprofile"){state.name=($("#profile-name")?.value||"Learner").trim().slice(0,40)||"Learner";persist();goto("profile");showNotice("Your display alias was saved on this device.");return}
+if(action==="saveprofile"){state.name=($("#profile-name")?.value||"Learner").trim().slice(0,40)||"Learner";persist();goto("profile");showNotice(saveFailed?"This browser could not save your alias.":"Your display alias was saved on this device.");return}
 if(action==="logout"){confirmClear=true;render();const warning=$("#clear-warning");if(warning?.focus)warning.focus();return}
-if(action==="cancel-clear"){confirmClear=false;render();return}
-if(action==="confirm-clear"){try{localStorage.removeItem(KEY);localStorage.removeItem(OLD_KEY)}catch(_){}Object.assign(state,{name:"",grade:6,recommendedGrade:6,gradeChosen:false,track:"all",reading:"standard",records:{},diagnostics:{},legacyDone:{},page:"welcome",lessonId:""});practice={};confirmClear=false;document.documentElement.dataset.reading="standard";diagnosticRun=null;goto("welcome");return}
+if(action==="cancel-clear"){confirmClear=false;render();$('[data-action="logout"]')?.focus?.();return}
+if(action==="confirm-clear"){
+ try{localStorage.removeItem(OLD_KEY);localStorage.removeItem(KEY);lastSaved="{}";}
+ catch(_){showNotice("This browser could not clear your profile. Ask your teacher for help before sharing this device.");return;}
+ resetLocalProfile();return;
+}
 });
 document.addEventListener("change",(e)=>{
 const t=e.target;
@@ -1123,7 +1233,7 @@ if(t.dataset?.sort!==undefined){const w=getPractice(state.lessonId),i=+t.dataset
 if(t.dataset?.seniorMilestone!==undefined){const l=currentLesson(),w=getPractice(l.id),i=Number(t.dataset.seniorMilestone),guide=CAPSTONE_GUIDES[l.id];if(!guide||!Number.isInteger(i)||i<0||i>=guide.phases.length)return;w.seniorMilestones[i]=!!t.checked;render();const next=$('[data-senior-milestone="'+i+'"]');if(next?.closest)next.closest("details").open=true;if(next?.focus)next.focus({preventScroll:true});return;}
 });
 document.addEventListener("keydown",(e)=>{
- if(e.key==="Escape"&&studentPickerOpen){studentPickerOpen=false;render();$("#student-preview-trigger")?.focus?.({preventScroll:true});}
+ if(e.key==="Escape"&&$("#student-preview-trigger")?.getAttribute?.("aria-expanded")==="true"){dismissPicker();$("#student-preview-trigger")?.focus?.({preventScroll:true});}
 });
 function syncHistory(){if(elementaryRoute())return;if(!state.gradeChosen){if(!readRoute())state.page="welcome";render(true);return;}if(readRoute()){persist();if(state.page==="diagnostic"&&!diagnosticRun)diagnosticRun={grade:state.grade,index:0,answers:Array(6).fill(null)};render(true);if(window.scrollTo)window.scrollTo(0,0);}}
 window.addEventListener("popstate",syncHistory);

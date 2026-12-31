@@ -10,9 +10,18 @@ if(!DATA){window.renderEducators=()=>'<main id="main-content"><h1 id="main-title
 const COURSES=DATA.courses,STAGES=DATA.stages,LABELS=DATA.stageLabels;
 const KEY="aicj-educator-progress-v41";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let progress={};try{const p=JSON.parse(localStorage.getItem(KEY)||"{}");progress=p&&typeof p==="object"&&!Array.isArray(p)?p:{}}catch(_){progress={}}
+let progress={},saveFailed=false;try{const p=JSON.parse(localStorage.getItem(KEY)||"{}");progress=p&&typeof p==="object"&&!Array.isArray(p)?p:{}}catch(_){progress={};saveFailed=true}
 let selected=null;
-function save(){try{localStorage.setItem(KEY,JSON.stringify(progress))}catch(_){}}
+function save(){
+ try{
+  const stored=JSON.parse(localStorage.getItem(KEY)||"{}");
+  for(const course of COURSES)for(const m of course.modules){
+   if(stored[m.id]&&m.id!==selected)progress[m.id]=stored[m.id];
+  }
+  if(selected)localStorage.setItem(KEY,JSON.stringify(progress));
+  saveFailed=false;
+ }catch(_){saveFailed=true;}
+}
 function moduleData(id){for(const course of COURSES)for(let i=0;i<course.modules.length;i++)if(course.modules[i].id===id)return {course,module:course.modules[i],index:i};return null}
 function record(id){if(!progress[id]||typeof progress[id]!=="object")progress[id]={stage:0,tasks:{}};if(!progress[id].tasks||typeof progress[id].tasks!=="object")progress[id].tasks={};return progress[id];}
 function stageTasks(m,stage){if(stage==="practise")return m.tasks.practice.map((task,i)=>({key:"p"+i,task}));if(stage==="apply"&&m.tasks.followup)return [{key:"apply",task:m.tasks.apply},{key:"followup",task:m.tasks.followup}];return [{key:stage,task:m.tasks[stage]}];}
@@ -82,7 +91,7 @@ function moduleView(){
  const nav=STAGES.map((s,i)=>{const completed=stageDone(m,r,s),enabled=canVisit(m,r,i);return '<button type="button" class="educator-stage-pill '+(i===stageIndex?"current":"")+' '+(completed?"done":"")+'" data-edu-stage="'+i+'" '+(enabled?"":"disabled")+' aria-current="'+(i===stageIndex?"step":"false")+'"><span>'+String(i+1).padStart(2,"0")+'</span>'+LABELS[i]+(completed?' <span aria-hidden="true">✓</span>':"")+'</button>'}).join("");
  return '<main id="main-content" class="page max section educator-page"><button type="button" class="back" data-educator-back="1">← All educator modules</button><div class="eyebrow">'+esc(c.title)+' · Module '+(index+1)+' of 4 · about 30 minutes</div><h1 id="main-title" tabindex="-1">'+esc(m.title)+'</h1><p class="educator-question">'+esc(m.question)+'</p><details class="educator-purpose"><summary>Learning focus</summary><p class="educator-learning-step"><strong>How this fits:</strong> '+esc(nextStep[m.id]||"")+'</p><div class="educator-intro"><p>'+esc(m.focus)+'</p></div></details><nav class="educator-stages" aria-label="Module learning stages">'+nav+'</nav>'+readingTools(glossary,document.documentElement.dataset.reading==="comfortable")+'<section class="educator-task educator-stage-body"><div class="eyebrow">'+String(stageIndex+1).padStart(2,"0")+' · '+LABELS[stageIndex]+'</div><h2>'+({learn:"Understand the idea",model:"Compare the choices",practise:"Practise professional decisions",apply:"Apply to a real teaching challenge",transfer:"Use it in a new context"}[stage])+'</h2>'+contentHtml(m,r,stage)+'</section>'+
  (done&&next?'<div class="educator-stage-next"><p>Stage complete. Continue when ready.</p><button type="button" class="btn" data-edu-next="1">Continue to '+LABELS[stageIndex+1]+' →</button></div>':"")+
- (finished?'<section class="educator-finish" role="status"><strong>✓ Module completed</strong><p>You completed all five formative stages. This records practice and decisions, not certified mastery.</p>'+(nextModule?'<button type="button" class="btn btn-small" data-educator-open="'+esc(nextModule.id)+'">Next module →</button>':'<button type="button" class="btn btn-small" data-educator-back="1">View both pathways →</button>')+'</section>':"")+
+ (finished?'<section class="educator-finish" role="status"><strong>✓ Module completed</strong><p>You completed all five stages. Trying a question again will not change your completion record.</p>'+(nextModule?'<button type="button" class="btn btn-small" data-educator-open="'+esc(nextModule.id)+'">Next module →</button>':'<button type="button" class="btn btn-small" data-educator-back="1">View both pathways →</button>')+'</section>':"")+
  (stage==="transfer"&&!finished?'<p class="small muted">A module is complete when you finish all seven decisions across Learn, Model, Practise, Apply and Transfer.</p>':"")+
  '</main>';
 }
@@ -93,16 +102,19 @@ function attempt(key){
  const entry=stageTasks(m,stage).find(x=>x.key===key);if(!entry)return;
  const v=taskRecord(r,key,entry.task);if(!taskReady(entry.task,v))return;
  const passed=taskPassed(entry.task,v),details=passed?[]:taskFeedback(entry.task,v);
- v.attempts=(v.attempts||0)+1;v.passed=passed;v.feedback={passed,details};save();rerender('[data-edu-check="'+key+'"]');
+ v.attempts=(v.attempts||0)+1;v.passed=passed||moduleDone(m,r);v.feedback={passed,details};save();rerender('[data-edu-check="'+key+'"]');
 }
-function resetAnswer(key){const r=record(selected);if(r.tasks[key]){r.tasks[key].passed=false;r.tasks[key].feedback=null}}
-window.renderEducators=function(){return selected?moduleView():overview()};
+function resetAnswer(key){const r=record(selected);if(r.tasks[key]){if(!moduleDone(moduleData(selected).module,r))r.tasks[key].passed=false;r.tasks[key].feedback=null}}
+window.renderEducators=function(){
+ const html=selected?moduleView():overview();
+ return saveFailed?html.replace("</h1>",'</h1><p role="alert" class="profile-feedback">This browser cannot save your progress. Keep this page open while you work.</p>'):html;
+};
 window.educatorOpenOverview=function(){selected=null};
 document.addEventListener("click",function(e){
  const t=e.target.closest("[data-educator-open],[data-educator-back],[data-edu-stage],[data-edu-next],[data-edu-single],[data-edu-check],[data-edu-move]");if(!t)return;
  e.preventDefault();
  if(t.dataset.educatorBack!==undefined){selected=null;save();rerender("#main-title");return;}
- if(t.dataset.educatorOpen){selected=t.dataset.educatorOpen;save();rerender("#main-title");return;}
+ if(t.dataset.educatorOpen){save();selected=t.dataset.educatorOpen;rerender("#main-title");return;}
  if(!selected)return;const match=moduleData(selected);if(!match)return;
  const {module:m}=match,r=record(selected);
  if(t.dataset.eduStage!==undefined){const n=Number(t.dataset.eduStage);if(Number.isInteger(n)&&n>=0&&n<5&&canVisit(m,r,n)){r.stage=n;save();rerender("#main-title")}return;}
