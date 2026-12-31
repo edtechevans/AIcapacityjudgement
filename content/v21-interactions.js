@@ -52,7 +52,13 @@ const V21_APPLY = {
       "Fix any errors you found before sharing."
     ],
     "clue": "What should the reader learn? Decide that before asking for an example. Check the example before you edit it.",
-    "explanation": "You gave the tool a clear goal, checked its example and fixed the errors before sharing."
+    "explanation": "You gave the tool a clear goal, checked its example and fixed the errors before sharing.",
+    "start": [
+      1,
+      3,
+      0,
+      2
+    ]
   },
   "6-A3": {
     "kind": "single",
@@ -136,7 +142,13 @@ const V21_APPLY = {
       "Check the example for real details before using it."
     ],
     "clue": "Which action keeps the details out of the chat while you find an adult to help?",
-    "explanation": "Pausing first gives you time to get help and use a made-up example safely."
+    "explanation": "Pausing first gives you time to get help and use a made-up example safely.",
+    "start": [
+      2,
+      0,
+      3,
+      1
+    ]
   },
   "7-A1": {
     "kind": "sequence",
@@ -148,7 +160,13 @@ const V21_APPLY = {
       "Compare the mistakes in sun and shade."
     ],
     "clue": "Decide what to photograph before taking the pictures. You need guesses to compare mistakes.",
-    "explanation": "Testing both kinds in both places helps separate the effect of light from the kind of leaf."
+    "explanation": "Testing both kinds in both places helps separate the effect of light from the kind of leaf.",
+    "start": [
+      3,
+      2,
+      1,
+      0
+    ]
   },
   "7-A2": {
     "kind": "single",
@@ -232,7 +250,13 @@ const V21_APPLY = {
       "Use the comparison to decide what to share."
     ],
     "clue": "What exactly are you checking? Trace those words before comparing two accounts.",
-    "explanation": "Knowing where the story started helps you spot copies and look for an independent record."
+    "explanation": "Knowing where the story started helps you spot copies and look for an independent record.",
+    "start": [
+      2,
+      3,
+      0,
+      1
+    ]
   },
   "7-B3": {
     "kind": "single",
@@ -336,7 +360,13 @@ const V21_APPLY = {
       "Explain any difference between the two results."
     ],
     "clue": "Which part must happen before you see a result on the screen?",
-    "explanation": "You can compare your thinking with the calculator once you’ve made your own attempt."
+    "explanation": "You can compare your thinking with the calculator once you’ve made your own attempt.",
+    "start": [
+      3,
+      0,
+      2,
+      1
+    ]
   },
   "8-B2": {
     "kind": "single",
@@ -444,7 +474,13 @@ const V21_APPLY = {
       "Test whether the new version changed the message."
     ],
     "clue": "Identify the detail first. When would feedback help you decide what to change?",
-    "explanation": "Testing the revised image with viewers tells you whether the message changed."
+    "explanation": "Testing the revised image with viewers tells you whether the message changed.",
+    "start": [
+      1,
+      2,
+      3,
+      0
+    ]
   },
   "9-B1": {
     "kind": "single",
@@ -556,7 +592,13 @@ const V21_APPLY = {
       "Use the totals and quality scores to justify your choice."
     ],
     "clue": "Agree on success before starting. What work belongs in the final time?",
-    "explanation": "Counting edits and checking quality lets you justify the choice against the deadline."
+    "explanation": "Counting edits and checking quality lets you justify the choice against the deadline.",
+    "start": [
+      3,
+      1,
+      0,
+      2
+    ]
   },
   "10-A3": {
     "kind": "single",
@@ -640,7 +682,13 @@ const V21_APPLY = {
       "Use the trial to fix gaps before launch."
     ],
     "clue": "Understand what students need before designing the route. Try it with a made-up error.",
-    "explanation": "A trial reveals delays while there’s still time to fix them."
+    "explanation": "A trial reveals delays while there’s still time to fix them.",
+    "start": [
+      2,
+      3,
+      1,
+      0
+    ]
   },
   "11-A1": {
     "kind": "sequence",
@@ -652,7 +700,13 @@ const V21_APPLY = {
       "Report which groups face errors and limit your recommendation."
     ],
     "clue": "Define local needs before choosing cases. Compare both methods before recommending one.",
-    "explanation": "An independent local comparison shows which groups the recommendation can cover."
+    "explanation": "An independent local comparison shows which groups the recommendation can cover.",
+    "start": [
+      3,
+      0,
+      1,
+      2
+    ]
   },
   "11-A2": {
     "kind": "single",
@@ -736,7 +790,13 @@ const V21_APPLY = {
       "Limit the conclusion to what the comparison supports."
     ],
     "clue": "Identify the shared claim before mapping its sources. Save the conclusion until after comparison.",
-    "explanation": "The map shows which findings are independent and how far the comparison can go."
+    "explanation": "The map shows which findings are independent and how far the comparison can go.",
+    "start": [
+      3,
+      2,
+      0,
+      1
+    ]
   },
   "11-B3": {
     "kind": "single",
@@ -840,7 +900,13 @@ const V21_APPLY = {
       "Use the results to defend or revise your boundary."
     ],
     "clue": "Start with the duty you owe the students. Which options meet it? Test before deciding.",
-    "explanation": "A limited trial gives you evidence for keeping or changing the boundary."
+    "explanation": "A limited trial gives you evidence for keeping or changing the boundary.",
+    "start": [
+      2,
+      1,
+      3,
+      0
+    ]
   },
   "12-B2": {
     "kind": "single",
@@ -1230,7 +1296,7 @@ const V21_TRANSFER = {
   },
   "8-B3": {
     "context": "Two groups share ten late sessions. One group has eight of them. The planner reports five per group on average.",
-    "prompt": "Which display would show why the smaller group might ask for a change?",
+    "prompt": "Which display would show how the ten late sessions were divided between the two groups?",
     "options": [
       [
         "Late sessions by group",

@@ -9,7 +9,7 @@ globalThis.ELEMENTARY_MODULES=[
     "teach": [
       "Put a toy dog on the bed. Set the camera timer. It takes a photo after five seconds.",
       "The photo app calls the toy a real dog. Its AI learned from lots of dog pictures.",
-      "The timer counts seconds. The app looks for shapes it has seen before. Which one could mistake a toy for a pet?"
+      "Point to each job. What takes the picture after five seconds? What guesses what’s in it?"
     ],
     "example": "Your toy has floppy ears. So do lots of real dogs. What else could you look at?",
     "activity": "Draw the toy dog. Tell a partner when the camera takes a photo. Then point to a part that might fool the app.",
@@ -92,7 +92,7 @@ globalThis.ELEMENTARY_MODULES=[
       "Read each idea. Can children try it at a school sink?"
     ],
     "example": "“Water is important” tells us why we care. “Turn off the tap while you soap your hands” tells us what to do.",
-    "activity": "Draw your poster. Cover the words. Can a partner show you what to do at the sink? Add one short instruction.",
+    "activity": "Draw a water poster. Cover the words. Can a partner show you what to do at the sink? Ask which words would help. Add one short instruction.",
     "words": "Prompt: a question or instruction you give an AI tool",
     "questions": [
       [
@@ -172,15 +172,15 @@ globalThis.ELEMENTARY_MODULES=[
       "Can you still do the adding yourself? That’s the part you need to practise."
     ],
     "example": "A friend says, “Start at 8. Count on five more.” You still get to find the answer.",
-    "activity": "Make up another sum for your puzzle book. Give a partner one hint. Swap jobs. What did each person work out?",
+    "activity": "Who still has to finish the sum after a hint? Make up a new sum. Give a partner one hint and swap jobs.",
     "words": "Hint: a small clue that helps you keep going",
     "questions": [
       [
         "My next puzzle is 8 + 7. Which friend helps me start and leaves the adding to me?",
         [
-          "“How many more does eight need to make ten?”",
-          "“I made ten and added five. It’s fifteen.”",
-          "“Copy my sum first. I got fifteen too.”"
+          "“Eight plus what makes ten?”",
+          "“I got fifteen. Did you too?”",
+          "“Try copying my sum. It’s fifteen.”"
         ],
         0,
         "You still have to split the seven and finish the sum.",
@@ -190,9 +190,9 @@ globalThis.ELEMENTARY_MODULES=[
       [
         "The next page asks me to finish a story. Which hint lets me think of my own ending?",
         [
-          "“Try my ending in your own words.”",
-          "“What did your character want most?”",
-          "“Choose one of these two endings.”"
+          "“Try telling my ending in your words.”",
+          "“What did your character want?”",
+          "“Pick one of my two endings.”"
         ],
         1,
         "A question can bring back your own idea for the ending.",
@@ -202,8 +202,8 @@ globalThis.ELEMENTARY_MODULES=[
       [
         "The last puzzle says “circle your answer”. I don’t know what “circle” means. What could I ask without giving away the answer?",
         [
-          "“Which answer should I circle?”",
-          "“Can you show me how to circle a word?”",
+          "“Which answer do I circle?”",
+          "“Could you circle a word for me?”",
           "“Is the last answer right?”"
         ],
         1,
@@ -297,7 +297,7 @@ globalThis.ELEMENTARY_MODULES=[
     "bridge": "G5 B2 adds evidence and fairness; G6 B2/B3 deepen verification and safe sharing.",
     "lab": {
       "title": "When should I ask for help?",
-      "intro": "Open each card. What could you do if the story app surprises or worries you?",
+      "intro": "Two different jobs! For the flying penguin, show where you would look for clues. For the box asking for a home address, show where you would stop. Use the pretend story. Keep your details private.",
       "items": [
         [
           "A surprising answer",
@@ -380,18 +380,18 @@ globalThis.ELEMENTARY_MODULES=[
       "intro": "Test two models that use colour. Give both the same two new photos, one red apple and one green apple. Then try a pear.",
       "items": [
         [
-          "Model A",
+          "Model A · Red apple and yellow banana",
           "It learned from red apples and yellow bananas.",
           "It gets 1 out of 2 right. It has never seen a green apple."
         ],
         [
-          "Model B",
+          "Model B · Green apple added",
           "It also saw green apples during training.",
           "It gets 2 out of 2 right. Both colours match apples it saw before."
         ],
         [
-          "A new test",
-          "Show model B a green pear.",
+          "New test · Green pear",
+          "Model B gets just one clue, the colour green. What could go wrong with this pear?",
           "It may call the pear an apple. Colour alone can lead to mistakes."
         ]
       ]
@@ -419,7 +419,7 @@ globalThis.ELEMENTARY_MODULES=[
         "For the plant page, a child asks why a plant leans towards a window. Which request gives them a way to test the idea?",
         [
           "Explain how a leaf uses light in three lines.",
-          "Show how to turn the pot and watch the plant grow.",
+          "Show how to turn the pot and watch the plant.",
           "Tell a short story about a plant by a window."
         ],
         1,
@@ -431,7 +431,7 @@ globalThis.ELEMENTARY_MODULES=[
         "The tool says the plant will turn in one hour. How could we check that time?",
         [
           "Read a page about the parts of a leaf.",
-          "Mark its position now and look again in an hour.",
+          "Mark its position. Check in one hour.",
           "Ask for the same idea in shorter words."
         ],
         1,
@@ -478,7 +478,12 @@ globalThis.ELEMENTARY_MODULES=[
     },
     "transfer": "Choose another page for the guide. Compare two ideas for it. Which part would you change for a younger reader?",
     "tlf": "Creativity · Authenticity · ATL thinking",
-    "opening": "Can a younger child use our idea?"
+    "opening": "Can a younger child use our idea?",
+    "checkHeadings": [
+      "Plant page · Help a child test an idea",
+      "Plant page · Check the time",
+      "Reuse page · Help return lost pencils"
+    ]
   },
   {
     "grade": 5,
@@ -500,7 +505,7 @@ globalThis.ELEMENTARY_MODULES=[
         [
           "Show six dots on each side of a line.",
           "Give me the answer so I can draw it.",
-          "Give me twelve dots to split into two equal groups."
+          "Give me twelve dots to split equally."
         ],
         2,
         "You still have to make the two groups and count one of them.",
@@ -520,7 +525,7 @@ globalThis.ELEMENTARY_MODULES=[
         "Imagine your friend says “Try a happier ending.” Who decides the words you write next?"
       ],
       [
-        "For my last entry, I used a paragraph written by a tool. Which skill could I practise with it?",
+        "When would using a paragraph written by a tool still let me practise the skill I need?",
         [
           "When I need a new text to read aloud.",
           "When the teacher wants my own story idea.",
@@ -572,7 +577,7 @@ globalThis.ELEMENTARY_MODULES=[
       "A funny story about the build could give away a classmate’s private details. Invent a character and change the details too."
     ],
     "example": "“Everyone likes building things” leaves people out. One student might love drawing. Another might enjoy testing the tail.",
-    "activity": "Imagine your team built the moving whale. Draw the part each person worked on. Whose work would a photo of the builders leave out?",
+    "activity": "A classmate who designed the whale’s tail missed photo day. Draw a display that shows their work without sharing their photo. How will visitors know who made each part?",
     "words": "Evidence: facts or examples that help you check a claim; Fairness: giving people a fair chance and listening to different needs",
     "questions": [
       [

@@ -23,7 +23,7 @@ const capacity=[
  weak:"Copy the explanation and citations into the lesson because they sound convincing.",
  strong:"Use the response as a draft; open the cited research independently, verify the claim and context, and revise or discard unsupported details.",
  why:"AI capacity can speed preparation, but reliable learning materials require evidence and professional review."},
- {learn:S("Which statement best describes a language model's confident answer?",[
+ {learn:S("A model sounds confident. How should a teacher use its explanation?",[
  ["Confidence in the wording is evidence that sources were checked.",0,"Fluent language is not the same as verified evidence."],
  ["The answer may be useful, but important claims need independent verification.",1,"This separates generative capability from trust in whether a claim is supported."],
  ["All AI-generated explanations should be rejected regardless of use.",0,"Responsible practice uses context, evidence and proportionate caution."]
@@ -76,7 +76,7 @@ const capacity=[
  ["Provide accessible pathways while retaining the same target understanding and evidence criteria.",1,"Access can vary without reducing the intellectual target."],
  ["Use AI to complete the difficult thinking for students who need support.",0,"Removing the target thinking is substitution, not a scaffold."]
  ],"Rigour and access should reinforce rather than compete with each other."),
- model:S("In the ecosystem example, what must the student still do?",[
+ model:S("Which support leaves the science reasoning to the learner?",[
  ["Choose relevant ecological evidence and explain causal relationships.",1,"The learner still demonstrates target reasoning."],
  ["Copy the explanation supplied by AI and improve its presentation.",0,"Copying does not demonstrate causal understanding."],
  ["Use only the teacher's preferred language even when it is a unrelated to the learning goal barrier.",0,"The expression route should not obscure the intended learning."]
@@ -124,7 +124,7 @@ const capacity=[
  ["Students investigate a genuine problem and make accountable choices for a real audience.",1,"Authenticity depends on purpose, process, evidence and contribution."],
  ["Students use the newest generative image features.",0,"Tool novelty is not evidence of deeper learning."]
  ],"Begin with questions, practices and consequences beyond the classroom."),
- model:S("What is missing when students submit only the AI-created plastic-reduction slides?",[
+ model:S("Students submitted only AI-generated slides about reducing plastic. What would show their own thinking?",[
  ["A sufficient quantity of design variations.",0,"More visual options do not solve the learning gap."],
  ["Evidence of investigation, choice, testing and student contribution.",1,"These are the intellectual and authentic elements."],
  ["A more sophisticated presentation template.",0,"Polish is not a substitute for understanding."]
@@ -172,7 +172,7 @@ const capacity=[
  ["Learners negotiate decisions, learn from perspectives and contribute to shared understanding.",1,"Shared reasoning and equitable contribution matter."],
  ["The group submits the longest possible final piece of work.",0,"Volume is not an indicator of collaboration."]
  ],"AI should enhance shared thinking, not erase it."),
- model:S("What is the key flaw in the proposed upload-and-rank workflow?",[
+ model:S("Which alternative to uploading and ranking student records protects privacy and keeps decisions with teachers?",[
  ["It might take longer than using a spreadsheet.",0,"The central concerns are privacy, an idea based on evidence and accountable decisions."],
  ["It exposes student records and delegates consequential judgements without sufficient evidence.",1,"Professional responsibility and safeguarding must remain with the team."],
  ["The chatbot might use an unattractive visual format.",0,"Presentation quality is not the relevant risk."]
@@ -217,12 +217,12 @@ const judgement=[
  weak:"Permit fully generated reasoning because students still improve the writing style.",
  strong:"Students first build a claim from sources. They may then use AI to suggest another view, before explaining and improving their own argument.",
  why:"The goal is to understand sources and build an argument. Editing AI-written sentences does not show those skills."},
- {learn:S("When does an AI scaffold become substitution?",[
+ {learn:S("The goal is to weigh historical sources. When does help take over that work?",[
  ["When it provides alternative vocabulary or formats.",0,"Access support need not remove intellectual work."],
  ["When it completes the reasoning or choices the learner was meant to develop.",1,"The defining issue is who performs the target thinking."],
  ["Whenever a learner uses any digital tool.",0,"Tool use alone does not determine agency."]
  ],"Define target thinking before judging a tool's role."),
- model:S("What should remain visibly student-owned in the history task?",[
+ model:S("Which plan leaves the history argument with students?",[
  ["The thesis, selection of source evidence and defence of reasoning.",1,"These are the learning outcomes."],
  ["Only the font, title and formatting.",0,"Presentation decisions cannot substitute for historical reasoning."],
  ["Only which AI prompt produces the longest response.",0,"Prompt selection does not evidence argument construction."]
@@ -264,12 +264,12 @@ const judgement=[
  weak:"Use the test score to put the student in a Tier 2 group straight away.",
  strong:"Check whether the English reading made the test harder than the science goal. Offer clearer ways to show understanding, collect more evidence and check progress.",
  why:"The low score may reflect a language barrier rather than weak science understanding. The team needs more evidence."},
- {learn:S("Which MTSS statement is most accurate?",[
+ {learn:S("Which approach best reflects a multi-tiered system of supports (MTSS)?",[
  ["A single low score automatically places a student in Tier 2.",0,"Support decisions depend on converging evidence, context and response over time."],
  ["MTSS uses quality instruction, additional support and ongoing review, with people accountable for decisions.",1,"It is a system of instruction and responsiveness, not a fixed label."],
  ["AI should decide which students are Tier 3 from uploaded records.",0,"Consequential decisions require qualified teams, protections and contextual evidence."]
  ],"Tiers describe the intensity of support, not a permanent student identity."),
- model:S("What should the team question first in the science assessment scenario?",[
+ model:S("A science assessment contains demanding English. How should the team investigate a low score?",[
  ["Whether the reading demand measured science knowledge or an unrelated language barrier.",1,"Assessment demands must align with the intended construct."],
  ["Whether AI can generate a diagnosis more quickly.",0,"A diagnosis is neither justified nor appropriate here."],
  ["Whether students should be prevented from using diagrams.",0,"A diagram may be valid evidence of conceptual understanding."]
@@ -317,7 +317,7 @@ const judgement=[
  ["Combine outcome-aligned process and independent transfer evidence, with clear use expectations.",1,"The evidence matches the claim."],
  ["Rely on AI detection as the final decision-maker.",0,"Detection is too uncertain for a conclusive finding."]
  ],"Assess what learners can actually explain, do and transfer."),
- model:S("Why is a short independent transfer check stronger than a detection score in the report case?",[
+ model:S("What can an independent check show that a detection score cannot?",[
  ["It directly samples the reasoning and understanding the assessment aims to measure.",1,"Validity improves when evidence aligns with the claim."],
  ["It guarantees every earlier sentence was written unaided.",0,"No such guarantee is possible or necessary for the learning claim."],
  ["It saves the educator from reviewing evidence.",0,"Human interpretation remains essential."]
@@ -342,7 +342,7 @@ const judgement=[
  "Introduce equitable process, explanation and independent-transfer checkpoints.",
  "Communicate boundaries and review the combined evidence using professional judgement."
  ],"Design the assessment around evidence, then decide what role AI may play."),
- transfer:S("A Grade 8 student uses AI to make a correct graph but cannot explain the scale in a different graph. What should the teacher conclude?",[
+ transfer:S("A Grade 8 student uses AI to make a correct graph but cannot explain the scale on another graph. What should the teacher do next?",[
  ["The final product proves full mastery.",0,"Correct output does not demonstrate independent interpretation."],
  ["The evidence suggests further teaching and assessment of interpretation are needed.",1,"The independent transfer gap is informative."],
  ["The student necessarily committed misconduct.",0,"A learning gap alone is not a misconduct finding."]
@@ -360,7 +360,7 @@ const judgement=[
  weak:"Publish the AI report, award a grade for its polish and call the task transformative.",
  strong:"Students choose a question, check local data and views, build their own ideas, use approved AI only for support or feedback, and share recommendations with people who can use them.",
  why:"AI can make work easier. Teachers still need to protect good evidence, student voice, inclusion and meaningful action."},
- {learn:S("Which principle best summarises the Capacity × Judgement relationship?",[
+ {learn:S("Which decision best reflects Capacity × Judgement?",[
  ["If AI can generate the output, using it is automatically preferable.",0,"Capability alone cannot establish pedagogical benefit."],
  ["Use AI when it strengthens the intended learning and protects people, evidence and agency; otherwise limit or refuse it.",1,"Purpose and accountable judgement determine use."],
  ["Never use AI when students are learning independently.",0,"Support and non-use both need contextual justification."]
@@ -405,143 +405,143 @@ const judgement=[
 const revisedSingles={
  c1:{
   learn:[
-   ["Use the explanation as a draft, but only check facts if a student questions them.",0,"Checking after students challenge a claim may be too late, especially if the claim affects learning."],
-   ["Treat it as a useful starting point and check important claims using sources you can open.",1,"AI can help you start, while evidence and the teacher decide what can be trusted."],
-   ["Ask a second AI tool for the same explanation and use it if they agree.",0,"Two similar answers are not independent proof that a claim is true."]
+   ["Use the draft and check facts when a learner raises a concern.",0,"Checking after students challenge a claim may be too late, especially if the claim affects learning."],
+   ["Check the key claims in the draft against sources you can inspect.",1,"AI can help you start, while evidence and the teacher decide what can be trusted."],
+   ["Accept the explanation if a second model gives the same account.",0,"Two similar answers are not independent proof that a claim is true."]
   ],
   model:[
-   ["Ask AI to suggest replacement citations, then share the lesson if the new list looks convincing.",0,"New-looking citations still need to be opened and checked."],
-   ["Find original, accessible sources and rewrite or remove claims that cannot be supported.",1,"This tests the claim rather than trusting a convincing format."],
-   ["Keep the explanation but label it 'AI draft' so students know it may contain errors.",0,"A warning alone does not make an incorrect teaching explanation safe to use."]
+   ["Ask for new references and use the ones that look convincing.",0,"New-looking citations still need to be opened and checked."],
+   ["Check originals and remove unsupported claims.",1,"This tests the claim rather than trusting a convincing format."],
+   ["Mark the explanation as an AI draft and share it with the class.",0,"A warning alone does not make an incorrect teaching explanation safe to use."]
   ],
   transfer:[
-   ["Ask the model to explain its steps more clearly, then use its result as a worked example.",0,"A clearer explanation can still repeat the same error."],
-   ["Check the disputed steps with a different method and use only reasoning that holds up.",1,"Independent mathematical checking resolves the disagreement."],
-   ["Show both answers and ask students which one seems more convincing before checking.",0,"Students can debate both, but appearance cannot replace mathematical proof."]
+   ["Request a clearer explanation and use it as the worked example.",0,"A clearer explanation can still repeat the same error."],
+   ["Check the disputed steps another way before teaching them.",1,"Independent mathematical checking resolves the disagreement."],
+   ["Put both solutions to a class vote before checking.",0,"Students can debate both, but appearance cannot replace mathematical proof."]
   ]
  },
  c2:{
   learn:[
-   ["Offer a separate, easier learning goal whenever a student struggles with the task's format.",0,"Reducing the learning goal may hide a barrier that could be removed instead."],
-   ["Keep one strong learning goal, with different ways to access information and show understanding.",1,"This supports varied learners while keeping the core challenge."],
-   ["Use the same format for everyone, adding extra time where needed.",0,"Extra time can help, but it does not remove all language or access barriers."]
+   ["Reduce the science demand when the format is a barrier.",0,"Reducing the learning goal may hide a barrier that could be removed instead."],
+   ["Vary access and response formats while keeping the goal.",1,"This supports varied learners while keeping the core challenge."],
+   ["Set a common response format and allow more time as needed.",0,"Extra time can help, but it does not remove all language or access barriers."]
   ],
   model:[
-   ["Use a word bank and diagrams, then ask the student to select evidence and explain the science.",1,"The support changes access, while the student still develops the explanation."],
-   ["Give the student an AI-written explanation to annotate so the science content is correct.",0,"Annotation may help learning, but it does not yet show independent explanation."],
-   ["Allow a verbal response, but use AI to choose which evidence the student should cite.",0,"Changing the response format helps; outsourcing evidence selection removes key reasoning."]
+   ["Let students select evidence and explain the science.",1,"The support changes access, while the student still develops the explanation."],
+   ["Give learners a finished explanation to annotate for key terms.",0,"Annotation may help learning, but it does not yet show independent explanation."],
+   ["Let learners speak about evidence the tool selects for them.",0,"Changing the response format helps; outsourcing evidence selection removes key reasoning."]
   ],
   transfer:[
-   ["Offer a reading guide and repeat the same test until the score improves.",0,"This may help reading but still confuses the reading demand with the geometry goal."],
-   ["Check the task's reading load, offer another valid way to show geometry thinking, and collect more evidence.",1,"This tests whether the low score reflects mathematics or a language barrier."],
-   ["Use a simpler geometry question so the student can show success quickly.",0,"The goal is to make the intended geometry learning visible, not lower the challenge."]
+   ["Repeat the written test with reading guidance until marks improve.",0,"This may help reading but still confuses the reading demand with the geometry goal."],
+   ["Reduce the reading load and check geometry through a second task.",1,"This tests whether the low score reflects mathematics or a language barrier."],
+   ["Offer a simpler shape problem so the student can succeed quickly.",0,"The goal is to make the intended geometry learning visible, not lower the challenge."]
   ]
  },
  c3:{
   learn:[
-   ["Give students a real-world-looking product with a simulated audience generated by AI.",0,"It may look authentic, but students need a meaningful question and evidence of contribution."],
-   ["Have students investigate a real question, use sound evidence and make decisions for a meaningful audience.",1,"Authentic purpose and student decisions give the work value beyond its appearance."],
-   ["Allow students to choose the best AI-made product and display it around school.",0,"Choice of presentation is weaker than original investigation and creation."]
+   ["Create a professional product for an audience simulated by AI.",0,"It may look authentic, but students need a meaningful question and evidence of contribution."],
+   ["Use evidence to make a decision for a real audience.",1,"Authentic purpose and student decisions give the work value beyond its appearance."],
+   ["Choose a generated product to put on display for the school.",0,"Choice of presentation is weaker than original investigation and creation."]
   ],
   model:[
-   ["Add a more detailed rubric so students can earn marks for an attractive finished campaign.",0,"A rubric can guide quality, but it does not create missing investigation or ownership."],
-   ["Collect local evidence, consider stakeholder views and show where students made and tested their decisions.",1,"This makes the work useful and the learning visible."],
-   ["Ask AI to generate three versions so students can choose one that best fits the audience.",0,"Comparing options can be a scaffold, but it does not replace research and real contribution."]
+   ["Refine the scoring guide for the quality of the finished slides.",0,"A rubric can guide quality, but it does not create missing investigation or ownership."],
+   ["Test student choices against local evidence and community views.",1,"This makes the work useful and the learning visible."],
+   ["Select the best of three generated campaigns for this audience.",0,"Comparing options can be a scaffold, but it does not replace research and real contribution."]
   ],
   transfer:[
-   ["Let the tool translate the school's standard guide, then ask students to choose a layout.",0,"This leaves limited room for students to learn from families or make language decisions."],
-   ["Have students learn what new families need, compare translations critically and test their guide with users.",1,"Student inquiry, language choices and feedback make the work authentic."],
-   ["Have each student translate one section independently and combine the sections without a user review.",0,"Dividing the task saves time but does not ensure the guide meets families' needs."]
+   ["Translate the guide and let students choose a layout.",0,"This leaves limited room for students to learn from families or make language decisions."],
+   ["Check family needs, compare translations and trial the guide.",1,"Student inquiry, language choices and feedback make the work authentic."],
+   ["Combine separately translated sections and distribute the result.",0,"Dividing the task saves time but does not ensure the guide meets families' needs."]
   ]
  },
  c4:{
   learn:[
-   ["Give each group member a separate AI-generated section and combine them at the end.",0,"Dividing a product does not guarantee shared learning or discussion."],
-   ["Ask students to listen, challenge ideas respectfully and make key choices together.",1,"Shared reasoning and equitable voice are central to collaboration."],
-   ["Let the student who knows AI best make the final choices after hearing the group.",0,"This may be efficient, but does not give the whole group responsibility."]
+   ["Combine sections that each member prepared separately with AI.",0,"Dividing a product does not guarantee shared learning or discussion."],
+   ["Discuss disagreements and make the key decisions together.",1,"Shared reasoning and equitable voice are central to collaboration."],
+   ["Have the most experienced user decide after hearing the team.",0,"This may be efficient, but does not give the whole group responsibility."]
   ],
   model:[
-   ["Use the public AI service only after removing students' names from the files.",0,"Removing names alone may not protect identities, and the system would still be deciding support."],
-   ["Use approved anonymous summaries, agree on a learning goal as a team and review student progress yourselves.",1,"The team protects privacy and stays responsible for support decisions."],
-   ["Use the AI ranking as one source alongside a teacher's observation, then assign support groups.",0,"A ranking from a tool that is not approved or tested for this purpose is not reliable evidence."]
+   ["Remove names before uploading individual records to the public tool.",0,"Removing names alone may not protect identities, and the system would still be deciding support."],
+   ["Use only approved group summaries and have teachers review learner progress.",1,"The team protects privacy and stays responsible for support decisions."],
+   ["Pair the public tool’s rankings with teacher observations for grouping.",0,"A ranking from a tool that is not approved or tested for this purpose is not reliable evidence."]
   ],
   transfer:[
-   ["Let AI translate the messages, then have one teacher review for grammar.",0,"Grammar checks alone do not ensure students learn from one another's perspectives."],
-   ["Have students discuss meanings, check translations together and decide how both cultures are represented.",1,"Translation supports real exchange while students own the collaboration."],
-   ["Use a shared rubric to grade the final products without requiring cross-school discussion.",0,"A common rubric can help, but the task would miss its collaborative purpose."]
+   ["Ask one teacher to check the translated messages for grammar.",0,"Grammar checks alone do not ensure students learn from one another's perspectives."],
+   ["Compare meanings and agree together how to represent each culture.",1,"Translation supports real exchange while students own the collaboration."],
+   ["Mark both schools’ products against a common rubric independently.",0,"A common rubric can help, but the task would miss its collaborative purpose."]
   ]
  },
  j1:{
   learn:[
-   ["Whenever AI gives hints, students are no longer thinking for themselves.",0,"Hints can preserve thinking when students still make the key decisions."],
-   ["When AI completes the thinking students were meant to learn and demonstrate.",1,"Support becomes replacement when it does the target intellectual work."],
-   ["Only when students copy AI wording without naming the tool.",0,"Attribution matters, but a fully attributed AI answer can still replace learning."]
+   ["The tool offers a hint about where to look next.",0,"Hints can preserve thinking when students still make the key decisions."],
+   ["The tool weighs the sources the learner was asked to assess.",1,"Support becomes replacement when it does the target intellectual work."],
+   ["The writer uses generated wording without crediting the tool.",0,"Attribution matters, but a fully attributed AI answer can still replace learning."]
   ],
   model:[
-   ["Students choose a thesis from three AI suggestions and improve its wording.",0,"The thesis and reasoning remain mostly AI-selected."],
-   ["Students select and interpret sources, build the claim and defend their choices.",1,"These are the skills the history task is meant to develop."],
-   ["Students write a claim and let AI select all the supporting sources.",0,"Writing the claim alone does not show source selection and evaluation."]
+   ["Students refine one of three suggested thesis statements.",0,"The thesis and reasoning remain mostly AI-selected."],
+   ["Students choose sources, build a claim and defend it.",1,"These are the skills the history task is meant to develop."],
+   ["Students write a claim using evidence selected by AI.",0,"Writing the claim alone does not show source selection and evaluation."]
   ],
   apply:[
-   ["Let AI suggest several possible designs and require students to explain which is best.",0,"Comparison helps, but students must also set criteria, test and improve their own work."],
-   ["Have students define design criteria, test ideas and explain decisions, using AI only for critique or options.",1,"The learning remains in the design choices and improvement cycle."],
-   ["Allow AI for every step, but grade only the students' final spoken explanations.",0,"An explanation matters, but it may not show that students can make the design decisions themselves."]
+   ["Students compare proposed designs and justify their choice of one.",0,"Comparison helps, but students must also set criteria, test and improve their own work."],
+   ["Let students set criteria, test ideas and invite critique from a tool.",1,"The learning remains in the design choices and improvement cycle."],
+   ["Students use AI throughout and explain the result in an oral defence.",0,"An explanation matters, but it may not show that students can make the design decisions themselves."]
   ],
   transfer:[
-   ["Ask AI for two interpretations, then let students choose which one sounds most convincing.",0,"This may support comparison but skips the student's initial reading and evidence."],
-   ["Ask students to make a first interpretation using the poem, then compare and question an AI suggestion.",1,"The student's close reading comes first; AI becomes a source of challenge."],
-   ["Give students an AI interpretation with missing lines to complete before reading the poem.",0,"A gap-fill activity can focus attention but still frames the interpretation for students."]
+   ["Compare two model readings and select the more convincing account.",0,"This may support comparison but skips the student's initial reading and evidence."],
+   ["Interpret the poem independently, then question a reading suggested by AI.",1,"The student's close reading comes first; AI becomes a source of challenge."],
+   ["Complete gaps in a model interpretation before opening the poem.",0,"A gap-fill activity can focus attention but still frames the interpretation for students."]
   ]
  },
  j2:{
   learn:[
-   ["Use a low score to begin extra support, then check whether the difficulty continues.",0,"It is useful to respond quickly, but first check context and whether Tier 1 access was adequate."],
-   ["Review several sources, check classroom teaching and adjust supports while monitoring progress.",1,"MTSS is a cycle of teaching, evidence, response and review."],
-   ["Wait for the next formal testing window before responding to a student's needs.",0,"Waiting for a formal test can delay helpful instruction; brief classroom checks are useful."]
+   ["Start extra support from one score and check for continuing difficulty.",0,"It is useful to respond quickly, but first check context and whether Tier 1 access was adequate."],
+   ["Compare evidence, review teaching and track progress as support changes.",1,"MTSS is a cycle of teaching, evidence, response and review."],
+   ["Use the next common testing date to decide how to respond to the concern.",0,"Waiting for a formal test can delay helpful instruction; brief classroom checks are useful."]
   ],
   model:[
-   ["Offer more reading practice first, since the low score came from a reading-heavy test.",0,"Reading may need support, but the team must check what science understanding the test measured."],
-   ["Check whether language blocked the student from showing science knowledge and gather other evidence.",1,"A barrier in the test format may explain the score more than the concept."],
-   ["Reduce the science complexity of future tasks so the learner can work more confidently.",0,"Confidence matters, but lowering the goal is not the first response to a language barrier."]
+   ["Begin with reading practice because the assessment involved long texts.",0,"Reading may need support, but the team must check what science understanding the test measured."],
+   ["Check the reading demand and gather other evidence of science thinking.",1,"A barrier in the test format may explain the score more than the concept."],
+   ["Simplify the science to make the next task more manageable.",0,"Confidence matters, but lowering the goal is not the first response to a language barrier."]
   ],
   transfer:[
-   ["Look at other data later; strong grades suggest the student is likely doing fine.",0,"Achievement does not tell us how connected or safe a student feels."],
-   ["Listen to the student, check relationships and school context, and follow appropriate support procedures.",1,"This takes belonging seriously without guessing a diagnosis."],
-   ["Ask the student to complete a second rating scale before anyone speaks to them.",0,"Another scale may add information, but it should not replace timely, respectful conversation."]
+   ["Follow up at the next reporting cycle if achievement also starts to fall.",0,"Achievement does not tell us how connected or safe a student feels."],
+   ["Listen privately, explore context and follow school support procedures.",1,"This takes belonging seriously without guessing a diagnosis."],
+   ["Request a second belonging survey before arranging a conversation.",0,"Another scale may add information, but it should not replace timely, respectful conversation."]
   ]
  },
  j3:{
   learn:[
-   ["Assess the final product using clearer marking criteria and teacher judgement.",0,"A rubric helps, but the product alone may still hide who did the thinking."],
-   ["Use clear criteria with evidence of student decisions, explanations and independent use in a new task.",1,"Different aligned evidence gives a stronger picture of understanding."],
-   ["Use a detector score alongside the finished product to check whether it is genuinely the student's work.",0,"Detection is unreliable and does not directly measure the learning goal."]
+   ["Judge the finished product using more explicit criteria and teacher expertise.",0,"A rubric helps, but the product alone may still hide who did the thinking."],
+   ["Use clear criteria to assess decisions, reasons and independent transfer.",1,"Different aligned evidence gives a stronger picture of understanding."],
+   ["Check authorship using a detection score alongside the final report.",0,"Detection is unreliable and does not directly measure the learning goal."]
   ],
   model:[
-   ["Because the student must use the learning on a new example without AI completing the work.",1,"Independent application provides evidence of understanding."],
-   ["Because it confirms that every sentence in the original report was written by the student.",0,"It cannot prove authorship of earlier work."],
-   ["Because teachers can skip checking drafts if the final independent task goes well.",0,"One task can strengthen evidence, but it should be considered alongside other evidence."]
+   ["It shows what the student can do alone with a fresh example.",1,"Independent application provides evidence of understanding."],
+   ["It establishes who wrote each sentence in the submitted report.",0,"It cannot prove authorship of earlier work."],
+   ["It removes the need to examine drafts after a successful check.",0,"One task can strengthen evidence, but it should be considered alongside other evidence."]
   ],
   transfer:[
-   ["Record the correct final product as success and offer extra practice only if the next test is also weak.",0,"The new example already shows an important gap in independent understanding."],
-   ["Teach and check how to read a graph scale again, using the new example as evidence.",1,"This responds to the learning gap the independent task revealed."],
-   ["Change the mark based on whether AI was used, even without clear task expectations.",0,"Assessment should follow communicated criteria and evidence, not unsupported assumptions."]
+   ["Credit the graph and revisit scale if the next test goes badly.",0,"The new example already shows an important gap in independent understanding."],
+   ["Use this evidence to reteach scale and check it on a different graph.",1,"This responds to the learning gap the independent task revealed."],
+   ["Adjust the mark for tool use regardless of the agreed criteria.",0,"Assessment should follow communicated criteria and evidence, not unsupported assumptions."]
   ]
  },
  j4:{
   learn:[
-   ["Use AI when it saves teacher time, provided students still submit an individual product.",0,"Efficiency can help, but an individual product does not always show learning or safety."],
-   ["Use AI when it supports the learning goal, protects people and leaves important student decisions visible.",1,"Learning value and responsibility determine the choice."],
-   ["Use AI in the early stages of every task, then remove it before final assessment.",0,"A fixed rule may ignore tasks where AI adds no value or removes needed thinking."]
+   ["Use a tool for efficiency if each learner submits an individual product.",0,"Efficiency can help, but an individual product does not always show learning or safety."],
+   ["Protect people and keep key learning decisions with students.",1,"Learning value and responsibility determine the choice."],
+   ["Use a tool during planning and remove it before the final assessment.",0,"A fixed rule may ignore tasks where AI adds no value or removes needed thinking."]
   ],
   model:[
-   ["Have students explain the AI-generated final report so they can speak confidently to an audience.",0,"Explanation helps, but students still need to investigate, use evidence and make decisions."],
-   ["Have students study local data, test claims and share a student-owned proposal with a real audience.",1,"The work joins inquiry, evidence, agency and purposeful action."],
-   ["Use a simulated community response to avoid the time needed for local feedback.",0,"A simulation can help prepare, but it does not replace learning from genuine stakeholders."]
+   ["Rehearse a confident public explanation of a report produced by AI.",0,"Explanation helps, but students still need to investigate, use evidence and make decisions."],
+   ["Have learners test claims against local data and propose action to a real audience.",1,"The work joins inquiry, evidence, agency and purposeful action."],
+   ["Use a simulated audience to make time for another round of drafting.",0,"A simulation can help prepare, but it does not replace learning from genuine stakeholders."]
   ],
   transfer:[
-   ["Use AI to create a plan for every student and approve it if the fitness scores look sensible.",0,"One score is not enough to design a safe, personal exercise plan."],
-   ["Start with safe learning goals, offer student choices, use approved ideas only when helpful, and check individual needs through school guidance and other evidence.",1,"Students need safe choices and teacher judgement, not a plan based on one score."],
-   ["Give every student the same workout instead of checking their needs.",0,"Avoiding AI does not remove the need for safe, inclusive teaching."]
+   ["Approve an automated routine for each learner if their test score seems plausible.",0,"One score is not enough to design a safe, personal exercise plan."],
+   ["Check needs against school guidance and other evidence, then offer safe choices.",1,"Students need safe choices and teacher judgement, not a plan based on one score."],
+   ["Set one common routine for the class to avoid comparing individual test scores.",0,"Avoiding AI does not remove the need for safe, inclusive teaching."]
   ]
  }
 };
@@ -566,44 +566,44 @@ const plainWords={
 };
 const followups={
  c1:S("New information: two official sources give different numbers for the same local issue. What should the teacher do next?",[
- ["Use the newer number because it is more recent, then add a footnote.",0,"The sources may measure different things; date alone does not settle the difference."],
- ["Compare dates, definitions and methods, explain the difference, and choose evidence that fits the lesson goal.",1,"Understanding why numbers differ gives students a more trustworthy account."],
- ["Ask AI to combine the two figures into one number that avoids disagreement.",0,"A combined number without a valid method can hide the problem."]
+ ["Use the latest figure and acknowledge the earlier one in a note.",0,"The sources may measure different things; date alone does not settle the difference."],
+ ["Compare dates, measures and methods to explain which figure fits.",1,"Understanding why numbers differ gives students a more trustworthy account."],
+ ["Combine both figures into a single estimate with a model.",0,"A combined number without a valid method can hide the problem."]
  ],"Good judgement includes showing uncertainty when sources disagree."),
  c2:S("New information: after several lessons with accessible Tier 1 supports, three learners still struggle with the same science skill. What next?",[
- ["Plan extra focused teaching, agree on a short progress check and review the response with the support team.",1,"Additional help is based on evidence and reviewed for impact."],
- ["Give those students the same easier science objective for the rest of the unit.",0,"A lower target is not automatically the right response to continued difficulty."],
- ["Send every student with a low score to the same fixed support group.",0,"Support should respond to the specific skill and context, not one label."]
+ ["Teach the skill again and review progress as a team.",1,"Additional help is based on evidence and reviewed for impact."],
+ ["Replace the unit objective with an easier one for all three learners.",0,"A lower target is not automatically the right response to continued difficulty."],
+ ["Group everyone below the score threshold together for the unit.",0,"Support should respond to the specific skill and context, not one label."]
  ],"MTSS adds support in response to evidence; it does not label students permanently."),
  c3:S("New information: community members say the students' plastic-reduction idea is hard to carry out. Which next step is best?",[
- ["Use AI to rewrite the plan to match the community response and submit the final version.",0,"Students miss the chance to evaluate feedback and revise their own thinking."],
- ["Have students compare feedback with their evidence, test another idea and explain the revised choice.",1,"Students learn from authentic feedback and make the next decision."],
- ["Keep the first plan because students already completed the main learning activity.",0,"Authentic work grows when student ideas meet real constraints."]
+ ["Use AI to adapt the proposal to the comments and submit the revision.",0,"Students miss the chance to evaluate feedback and revise their own thinking."],
+ ["Ask students to compare comments with local data and test a revised idea.",1,"Students learn from authentic feedback and make the next decision."],
+ ["Keep the plan and present the feedback as a record of consultation.",0,"Authentic work grows when student ideas meet real constraints."]
  ],"Meaningful action includes responding to real-world feedback."),
  c4:S("New information: a shared lesson plan works for most students, but quieter multilingual learners are contributing less. What should the team change?",[
- ["Give more speaking time to the most confident students so the group can finish.",0,"This may speed work but further limits voice and shared learning."],
- ["Add different ways to prepare and share ideas, then check each learner's contribution.",1,"Accessible group roles and evidence of participation make collaboration more equitable."],
- ["Use AI to assign students permanent roles based on English test scores.",0,"A score is not enough to define how someone should contribute."]
+ ["Give confident speakers extra time to complete the discussion.",0,"This may speed work but further limits voice and shared learning."],
+ ["Vary how students contribute and check participation.",1,"Accessible group roles and evidence of participation make collaboration more equitable."],
+ ["Give each student an ongoing role based on their English score.",0,"A score is not enough to define how someone should contribute."]
  ],"Team workflows should respond to who is and is not taking part."),
  j1:S("New information: student prototypes look strong, but most design criteria came from AI. What would best improve evidence of agency?",[
- ["Ask learners to explain why they kept or changed each criterion and test at least one criterion they developed themselves.",1,"Students can demonstrate ownership through decisions, testing and revision."],
- ["Give more marks for fluent explanations of the final product.",0,"Fluency alone may not show who chose the design criteria."],
- ["Reduce the task to choosing the best AI-generated design.",0,"This further limits student control of the design process."]
+ ["Have learners justify each criterion and test one they devised themselves.",1,"Students can demonstrate ownership through decisions, testing and revision."],
+ ["Assess how clearly students explain the strengths of the final product.",0,"Fluency alone may not show who chose the design criteria."],
+ ["Ask students to rank the suggested designs against the supplied criteria.",0,"This further limits student control of the design process."]
  ],"Agency becomes visible when students make and defend meaningful choices."),
  j2:S("New information: after three weeks, one small group's participation improves but another group's does not. What is the most useful next step?",[
- ["Keep both groups on the same support plan until the next formal exam.",0,"Waiting may miss the chance to adjust a support that is not helping."],
- ["Check whether each support was delivered as planned, review learner evidence and adjust the second group's approach.",1,"A response cycle tests what worked and what needs to change."],
- ["Move the second group automatically to a more intensive tier based on limited progress.",0,"More intensive support requires wider evidence and the right professional process."]
+ ["Continue both plans until the next formal assessment is complete.",0,"Waiting may miss the chance to adjust a support that is not helping."],
+ ["Check delivery and adapt support using learner evidence.",1,"A response cycle tests what worked and what needs to change."],
+ ["Move the second group to a higher tier based on its participation scores.",0,"More intensive support requires wider evidence and the right professional process."]
  ],"Notice differences in response, then make careful changes."),
  j3:S("New information: students can explain their project choices in class but struggle to apply the idea in a fresh example. What does this suggest?",[
- ["The final project is still enough evidence because they can explain their choices.",0,"Explaining a past choice does not always show they can apply the idea elsewhere."],
- ["Add teaching and checks that target using the idea in a new context before claiming secure understanding.",1,"The independent transfer gap gives the teacher a useful next step."],
- ["Require another polished final product, this time without any AI tools.",0,"A new product may still fail to show transfer unless the task measures it directly."]
+ ["Accept the project and discussion as evidence of secure understanding.",0,"Explaining a past choice does not always show they can apply the idea elsewhere."],
+ ["Teach and reassess the idea with another example before judging transfer.",1,"The independent transfer gap gives the teacher a useful next step."],
+ ["Ask students to reproduce the original product without a tool.",0,"A new product may still fail to show transfer unless the task measures it directly."]
  ],"Use evidence of transfer to guide further instruction."),
  j4:S("New information: the air-quality project produces strong proposals, but multilingual students rarely speak in the final group discussion. Which improvement best fits Engagement for All?",[
- ["Keep the presentation format because the proposals are academically strong.",0,"A strong product alone does not show who had a voice."],
- ["Offer preparation time and different ways to contribute while keeping evidence and student decisions central.",1,"Access, voice and the learning goal can be strengthened together."],
- ["Have AI speak on behalf of students who use English less confidently.",0,"This may hide the perspectives the task was designed to include."]
+ ["Retain the existing format since the proposals already meet the criteria.",0,"A strong product alone does not show who had a voice."],
+ ["Offer rehearsal and varied ways to contribute evidence and decisions.",1,"Access, voice and the learning goal can be strengthened together."],
+ ["Let a tool present ideas on behalf of less confident speakers.",0,"This may hide the perspectives the task was designed to include."]
  ],"Taking action should make meaningful participation possible for more students.")
 };
 const multiOverrides={

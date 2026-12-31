@@ -10,8 +10,8 @@ const STUDENT_READINGS = {
       "An AI writing tool turns the app’s guess into “First leopard ever at our school!” It predicts which words might come next. How would it know if a leopard had visited before?"
     ],
     "example": [
-      "“That tail has spots. Let’s call it a leopard.”",
-      "“Could it be a pet? Let’s look at the whole photo before we name it.”"
+      "“That tail has spots like a leopard’s. I’ll put “leopard” on the board.”",
+      "“Could it be a pet? Let’s see the whole photo.”"
     ],
     "question": "The writing tool sounds sure this is our first leopard. How could it still be wrong?",
     "choices": [
@@ -20,7 +20,7 @@ const STUDENT_READINGS = {
       "It checks a list of science facts first."
     ],
     "answer": 0,
-    "discuss": "What would you write under the tail photo if you never found out which animal it was?",
+    "discuss": "Does seeing Bean in frame 20 tell you which animal was in frame 19? If the app guesses wrong, when will the camera take the next picture?",
     "words": [
       [
         "Model",
@@ -58,8 +58,8 @@ const STUDENT_READINGS = {
       "Walk the route yourself. Short directions can still be wrong. Later, your buddy needs help with plants. Ask for words your buddy knows, then check the facts in a science book."
     ],
     "example": [
-      "“I’ll ask the same question again and hope it gets easier.”",
-      "“I’ll say who will read it and ask for one example. Then I’ll check the answer in our science book.”"
+      "“I’ll ask for a plant example my buddy knows. We can check it in our book.”",
+      "“I’ll ask again. Maybe the next answer will be easier.”"
     ],
     "question": "Your buddy asks how plants make food. Grade 9 asks too. What would you change in the prompt to help each group understand?",
     "choices": [
@@ -106,8 +106,8 @@ const STUDENT_READINGS = {
       "Ask a friend to stand where students first see the shelf. What can they read? Change one thing and let them try again from the same place."
     ],
     "example": [
-      "“Let’s make the museum. The name is great!”",
-      "“We have time for one drawing. Let’s try a cup above our arrow and see who notices.”"
+      "“A cup museum would be fun. Can we draw shelves all along the wall?”",
+      "“We have ten minutes. Try a cup above the arrow and watch where people look.”"
     ],
     "question": "A friend at the back cannot read your sign. Which edit responds to that problem?",
     "choices": [
@@ -142,7 +142,7 @@ const STUDENT_READINGS = {
       "You might draw one cup. You might add an arrow. You can borrow part of an idea and change the rest.",
       "If your friend stands closer the second time, you won’t know if the new sign helped."
     ],
-    "modelWhy": "The second plan uses the materials you have and gives you a way to find out if the sign works.",
+    "modelWhy": "One small drawing fits the time you have. Watching people use the sign tells you whether it helps.",
     "practiceBridge": "The cups are one part of a bigger playground problem. Try planning a design that reduces waste.",
     "transferBridge": "You watched what people did at the shelf. What could you measure to see whether a change at lunch reduces waste?"
   },
@@ -154,8 +154,8 @@ const STUDENT_READINGS = {
       "Check what help your teacher allows. Close the chat. Tell a partner why you want a longer lunch and give an example they could check."
     ],
     "example": [
-      "“Let’s copy that. Ten minutes sounds convincing.”",
-      "“Let’s ask what we could measure. Then we can write about what we find.”"
+      "“Let’s time the queue tomorrow before we write.”",
+      "“Ten minutes feels about right. Shall we use that in our letter?”"
     ],
     "question": "The teacher says, “I want to see how you choose a reason.” Which part do you need to do yourself?",
     "choices": [
@@ -202,8 +202,8 @@ const STUDENT_READINGS = {
       "Check the date and the column headings on the sheet. Does 250 mean individual butterflies or different kinds of butterfly? Which column would you use for the sign?"
     ],
     "example": [
-      "“We counted 250 butterflies. I’ll put 250 kinds on the sign.”",
-      "“Wait. Two butterflies can be the same kind. Let’s check the list of species.”"
+      "“Our count says 250. We can say “250 kinds” on the sign.”",
+      "“What did we count? Two butterflies can be the same kind. Where’s the list?”"
     ],
     "question": "The park sign says 250 species. Which source could help you check what the class counted?",
     "choices": [
@@ -250,8 +250,8 @@ const STUDENT_READINGS = {
       "If a tool asks for private details, pause before typing or uploading. Check with your teacher which app and which use the school allows. Keep using made-up details here."
     ],
     "example": [
-      "“We all know the name. I’ll fill it in.”",
-      "“I’ll leave it blank. What if our goalkeeper was a flying dumpling?”"
+      "“How about a flying dumpling in goal instead?”",
+      "“I know who was missing. I can put their name back in the story.”"
     ],
     "question": "Your team wants to upload a photo of the goalkeeper. Which detail matters when deciding if you can use this app?",
     "choices": [
@@ -298,8 +298,8 @@ const STUDENT_READINGS = {
       "Take new photos of both kinds in sun and shade. Give each model the same photos. Count its mistakes. How much could four photos tell you?"
     ],
     "example": [
-      "“Great. It can name any leaf.”",
-      "“It got these four right. What happens if we try leaves from another tree?”"
+      "“Try another tree. It knows these four.”",
+      "“Four out of four! This app can name any leaf in the garden.”"
     ],
     "question": "The app recognised the leaf in shade but missed it in sunlight. Which clue might it be using instead of leaf shape?",
     "choices": [
@@ -346,8 +346,8 @@ const STUDENT_READINGS = {
       "A chatbot can invent a title. Find the article in the library and read it. Did the researchers measure the air, the ground or something else?"
     ],
     "example": [
-      "“Let’s ask why cities get hot.”",
-      "“Let’s compare two spots on the same path at noon. One is under a tree.”"
+      "“Why do cities get so hot in summer?”",
+      "“Let’s take readings on our path at noon, one in the sun and one under a tree.”"
     ],
     "question": "A team wants to test whether shade changes how hot a path gets. What could they measure at noon?",
     "choices": [
@@ -394,8 +394,8 @@ const STUDENT_READINGS = {
       "Read both versions aloud. Listen for small words like “some” and “all”. Keep the clearer wording only if the facts and your request still match."
     ],
     "example": [
-      "“Use ‘We always miss it.’ That fits.”",
-      "“Try ‘We missed it twice.’ That fits too, and I can name both days.”"
+      "““We missed it twice.” I remember both days.”",
+      "““We always miss it” fits the space and sounds more exciting.”"
     ],
     "question": "You wrote “some of us stayed” after rehearsal. Which edit changes how many students the reader thinks stayed?",
     "choices": [
@@ -442,8 +442,8 @@ const STUDENT_READINGS = {
       "Close the chat. Pick a new topic and give a reason without the hint. The step you find hard tells you what to practise next."
     ],
     "example": [
-      "“Here, read out my three reasons.”",
-      "“Think back to yesterday. When did you run out of time?”"
+      "“I’ve got three good reasons. Read mine aloud and see which one you like.”",
+      "“When did you run out of time yesterday?”"
     ],
     "question": "Your teacher allows one clue. You know your opinion but get stuck on the next step. What could you ask for?",
     "choices": [
@@ -490,8 +490,8 @@ const STUDENT_READINGS = {
       "Find a separate record, such as a dated notice from the park. Compare the dates, gates and reasons before you pass the story on."
     ],
     "example": [
-      "“That makes five. It must be true.”",
-      "“These lead to the same picture. Let’s see what the park says about reopening.”"
+      "“That’s the same picture again. Has the park posted a reopening date?”",
+      "“Five posts now. I’m telling the team the gate is shut.”"
     ],
     "question": "Three sites report that the skate park gate is locked. They all show the same photo. How many different photos do you have?",
     "choices": [
@@ -538,8 +538,8 @@ const STUDENT_READINGS = {
       "Giving credit means saying who made the work and what you changed. You still need permission for the use you have in mind."
     ],
     "example": [
-      "“I’ll add Wei’s name. Then we can sell it.”",
-      "“I’ll show Wei the plan and ask about selling it. Then we can agree how to credit Wei.”"
+      "“We can put Wei’s name under the dragon on every poster we sell.”",
+      "“Can we sell it? Let’s ask Wei about that and the credit line.”"
     ],
     "question": "A dragon sticker says “For class display”. What do you still need to ask before the fair?",
     "choices": [
@@ -586,8 +586,8 @@ const STUDENT_READINGS = {
       "Give both tools the same timetable and question. Check each answer against the current timetable yourself. Where did the answers start to differ?"
     ],
     "example": [
-      "“Let’s take the later bus. I like that answer.”",
-      "“Show me Monday’s row for our route. We can check both times there.”"
+      "“The later time gives us a few more minutes to pack up. Let’s use it.”",
+      "“Which row shows our route on Monday?”"
     ],
     "question": "For a practice run, one tool gets Monday’s timetable and the other gets Tuesday’s. What should match before you compare answers about Monday?",
     "choices": [
@@ -634,8 +634,8 @@ const STUDENT_READINGS = {
       "Follow each number from the sheet to the chart and report. Fix mistakes, flag gaps and explain which parts the tool helped you write."
     ],
     "example": [
-      "“Friday was quick last week. Keep it.”",
-      "“Which Fridays did we time? Let’s compare those waits with other days.”"
+      "“Which Fridays did we time? Compare them with the other days.”",
+      "“Friday was fast last week. I’d keep that sentence.”"
     ],
     "question": "Tuesday’s wait is missing from the East gate sheet. The draft says zero minutes. What should replace that number?",
     "choices": [
@@ -682,8 +682,8 @@ const STUDENT_READINGS = {
       "Ask what got in the way. A wheelchair user might know exactly where the stairs lead and still need a different route. Try one change and test again."
     ],
     "example": [
-      "“Let’s make the room number bigger.”",
-      "“Let’s move the arrow to the place where they turned and try again.”"
+      "“Can we make the room number bigger and print the sign again?”",
+      "“Move the arrow to the turn. Try the walk again.”"
     ],
     "question": "A visitor can see the map and knows the room number. They cannot use the stairs. What is missing from their route?",
     "choices": [
@@ -730,8 +730,8 @@ const STUDENT_READINGS = {
       "Read the rules for this lesson. Record your own attempt and say where you used help. If the answers differ, can you explain why?"
     ],
     "example": [
-      "“I’ll erase mine and write the screen answer.”",
-      "“I rounded each price up. Let me show you where the extra yuan came from.”"
+      "“I rounded up. Look at what that adds to each price.”",
+      "“I’ll cross out my total so there’s just one answer.”"
     ],
     "question": "Which tool would do the skill for you if your aim is to add prices in your head?",
     "choices": [
@@ -778,8 +778,8 @@ const STUDENT_READINGS = {
       "Suppose every match post comes from the winners. What might you think about the other team? Ask who chose the rule and whose voices it hides."
     ],
     "example": [
-      "“The bus is on top now. We’re done.”",
-      "“Which post lost its place? Who needed to see it today?”"
+      "“What did it replace? Who needed that post?”",
+      "“The bus update is first. Everyone will see it when they open the page.”"
     ],
     "question": "The school feed only shows posts by the winning team. Who could tell the story from the missing team’s side?",
     "choices": [
@@ -826,8 +826,8 @@ const STUDENT_READINGS = {
       "Compare the automatic system with a teacher helping students swap lessons. Count the time each takes. What would you need to measure device and energy use?"
     ],
     "example": [
-      "“It’s only one student. The average is better.”",
-      "“Let’s ask the student privately, then get the timetable lead to check both bookings.”"
+      "“One clash seems small given the improvement overall.”",
+      "“I’ll ask the student privately and take both bookings to the timetable lead.”"
     ],
     "question": "Music and language support are at the same time. Who needs permission to change the timetable?",
     "choices": [
@@ -836,7 +836,7 @@ const STUDENT_READINGS = {
       "The person counting the rooms"
     ],
     "answer": 0,
-    "discuss": "Which timetable change would you check with the musicians before keeping it?",
+    "discuss": "One group had eight late sessions and the other had two. What would you need to know about the sizes of the groups before judging whether that split was fair?",
     "words": [
       [
         "Stakeholder",
@@ -874,8 +874,8 @@ const STUDENT_READINGS = {
       "Retrieval means looking up information. A bot can retrieve the wrong timetable or misread the right one. Check both steps and record which errors could cause most harm."
     ],
     "example": [
-      "“The words match the page. Give it a point.”",
-      "“Which grade asked? Let’s check the page it should have used.”"
+      "“Which grade is this timetable for?”",
+      "“It copied the time exactly. That should earn the bot a point.”"
     ],
     "question": "Next the bot passes four tests about regular buses. What new test would show whether it can handle an exception?",
     "choices": [
@@ -922,8 +922,8 @@ const STUDENT_READINGS = {
       "Compare finished notices for accuracy and total time. Explain what you would choose and which new result could change your mind."
     ],
     "example": [
-      "“Let’s just compare their times.”",
-      "“Let’s use the same finish line. When could each notice go out?”"
+      "“When could each notice go to families? Time both to that point.”",
+      "“Let’s see who stopped the clock first.”"
     ],
     "question": "A draft takes six minutes and needs four minutes of editing. How long should the comparison record for a finished notice?",
     "choices": [
@@ -970,8 +970,8 @@ const STUDENT_READINGS = {
       "Check the roles against the team’s records. Get permission for this use. Ask potential members what they think each person did, revise the poster and ask again."
     ],
     "example": [
-      "“Their name is there. That should do.”",
-      "“Let’s ask how they want their work shown. Can a new member spot who wired the motor?”"
+      "“Their name is in the team list at the bottom. That should cover it.”",
+      "“Will anyone know who wired the motor? Let’s ask how they want credit.”"
     ],
     "question": "The robot poster names everyone correctly and all have agreed to appear. Which question still matters for how their work is shown?",
     "choices": [
@@ -1018,8 +1018,8 @@ const STUDENT_READINGS = {
       "Sam can close the chat and speak privately with a trusted adult. If the first person is busy, Sam can try another trusted adult straight away."
     ],
     "example": [
-      "“Let’s ask the group chat what they think.”",
-      "“I can walk with you to a trusted adult. You can talk in private.”"
+      "“Maybe we could ask the class chat. Someone there might know what to do.”",
+      "“I can walk with you to a trusted adult. You can talk privately.”"
     ],
     "question": "Which message should make Sam stop the chat and ask a trusted adult for help?",
     "choices": [
@@ -1052,7 +1052,7 @@ const STUDENT_READINGS = {
     "more": [
       "A friendly greeting tells you about the writing style. It cannot tell you whether advice is safe.",
       "Sam owes the bot no explanation.",
-      "“I saw a message that worried me. Could we talk somewhere quiet?” is enough to start."
+      "You can ask to speak privately with a teacher or school counsellor. If they are busy, ask another trusted adult. In this lesson you only need to talk about Sam."
     ],
     "modelWhy": "Sam can get support and choose who hears the story.",
     "practiceBridge": "Use the fictional messages to spot pressure and choose a way to get help.",
@@ -1066,8 +1066,8 @@ const STUDENT_READINGS = {
       "Look for separate evidence from someone at the event. A detection tool can be wrong. If you still have doubts, explain what is missing and hold the story."
     ],
     "example": [
-      "“Run the headline. AI made it.”",
-      "“Let’s compare it with the assembly recording and check with someone who was there.”"
+      "“The detector seems certain. We should say AI made it.”",
+      "“Let’s check the full assembly recording and ask someone who was there.”"
     ],
     "question": "The exam clip starts halfway through a sentence. Where could you find the missing words?",
     "choices": [
@@ -1114,8 +1114,8 @@ const STUDENT_READINGS = {
       "Count staff time spent checking mistakes. Ask whose past work the system uses and how much energy it needs before claiming it saves resources."
     ],
     "example": [
-      "“That means the filter works.”",
-      "“How many people who met the requirements lost an interview?”"
+      "“Who qualified but missed an interview?”",
+      "“Every applicant had an answer by the next day. That sounds like a fair system.”"
     ],
     "question": "A hiring report shows how long each applicant waited for a first reply and for a final decision. Which question is still unanswered?",
     "choices": [
@@ -1162,8 +1162,8 @@ const STUDENT_READINGS = {
       "Compare results for different speakers and conditions. Agree which errors would make you pause the trial even if the total score looks good."
     ],
     "example": [
-      "“We’ve proved it works on stage.”",
-      "“Let’s score the group scene separately. Whose lines disappeared?”"
+      "“The solo was word perfect. We can use this for the whole show.”",
+      "“Score the group scene too. Whose lines went missing?”"
     ],
     "question": "A company promises perfect captions. Which group of recordings could reveal a gap in a test run only in a quiet studio?",
     "choices": [
@@ -1210,8 +1210,8 @@ const STUDENT_READINGS = {
       "Compare the finished notices. Explain what you gain and what you give up. How much correction time would make the faster draft miss the bus deadline?"
     ],
     "example": [
-      "“Send it. We beat the clock.”",
-      "“Ask each reader where to go for lessons. Include the time to fix both versions.”"
+      "“Can readers tell which lessons are on? Count the time to fix each notice.”",
+      "“The template was ready first. Send it now.”"
     ],
     "question": "One team checks the pool alert. The other checks a whole newsletter. What needs to match for a fair test of speed?",
     "choices": [
@@ -1258,8 +1258,8 @@ const STUDENT_READINGS = {
       "Record where visitors hesitate. Change one instruction and try again. Explain where AI helped and where simple text worked better."
     ],
     "example": [
-      "“Let’s add the colours of the doors too.”",
-      "“Which way should someone turn from the lift? Let’s test that instruction.”"
+      "“Which way from the lift? Try those directions.”",
+      "“I could add the colour of each door to make the description more exact.”"
     ],
     "question": "More visitors open the exhibition guide. Which count tells you whether they can use it to find the hall?",
     "choices": [
@@ -1302,17 +1302,17 @@ const STUDENT_READINGS = {
     "goal": "I can explain why I used AI for one step and worked alone for another.",
     "core": [
       "Agency means making choices you can take responsibility for. Decide which part of this argument needs to show your own thinking.",
-      "Check the task rules. Develop the argument first. Then ask for questions that expose a weak link between your evidence and your conclusion.",
+      "Your teacher allows AI to mark unclear phrases. Write the argument yourself. You could ask, “Mark one unclear phrase. Leave the argument and the wording to me.”",
       "Save your draft and record the help you used. Close the tool. Explain one claim, why you chose its evidence and what you would change next time."
     ],
     "example": [
-      "“It sounds reasonable. Leave it.”",
-      "“We can defend the sleep result. We’d need different evidence for marks.”"
+      "“Better sleep could help marks. I’d keep the prediction in our report.”",
+      "“We measured sleep. What evidence do we have about marks?”"
     ],
-    "question": "Which student used feedback to test the strength of their own argument?",
+    "question": "A classmate can discuss your reasoning. Which response shows you checked the strength of your own argument?",
     "choices": [
       "I used the shorter argument to stay under the word limit.",
-      "I used a challenge to see if my evidence held up.",
+      "I checked whether my data supported the claim.",
       "I used the example with the most formal language."
     ],
     "answer": 1,
@@ -1339,11 +1339,11 @@ const STUDENT_READINGS = {
     ],
     "more": [
       "A reader might ask why you chose one survey result over another. Who could answer?",
-      "“Which claim needs more evidence?” leaves you to decide what the results support.",
+      "Asking a tool to challenge your reasoning goes beyond this rule. What extra permission would you need?",
       "Bus riders feeling less tired could support one claim. Would it tell you anything about marks?"
     ],
     "modelWhy": "A stronger sentence can be harder to defend if it reaches beyond the survey.",
-    "practiceBridge": "Choose a way to get feedback while keeping control of the argument.",
+    "practiceBridge": "The same rule applies. A tool may flag unclear phrases. You decide what to say and why.",
     "transferBridge": "A different group must defend its evidence choices. Which work must each member be able to explain?"
   },
   "10-B2": {
@@ -1354,8 +1354,8 @@ const STUDENT_READINGS = {
       "Write a conclusion that fits the results. Name a gap and say which new evidence could change your conclusion."
     ],
     "example": [
-      "“Use the bigger number.”",
-      "“Show both measures and dates. Which study answers our question about lasting learning?”"
+      "“Give both dates and measures. Which result tells us about learning a month later?”",
+      "“Lead with the bigger gain. Readers will want that figure first.”"
     ],
     "question": "One algebra study tests recall that day. The other tests it a month later. Which difference should your slide flag?",
     "choices": [
@@ -1402,8 +1402,8 @@ const STUDENT_READINGS = {
       "An appeal asks someone to review a decision. Name a person who can change the list, explain how to reach them and check the deadline."
     ],
     "example": [
-      "“We replied in seconds.”",
-      "“Who can check the decision and restore a place before the bus goes?”"
+      "“The family has our receipt already. I’ll mark the appeal as handled.”",
+      "“Who can restore the place before the bus leaves?”"
     ],
     "question": "A student appeals before the club trip. What must the reviewer be able to change to restore the student’s place on the bus?",
     "choices": [
@@ -1450,8 +1450,8 @@ const STUDENT_READINGS = {
       "A model card summarises performance and limits. Compare the system and a simpler method with answers checked independently. Report who was wrongly excluded and which groups you could test."
     ],
     "example": [
-      "“Order a better writing model.”",
-      "“Keep the model and change the search setting first. Does it find the current record?”"
+      "“Change only the search setting. Does it find the current record?”",
+      "“A better writing model might avoid mistakes like this. Let’s get a quote.”"
     ],
     "question": "The help desk will answer questions in English and Chinese. The supplier tested 100 questions in English. What is missing from its score?",
     "choices": [
@@ -1498,8 +1498,8 @@ const STUDENT_READINGS = {
       "Pause the parts that depend on the reference. Record the gap and check the source manually before restoring the claim. Which other parts can continue?"
     ],
     "example": [
-      "“The entry exists. Keep the figure.”",
-      "“Show me the results. Was that reading time, speed or a test score?”"
+      "“The title checks out. I’m keeping the 10%.”",
+      "“Did they measure time, reading speed or marks? Let’s look at the results.”"
     ],
     "question": "The catalogue confirms the journal exists. Which part of the paper could verify the claim “reading time rose by 10%”?",
     "choices": [
@@ -1546,8 +1546,8 @@ const STUDENT_READINGS = {
       "Build a trial version. Ask visitors with different language and access needs to try the same journey. Revise the step that failed, retest and say who the trial missed."
     ],
     "example": [
-      "“Three translations should be enough.”",
-      "“Let’s compare who reaches the right desk in each language and where people turn back.”"
+      "“We’ve translated the card into three languages. I’d count that as accessible.”",
+      "“Who reaches the right desk? Check each language and note wrong turns.”"
     ],
     "question": "A route card is available in three languages. Which record would test whether it works equally well in each?",
     "choices": [
@@ -1594,8 +1594,8 @@ const STUDENT_READINGS = {
       "Explain the argument in your own words. Try a new objection. If a step is unclear, return to the source and rebuild the link."
     ],
     "example": [
-      "“I’ve memorised our answer.”",
-      "“Let’s check who wrote each copy. Do they describe separate observations?”"
+      "“Who wrote each copy? Did they see it separately?”",
+      "“I’ve practised our argument. Let me give you the answer we prepared.”"
     ],
     "question": "A trader’s letter challenges your account of why the market grew. Which task shows you can respond independently?",
     "choices": [
@@ -1642,8 +1642,8 @@ const STUDENT_READINGS = {
       "Compare the findings and the samples. If only students who finished the programme took the final test, what can you say about those who left?"
     ],
     "example": [
-      "“Four independent findings.”",
-      "“I see two sets of data. Let’s check whether they measured the same outcome.”"
+      "“Four reports give us four independent findings.”",
+      "“I count two sets of data. Did they measure the same outcome?”"
     ],
     "question": "A report and a podcast cite the same tutoring survey. A second team interviews a new group. How many groups supplied observations?",
     "choices": [
@@ -1690,8 +1690,8 @@ const STUDENT_READINGS = {
       "Compare staff time, devices, energy and maintenance with another way to assign requests. Include the work of correcting errors. Flag any costs you cannot yet measure."
     ],
     "example": [
-      "“Count it as resolved.”",
-      "“Did the interpreter reach the appointment? Ask before we count it.”"
+      "“Did an interpreter get there? Let’s ask.”",
+      "“The office marked this one closed, so I’m counting it as a success.”"
     ],
     "question": "The desk marks an interpreter request “closed”. Which outcome would show that the student got the help they asked for?",
     "choices": [
@@ -1738,8 +1738,8 @@ const STUDENT_READINGS = {
       "Compare the demo with what your tests actually support. Decide where the agent must stop, which record a reviewer should check and who can authorise another attempt."
     ],
     "example": [
-      "“There’s no reply. Try again.”",
-      "“Check the practice desk for a reservation under that request first.”"
+      "“Check whether the desk already has our booking.”",
+      "“No reply yet. I’ll send another request so we don’t lose the place.”"
     ],
     "question": "Your travel agent times out. Which test could reveal a duplicate without making a real reservation?",
     "choices": [
@@ -1786,8 +1786,8 @@ const STUDENT_READINGS = {
       "Prepare a manual route for urgent news. Name who issues corrections and what a reviewer must see before restarting automatic delivery."
     ],
     "example": [
-      "“We checked it earlier. Send it.”",
-      "“Hold this alert until an authorised person can confirm the current notice.”"
+      "“We checked the original when we drafted it. Send it.”",
+      "“Hold the alert until an authorised person confirms the current notice.”"
     ],
     "question": "The official closure notice disappears. Which step could stop an unchecked alert reaching families?",
     "choices": [
@@ -1834,8 +1834,8 @@ const STUDENT_READINGS = {
       "Show the results, the decisions they informed and the gaps that remain. Explain what would make you change the design, stop the trial or avoid the service."
     ],
     "example": [
-      "“Our tool tripled membership.”",
-      "“We counted visits. Let’s check sign-ups and compare with a week without the fair.”"
+      "“Check sign-ups too. What happened in a week without a fair?”",
+      "“Visits tripled, so three times as many people joined the club.”"
     ],
     "question": "The club finder aims to help students find a club with space. Which result best measures that goal?",
     "choices": [
@@ -1872,7 +1872,7 @@ const STUDENT_READINGS = {
     ],
     "modelWhy": "A visit can end without someone joining. The fair also gives students another reason to visit.",
     "practiceBridge": "Separate evidence of access from assumptions and risks in the proposal.",
-    "transferBridge": "A community service also controls access. This time a policy sets out who decides when tools disagree."
+    "transferBridge": "Now consider a different question about access. Who may decide a disputed application?"
   },
   "12-B1": {
     "goal": "I can defend the limits I set on AI help in study and work.",
@@ -1882,8 +1882,8 @@ const STUDENT_READINGS = {
       "Explain which judgements you own and disclose the help you used. Try the task independently later. Review the boundary when your role or the consequences change."
     ],
     "example": [
-      "“The feedback tool suggested it.”",
-      "“I saw the tower tilt when you added the roof. What did you notice?”"
+      "“The feedback tool says to fit a bigger wheel. Let’s try one.”",
+      "“I saw the wheel stick on the third turn. What did you notice?”"
     ],
     "question": "An intern uses AI to organise design observations. Which task a week later would test whether they can still do this independently?",
     "choices": [
@@ -1918,8 +1918,8 @@ const STUDENT_READINGS = {
       "Organising your own observations is different from generating observations about work you never saw.",
       "Could you organise a fresh set of observations without the tool next week?"
     ],
-    "modelWhy": "The second answer points to an observation the student can discuss or challenge.",
-    "practiceBridge": "Decide which feedback plan gives the younger team a voice.",
+    "modelWhy": "A specific observation lets the student compare what they saw with what you saw. They can disagree and try the turn again.",
+    "practiceBridge": "Which observations could you share as an intern? Now think about the feedback a teacher gives an entire class.",
     "transferBridge": "A university has set its own rules for feedback. Check what must remain the writer’s work."
   },
   "12-B2": {
@@ -1930,8 +1930,8 @@ const STUDENT_READINGS = {
       "State the narrowest claim the evidence supports. Invite the strongest objection and revise your conclusion if it exposes a gap."
     ],
     "example": [
-      "“Both show lasting improvement.”",
-      "“Both support a better draft. Only one tested what writers could do later.”"
+      "“Both drafts improved. Only one study tested later writing.”",
+      "“Both studies show that writers keep improving after they use the tool.”"
     ],
     "question": "One study scores the edited essay. Another scores a later task without AI. Which two outcomes do you need to distinguish?",
     "choices": [
@@ -1978,8 +1978,8 @@ const STUDENT_READINGS = {
       "Test the repair with affected groups. Name the person who can approve a restart. Check creators’ rights, extra staff work and the resources needed."
     ],
     "example": [
-      "“The bug is gone. Release every payment.”",
-      "“Check the corrected list and unresolved cases before signing off.”"
+      "“The supplier fixed the bug. Let’s release all the payments before the deadline.”",
+      "“Check the revised list and both open cases before signing.”"
     ],
     "question": "The fund’s incorrect payment list is waiting to go out. What needs to happen before the team investigates the cause?",
     "choices": [
@@ -2783,7 +2783,7 @@ const STUDENT_CASES={
   "10-A1": "The tool gets a solo right. Two actors speak together in the next scene.",
   "10-A2": "The template is ready first. It leaves out which lessons can go ahead.",
   "10-A3": "An AI description lists the colours on the map. A visitor is standing at the lift.",
-  "10-B1": "An edited sentence predicts higher marks after a later start. Your survey asked about sleep.",
+  "10-B1": "AI may flag unclear phrases only. A classmate suggests saying later starts improve marks. Your survey asked about sleep. What would you tell them?",
   "10-B2": "One study measures speed. The second tests recall after a month.",
   "10-B3": "The office sends an instant receipt for an appeal. The trip leaves tomorrow.",
   "11-A1": "An answer in Chinese quotes an outdated English record.",
@@ -2795,7 +2795,7 @@ const STUDENT_CASES={
   "12-A1": "A booking request times out. The assistant offers to send it again.",
   "12-A2": "The source disappears after the alert is drafted. The message is ready to send.",
   "12-A3": "Visits triple during the club fair.",
-  "12-B1": "A student asks why you recommended a stronger base.",
+  "12-B1": "A younger student asks why you paused the test of their model car. What feedback could you give about the wheel?",
   "12-B2": "Both papers report higher marks on edited drafts. Only one includes a later writing test.",
   "12-B3": "The supplier reports a fix. Two groups are waiting for replies."
 };

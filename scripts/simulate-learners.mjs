@@ -107,7 +107,7 @@ async function quiz(phase,a){
  }else{
   const n=a.steps.length;
   // The blind run manipulates positions in the displayed list, ignoring the labels and correct order.
-  prev=blind?list(n):practice?[...a.start]:[1,3,0,2];
+  prev=blind?list(n):[...a.start];
   options=blind?perms(list(n)):[list(n)];
   if(practice&&profile===6)options.unshift([1,0,...list(n).slice(2)]);
  }

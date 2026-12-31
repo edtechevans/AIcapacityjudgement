@@ -311,7 +311,13 @@ function courses(){const g=GRADES[state.grade],k=count(state.grade),s=score(stat
  certificate()+(showResume?'<button type="button" class="btn resume-module" data-lesson="'+resuming.id+'">Continue '+resuming.id+' · '+esc(resuming.title)+' →</button>':'')+
  '<section class="course-library" aria-labelledby="all-lessons-heading"><div class="section-top compact"><div><h2 id="all-lessons-heading" class="smaller-heading">'+(state.track==="all"?"All "+total+" modules":trackLabel(state.track))+'</h2></div><span class="small muted">'+all.filter(l=>state.records[l.id]?.completed).length+' of '+all.length+' practised</span></div>'+["capacity","judgement"].filter(track=>state.track==="all"||state.track===track).map(track=>'<div class="strand-heading">'+(track==="capacity"?"01 · AI Capacity":"02 · AI Judgement")+' <span class="strand-count">'+pathInfo(state.grade,track).done+' / 3 practised</span></div><div class="lesson-grid">'+all.filter(l=>l.track===track).map(l=>linkLesson(l)).join("")+'</div>').join("")+'</section><button class="btn btn-outline btn-small" data-action="'+(s?"snapshot":"diagnostic")+'">'+(s?"See my snapshot":"Optional check-in · 6 questions")+'</button>'+seniorStudioBanner()+gradeMissionHtml(state.grade)+'<div class="course-privacy"><span class="privacy-icon" aria-hidden="true">⌁</span> '+(saveFailed?"Your progress could not be saved.":"Your progress stays in this browser.")+'</div></main>';}
 function beginDiagnostic(){diagnosticRun={grade:state.grade,index:0,answers:Array(6).fill(null)};goto("diagnostic")}
-function diagnostic(){if(!diagnosticRun||diagnosticRun.grade!==state.grade){diagnosticRun={grade:state.grade,index:0,answers:Array(6).fill(null)}}const d=diagnosticRun,idx=d.index,q=DIAGNOSTICS[d.grade][idx],strand=STRANDS.find(s=>s.id===q[0]);return '<main id="main-content" class="lesson-layout page"><button class="back" data-action="courses">← Back to modules</button><div class="lesson-panel"><div class="eyebrow">Grade '+d.grade+' · Starting snapshot</div><h1 id="main-title" tabindex="-1">Which ideas could you practise?</h1><div class="check-progress"><span>Question '+(idx+1)+' of 6</span><span>'+trackLabel(strand.track)+'</span></div><div class="step-meter" role="progressbar" aria-label="Check-in question progress" aria-valuemin="0" aria-valuemax="6" aria-valuenow="'+(idx+1)+'"><div style="width:'+((idx+1)/6*100)+'%"></div></div>'+readingTools(wordHelp(KNOWLEDGE[d.grade+"-"+q[0]]),state.reading==="comfortable")+'<div class="step-content"><fieldset class="challenge-box"><legend id="diagnostic-question" tabindex="-1">'+esc(q[1])+'</legend><p class="small muted">Choose one answer.</p><div class="option-list">'+q[2].map((option,i)=>'<label class="option '+(d.answers[idx]===i?"chosen":"")+'"><input type="radio" name="diagnostic-choice" value="'+i+'" '+(d.answers[idx]===i?"checked":"")+'><span class="option-letter">'+String.fromCharCode(65+i)+'</span><span>'+esc(option)+'</span></label>').join("")+'</div></fieldset></div><div class="step-controls"><button class="btn btn-outline" data-action="diag-prev" '+(idx===0?"disabled":"")+'>← Previous</button><button class="btn" data-action="diag-next" '+(d.answers[idx]===null?"disabled":"")+'>'+(idx===5?"See my learning snapshot →":"Continue →")+'</button></div><p class="privacy-note">Only your choices and the resulting practice suggestions are saved to this browser. You can retake the snapshot whenever you want.</p></div></main>';}
+// These are display positions only. Saved snapshots still use the original option index.
+const checkInPositions={6:[2,0,1,0,2,1],7:[0,2,2,1,0,1],8:[1,2,0,1,0,2],9:[1,0,2,2,1,0],10:[2,1,0,0,1,2],11:[0,2,1,2,0,1],12:[1,0,0,2,2,1]};
+function checkInOrder(grade,index,key){
+ const start=(key-checkInPositions[grade][index]+3)%3;
+ return [start,(start+1)%3,(start+2)%3];
+}
+function diagnostic(){if(!diagnosticRun||diagnosticRun.grade!==state.grade){diagnosticRun={grade:state.grade,index:0,answers:Array(6).fill(null)}}const d=diagnosticRun,idx=d.index,q=DIAGNOSTICS[d.grade][idx],strand=STRANDS.find(s=>s.id===q[0]);return '<main id="main-content" class="lesson-layout page"><button class="back" data-action="courses">← Back to modules</button><div class="lesson-panel"><div class="eyebrow">Grade '+d.grade+' · Starting snapshot</div><h1 id="main-title" tabindex="-1">Which ideas could you practise?</h1><div class="check-progress"><span>Question '+(idx+1)+' of 6</span><span>'+trackLabel(strand.track)+'</span></div><div class="step-meter" role="progressbar" aria-label="Check-in question progress" aria-valuemin="0" aria-valuemax="6" aria-valuenow="'+(idx+1)+'"><div style="width:'+((idx+1)/6*100)+'%"></div></div>'+readingTools(wordHelp(KNOWLEDGE[d.grade+"-"+q[0]]),state.reading==="comfortable")+'<div class="step-content"><fieldset class="challenge-box"><legend id="diagnostic-question" tabindex="-1">'+esc(q[1])+'</legend><p class="small muted">Choose one answer.</p><div class="option-list">'+checkInOrder(d.grade,idx,q[3]).map((i,position)=>'<label class="option '+(d.answers[idx]===i?"chosen":"")+'"><input type="radio" name="diagnostic-choice" value="'+i+'" '+(d.answers[idx]===i?"checked":"")+'><span class="option-letter">'+String.fromCharCode(65+position)+'</span><span>'+esc(q[2][i])+'</span></label>').join("")+'</div></fieldset></div><div class="step-controls"><button class="btn btn-outline" data-action="diag-prev" '+(idx===0?"disabled":"")+'>← Previous</button><button class="btn" data-action="diag-next" '+(d.answers[idx]===null?"disabled":"")+'>'+(idx===5?"See my learning snapshot →":"Continue →")+'</button></div><p class="privacy-note">Only your choices and the resulting practice suggestions are saved to this browser. You can retake the snapshot whenever you want.</p></div></main>';}
 function quadrant(){
  const areas=[
  ["low-high","Build practical capacity","Use thoughtful decisions as a springboard to experiment and create."],
@@ -321,7 +327,7 @@ function quadrant(){
  ];
  return '<div class="quadrant-map" role="group" aria-label="Four possible learning moves across AI Capacity and AI Judgement"><div class="quad-axis-top">Growing judgement ↑</div><div class="quadrant">'+areas.map(([id,name,desc])=>'<div class="quad quad-'+id+'"><h3>'+esc(name)+'</h3><p>'+esc(desc)+'</p></div>').join("")+'</div><div class="quad-bottom">← Building capacity <span>Growing capacity →</span></div></div>';
 }
-function reviewAnswers(grade){const d=state.diagnostics[grade];if(!d||!d.completed)return "";return '<details class="answer-review"><summary>Review my six starting decisions and feedback</summary><ol>'+DIAGNOSTICS[grade].map((q,i)=>'<li><strong>'+esc(q[1])+'</strong><p class="small">Your choice: '+esc(q[2][d.answers[i]])+'</p><p class="small '+(d.answers[i]===q[3]?"complete":"")+'">Most defensible choice: '+esc(q[2][q[3]])+'</p><p class="small muted">'+esc(q[4])+'</p></li>').join("")+'</ol></details>';}
+function reviewAnswers(grade){const d=state.diagnostics[grade];if(!d||!d.completed)return "";return '<details class="answer-review"><summary>Review my six starting decisions and feedback</summary><ol>'+(d.edition===2?DIAGNOSTICS:ORIGINAL_CHECK_INS)[grade].map((q,i)=>'<li><strong>'+esc(q[1])+'</strong><p class="small">Your choice: '+esc(q[2][d.answers[i]])+'</p><p class="small '+(d.answers[i]===q[3]?"complete":"")+'">Most defensible choice: '+esc(q[2][q[3]])+'</p><p class="small muted">'+esc(q[4])+'</p></li>').join("")+'</ol></details>';}
 function snapshot(){
  const results=score(state.grade),total=count(state.grade),recommended=recs(state.grade);
  const checkIn=results?
@@ -497,8 +503,7 @@ function applicationPassed(l,w){
 function applicationInteractionHtml(l,w){
  const a=applicationSpec(l);
  if(a.kind==="sequence"&&!(w.applyOrder||[]).length){
-   const base=a.steps.map((_,i)=>i);
-   w.applyOrder=base.length===4?[1,3,0,2]:base.slice().reverse();
+   w.applyOrder=a.start ? a.start.slice() : a.steps.map((_,i)=>i).reverse();
  }
  let controls="";
  if(a.kind==="single")controls='<div class="option-list">'+a.options.map((x,i)=>'<label class="option '+(w.applyChoice===i?"chosen":"")+'"><input type="radio" name="apply-choice" value="'+i+'" '+(w.applyChoice===i?"checked":"")+'><span class="option-letter">'+String.fromCharCode(65+i)+'</span><span>'+esc(x[0])+'</span></label>').join("")+'</div>';
@@ -575,13 +580,20 @@ function passedFinalCheck(l,r){
 }
 // Two different questions about the same facts. After a mismatch a third
 // reader asks about another detail. A reload keeps this extra check.
+function decisionNotes(id){
+ const pair={
+  "7-B3":[["Lin · Printed stickers","You may sell them at the school fair."],["Jo · Online images","Share them for free and credit me."]],
+  "8-B1":[["My estimate","4 × ¥20 = ¥80"],["The order","4 × ¥19 = ¥76"]]
+ }[id];
+ return pair?'<div class="worked-contrast">'+pair.map(([name,note])=>'<div class="response-example"><strong>'+esc(name)+'</strong><p>'+esc(note)+'</p></div>').join("")+'</div>':"";
+}
 function decisionHtml(l,w,r){
  const d=STUDENT_PROJECTS[l.id].decision, count=r.decisionRetry?3:2;
  const prompts=d.items.slice(0,count).map((q,i)=>
   '<fieldset class="case-group"><legend>'+(i+1)+'. '+esc(q.ask)+'</legend><div class="case-choices case-line">'+q.options.map((v,j)=>
    '<label><input type="radio" name="decision-'+i+'" value="'+j+'" '+(w.decisionAnswers?.[i]===j?'checked':'')+'><span>'+esc(v)+'</span></label>').join("")+'</div></fieldset>').join("");
  return '<section class="case-work"><h2 id="stage-title" tabindex="-1">'+esc(d.title)+'</h2>'+
-  '<p class="case-opening">'+esc(d.brief)+'</p><p>Use the details above. Choose one answer for each question.</p>'+prompts+
+  '<p class="case-opening">'+esc(d.brief)+'</p>'+decisionNotes(l.id)+'<p>Use the details above. Choose one answer for each question.</p>'+prompts+
   (w.decisionMessage?'<p class="case-retry" role="alert" id="decision-help" tabindex="-1">'+esc(w.decisionMessage)+'</p>':'')+
   '<div class="case-submit"><button class="btn" data-action="check-decision">Check my answers →</button></div></section>';
 }
@@ -832,19 +844,19 @@ if(stage===0){
 }
 if(stage===1){
  body='<div class="eyebrow">Two responses</div><h2 id="stage-title" tabindex="-1">What would you change?</h2>'+
- '<div class="case-situation"><strong>The situation</strong><p>'+esc(STUDENT_CASES[l.id])+'</p></div><p>Read the first response. Would you keep any of it?</p>'+
- '<div class="worked-contrast"><div class="weak-example"><span class="worked-label">First idea</span><p>'+esc(example[0])+'</p></div>'+
- (w.modelSeen?'<div id="worked-model" class="strong-example" tabindex="-1"><span class="worked-label">Another way</span><p>'+esc(example[1])+'</p></div>':'<div class="model-hidden"><button class="btn btn-outline" data-action="model-reveal">Show another way →</button></div>')+'</div>'+
- (w.modelSeen?'<div class="learning-principle"><div class="principle-symbol">✳</div><div><strong>Why this matters</strong><p>'+esc(STUDENT_READINGS[l.id].modelWhy||k.core[2])+'</p></div></div><div class="learning-discuss"><strong>Discuss or reflect</strong><p>Which detail would you use to explain your choice?</p><details class="learning-support"><summary>Want a deeper challenge?</summary><p>'+esc(guide.stretch)+'</p></details></div>':'<p class="small muted">Compare your idea with the second response when you’re ready.</p>');
+ '<div class="case-situation"><strong>The situation</strong><p>'+esc(STUDENT_CASES[l.id])+'</p></div><p>What would you keep or change in this response?</p>'+
+ '<div class="worked-contrast"><div class="response-example"><span class="worked-label">First idea</span><p>'+esc(example[0])+'</p></div>'+
+ (w.modelSeen?'<div id="worked-model" class="response-example" tabindex="-1"><span class="worked-label">Another way</span><p>'+esc(example[1])+'</p></div>':'<div class="model-hidden"><button class="btn btn-outline" data-action="model-reveal">Show another way →</button></div>')+'</div>'+
+ (w.modelSeen?'<div class="learning-principle"><div class="principle-symbol">✳</div><div><strong>Why this matters</strong><p>'+esc(STUDENT_READINGS[l.id].modelWhy||k.core[2])+'</p></div></div><div class="learning-discuss"><strong>Discuss or reflect</strong><p>Which response would you use? Point to a detail that helped you decide.</p><details class="learning-support"><summary>Want a deeper challenge?</summary><p>'+esc(guide.stretch)+'</p></details></div>':'<p class="small muted">Compare your idea with the second response when you’re ready.</p>');
 }
 if(stage===2){
-  body='<h2 id="stage-title" tabindex="-1">Your turn</h2><p>'+esc(STUDENT_READINGS[l.id].practiceBridge||"")+'</p>'+coachingOptions(l,w,r)+learningLabHtml(l,w)+activityHtml(l,w);
+  body='<h2 id="stage-title" tabindex="-1">Your turn</h2><p>'+esc(STUDENT_READINGS[l.id].practiceBridge||"")+'</p>'+coachingOptions(l,w,r)+learningLabHtml(l,w)+(l.id==="8-A1"?'<details class="learning-support"><summary>Two buses leave at 4 pm. How could you tell the routes apart?</summary><p>Imagine the route names are folded under. You need the library. Can you tell which bus to take?</p><table><caption>Monday departures</caption><thead><tr><th scope="col">Route</th><th scope="col">Time</th></tr></thead><tbody><tr><th scope="row">First route</th><td>4 pm</td></tr><tr><th scope="row">Second route</th><td>4 pm</td></tr></tbody></table><details><summary>Unfold the route names</summary><p>The first route goes to the park. The second goes to the library.</p></details></details>':"")+activityHtml(l,w);
  }
  if(onProject(r,w)){
  body=projectHtml(l,w,r);
 }else if(stage===3){
  body='<h2 id="stage-title" tabindex="-1">'+esc(STUDENT_PROJECTS[l.id].title)+'</h2>'+projectRecap(l,r)+
- applicationInteractionHtml(l,w);
+ (l.id==="6-B1"?'<p>Which part must you do yourself this time? You can point or use a language you know well.</p>':"")+applicationInteractionHtml(l,w);
 }
 else if(stage===4){
  if(r.completed||readyToFinish(r)){
@@ -856,7 +868,9 @@ else if(stage===4){
  }else if(!r.decisionPassed){
   body=decisionHtml(l,w,r);
  }else{
-  body='<h2 id="stage-title" tabindex="-1">'+esc(STUDENT_PROJECTS[l.id].title)+'</h2><p class="case-opening">'+esc(STUDENT_PROJECTS[l.id].reply)+'</p><p>Talk, draw or point to a detail that supports your answer. Use any language. Your explanation stays private.</p>'+projectRecap(l,r)+'<h3>Try it somewhere else</h3><p>'+esc(STUDENT_READINGS[l.id].transferBridge||"")+'</p>'+
+  body='<h2 id="stage-title" tabindex="-1">'+esc(STUDENT_PROJECTS[l.id].title)+'</h2><p class="case-opening">'+esc(STUDENT_PROJECTS[l.id].reply)+'</p><p>Talk, draw or point to a detail that supports your answer. Use any language. Your explanation stays private.</p>' +projectRecap(l,r)+
+  (STUDENT_PROJECTS[l.id].think?'<details class="learning-support"><summary>One more question about the case</summary><p>'+esc(STUDENT_PROJECTS[l.id].think)+'</p></details>':"")+
+  '<h3>Try it somewhere else</h3><p>'+esc(STUDENT_READINGS[l.id].transferBridge||"")+'</p>'+
   transferChallengeHtml(l,w);
  }
 }
@@ -936,7 +950,7 @@ async function importProgress(file){
   const cleanDiagnostics={};
   for(const grade of [state.grade]){
    const d=data.diagnostics?.[grade];
-   if(d?.completed&&Array.isArray(d.answers)&&d.answers.length===6&&d.answers.every(n=>Number.isInteger(n)&&n>=0&&n<=2)){cleanDiagnostics[grade]={answers:d.answers.slice(),completed:true};}
+   if(d?.completed&&Array.isArray(d.answers)&&d.answers.length===6&&d.answers.every(n=>Number.isInteger(n)&&n>=0&&n<=2)){cleanDiagnostics[grade]={answers:d.answers.slice(),completed:true,...(d.edition===2?{edition:2}:{})};}
   }
   const cleanLegacy={};
   for(const [id,done] of Object.entries(data.legacyDone||{})){
@@ -1149,7 +1163,7 @@ if(action==="reading"){state.reading=state.reading==="comfortable"?"standard":"c
 if(action==="track"){state.track=t.dataset.track;persist();goto("courses");return}
 if(action==="diagnostic"||action==="retake"){beginDiagnostic();return}
 if(action==="diag-prev"){if(diagnosticRun&&diagnosticRun.index>0){diagnosticRun.index--;render(true,"diagnostic-question")}return}
-if(action==="diag-next"){if(!diagnosticRun)return;let idx=diagnosticRun.index;if(diagnosticRun.answers[idx]===null)return;if(idx<5){diagnosticRun.index++;render(true,"diagnostic-question")}else{state.diagnostics[state.grade]={answers:diagnosticRun.answers.slice(),completed:true,updated:new Date().toISOString()};diagnosticRun=null;persist();goto("snapshot")}return}
+if(action==="diag-next"){if(!diagnosticRun)return;let idx=diagnosticRun.index;if(diagnosticRun.answers[idx]===null)return;if(idx<5){diagnosticRun.index++;render(true,"diagnostic-question")}else{state.diagnostics[state.grade]={answers:diagnosticRun.answers.slice(),edition:2,completed:true,updated:new Date().toISOString()};diagnosticRun=null;persist();goto("snapshot")}return}
 if(action==="listen"){readLearningStep(document.querySelector(".step-content, .educator-stage-body"));return}
 if(action==="stop-listen"){stopLearningVoice();return}
 if(action==="concept-next"){const w=getPractice(state.lessonId);w.topicIndex=Math.min(2,(w.topicIndex||0)+1);w.maxTopic=Math.max(w.maxTopic||0,w.topicIndex);checkpoint(state.lessonId,0);goto("lesson",{focusStage:true,replace:true});return}

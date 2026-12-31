@@ -60,7 +60,7 @@ async function completeApplication(h,l){
  if(a.kind==="single")h.change({name:"apply-choice",value:String(a.options.findIndex(x=>x[1]===1))});
  else if(a.kind==="multi")a.options.forEach((x,i)=>{if(x[1]===1)h.change({dataset:{applyMulti:String(i)},checked:true})});
  else if(a.kind==="sort")a.items.forEach((x,i)=>h.change({dataset:{applySort:String(i)},value:String(x[1])}));
- else if(a.kind==="sequence"){const order=[1,3,0,2];for(let n=0;n<a.steps.length;n++){let j=order.indexOf(n);while(j>n){await h.click({action:"apply-move",index:String(j),dir:"-1"});const q=order[j];order[j]=order[j-1];order[j-1]=q;j--;}}}
+ else if(a.kind==="sequence"){const order=a.start.slice();for(let n=0;n<a.steps.length;n++){let j=order.indexOf(n);while(j>n){await h.click({action:"apply-move",index:String(j),dir:"-1"});const q=order[j];order[j]=order[j-1];order[j-1]=q;j--;}}}
  await h.click({action:"check-application"});
  assert.ok(h.html.includes(a.explanation),l.id+" missing application explanation");
  await h.click({action:"go-transfer"});await projectRound(h,l,1);
@@ -882,4 +882,61 @@ test("the garden camera explains why the timer and the animal guess belong toget
  assert.match(r.core[1],/animal photos.*tail/);
  assert.match(DATA.STUDENT_CASES["6-A1"],/close-up/);
  assert.match(r.example[1],/whole photo/);
+});
+
+test("visible check-in letters vary without changing earlier snapshots",async()=>{
+ const ctx=createContext({});
+ content(ctx);
+ const legacy=runInContext("ORIGINAL_CHECK_INS",ctx);
+ for(let grade=6;grade<=12;grade++){
+  const questions=DATA.DIAGNOSTICS[grade],positions=[0,0,0];
+  const answers=Array.from(legacy[grade],item=>item[3]);
+  const key="aicj-studio-v2";
+  const old={grade,gradeChosen:true,records:{},diagnostics:{[grade]:{answers,completed:true}}};
+  const h=app({[key]:JSON.stringify(old)},"#/grade/"+grade+"/snapshot");
+  for(const q of legacy[grade])assert.ok(h.html.includes(q[2][q[3]]),q[0]);
+  await h.click({action:"retake"});
+  for(const [i,q] of questions.entries()){
+   const order=Array.from(h.html.matchAll(/name="diagnostic-choice" value="(\d)"/g),m=>Number(m[1]));
+   assert.deepEqual([...order].sort(),[0,1,2]);
+   positions[order.indexOf(q[3])]++;
+   assert.equal(q[3],answers[i]);
+   h.change({name:"diagnostic-choice",value:String(q[3])});
+   await h.click({action:"diag-next"});
+  }
+  assert.deepEqual(positions,[2,2,2]);
+  const saved=JSON.parse(h.storage[key]).diagnostics[grade];
+  assert.equal(saved.edition,2);
+  assert.deepEqual(saved.answers,answers);
+  for(const q of questions)assert.ok(h.html.includes(q[2][q[3]]),q[0]);
+ }
+});
+
+test("examples, sequence starts and choice lengths do not signal a standard solution",()=>{
+ const starts=new Set();
+ for(const task of Object.values(DATA.V21_APPLY).filter(t=>t.kind==="sequence")){
+  assert.deepEqual([...task.start].sort(),[0,1,2,3]);
+  assert.notEqual(task.start.join(""),"0123");
+  assert.ok(!starts.has(task.start.join("")));
+  starts.add(task.start.join(""));
+ }
+ assert.equal(starts.size,11);
+ const pairs=Object.values(DATA.STUDENT_READINGS).map(r=>r.example);
+ const second=pairs.filter(([a,b])=>b.length>a.length).length;
+ assert.ok(second>=14&&second<=28);
+ const ctx=createContext({window:{}});
+ runInContext(read("content/educator-v4-data.js"),ctx);
+ const staff=Array.from(ctx.window.EDUCATOR_V4.courses).flatMap(c=>Array.from(c.modules))
+  .flatMap(m=>Object.values(m.tasks).flat()).filter(t=>t.kind==="single")
+  .map(t=>[t.options.map(o=>o[0]),t.options.findIndex(o=>o[1])]);
+ const quiz=Object.values(DATA.DIAGNOSTICS).flat().map(q=>[q[2],q[3]]);
+ for(const group of [staff,quiz]){
+  for(const fn of [Math.max,Math.min]){
+   const hits=group.filter(([choices,key])=>{
+    const sizes=choices.map(s=>s.trim().length);
+    return sizes.indexOf(fn(...sizes))===key;
+   });
+   assert.ok(hits.length<=group.length*0.45,"Review the lengths of the correct and alternative answers");
+  }
+ }
 });

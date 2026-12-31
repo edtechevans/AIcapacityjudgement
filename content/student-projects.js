@@ -6,8 +6,8 @@ const STUDENT_PROJECTS = {
     "reply": "The science board has space for one photo. Would you choose the mystery tail or the picture of Bean? What would your caption say?",
     "title": "Is that really a leopard?",
     "decision": {
-      "title": "Which picture belongs on the board?",
-      "brief": "In the full photo you can see a spotted tail, a collar and a name tag. The close-up shows just the tail. The garden camera takes a picture every ten seconds.",
+      "title": "Frame 20 · Full photo and close-up",
+      "brief": "Both views show frame 20. The full photo shows a spotted tail, a collar and a name tag. The close-up shows only the tail. The camera takes a picture every ten seconds.",
       "items": [
         {
           "ask": "A friend wants to know what the close-up left out. What would you point to?",
@@ -73,11 +73,12 @@ const STUDENT_PROJECTS = {
     ]
   },
   "6-A2": {
-    "reply": "Your buddy messages, “I’m at the music doors now.” What’s the shortest reply that would get them to the right room?",
+    "reply": "Your buddy says, “It’s raining. I’m at the music doors.” What short reply would get them to the right room for today’s meeting?",
+    "think": "Which instruction tells your buddy where to meet today? Why might yesterday’s route be wrong?",
     "title": "Which left?",
     "decision": {
       "title": "Where do we meet?",
-      "brief": "There’s a new meeting at 2 pm. The message says “Go to the designated creative space.” Your buddy asks what “designated” means. The teacher chose the art room. If it rains, meet in the library.",
+      "brief": "It’s the next day. This is a different meeting. The teacher has changed the rain plan. Today’s message says “Go to the designated creative space at 2 pm.” Your buddy asks what “designated” means. The teacher chose the art room. If it rains today, meet in the library.",
       "items": [
         {
           "ask": "Which word did your buddy ask about?",
@@ -144,6 +145,7 @@ const STUDENT_PROJECTS = {
   },
   "6-A3": {
     "reply": "“Can we take the signs down now?” asks the lunch helper. Which sign would you keep? What would convince you it works?",
+    "think": "Who noticed the arrow? What would you change, and which number would you check again tomorrow?",
     "title": "The mountain of cups",
     "decision": {
       "title": "Where can the sign go?",
@@ -214,6 +216,7 @@ const STUDENT_PROJECTS = {
   },
   "6-B1": {
     "reply": "The canteen manager says, “Why should I change lunch for everyone?” How could you answer without inventing a number?",
+    "think": "Think about the letter and the sums. Which part did you have to do yourself each time?",
     "title": "Don’t give away the ending",
     "decision": {
       "title": "How much help?",
@@ -284,6 +287,7 @@ const STUDENT_PROJECTS = {
   },
   "6-B2": {
     "reply": "A visitor asks, “Will I see 23 kinds today?” What would you say as you walk past the sign together?",
+    "think": "Can the park list tell us how many individual butterflies the staff saw? Point to the word that helped you decide.",
     "title": "250 butterflies. Or 250 kinds?",
     "decision": {
       "title": "Can we print this sign?",
@@ -354,6 +358,7 @@ const STUDENT_PROJECTS = {
   },
   "6-B3": {
     "reply": "“Can’t we show it just once?” asks the captain. What could the club put on screen today that everyone could enjoy?",
+    "think": "Use an invented team. Even after a name changes, what else might tell a teammate who the story is about?",
     "title": "The missing goalkeeper",
     "decision": {
       "title": "What can the coach see?",
@@ -424,6 +429,7 @@ const STUDENT_PROJECTS = {
   },
   "7-A1": {
     "reply": "A Grade 3 visitor holds out a wet leaf. How would you explain the app’s limits without using the word “data”?",
+    "think": "You want to test the effect of sunlight. What must stay in the same place for the next photo?",
     "title": "The leaf that changed its name",
     "decision": {
       "title": "What changed in the photo?",
@@ -494,6 +500,7 @@ const STUDENT_PROJECTS = {
   },
   "7-A2": {
     "reply": "Someone wants to plant trees outside every classroom based on your readings. Which part of that idea would you be ready to defend?",
+    "think": "You could open three papers. Which measurement would make one of them useful for the path?",
     "title": "Can we actually answer that?",
     "decision": {
       "title": "Can a roof tell us about our path?",
@@ -564,6 +571,7 @@ const STUDENT_PROJECTS = {
   },
   "7-A3": {
     "reply": "The editor can give you just one line on the cover. How would you make the bus story sound like you?",
+    "think": "Which word changes the facts? Which detail makes this sound like your own story?",
     "title": "That sounds nothing like me",
     "decision": {
       "title": "Did I really say that?",
@@ -634,6 +642,7 @@ const STUDENT_PROJECTS = {
   },
   "7-B1": {
     "reply": "Your teammate has thirty seconds before they speak. Give them a hint that leaves the best bit for them to work out.",
+    "think": "Sketch your point, a reason and an example. On Monday, what should a partner listen for?",
     "title": "One more hint?",
     "decision": {
       "title": "Give your partner a hint",
@@ -704,10 +713,11 @@ const STUDENT_PROJECTS = {
   },
   "7-B2": {
     "reply": "A friend asks, “So can we skate after school?” What do you know about getting in today? What would you check before leaving?",
+    "think": "Which gate did your friend use yesterday? Which record tells you about that gate now?",
     "title": "Three posts, one rumour",
     "decision": {
       "title": "Text a friend on the way",
-      "brief": "A ranger says the north gate is shut. A photo shows people entering through the south gate this morning. A later notice says the south gate closes at noon.",
+      "brief": "It’s 1 pm the next day. Today a ranger says the north gate is shut. A photo from 9 am today shows people entering the south gate. A later notice says the south gate closes at noon today.",
       "items": [
         {
           "ask": "Which record supports a message about the north gate?",
@@ -760,7 +770,7 @@ const STUDENT_PROJECTS = {
         "task": "What can we tell a friend?",
         "notes": [
           {"name": "Screenshot", "text": "The top line says “Works complete”. In the corner the year is two years ago.", "claim": "The screenshot is dated this week.", "verdict": 1, "options": ["Look for a current notice.", "Limit the correction to this week."], "pick": 0, "reason": "The headline is two years old."},
-          {"name": "Voice note", "text": "A friend says, “I walked through the south gate at 4 today.”", "claim": "A friend says they used the south gate today.", "verdict": 0, "options": ["Attribute the report to the friend.", "Look for a current notice."], "pick": 0, "reason": "A personal visit covers one entrance."},
+          {"name": "Voice note", "text": "A friend says, “I walked through the south gate at 4 pm today.”", "claim": "A friend says they used the south gate today.", "verdict": 0, "options": ["Attribute the report to the friend.", "Look for a current notice."], "pick": 0, "reason": "A personal visit covers one entrance."},
           {"name": "Office notice", "text": "The north gate is shut for repairs until Friday. The south gate remains open.", "claim": "The office gives a reason for the closure.", "verdict": 0, "options": ["Attribute the report to the friend.", "Correct the rumour with the gate names."], "pick": 1, "reason": "The two entrances have different arrangements."},
           {"name": "Future plans", "text": "The office says next year’s plans are still being discussed.", "claim": "The park will stay open next year.", "verdict": 2, "options": ["Correct the rumour with the gate names.", "Limit the correction to this week."], "pick": 1, "reason": "A discussion can still go either way.", "hint": "The office is still discussing next year. Do we know the result?"}
         ],
@@ -774,10 +784,11 @@ const STUDENT_PROJECTS = {
   },
   "7-B3": {
     "reply": "The printer offers ten free stickers if you agree right now. How would you answer with the artist’s note in front of you?",
+    "think": "Whose note covers a sale at the fair? What would you need to know before taking a paid online order?",
     "title": "Can I use your dragon?",
     "decision": {
       "title": "Two dragons and a school fair",
-      "brief": "Two more artists offer new designs. Lin allows printed stickers for sale at the school fair. Jo allows free online sharing with credit. Neither mentions paid online orders.",
+      "brief": "Lin and Jo each sent a note about a new design. Neither note mentions paid online orders.",
       "items": [
         {
           "ask": "Whose note lets the team sell stickers at the fair?",
@@ -844,6 +855,7 @@ const STUDENT_PROJECTS = {
   },
   "8-A1": {
     "reply": "You’re holding the bus door. Someone runs up with a screenshot of the wrong time. What would you show them first?",
+    "think": "What could you hide on a timetable to make two routes look the same?",
     "title": "Two answers for the last bus",
     "decision": {
       "title": "Where did the bus time change?",
@@ -914,6 +926,7 @@ const STUDENT_PROJECTS = {
   },
   "8-A2": {
     "reply": "“The chart looks fine on my screen.” Which two places might still show the wrong waiting time?",
+    "think": "The spreadsheet is right now. Which family might still have the wrong number? You can draw where each copy went.",
     "title": "The report that missed a stop",
     "decision": {
       "title": "Which copy is out of date?",
@@ -984,6 +997,7 @@ const STUDENT_PROJECTS = {
   },
   "8-A3": {
     "reply": "You can move one arrow or resize one number before the next tour. Which would you change first? Who would you ask to try it?",
+    "think": "Six of eight visitors arrived. Where did the other two turn? What one change would you test there?",
     "title": "Where is room 204?",
     "decision": {
       "title": "Walk the route with a visitor",
@@ -1054,10 +1068,11 @@ const STUDENT_PROJECTS = {
   },
   "8-B1": {
     "reply": "A friend says you used a calculator so none of this counts. Which part of your working would you show them?",
+    "think": "Which line shows how you rounded? How could you explain the extra yuan?",
     "title": "Who did the maths?",
     "decision": {
       "title": "Did I round up?",
-      "brief": "I worked out a rough total of ¥80 in my head. A calculator gave ¥76. My friend asked how far off I was.",
+      "brief": "Four snacks cost ¥19 each. I worked out a rough total in my head and checked it with a calculator. My friend asked how far off I was.",
       "items": [
         {
           "ask": "Which amount shows my estimate?",
@@ -1124,6 +1139,7 @@ const STUDENT_PROJECTS = {
   },
   "8-B2": {
     "reply": "“My post disappeared!” says the bake sale organiser. What happened to it? How could you help them without hiding the bus change?",
+    "think": "A translation went up at four. How could we find out whether new families saw it in time to act?",
     "title": "Why is the bake sale first?",
     "decision": {
       "title": "Two spaces on the screen",
@@ -1264,6 +1280,7 @@ const STUDENT_PROJECTS = {
   },
   "9-A1": {
     "reply": "The supplier wants to quote your test on its website. What is the strongest honest sentence it could use?",
+    "think": "Which mistake matters most to a family? What question would you add to the next test?",
     "title": "Four out of four",
     "decision": {
       "title": "Does a perfect score hold up?",
@@ -1334,6 +1351,7 @@ const STUDENT_PROJECTS = {
   },
   "9-A2": {
     "reply": "The editor can pay for one improvement. Would you spend it on faster drafts or on checking the details? Use a figure from the trial.",
+    "think": "Which notice was ready first? What would both writers need before you called one method faster?",
     "title": "The five-minute newsletter",
     "decision": {
       "title": "Which notice reached families first?",
@@ -1404,6 +1422,7 @@ const STUDENT_PROJECTS = {
   },
   "9-A3": {
     "reply": "A visitor looks at your poster and asks, “Can I join if I’ve never built anything?” Which detail on the poster should answer that?",
+    "think": "Use Jo’s fictional log. How could you show the wiring work? What would Jo need to agree to before publication?",
     "title": "Who gets to hold the tools?",
     "decision": {
       "title": "Who built the robot?",
@@ -1474,6 +1493,7 @@ const STUDENT_PROJECTS = {
   },
   "9-B1": {
     "reply": "Sam says, “I don’t know how to start that conversation.” Imagine one opening line Sam could use with a trusted adult.",
+    "think": "Sam would rather speak in private. How could Sam ask for help if the first adult is busy? Keep your example about Sam.",
     "title": "“Please don’t tell anyone”",
     "decision": {
       "title": "Sam asks for help",
@@ -1544,10 +1564,11 @@ const STUDENT_PROJECTS = {
   },
   "9-B2": {
     "reply": "A reader reposted your first story and went offline. What correction would still make sense to someone who sees it on its own?",
+    "think": "Clip 1 was about exams. Clip 2 was about Sunday repairs. Which fact can the news desk correct? What is still unknown?",
     "title": "The eight-second announcement",
     "decision": {
-      "title": "Eight seconds in the group chat",
-      "brief": "A second clip about school opening times ends with “school is closed”. In the full video the speaker adds “on Sunday for repairs”. A later school email gives a new opening time.",
+      "title": "Clip 2 · Sunday repairs",
+      "brief": "A different clip ends with “school is closed”. In the full video the speaker adds “on Sunday for repairs”. A later school email gives a new opening time.",
       "items": [
         {
           "ask": "Which source gives the missing words?",
@@ -1581,7 +1602,7 @@ const STUDENT_PROJECTS = {
     },
     "rounds": [
       {
-        "brief": "An eight-second clip sounds like the head of school cancelling exams. “Please let this be real,” someone writes. You’re on the news desk. What can you confirm?",
+        "brief": "Clip 1 · Exams. An eight-second clip sounds like the head of school cancelling exams. “Please let this be real,” someone writes. You’re on the news desk. What can you confirm?",
         "task": "What can we tell our classmates?",
         "notes": [
           {"name": "Forward", "text": "The person who sent it says, “My cousin sent it to me. I wasn’t there.”", "claim": "The sender filmed the event in person.", "verdict": 1, "options": ["Credit the person who shared it.", "Trace the clip further back."], "pick": 1, "reason": "The sender received a copy."},
@@ -1614,6 +1635,7 @@ const STUDENT_PROJECTS = {
   },
   "9-B3": {
     "reply": "The café has one extra interview slot. What should happen before the manager decides who gets it?",
+    "think": "The owner has one interview left and two people were overlooked. How could the owner deal with both fairly?",
     "title": "Who got an interview?",
     "decision": {
       "title": "One interview left",
@@ -1684,6 +1706,7 @@ const STUDENT_PROJECTS = {
   },
   "10-A1": {
     "reply": "The actor offers to speak more slowly. Which error might that help with? Which one needs a different fix?",
+    "think": "If every word were correct but the joke arrived late, what would you measure at rehearsal? Who should judge it?",
     "title": "Perfect, according to the brochure",
     "decision": {
       "title": "One missing word",
@@ -1754,6 +1777,7 @@ const STUDENT_PROJECTS = {
   },
   "10-A2": {
     "reply": "The office rings. There are five minutes left and no second reader yet. What could you safely do in that time?",
+    "think": "Read just the first phone line. “Main pool closed. Small pool open for lessons only.” Where would you go with a lesson? What if you had no lesson? Try this with readers of both languages.",
     "title": "The quickest way to say “closed”",
     "decision": {
       "title": "What fits on the lock screen?",
@@ -1824,6 +1848,7 @@ const STUDENT_PROJECTS = {
   },
   "10-A3": {
     "reply": "The exhibition opens tomorrow. Which route through your guide would you want to watch someone try one last time?",
+    "think": "Who needs to return before we can say the route works? What should someone using only a keyboard be able to do?",
     "title": "A map you can hear",
     "decision": {
       "title": "Three links called “here”",
@@ -1894,6 +1919,7 @@ const STUDENT_PROJECTS = {
   },
   "10-B1": {
     "reply": "The editor asks, “Why did you put the weaker wording back?” Answer with a detail from your survey.",
+    "think": "You may ask a tool to flag unclear phrases. Which other kinds of feedback would need separate permission?",
     "title": "Could you defend that sentence?",
     "decision": {
       "title": "What can we claim about the ride?",
@@ -1931,7 +1957,7 @@ const STUDENT_PROJECTS = {
     },
     "rounds": [
       {
-        "brief": "Your group argues for a later school start. Editing help is allowed. A polished sentence appears in the draft and nobody can explain it. Should it stay?",
+        "brief": "Your group argues for a later school start. A tool may only mark unclear phrases. A polished sentence appears in the draft and nobody can explain it. Should it stay?",
         "task": "How much editing is allowed?",
         "notes": [
           {"name": "Task sheet", "text": "Your grade depends on choosing evidence and explaining how it supports your position.", "claim": "Selecting evidence is part of the assessed work.", "verdict": 0, "options": ["Ask the tool to weigh the evidence.", "Choose and weigh the examples myself."], "pick": 1, "reason": "The selection shows my judgement."},
@@ -1964,6 +1990,7 @@ const STUDENT_PROJECTS = {
   },
   "10-B2": {
     "reply": "The maths lead asks whether to buy the tutor. Which question would you ask about the goal of the next lesson before answering?",
+    "think": "Give a headline that includes both scores. What would the department still need to know before buying the tutor?",
     "title": "Did the tutor help?",
     "decision": {
       "title": "Did scores really double?",
@@ -2034,6 +2061,7 @@ const STUDENT_PROJECTS = {
   },
   "10-B3": {
     "reply": "The family is standing by the bus. Who can act now, and what would they need to see?",
+    "think": "Six applications used the same file. One student complained. Whose record would you check before the bus leaves?",
     "title": "“Your place has been given away”",
     "decision": {
       "title": "Will the appeal come in time?",
@@ -2104,6 +2132,7 @@ const STUDENT_PROJECTS = {
   },
   "11-A1": {
     "reply": "The budget covers one more test. Which comparison would tell you whether the replacement model is worth paying for?",
+    "think": "Both scores are out of 20. Which test would you fund next? What result would stop you recommending either model?",
     "title": "The help desk with a 96% score",
     "decision": {
       "title": "Would you switch suppliers?",
@@ -2174,6 +2203,7 @@ const STUDENT_PROJECTS = {
   },
   "11-A2": {
     "reply": "Your supervisor points to a paragraph with the missing citation. Which sentence could stay if the article never turns up?",
+    "think": "“Reading time rose.” “The new programme caused it.” Which claim could a separate reading survey help you establish?",
     "title": "The citation that goes nowhere",
     "decision": {
       "title": "Does this source belong here?",
@@ -2244,6 +2274,7 @@ const STUDENT_PROJECTS = {
   },
   "11-A3": {
     "reply": "The front desk can maintain one service next term. How would you keep it usable for the visitor who struggled with small print?",
+    "think": "How would you run the trial again without giving either route a head start? What would you ask families at the desk?",
     "title": "“I just need to know where to go”",
     "decision": {
       "title": "Did the second route have an advantage?",
@@ -2314,6 +2345,7 @@ const STUDENT_PROJECTS = {
   },
   "11-B1": {
     "reply": "A classmate says the railway clearly mattered. Can you agree with them and still challenge the claim that it mattered most?",
+    "think": "A trader credits the ferry. Can the railway still have mattered? Draw a timeline or talk through your reasoning.",
     "title": "Can you argue the other side?",
     "decision": {
       "title": "A second witness?",
@@ -2384,6 +2416,7 @@ const STUDENT_PROJECTS = {
   },
   "11-B2": {
     "reply": "An editor asks, “How many independent studies back this exact claim?” What would you need the editor to specify first?",
+    "think": "One study measured confidence and the other checked quiz answers. Which question can each study help you answer?",
     "title": "Five headlines, how many studies?",
     "decision": {
       "title": "Who disappeared from the results?",
@@ -2440,7 +2473,7 @@ const STUDENT_PROJECTS = {
         "task": "How far can the claim go?",
         "notes": [
           {"name": "Methods", "text": "Of 100 pupils who started, 60 finished. The reported percentage uses those 60.", "claim": "The published result excludes 40 starters.", "verdict": 0, "options": ["Name the denominator in the summary.", "Disclose the funding and check the analysis process."], "pick": 0, "reason": "The result describes those who finished."},
-          {"name": "Second trial", "text": "A different team recruited its own students and used a new test of the same skill.", "claim": "There is now a separate source of data.", "verdict": 0, "options": ["Name the denominator in the summary.", "List a second trial with a note on the test."], "pick": 1, "reason": "Different participants add independent evidence."},
+          {"name": "Second trial", "text": "A different team studied tutoring with a new group and a different measure.", "claim": "There is now a separate source of data.", "verdict": 0, "options": ["Name the denominator in the summary.", "List a second trial with a note on the test."], "pick": 1, "reason": "Different participants add independent evidence."},
           {"name": "Outcome table", "text": "The first trial measured confidence. The second measured answers on a quiz.", "claim": "The trials measured the same outcome.", "verdict": 1, "options": ["List a second trial with a note on the test.", "Report confidence and test scores separately."], "pick": 1, "reason": "Feeling able and answering correctly differ."},
           {"name": "Funding line", "text": "The tool maker paid for the first trial. No record here describes its role in analysis.", "claim": "The maker changed the final numbers.", "verdict": 2, "options": ["Disclose the funding and check the analysis process.", "Report confidence and test scores separately."], "pick": 0, "reason": "Funding raises a question without proving interference."}
         ],
@@ -2454,6 +2487,7 @@ const STUDENT_PROJECTS = {
   },
   "11-B3": {
     "reply": "A student asks why they have to tell their story all over again. How could the office fix the problem without adding work for them?",
+    "think": "If all eight tickets reopened today, who might still be worse off tomorrow? What would repair a missed deadline?",
     "title": "A shorter queue for whom?",
     "decision": {
       "title": "What did “closed” mean?",
@@ -2524,6 +2558,7 @@ const STUDENT_PROJECTS = {
   },
   "12-A1": {
     "reply": "The travel desk wants a one-line permission setting for the agent. Which action should always stop for a person?",
+    "think": "Suppose the confirmation arrived on time. Which action, if any, was still outside the brief?",
     "title": "The agent that booked twice",
     "decision": {
       "title": "Would you press Book again?",
@@ -2594,6 +2629,7 @@ const STUDENT_PROJECTS = {
   },
   "12-A2": {
     "reply": "The communications lead has one minute before reconnecting the queue. Which failed test would make you stop the restart?",
+    "think": "What can go out now? Who might still act on the old message, and how would you find out?",
     "title": "The alert that outran its editor",
     "decision": {
       "title": "Did anyone read the alert?",
@@ -2664,6 +2700,7 @@ const STUDENT_PROJECTS = {
   },
   "12-A3": {
     "reply": "The showcase headline reads “We tripled participation”. Replace it with a claim you could defend to a club leader.",
+    "think": "Visits tripled during the club fair. What can you claim about joining?",
     "title": "The demo got applause",
     "decision": {
       "title": "Which headline belongs at the showcase?",
@@ -2734,6 +2771,7 @@ const STUDENT_PROJECTS = {
   },
   "12-B1": {
     "reply": "The supervisor says, “You trusted the tool last week.” Which difference between the two jobs would you explain first?",
+    "think": "Which observations could an intern contribute to the reference? Which judgements belong to the supervisor?",
     "title": "“Just run it through the tool”",
     "decision": {
       "title": "Who can defend this reference?",
@@ -2804,6 +2842,7 @@ const STUDENT_PROJECTS = {
   },
   "12-B2": {
     "reply": "A seminar guest calls the new study the final word. What result six months from now would change your conclusion?",
+    "think": "What would you keep equal? How would you stop the first attempt giving away the second?",
     "title": "Better writing, weaker writers?",
     "decision": {
       "title": "A better draft or lasting learning?",
@@ -2874,6 +2913,7 @@ const STUDENT_PROJECTS = {
   },
   "12-B3": {
     "reply": "A group asks, “If you fixed the software, why are we still waiting?” Explain what needs to happen for their case to be settled.",
+    "think": "If you chaired the meeting, what could continue today? What would have to wait, and whose account would you check?",
     "title": "The grants list went live too soon",
     "decision": {
       "title": "Which payments can go ahead?",
