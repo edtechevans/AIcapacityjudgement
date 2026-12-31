@@ -127,3 +127,15 @@ test("educator overview, teaching, and glossary have no automated WCAG A/AA viol
   expect(readable).toBe("");
  }
 });
+test("all eight educator modules retain their seven checks across reloads",async({page})=>{
+ test.setTimeout(120000);
+ await openEducators(page);
+ const ids=await page.locator("[data-educator-open]").evaluateAll(items=>items.map(x=>x.dataset.educatorOpen));
+ expect(new Set(ids).size).toBe(8);
+ for(const [i,id] of ids.entries()){
+  await completeModule(page,id);
+  await page.locator(".back[data-educator-back]").click();
+  await page.reload();
+  await expect(page.locator(".educator-finish")).toContainText((i+1)+" / 8 modules completed");
+ }
+});
