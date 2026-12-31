@@ -35,13 +35,18 @@ const STUDENT_READINGS = {
       "Compare a rule with a learned pattern.",
       "Say what the tool can do and name two limits.",
       "Name another way to check a fact."
+    ],
+    "replies": [
+      "A sentence can sound like one in your book and still get a fact wrong.",
+      "Did anyone give the tool your book? Think about how it picks the next word.",
+      "What would you need to see to know it checked a science book?"
     ]
   },
   "6-A2": {
     "goal": "I can change an instruction to get a more useful answer.",
     "core": [
       "A prompt is what you ask AI to do. “Tell me about plants” leaves a lot for the tool to guess.",
-      "Try “Explain how plants make food to a Grade 4 class. Use one example.” Who is the answer for? What should it include?",
+      "Try “Explain how plants make food to a Grade 4 class. Use one example.” Which words tell the tool who will read the answer?",
       "Compare the answers. Which is easier to understand? Check the science too. Simple words can still give the wrong idea."
     ],
     "example": [
@@ -70,6 +75,11 @@ const STUDENT_READINGS = {
       "Name the reader and the goal.",
       "Change one part of a prompt.",
       "Check the facts in both answers."
+    ],
+    "replies": [
+      "Moving the words to another page leaves the same words for both classes.",
+      "Naming the class helps the tool choose words the readers know.",
+      "A drawing might help. What would tell the tool how simple the words should be?"
     ]
   },
   "6-A3": {
@@ -105,6 +115,11 @@ const STUDENT_READINGS = {
       "Start with my own idea.",
       "Compare two suggestions.",
       "Show what I changed and why."
+    ],
+    "replies": [
+      "A longer arrow shows the way. Try reading the words from the back again.",
+      "A wider border leaves less space for the words. What is your friend trying to read?",
+      "Bigger letters are easier to see from the back. Ask your friend to try again."
     ]
   },
   "6-B1": {
@@ -140,14 +155,19 @@ const STUDENT_READINGS = {
       "Name the skill I need to practise.",
       "Choose help that leaves me thinking.",
       "Try another problem myself."
+    ],
+    "replies": [
+      "Your teacher wants to hear why you chose that reason.",
+      "A timer shows how long you took. What does your teacher want to hear you explain?",
+      "You could spell every word correctly and still have a weak reason. What is the goal?"
     ]
   },
   "6-B2": {
     "goal": "I can find a fact in an AI answer and check where it came from.",
     "core": [
       "The sign says “250 kinds of butterflies”. A source tells us where that number came from. Look for the park’s count sheet.",
-      "If you counted three butterflies and all three looked alike, you might have seen just one kind. A species is a kind of living thing.",
-      "Read the headings above the numbers. When did the park count? Did it count butterflies or different kinds?"
+      "You see three butterflies. Two are the same kind and the third is different. That makes three butterflies but only two species. A species is a kind of living thing.",
+      "Check the date on the park’s count sheet. Look at the column headings. Does 250 mean butterflies or different kinds of butterfly?"
     ],
     "example": [
       "“We saw 250 butterflies. I’ll put 250 kinds on the sign.”",
@@ -175,6 +195,11 @@ const STUDENT_READINGS = {
       "Pick a fact to check.",
       "Find where it came from.",
       "Say what I know and what I am unsure about."
+    ],
+    "replies": [
+      "A poster can copy a mistake. Where did the park first write down the count?",
+      "The count sheet can show which species the park recorded. Check the date and the column heading.",
+      "Both summaries could copy the same mistake. Look for the record the park made."
     ]
   },
   "6-B3": {
@@ -210,6 +235,11 @@ const STUDENT_READINGS = {
       "Spot details that identify someone.",
       "Check what I am allowed to share.",
       "Use a safe, made-up example."
+    ],
+    "replies": [
+      "The right size helps a photo print clearly. Who gets to say if you may upload it?",
+      "Check that the school allows this use and your teammate agreed to it. If unsure, stop and ask.",
+      "A photo taken yesterday could still be private. Who needs to agree before you share it?"
     ]
   },
   "7-A1": {
@@ -223,11 +253,11 @@ const STUDENT_READINGS = {
       "It got our practice pictures right. It can recognise any leaf.",
       "I’ll test new pictures in different light. I’ll compare the errors to see if the model uses light as a clue."
     ],
-    "question": "The model saw many leaves in shade while learning. Why might it miss a leaf in sunlight?",
+    "question": "A model saw leaves in shade while learning. In sunlight, it misses the same leaves. Which clue might it be using instead of leaf shape?",
     "choices": [
-      "Most of its leaf photos were taken in shade.",
-      "Its leaf photos came from different cameras.",
-      "Most of its leaf photos were taken in winter."
+      "How dark the photo is",
+      "Which camera took the photo",
+      "Which season it is"
     ],
     "answer": 0,
     "discuss": "Design four test photos. What must stay the same when you compare two models?",
@@ -245,6 +275,11 @@ const STUDENT_READINGS = {
       "Explain which clue a model may use.",
       "Compare mistakes on the same new pictures.",
       "Say what the test cannot show."
+    ],
+    "replies": [
+      "The model might use the dark background as a clue. Try the same leaf in sunlight.",
+      "Different cameras might matter. What difference in the light do we know about?",
+      "The example gives us no dates. Which change between the old and new photos can you see?"
     ]
   },
   "7-A2": {
@@ -280,6 +315,11 @@ const STUDENT_READINGS = {
       "Ask a question I can test.",
       "Find a real source.",
       "Check if it answers the question."
+    ],
+    "replies": [
+      "You could learn which path is busier. What would tell you how hot it gets?",
+      "Comparing temperatures at the same time helps you see whether the shaded path is cooler.",
+      "Distance will tell you how far to walk. What would you need a thermometer for?"
     ]
   },
   "7-A3": {
@@ -315,6 +355,11 @@ const STUDENT_READINGS = {
       "Describe my original point.",
       "Spot a change in meaning.",
       "Explain which edit I chose."
+    ],
+    "replies": [
+      "Changing “some” to “all” includes everyone in the group. That changes your claim.",
+      "“Remained” means “stayed” here. Which word tells you how many people stayed?",
+      "“Some students in our group” still means “some of us”. Look for a change in the number."
     ]
   },
   "7-B1": {
@@ -350,6 +395,11 @@ const STUDENT_READINGS = {
       "Name the skill I am learning.",
       "Choose a useful hint.",
       "Show what I can do alone."
+    ],
+    "replies": [
+      "A worked step shows you what to do. How could you get help and still choose the step?",
+      "A question can point you towards a clue while you decide what to do.",
+      "With three steps to copy, what would be left for you to work out?"
     ]
   },
   "7-B2": {
@@ -385,6 +435,11 @@ const STUDENT_READINGS = {
       "Trace a claim back to its source.",
       "Compare two separate records.",
       "Explain what I would share."
+    ],
+    "replies": [
+      "All three reports lead back to one photo. Look for a separate record to check it.",
+      "Which site has a second photo of its own? Trace each report back to the picture it used.",
+      "You counted the sites. Count the different pictures they used."
     ]
   },
   "7-B3": {
@@ -420,6 +475,11 @@ const STUDENT_READINGS = {
       "Check who owns the work.",
       "Ask about permission for this use.",
       "Give credit for the help I used."
+    ],
+    "replies": [
+      "The class already has permission to display it. What new use might happen at the fair?",
+      "Permission to display a design may leave out selling copies. Ask the creator first.",
+      "The wall size matters for a display. What might someone pay for at the fair?"
     ]
   },
   "8-A1": {
@@ -455,6 +515,11 @@ const STUDENT_READINGS = {
       "Name a detail a tool can use.",
       "Compare two results fairly.",
       "Explain how missing information might change the answer."
+    ],
+    "replies": [
+      "Both tools need Monday’s timetable to answer the same question about Monday.",
+      "Two replies can have the same length and give times for different days.",
+      "You can open both apps at noon and still be looking at different timetables."
     ]
   },
   "8-A2": {
@@ -490,6 +555,11 @@ const STUDENT_READINGS = {
       "Plan which steps I do.",
       "Check claims before using them.",
       "Explain what I changed."
+    ],
+    "replies": [
+      "A queue might have formed while no one was watching. What did the team actually measure?",
+      "Zero would mean someone measured no wait. Here the team has no measurement.",
+      "A missing time tells you nothing about which buses ran. Describe the gap in the records."
     ]
   },
   "8-A3": {
@@ -525,6 +595,11 @@ const STUDENT_READINGS = {
       "Find out what users need.",
       "Compare possible designs.",
       "Test a change with users."
+    ],
+    "replies": [
+      "The lift gives the visitor a way to reach the room without taking the stairs.",
+      "The visitor already knows the room number. What stops them getting there?",
+      "A second copy shows the same stairs. Which other way could the visitor reach the room?"
     ]
   },
   "8-B1": {
@@ -560,6 +635,11 @@ const STUDENT_READINGS = {
       "Explain which skill matters.",
       "Compare working with and without a tool.",
       "Explain which choice helps me learn."
+    ],
+    "replies": [
+      "The tool would do the adding. That is the part you need to practise.",
+      "After you hear the prices, who still has to add them?",
+      "A timer measures how long you take. Who works out the total?"
     ]
   },
   "8-B2": {
@@ -573,7 +653,7 @@ const STUDENT_READINGS = {
       "The top story must be the most useful one.",
       "I’ll compare which voices move up or down when the rule changes. I’ll also check what supports the top claim."
     ],
-    "question": "A school feed shows only posts from teams that won. Who could add a different experience of the same match?",
+    "question": "The school feed only shows posts by the winning team. Who could tell the story from the missing team’s side?",
     "choices": [
       "A second player from the winning side",
       "A player from the other side",
@@ -595,6 +675,11 @@ const STUDENT_READINGS = {
       "Name the rule behind a list.",
       "Compare which voices move up or down.",
       "Look for a missing point of view."
+    ],
+    "replies": [
+      "Another winner may have a different story too. Which team is missing from the feed?",
+      "Someone on the other side can describe the same match from the team that lost.",
+      "The captain is still on the winning team. Who played but has no voice here?"
     ]
   },
   "8-B3": {
@@ -630,6 +715,11 @@ const STUDENT_READINGS = {
       "Identify who benefits and who may miss out.",
       "Compare the costs of two approaches.",
       "Explain how to get a mistake fixed."
+    ],
+    "replies": [
+      "The reviewer needs permission to move a lesson so the learner can attend both.",
+      "Printing the same timetable again leaves the clash in place. Who can fix the entries?",
+      "A room count might reveal spare space. Who can actually move the lesson?"
     ]
   },
   "9-A1": {
@@ -665,6 +755,11 @@ const STUDENT_READINGS = {
       "Choose typical and unusual tests.",
       "Report how many tests passed out of the total.",
       "Explain why some errors matter more."
+    ],
+    "replies": [
+      "A cancellation changes the usual rule. You can see whether the bot still gives the regular time.",
+      "A new phrase tests whether the bot understands the wording. What would change the bus service itself?",
+      "A second regular route still follows the timetable. When might that timetable be wrong?"
     ]
   },
   "9-A2": {
@@ -700,6 +795,11 @@ const STUDENT_READINGS = {
       "Set the same test for both methods.",
       "Include the cost of corrections.",
       "Justify my choice with results."
+    ],
+    "replies": [
+      "Six minutes to draft plus four to edit makes ten minutes until the notice is ready.",
+      "Six minutes gets you a draft. What still has to happen before you send it?",
+      "Four minutes covers the edits. How long did it take to get something to edit?"
     ]
   },
   "9-A3": {
@@ -735,6 +835,11 @@ const STUDENT_READINGS = {
       "Check accuracy and permission.",
       "Spot a misleading image.",
       "Use audience feedback to improve it."
+    ],
+    "replies": [
+      "Where people stand and what they hold can suggest who did the building. Compare that with the real roles.",
+      "Everyone agreed to appear. Look at what the photograph suggests about their roles.",
+      "The names are correct. What might someone guess about the team from the picture alone?"
     ]
   },
   "9-B1": {
@@ -770,6 +875,11 @@ const STUDENT_READINGS = {
       "Spot pressure to keep secrets.",
       "Keep personal information private.",
       "Identify someone who can help."
+    ],
+    "replies": [
+      "Inviting someone you trust gives you support. Look for a message that tries to cut you off.",
+      "Asking you to keep the chat secret is a warning sign. You can leave and talk to a trusted adult.",
+      "Taking a break gives you a choice. Which message puts pressure on you to hide something?"
     ]
   },
   "9-B2": {
@@ -805,6 +915,11 @@ const STUDENT_READINGS = {
       "Find the original recording.",
       "Check the date and missing parts.",
       "Explain what is still uncertain."
+    ],
+    "replies": [
+      "A transcript of this clip starts at the same point. What happened before the clip began?",
+      "The full recording lets you hear how the sentence started and check what the speaker meant.",
+      "Slowing the clip down cannot restore the missing words. Which version starts earlier?"
     ]
   },
   "9-B3": {
@@ -818,11 +933,11 @@ const STUDENT_READINGS = {
       "The company saves time. That is enough reason to use it.",
       "I’ll check who gets rejected by mistake and ask how they can appeal. I’ll include the time and resources needed to correct errors."
     ],
-    "question": "A report gives the time to the first reply and the final hiring decision. What can it still not tell us?",
+    "question": "A hiring report shows how long each applicant waited for a first reply and for a final decision. Which question is still unanswered?",
     "choices": [
-      "Who lost an opportunity after a wrong decision?",
+      "Who missed a job because of a mistake?",
       "How long before people got an initial reply?",
-      "How much time passed between the two replies?"
+      "How long did people wait for a decision?"
     ],
     "answer": 0,
     "discuss": "Draw a hiring process before and after automation. Who gains time? Who takes on extra work?",
@@ -840,6 +955,11 @@ const STUDENT_READINGS = {
       "Show whose work changes.",
       "Compare mistakes across groups.",
       "Explain how to correct an unfair result."
+    ],
+    "replies": [
+      "The times show how fast the process ran. To spot unfair exclusions, someone needs to check the decisions.",
+      "The report gives the time to the first reply. What would you need to judge whether a rejection was fair?",
+      "The report gives the wait for a decision. Which question would require checking the reasons for that decision?"
     ]
   },
   "10-A1": {
@@ -875,6 +995,11 @@ const STUDENT_READINGS = {
       "Map where an error can start.",
       "Compare false alarms and missed cases.",
       "Set a reason to pause use."
+    ],
+    "replies": [
+      "Overlapping voices and echoes test conditions the studio recording left out.",
+      "One speaker in a quiet room repeats the original conditions. Where could other sounds interfere?",
+      "A new script changes the words. What would change the sounds picked up by the microphone?"
     ]
   },
   "10-A2": {
@@ -910,6 +1035,11 @@ const STUDENT_READINGS = {
       "Agree on measures of success.",
       "Compare total time and quality.",
       "Say what would change my decision."
+    ],
+    "replies": [
+      "Giving both teams the same text controls how much material they must check.",
+      "Finish time is a result. What could you give both teams before starting the clock?",
+      "Teams may spot different issues. How could you give them the same opportunity to find errors?"
     ]
   },
   "10-A3": {
@@ -945,6 +1075,11 @@ const STUDENT_READINGS = {
       "Define success with users.",
       "Test language, accuracy and access.",
       "Defend a revision with evidence."
+    ],
+    "replies": [
+      "A download shows interest. A visitor could download the guide and still get lost.",
+      "Reaching the hall is the task. Compare how many visitors got there with each guide.",
+      "Choosing a language is one step. How would you know the visitor completed the journey?"
     ]
   },
   "10-B1": {
@@ -980,6 +1115,11 @@ const STUDENT_READINGS = {
       "Name decisions I must make myself.",
       "Explain what help I chose and why.",
       "Defend my thinking without the tool."
+    ],
+    "replies": [
+      "Shortening a paragraph can meet a word limit. What would expose a gap in the argument?",
+      "A challenge gives you a reason to check whether your evidence supports the claim.",
+      "Formal wording can make a weak claim sound strong. How would you test the reasoning?"
     ]
   },
   "10-B2": {
@@ -1015,6 +1155,11 @@ const STUDENT_READINGS = {
       "Compare what two studies measured.",
       "Distinguish agreement from uncertainty.",
       "State what evidence would change my view."
+    ],
+    "replies": [
+      "Remembering something today and remembering it a month later are different outcomes.",
+      "Reports can have the same length and measure very different things. When did the learners take each test?",
+      "Publication can happen long after a study. Which two events matter to the learner’s memory?"
     ]
   },
   "10-B3": {
@@ -1050,6 +1195,11 @@ const STUDENT_READINGS = {
       "Check permissions and likely effects.",
       "Name who can stop the service.",
       "Test how someone can appeal."
+    ],
+    "replies": [
+      "A receipt shows the appeal arrived. What will the driver check before boarding?",
+      "The student can board once the corrected list reaches the person checking passengers.",
+      "Changing a date leaves the student excluded. Which record decides who can board?"
     ]
   },
   "11-A1": {
@@ -1085,6 +1235,11 @@ const STUDENT_READINGS = {
       "Separate model errors from other failures.",
       "Compare exclusions on different groups.",
       "Recommend where to limit use."
+    ],
+    "replies": [
+      "The supplier already tested English. Which users still have no evidence for their questions?",
+      "All 300 questions were in English. The school needs results for Chinese questions too.",
+      "The supplier gives a sample size of 300. Which part of the service did that sample miss?"
     ]
   },
   "11-A2": {
@@ -1120,6 +1275,11 @@ const STUDENT_READINGS = {
       "Define access at each step.",
       "Trace a claim to its original source.",
       "Plan how to stop and recover."
+    ],
+    "replies": [
+      "The date helps identify the publication. Where would you look for the size of the change?",
+      "Check the measured reading times and the starting value used to calculate the 10% increase.",
+      "The authors’ names tell you who ran the study. Which evidence supports the figure itself?"
     ]
   },
   "11-A3": {
@@ -1155,6 +1315,11 @@ const STUDENT_READINGS = {
       "Define a test with users.",
       "Map where people can intervene.",
       "Compare a revised design with another option."
+    ],
+    "replies": [
+      "A download tells you someone got the card. Could they still get lost?",
+      "Page counts describe the cards. Which measure describes the visitors’ experience?",
+      "Comparing the share who arrived in each language group can reveal a gap hidden by total arrivals."
     ]
   },
   "11-B1": {
@@ -1190,6 +1355,11 @@ const STUDENT_READINGS = {
       "Set limits on outside help.",
       "Explain my choice of evidence.",
       "Answer an unfamiliar objection independently."
+    ],
+    "replies": [
+      "Repeating the introduction leaves the challenge unanswered. What would you reconsider after reading the letter?",
+      "Explaining which part you would change or defend shows how you weighed the new evidence.",
+      "A heading locates the claim. How would you respond to the point the writer raised?"
     ]
   },
   "11-B2": {
@@ -1225,6 +1395,11 @@ const STUDENT_READINGS = {
       "Map sources to data.",
       "Judge whether evidence is independent.",
       "Limit the claim to the sample and method."
+    ],
+    "replies": [
+      "The report and podcast share a group. Did the interview team speak to those same people?",
+      "You counted three accounts. Which two draw on the very same people?",
+      "The survey contributes one group and the new interviews add another."
     ]
   },
   "11-B3": {
@@ -1260,6 +1435,11 @@ const STUDENT_READINGS = {
       "Compare costs and benefits by group.",
       "Explain a conflict between fairness measures.",
       "Test how a person could get a correction."
+    ],
+    "replies": [
+      "The student asked for help during the session. Attendance is evidence the interpreter was there.",
+      "A request can reach the office and still go unanswered. What happened at the session?",
+      "Closing a record is an office action. What support did the student actually receive?"
     ]
   },
   "12-A1": {
@@ -1295,6 +1475,11 @@ const STUDENT_READINGS = {
       "Separate demonstrated results from promises.",
       "Test failures with limited permissions.",
       "Define when a human must intervene."
+    ],
+    "replies": [
+      "A normal success gives the agent a confirmation. What happens if the booking succeeds but that message disappears?",
+      "A live desk could create a real second booking. Where can you safely reproduce the missing reply?",
+      "A lost confirmation can trigger a second attempt. A practice system lets you count the resulting bookings safely."
     ]
   },
   "12-A2": {
@@ -1330,6 +1515,11 @@ const STUDENT_READINGS = {
       "Map approvals and permissions.",
       "Test a failure and trace its effects.",
       "Specify recovery and restart checks."
+    ],
+    "replies": [
+      "A reviewer can hold the alert while the school checks the missing notice.",
+      "By then families may already have acted on the alert. When is the last chance to stop it?",
+      "Open rates measure reach. Where could a reviewer intervene before the message leaves?"
     ]
   },
   "12-A3": {
@@ -1365,6 +1555,11 @@ const STUDENT_READINGS = {
       "Agree on a measurable goal.",
       "Compare results before and after a revision.",
       "Explain when I would stop the project."
+    ],
+    "replies": [
+      "A page visit could end with every club full. Which measure includes availability?",
+      "Someone can name a club that has no places left. What else does the student need to find?",
+      "Finding a club with a place within five minutes combines the goal with a time limit."
     ]
   },
   "12-B1": {
@@ -1400,6 +1595,11 @@ const STUDENT_READINGS = {
       "Compare levels of help.",
       "Defend a boundary based on my role.",
       "Review its effect on skills and relationships."
+    ],
+    "replies": [
+      "Fresh notes reduce the chance of copying a remembered order. Working alone tests the skill directly.",
+      "Both the notes and the help are familiar. What would show the intern can handle new evidence alone?",
+      "Judging a structure tests review skills. Which task requires the intern to produce a structure?"
     ]
   },
   "12-B2": {
@@ -1435,6 +1635,11 @@ const STUDENT_READINGS = {
       "Compare samples, methods and outcomes.",
       "Explain another possible cause.",
       "Revise my claim after a challenge."
+    ],
+    "replies": [
+      "An edited essay shows the quality of that piece. A later unaided task can show what the writer retained.",
+      "Citation counts describe how others use the papers. What did each student actually do for the score?",
+      "A layout change might affect readability. Which comparison concerns what learners can do by themselves?"
     ]
   },
   "12-B3": {
@@ -1470,6 +1675,11 @@ const STUDENT_READINGS = {
       "Plan immediate protection and review.",
       "Check who can reach a remedy.",
       "Defend the conditions for restarting."
+    ],
+    "replies": [
+      "Complaints may come after money moves. Which action would limit the harm immediately?",
+      "An explanation will matter, but the payments are still queued. What could stop the error reaching people?",
+      "A temporary hold stops the incorrect payments while the team checks the list and plans corrections."
     ]
   }
 };
@@ -2175,6 +2385,7 @@ for (const l of LESSONS) {
   k.example=student.example;
   k.glossary=student.words;
   k.check=[student.question,student.choices,student.answer,student.core[1]];
+  k.replies=student.replies;
   guide.criteria=student.criteria;
   guide.notice=student.words[0].join(" · ");
   guide.support=student.core[1];

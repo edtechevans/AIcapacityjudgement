@@ -101,17 +101,20 @@ async function cases(page,round,part){
 }
 async function secondary(page,id){
  const d=await page.evaluate(id=>({
-  learn:KNOWLEDGE[id].check,practice:ACTIVITIES[id],apply:V21_APPLY[id],
+  learn:KNOWLEDGE[id].check,replies:KNOWLEDGE[id].replies,practice:ACTIVITIES[id],apply:V21_APPLY[id],
   story:STUDENT_PROJECTS[id],transfer:V21_TRANSFER[id],synthesis:V21_SYNTHESIS[id]
  }),id);
  await click(page,"concept-next");
  await checkPage(page,"second idea");
  await click(page,"concept-next");
- await radio(page,"knowledge-choice",(d.learn[2]+1)%d.learn[1].length);
- await click(page,"knowledge-check");
- await expect(page.locator('[data-action="next"]')).toHaveCount(0);
- await radio(page,"knowledge-choice",d.learn[2]);
- await click(page,"knowledge-check");
+ for(let j=1;j<=d.learn[1].length;j++){
+  const selection=(d.learn[2]+j)%d.learn[1].length;
+  await radio(page,"knowledge-choice",selection);
+  await click(page,"knowledge-check");
+  await expect(page.locator("#knowledge-feedback")).toContainText(d.replies[selection]);
+  if(selection!==d.learn[2])await expect(page.locator('[data-action="next"]')).toHaveCount(0);
+  await checkPage(page,"knowledge feedback "+selection);
+ }
  await click(page,"next");
  await click(page,"model-reveal");
  await checkPage(page,"model");

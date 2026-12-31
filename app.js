@@ -761,7 +761,7 @@ const ideaHeadings={
  "6-A2":["Who is the answer for?", "Which answer is clearer?"],
  "6-A3":["Which ideas could you make?", "What did you change?"],
  "6-B1":["How can a hint help?", "Can you do it on your own?"],
- "6-B2":["What is a source?", "Do the numbers match?"],
+ "6-B2":["How many different kinds?", "What does the number count?"],
  "6-B3":["Who can say yes or no?", "What if a tool asks for private details?"],
  "7-A1":["Is the model looking at the leaf or the light?", "How can you compare the models fairly?"],
  "7-A2":["Which question can you investigate?", "Can you find the sources?"],
@@ -819,7 +819,8 @@ if(stage===0){
  '<div class="concept-pips" aria-label="Teaching sections">'+k.core.map((c,i)=>'<button class="concept-pip '+(i===index?"selected":"")+'" data-action="concept" data-index="'+i+'" '+(i>Math.max(index,w.maxTopic||0)?"disabled":"")+' aria-current="'+(i===index?"step":"false")+'">Idea '+(i+1)+'</button>').join("")+'</div>'+
  (index===2?
    '<fieldset class="challenge-box knowledge-check"><legend>'+esc(k.check[0])+'</legend><p class="small muted">Choose one answer.</p><div class="option-list">'+k.check[1].map((choice,i)=>'<label class="option '+(w.knowledgeAnswer===i?"chosen":"")+'"><input type="radio" name="knowledge-choice" value="'+i+'" '+(w.knowledgeAnswer===i?"checked":"")+'><span class="option-letter">'+String.fromCharCode(65+i)+'</span><span>'+esc(choice)+'</span></label>').join("")+'</div></fieldset>'+
-   (w.knowledgeFeedback?'<div id="knowledge-feedback" tabindex="-1" class="feedback '+(w.knowledgeFeedback.passed?"feedback-good":"feedback-retry")+'" role="status"><strong>'+esc(w.knowledgeFeedback.passed?"Yes.":"Read the clue and try again.")+'</strong><p>'+esc(w.knowledgeFeedback.passed?k.core[2]:k.core[1])+'</p>'+(w.knowledgeFeedback.passed?"":'<p class="feedback-next"><strong>Try this next:</strong> '+esc(guide.criteria[0])+'</p><p class="feedback-next"><strong>Notice:</strong> '+esc(guide.notice)+'</p>'+(w.knowledgeMisses>=2?'<button type="button" class="btn btn-outline btn-small" data-action="concept" data-index="0">Revisit the first idea</button>':""))+'</div>':"")+
+   (w.knowledgeFeedback?'<div id="knowledge-feedback" tabindex="-1" class="feedback '+(w.knowledgeFeedback.passed?"feedback-good":"feedback-retry")+'" role="status"><strong>'+esc(w.knowledgeFeedback.passed?"Yes.":"Try again.")+'</strong><p>'+esc(k.replies?.[w.knowledgeAnswer]||(w.knowledgeFeedback.passed?k.core[2]:k.core[1]))+'</p>'+
+   (!w.knowledgeFeedback.passed&&w.knowledgeMisses>=2?'<button type="button" class="btn btn-outline btn-small" data-action="concept" data-index="0">Revisit the first idea</button>':"")+'</div>':"")+
    (r.knowledgePassed?'<p class="mastery-note">✓ Next, compare two responses.</p>':'<button class="btn" data-action="knowledge-check" '+(w.knowledgeAnswer===null?"disabled":"")+' style="margin-top:18px">Check my understanding →</button>')
   : '<div class="teaching-next"><button class="btn" data-action="concept-next">Next idea →</button></div>');
 }

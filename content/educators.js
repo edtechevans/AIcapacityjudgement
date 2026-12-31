@@ -12,14 +12,18 @@ const KEY="aicj-educator-progress-v41";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let progress={},saveFailed=false;try{const p=JSON.parse(localStorage.getItem(KEY)||"{}");progress=p&&typeof p==="object"&&!Array.isArray(p)?p:{}}catch(_){progress={};saveFailed=true}
 let selected=null;
-function save(){
+function save(openId){
+ if(openId)selected=openId;
  try{
   const stored=JSON.parse(localStorage.getItem(KEY)||"{}");
   for(const course of COURSES)for(const m of course.modules){
-   if(stored[m.id]&&m.id!==selected)progress[m.id]=stored[m.id];
+   if(!saveFailed&&stored[m.id]&&(m.id!==selected||openId))progress[m.id]=stored[m.id];
   }
-  if(selected)localStorage.setItem(KEY,JSON.stringify(progress));
-  saveFailed=false;
+  if(selected){
+   record(selected);
+   localStorage.setItem(KEY,JSON.stringify(progress));
+   saveFailed=false;
+  }
  }catch(_){saveFailed=true;}
 }
 function moduleData(id){for(const course of COURSES)for(let i=0;i<course.modules.length;i++)if(course.modules[i].id===id)return {course,module:course.modules[i],index:i};return null}
@@ -114,7 +118,7 @@ document.addEventListener("click",function(e){
  const t=e.target.closest("[data-educator-open],[data-educator-back],[data-edu-stage],[data-edu-next],[data-edu-single],[data-edu-check],[data-edu-move]");if(!t)return;
  e.preventDefault();
  if(t.dataset.educatorBack!==undefined){selected=null;save();rerender("#main-title");return;}
- if(t.dataset.educatorOpen){save();selected=t.dataset.educatorOpen;rerender("#main-title");return;}
+ if(t.dataset.educatorOpen){save(t.dataset.educatorOpen);rerender("#main-title");return;}
  if(!selected)return;const match=moduleData(selected);if(!match)return;
  const {module:m}=match,r=record(selected);
  if(t.dataset.eduStage!==undefined){const n=Number(t.dataset.eduStage);if(Number.isInteger(n)&&n>=0&&n<5&&canVisit(m,r,n)){r.stage=n;save();rerender("#main-title")}return;}

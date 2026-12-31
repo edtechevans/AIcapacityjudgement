@@ -89,7 +89,7 @@ const workload = {
   "block": 10
  },
  "6-A1": {
-  "words": 1471,
+  "words": 1501,
   "checks": 4,
   "lab": true,
   "more": 2,
@@ -98,16 +98,16 @@ const workload = {
   "mid": 42
  },
  "6-A2": {
-  "words": 1305,
+  "words": 1332,
   "checks": 4,
   "lab": false,
   "more": 1,
   "lo": 22,
   "hi": 54,
-  "mid": 38
+  "mid": 39
  },
  "6-A3": {
-  "words": 1317,
+  "words": 1347,
   "checks": 5,
   "lab": false,
   "more": 1,
@@ -116,25 +116,25 @@ const workload = {
   "mid": 39
  },
  "6-B1": {
-  "words": 1201,
-  "checks": 4,
-  "lab": false,
-  "more": 1,
-  "lo": 21,
-  "hi": 52,
-  "mid": 37
- },
- "6-B2": {
-  "words": 1223,
+  "words": 1226,
   "checks": 4,
   "lab": false,
   "more": 1,
   "lo": 22,
-  "hi": 52,
+  "hi": 53,
   "mid": 37
  },
+ "6-B2": {
+  "words": 1265,
+  "checks": 4,
+  "lab": false,
+  "more": 1,
+  "lo": 22,
+  "hi": 53,
+  "mid": 38
+ },
  "6-B3": {
-  "words": 1330,
+  "words": 1363,
   "checks": 5,
   "lab": false,
   "more": 2,
@@ -143,7 +143,7 @@ const workload = {
   "mid": 40
  },
  "7-A1": {
-  "words": 1540,
+  "words": 1568,
   "checks": 4,
   "lab": true,
   "more": 1,
@@ -152,7 +152,7 @@ const workload = {
   "mid": 42
  },
  "7-A2": {
-  "words": 1253,
+  "words": 1283,
   "checks": 4,
   "lab": false,
   "more": 0,
@@ -161,7 +161,7 @@ const workload = {
   "mid": 37
  },
  "7-A3": {
-  "words": 1252,
+  "words": 1280,
   "checks": 5,
   "lab": false,
   "more": 2,
@@ -170,7 +170,7 @@ const workload = {
   "mid": 39
  },
  "7-B1": {
-  "words": 1249,
+  "words": 1278,
   "checks": 4,
   "lab": false,
   "more": 1,
@@ -179,34 +179,34 @@ const workload = {
   "mid": 38
  },
  "7-B2": {
-  "words": 1224,
+  "words": 1255,
   "checks": 4,
   "lab": false,
   "more": 1,
   "lo": 22,
-  "hi": 52,
-  "mid": 37
+  "hi": 53,
+  "mid": 38
  },
  "7-B3": {
-  "words": 1339,
+  "words": 1368,
   "checks": 5,
   "lab": false,
   "more": 1,
   "lo": 23,
-  "hi": 55,
-  "mid": 39
+  "hi": 56,
+  "mid": 40
  },
  "8-A1": {
-  "words": 1453,
+  "words": 1480,
   "checks": 4,
   "lab": true,
   "more": 1,
   "lo": 24,
-  "hi": 57,
+  "hi": 58,
   "mid": 41
  },
  "8-A2": {
-  "words": 1240,
+  "words": 1268,
   "checks": 4,
   "lab": false,
   "more": 1,
@@ -215,16 +215,16 @@ const workload = {
   "mid": 38
  },
  "8-A3": {
-  "words": 1345,
+  "words": 1375,
   "checks": 5,
   "lab": false,
   "more": 2,
-  "lo": 23,
-  "hi": 56,
-  "mid": 40
+  "lo": 24,
+  "hi": 57,
+  "mid": 41
  },
  "8-B1": {
-  "words": 1256,
+  "words": 1285,
   "checks": 4,
   "lab": false,
   "more": 1,
@@ -233,16 +233,16 @@ const workload = {
   "mid": 38
  },
  "8-B2": {
-  "words": 1436,
+  "words": 1466,
   "checks": 4,
   "lab": true,
   "more": 0,
-  "lo": 23,
+  "lo": 24,
   "hi": 56,
-  "mid": 40
+  "mid": 41
  },
  "8-B3": {
-  "words": 1378,
+  "words": 1407,
   "checks": 5,
   "lab": false,
   "more": 2,
@@ -251,69 +251,15 @@ const workload = {
   "mid": 41
  },
  "9-A1": {
-  "words": 1474,
+  "words": 1506,
   "checks": 4,
   "lab": true,
   "more": 1,
   "lo": 24,
   "hi": 58,
-  "mid": 41
+  "mid": 42
  },
  "9-A2": {
-  "words": 1238,
-  "checks": 4,
-  "lab": false,
-  "more": 1,
-  "lo": 22,
-  "hi": 53,
-  "mid": 38
- },
- "9-A3": {
-  "words": 1380,
-  "checks": 5,
-  "lab": false,
-  "more": 2,
-  "lo": 24,
-  "hi": 57,
-  "mid": 41
- },
- "9-B1": {
-  "words": 1477,
-  "checks": 4,
-  "lab": true,
-  "more": 0,
-  "lo": 24,
-  "hi": 57,
-  "mid": 41
- },
- "9-B2": {
-  "words": 1204,
-  "checks": 4,
-  "lab": false,
-  "more": 1,
-  "lo": 21,
-  "hi": 52,
-  "mid": 37
- },
- "9-B3": {
-  "words": 1324,
-  "checks": 5,
-  "lab": false,
-  "more": 2,
-  "lo": 23,
-  "hi": 56,
-  "mid": 40
- },
- "10-A1": {
-  "words": 1264,
-  "checks": 4,
-  "lab": false,
-  "more": 2,
-  "lo": 22,
-  "hi": 54,
-  "mid": 39
- },
- "10-A2": {
   "words": 1269,
   "checks": 4,
   "lab": false,
@@ -322,17 +268,71 @@ const workload = {
   "hi": 53,
   "mid": 38
  },
+ "9-A3": {
+  "words": 1414,
+  "checks": 5,
+  "lab": false,
+  "more": 2,
+  "lo": 24,
+  "hi": 57,
+  "mid": 41
+ },
+ "9-B1": {
+  "words": 1512,
+  "checks": 4,
+  "lab": true,
+  "more": 0,
+  "lo": 24,
+  "hi": 57,
+  "mid": 41
+ },
+ "9-B2": {
+  "words": 1235,
+  "checks": 4,
+  "lab": false,
+  "more": 1,
+  "lo": 22,
+  "hi": 53,
+  "mid": 37
+ },
+ "9-B3": {
+  "words": 1359,
+  "checks": 5,
+  "lab": false,
+  "more": 2,
+  "lo": 23,
+  "hi": 56,
+  "mid": 40
+ },
+ "10-A1": {
+  "words": 1290,
+  "checks": 4,
+  "lab": false,
+  "more": 2,
+  "lo": 23,
+  "hi": 54,
+  "mid": 39
+ },
+ "10-A2": {
+  "words": 1297,
+  "checks": 4,
+  "lab": false,
+  "more": 1,
+  "lo": 22,
+  "hi": 54,
+  "mid": 38
+ },
  "10-A3": {
-  "words": 1573,
+  "words": 1603,
   "checks": 5,
   "lab": true,
   "more": 1,
-  "lo": 25,
+  "lo": 26,
   "hi": 60,
-  "mid": 43
+  "mid": 44
  },
  "10-B1": {
-  "words": 1249,
+  "words": 1278,
   "checks": 4,
   "lab": false,
   "more": 1,
@@ -341,7 +341,7 @@ const workload = {
   "mid": 38
  },
  "10-B2": {
-  "words": 1187,
+  "words": 1214,
   "checks": 4,
   "lab": false,
   "more": 1,
@@ -350,88 +350,7 @@ const workload = {
   "mid": 37
  },
  "10-B3": {
-  "words": 1421,
-  "checks": 5,
-  "lab": false,
-  "more": 2,
-  "lo": 24,
-  "hi": 57,
-  "mid": 41
- },
- "11-A1": {
-  "words": 1590,
-  "checks": 4,
-  "lab": true,
-  "more": 1,
-  "lo": 25,
-  "hi": 59,
-  "mid": 43
- },
- "11-A2": {
-  "words": 1311,
-  "checks": 4,
-  "lab": false,
-  "more": 1,
-  "lo": 22,
-  "hi": 54,
-  "mid": 38
- },
- "11-A3": {
-  "words": 1410,
-  "checks": 5,
-  "lab": false,
-  "more": 2,
-  "lo": 24,
-  "hi": 57,
-  "mid": 41
- },
- "11-B1": {
-  "words": 1280,
-  "checks": 4,
-  "lab": false,
-  "more": 1,
-  "lo": 22,
-  "hi": 53,
-  "mid": 38
- },
- "11-B2": {
-  "words": 1469,
-  "checks": 4,
-  "lab": true,
-  "more": 1,
-  "lo": 24,
-  "hi": 57,
-  "mid": 41
- },
- "11-B3": {
-  "words": 1401,
-  "checks": 5,
-  "lab": false,
-  "more": 1,
-  "lo": 23,
-  "hi": 56,
-  "mid": 40
- },
- "12-A1": {
-  "words": 1296,
-  "checks": 4,
-  "lab": false,
-  "more": 0,
-  "lo": 22,
-  "hi": 53,
-  "mid": 37
- },
- "12-A2": {
-  "words": 1523,
-  "checks": 4,
-  "lab": true,
-  "more": 2,
-  "lo": 25,
-  "hi": 59,
-  "mid": 43
- },
- "12-A3": {
-  "words": 1459,
+  "words": 1449,
   "checks": 5,
   "lab": false,
   "more": 2,
@@ -439,32 +358,113 @@ const workload = {
   "hi": 58,
   "mid": 41
  },
- "12-B1": {
-  "words": 1317,
+ "11-A1": {
+  "words": 1619,
+  "checks": 4,
+  "lab": true,
+  "more": 1,
+  "lo": 25,
+  "hi": 60,
+  "mid": 43
+ },
+ "11-A2": {
+  "words": 1341,
+  "checks": 4,
+  "lab": false,
+  "more": 1,
+  "lo": 22,
+  "hi": 54,
+  "mid": 39
+ },
+ "11-A3": {
+  "words": 1442,
+  "checks": 5,
+  "lab": false,
+  "more": 2,
+  "lo": 24,
+  "hi": 58,
+  "mid": 41
+ },
+ "11-B1": {
+  "words": 1310,
   "checks": 4,
   "lab": false,
   "more": 1,
   "lo": 22,
   "hi": 54,
   "mid": 38
+ },
+ "11-B2": {
+  "words": 1495,
+  "checks": 4,
+  "lab": true,
+  "more": 1,
+  "lo": 24,
+  "hi": 58,
+  "mid": 42
+ },
+ "11-B3": {
+  "words": 1431,
+  "checks": 5,
+  "lab": false,
+  "more": 1,
+  "lo": 24,
+  "hi": 56,
+  "mid": 40
+ },
+ "12-A1": {
+  "words": 1329,
+  "checks": 4,
+  "lab": false,
+  "more": 0,
+  "lo": 22,
+  "hi": 53,
+  "mid": 38
+ },
+ "12-A2": {
+  "words": 1551,
+  "checks": 4,
+  "lab": true,
+  "more": 2,
+  "lo": 25,
+  "hi": 60,
+  "mid": 43
+ },
+ "12-A3": {
+  "words": 1490,
+  "checks": 5,
+  "lab": false,
+  "more": 2,
+  "lo": 24,
+  "hi": 58,
+  "mid": 42
+ },
+ "12-B1": {
+  "words": 1348,
+  "checks": 4,
+  "lab": false,
+  "more": 1,
+  "lo": 22,
+  "hi": 54,
+  "mid": 39
  },
  "12-B2": {
-  "words": 1320,
+  "words": 1354,
   "checks": 4,
   "lab": false,
   "more": 1,
-  "lo": 22,
+  "lo": 23,
   "hi": 54,
-  "mid": 38
+  "mid": 39
  },
  "12-B3": {
-  "words": 1604,
+  "words": 1635,
   "checks": 5,
   "lab": true,
   "more": 2,
   "lo": 26,
-  "hi": 61,
-  "mid": 44
+  "hi": 62,
+  "mid": 45
  }
 };
 function onlinePlan(m){

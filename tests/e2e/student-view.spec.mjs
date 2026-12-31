@@ -172,7 +172,8 @@ test("a teacher can copy 6-B2, preview it, reload and return to the same filtere
  await page.reload();
  await expect(page.locator(".student-next-button")).toHaveAttribute("data-lesson","6-B2");
  await page.locator(".student-next-button").click();
- await expect(page.locator("#stage-title")).toHaveText("What is a source?");
+ await expect(page.locator("#stage-title")).toHaveText("How many different kinds?");
+ await expect(page.locator(".knowledge-claim")).toContainText("only two species");
  await expect(page.locator('[data-stage="1"]')).toBeDisabled();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
 });

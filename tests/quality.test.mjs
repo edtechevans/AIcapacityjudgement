@@ -596,7 +596,10 @@ test("each shared module restores every idea without credit and keeps preview is
    const r=JSON.parse(h.storage[key]).records[l.id];
    assert.equal(r.topicIndex,i);assert.ok(!r.knowledgePassed&&!r.completed);
    assert.ok(h.html.includes('data-stage="1" disabled'));
-   if(i===1&&l.id==="6-B2")assert.match(h.html,/What is a source[?]/);
+   if(l.id==="6-B2"){
+    if(i===0)assert.match(h.html,/A source tells us/);
+    if(i===1)assert.match(h.html,/How many different kinds[?][\s\S]*only two species/);
+   }
   }
   await h.click({action:"concept",index:"1"});
   await h.click({action:"courses"});
@@ -800,4 +803,46 @@ test("an unreadable backup cannot erase valid work and a valid one keeps older a
  assert.equal(restored.legacyDone["6-B1"],true);
  assert.equal(restored.records["7-A1"].topicIndex,2);
  assert.equal(restored.records["6-A1"].topicIndex,2);
+});
+
+test("each first check responds to the actual choice before allowing progress",async()=>{
+ let count=0;
+ for(const {id,grade,strand} of DATA.LESSONS){
+  const k=DATA.KNOWLEDGE[id],correct=k.check[2];
+  assert.equal(k.replies.length,k.check[1].length,id);
+  assert.equal(new Set(k.replies).size,k.check[1].length,id);
+  const h=app({},"#/student/"+grade+"/"+strand);
+  await h.click({action:"concept-next"});await h.click({action:"concept-next"});
+  const distractors=k.check[1].map((_,i)=>i).filter(i=>i!==correct);
+  for(const i of [...distractors,correct]){
+   assert.ok(k.replies[i]?.length>10&&!k.core.includes(k.replies[i]),id);
+   h.change({name:"knowledge-choice",value:String(i)});
+   await h.click({action:"knowledge-check"});
+   const box=h.html.split('id="knowledge-feedback"')[1]?.split('</div>')[0];
+   assert.ok(box?.includes(k.replies[i]),id+" choice "+i);
+   const r=JSON.parse(h.storage["aicj-studio-v2"]).records[id];
+   assert.equal(!!r.knowledgePassed,i===correct,id);
+   assert.equal(h.html.includes('data-action="next"'),i===correct,id);
+   count++;
+  }
+ }
+ assert.equal(count,126);
+});
+
+test("educators are warned before answering if the browser cannot save",()=>{
+ for(const blockedRead of [false,true]){
+  const hooks={},window={addEventListener(){},scrollTo(){}};
+  const document={documentElement:{dataset:{}},querySelector(){return null},addEventListener(k,f){hooks[k]=f}};
+  const localStorage={getItem(){if(blockedRead)throw Error("restricted");return null},setItem(){throw Error("no space")}};
+  const ctx=createContext({window,document,localStorage});
+  for(const name of ["read-aloud","educator-v4-data","educators"])runInContext(read("content/"+name+".js"),ctx);
+  const click=dataset=>hooks.click({preventDefault(){},target:{closest:()=>({dataset})}});
+  click({educatorOpen:"c1"});
+  assert.match(window.renderEducators(),/role="alert"[^>]*>This browser cannot save/);
+  const learn=window.EDUCATOR_V4.courses[0].modules[0].tasks.learn;
+  click({eduSingle:String(learn.options.findIndex(x=>x[1])),eduTask:"learn"});click({eduCheck:"learn"});
+  assert.match(window.renderEducators(),/Understanding checked/);
+  click({educatorBack:"1"});
+  assert.match(window.renderEducators(),/role="alert"[^>]*>This browser cannot save/);
+ }
 });
