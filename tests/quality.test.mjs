@@ -425,7 +425,7 @@ test("all 50 guides have a class plan, an estimate and a separate application ta
 });
 test("every elementary lesson can resume, finish and reopen for review",()=>{
  const data=createContext({});content(data);
- const source=read("elementary-app.js").replace(/^import .*?;/,"");
+ const source=read("elementary-app.js").replace(/^import .*?;/gm,"");
  for(const m of data.ELEMENTARY_MODULES){
   const store={},key="aicj-elementary-v1-grade-"+m.grade;
   const start=()=>{

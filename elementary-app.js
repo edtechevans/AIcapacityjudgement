@@ -1,4 +1,6 @@
 import {MODULES} from "./content/elementary.js?v=grade-20261230";
+// A returning browser may still have the earlier HTML without the shared controls.
+import "./content/student-mode.js?v=finish-20261231";
 const root=document.getElementById("elementary"),params=new URLSearchParams(location.search);
 const grade=params.get("grade")==="5"?5:4,preview=params.get("preview")==="1",guide=params.get("guide")==="1",modules=MODULES.filter(m=>m.grade===grade),key="aicj-elementary-v1-grade-"+grade;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));

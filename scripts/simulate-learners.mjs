@@ -38,7 +38,7 @@ function caseSelection(round,p,part=0){
  return [0,3,round.claims.findIndex(i=>round.notes[i].verdict===2)];
 }
 const key="aicj-studio-v2", runs=[], longest=[], pauses=[],checks=[];
-const elementarySource=read('elementary-app.js').replace(/^import .*?;/,'');
+const elementarySource=read('elementary-app.js').replace(/^import .*?;/gm,'');
 const gradeOf=id=>Number(id.split('-')[0]);
 const labels=['','Quick first pass','Planning pace','Careful first pass','Reread the evidence','Missing or false?','Ask for help','Stop and return','Choose the longest','Skip the reflection','Trial and error'];
 const list=(n)=>Array.from({length:n},(_,i)=>i);

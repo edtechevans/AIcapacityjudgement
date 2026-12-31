@@ -2,8 +2,18 @@
  * Static-first formative learning. No student accounts or server-side gradebook.
  * No lesson requires written responses. Progress records selected-response checkpoints only.
  */
-(function(){
+(function startLearning(){
 "use strict";
+// An older cached index can load the previous student controls beside this file.
+if(!window.StudentModeUI?.latestFinish){
+ import("./content/student-mode.js?v=finish-20261231").then(()=>{
+  if(!window.StudentModeUI?.latestFinish)throw Error("Student controls unavailable");
+  startLearning();
+ }).catch(()=>{
+  document.querySelector("#app").textContent="My Learning could not open. Reload the page to try again.";
+ });
+ return;
+}
 function elementaryRoute(){const m=(window.location?.hash||"").match(/^#\/(?:student|grade)\/(4|5)$/);if(!m)return false;window.location.replace("./elementary.html?grade="+m[1]);return true;}
 if(elementaryRoute())return;
 const KEY="aicj-studio-v2";
