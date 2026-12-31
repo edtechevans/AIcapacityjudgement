@@ -75,7 +75,20 @@ async function finish(h,l){
  await completePractice(h,l);await h.click({action:"next"});await completeApplication(h,l);
  const t=DATA.V21_TRANSFER[l.id];h.change({name:"transfer-choice",value:String(t.options.findIndex(x=>x[1]===1))});await h.click({action:"check-transfer"});
  const syn=DATA.V21_SYNTHESIS[l.id];if(syn){h.change({name:"synthesis-choice",value:String(syn.options.findIndex(x=>x[1]===1))});await h.click({action:"check-synthesis"});}
- assert.equal(JSON.parse(h.storage["aicj-studio-v2"]).records[l.id].completed,true,l.id+" should complete after transfer"+(syn?" and synthesis":""));
+ const get=()=>JSON.parse(h.storage["aicj-studio-v2"]).records[l.id];
+ assert.ok(!get().completed&&!get().completedAt&&get().transferPassed,l.id);
+ assert.equal((h.html.match(/>Complete module<\/button>/g)||[]).length,1);
+ assert.doesNotMatch(h.html,/data-action="next"|data-certificate|data-lesson=|data-action="courses"/);
+ await h.click({action:"complete-module"});
+ assert.ok(get().completed&&get().completedAt,l.id);
+ assert.match(h.html,/>My Learning<\/h1>/);
+ assert.match(h.html,/Wait for your teacher/);
+ assert.match(h.html,/<details class="assigned-modules">/);
+ assert.doesNotMatch(h.html,/student-next-button|Choose a module|Next module|step-track/);
+ assert.ok(h.html.includes(l.id+" · "));
+ const original=get().completedAt;
+ await h.click({action:"complete-module"});
+ assert.equal(get().completedAt,original);
 }
 test("curriculum contains 42 complete modules across seven recommended grades",()=>{
  assert.equal(DATA.LESSONS.length,42);assert.equal(Object.keys(DATA.KNOWLEDGE).length,42);
@@ -130,19 +143,25 @@ test("four-hour educator pathway preserves deep learning and interactive decisio
  assert.ok(!d.match(/<textarea/gi),"Educator content must never require a text field");
 });
 test("all 42 student modules complete end-to-end with selected responses only",async()=>{
- for(const l of DATA.LESSONS){const h=app();await h.click({action:"pick-grade",pick:String(l.grade)});await finish(h,l)}
+ for(const l of DATA.LESSONS){const h=app();await h.click({action:"pick-grade",pick:String(l.grade)});await finish(h,l);assert.equal(h.hash,"#/home")}
 });
 test("wrong transfer answer cannot complete a module",async()=>{
  const l=DATA.LESSON_BY_ID["6-B2"],h=app();await h.click({action:"pick-grade",pick:"6"});const k=DATA.KNOWLEDGE[l.id];
  await h.click({lesson:l.id});await h.click({action:"concept-next"});await h.click({action:"concept-next"});h.change({name:"knowledge-choice",value:String(k.check[2])});await h.click({action:"knowledge-check"});await h.click({action:"next"});await h.click({action:"model-reveal"});await h.click({action:"next"});await completePractice(h,l);await h.click({action:"next"});await completeApplication(h,l);
  h.change({name:"transfer-choice",value:"1"});await h.click({action:"check-transfer"});
+ await h.click({action:"complete-module"});assert.doesNotMatch(h.html,/data-action="complete-module"/);
  assert.notEqual(JSON.parse(h.storage["aicj-studio-v2"]).records[l.id].completed,true);assert.ok(h.html.includes(DATA.V21_TRANSFER[l.id].reason));assert.match(h.html,/Try again/);
 });
 test("A3 and B3 cannot complete until cumulative synthesis is passed",async()=>{
  const l=DATA.LESSON_BY_ID["8-A3"],h=app();await h.click({action:"pick-grade",pick:"8"});const k=DATA.KNOWLEDGE[l.id];
  await h.click({lesson:l.id});await h.click({action:"concept-next"});await h.click({action:"concept-next"});h.change({name:"knowledge-choice",value:String(k.check[2])});await h.click({action:"knowledge-check"});await h.click({action:"next"});await h.click({action:"model-reveal"});await h.click({action:"next"});await completePractice(h,l);await h.click({action:"next"});await completeApplication(h,l);
  h.change({name:"transfer-choice",value:String(DATA.V21_TRANSFER[l.id].options.findIndex(x=>x[1]))});await h.click({action:"check-transfer"});assert.notEqual(JSON.parse(h.storage["aicj-studio-v2"]).records[l.id].completed,true);
- h.change({name:"synthesis-choice",value:String(DATA.V21_SYNTHESIS[l.id].options.findIndex(x=>x[1]))});await h.click({action:"check-synthesis"});assert.equal(JSON.parse(h.storage["aicj-studio-v2"]).records[l.id].completed,true);
+ h.change({name:"synthesis-choice",value:String(DATA.V21_SYNTHESIS[l.id].options.findIndex(x=>x[1]))});await h.click({action:"check-synthesis"});
+ assert.ok(!JSON.parse(h.storage["aicj-studio-v2"]).records[l.id].completed);
+ const reopened=app(h.storage,"#/student/8/A3");
+ assert.match(reopened.html,/data-action="complete-module"/);
+ await reopened.click({action:"complete-module"});
+ assert.equal(JSON.parse(reopened.storage["aicj-studio-v2"]).records[l.id].completed,true);
 });
 test("public curriculum and educator learning remain available before grade selection",async()=>{const h=app();await h.click({action:"educators"});assert.equal(h.hash,"#/educators");assert.match(h.html,/Educator Course/);await h.click({action:"curriculum"});assert.equal(h.hash,"#/curriculum")});
 test("progress backup stores checkpoints rather than response content",()=>{const appJs=read("app.js");assert.ok(appJs.includes('format:"AI-CJ-local-progress"'));assert.ok(!appJs.includes("LEARNING NOTES"));assert.ok(!appJs.includes("downloadPlan"))});
@@ -380,6 +399,7 @@ test("all 50 guides have a class plan, an estimate and a separate application ta
    const link=Number(grade)<6?"./elementary.html?grade="+grade+"&amp;module="+code:"./#/student/"+grade+"/"+code;
    assert.ok(guide.includes('data-link="'+link+'"'),id);
    assert.ok(guide.includes("Preview as a student"),id);
+   assert.match(guide,/Share one module at a time.*Complete module/);
    assert.ok(guide.includes("guideModule="+id),id);
    assert.ok(guide.includes(Number(grade)<6?"preview=1":"#/preview/"+grade+"/"+code),id);
    assert.ok(guide.includes("Plan a 40-minute lesson"),id);
@@ -412,13 +432,15 @@ test("every elementary lesson can resume, finish and reopen for review",()=>{
     const hooks={},el={innerHTML:"",querySelector:()=>null,addEventListener(k,fn){hooks[k]=fn}};
     const ctx=createContext({window:{scrollTo(){},addEventListener(){}},URLSearchParams,location:{search:"?grade="+m.grade+"&module="+m.code},document:{getElementById:()=>el},localStorage:{getItem:k=>store[k],setItem:(k,v)=>store[k]=v},stopLearningVoice(){},MODULES:data.ELEMENTARY_MODULES});
     runInContext(read("content/read-aloud.js"),ctx);
-    runInContext(read("content/certificate.js"),ctx);runInContext(source,ctx);
+    runInContext(read("content/certificate.js"),ctx);runInContext(read("content/student-mode.js"),ctx);runInContext(source,ctx);
     const verify=()=>verifyLesson(el.innerHTML,m.grade+"-"+m.code,true);
     verify();
-    return {tap:dataset=>{hooks.click({target:{closest:()=>({dataset})}});verify()},get html(){return el.innerHTML}};
+    return {tap:dataset=>{hooks.click({target:{closest:()=>({dataset})}});if(!dataset.complete)verify()},get html(){return el.innerHTML}};
   };
   let ui=start();
   assert.match(ui.html,/data-listen>Listen/);
+  ui.tap({complete:1});
+  assert.ok(!JSON.parse(store[key])[m.code].completed);
   ui.tap({next:1});
   for(let n=0;n<3;n++)ui.tap({lab:n});
   ui.tap({next:1});ui.tap({next:1});
@@ -428,6 +450,15 @@ test("every elementary lesson can resume, finish and reopen for review",()=>{
    ui.tap({choice:q[2]});ui.tap({check:1});ui.tap({next:1});
    if(n===0){ui=start();assert.match(ui.html,/Question 2 of 3/);}
   }
+  assert.ok(!JSON.parse(store[key])[m.code].completed);
+  assert.match(ui.html,/data-complete>Complete module/);
+  ui=start();
+  assert.match(ui.html,/data-complete>Complete module/);
+  ui.tap({complete:1});
+  assert.match(ui.html,/>My Learning<\/h1>/);
+  assert.match(ui.html,/Wait for your teacher/);
+  assert.match(ui.html,/<details class="assigned-modules">/);
+  assert.doesNotMatch(ui.html,/next-panel|lesson-shell|data-certificate/);
   assert.ok(JSON.parse(store[key])[m.code].completed);
   const saved=store[key];ui=start();assert.match(ui.html,/Review mode/);assert.equal(store[key],saved);
  }
@@ -589,11 +620,11 @@ test("every action and answer keeps the lesson code, controls and stage on all s
   const check=()=>verifyLesson(h.html,l.id);
   const traced={
    get html(){return h.html}, get storage(){return h.storage},
-   async click(data){await h.click(data);check()},
+   async click(data){await h.click(data);if(data.action!=="complete-module")check()},
    change(data){h.change(data);check()}
   };
   await finish(traced,l);
-  await h.click({action:"courses"});
+  assert.equal(h.hash,"#/student/"+l.grade);
   assert.ok(!h.html.includes("student-next-button"));
  }
 });
@@ -724,4 +755,21 @@ test("a saved grade shows its certificate after a reload and no award leaks to p
   assert.match(h.html,/Module complete/);assert.match(h.html,/Issued on /);
   assert.ok(Object.values(JSON.parse(h.storage[key]).records).every(r=>r.completed&&!r.completedAt));
  }
+});
+
+test("finishing one assignment suppresses a different, older unfinished module, including after reload",async()=>{
+ const key="aicj-studio-v2",grade=6;
+ const records={"6-B2":{topicIndex:1,lastOpenedAt:1},"6-A1":{knowledgePassed:true,modelSeen:true,practicePassed:true,applied:true,lastStage:4,project:{step:18,priorities:[[1,3],[2,0]]},decisionPassed:true,transferPassed:true}};
+ const h=app({[key]:JSON.stringify({grade,gradeChosen:true,records})},"#/student/6/A1");
+ await h.click({action:"complete-module"});
+ assert.equal(h.hash,"#/student/6");
+ for(const landing of [h,app(h.storage,h.hash),app(h.storage,"#/home")]){
+  assert.match(landing.html,/6-A1 · What is AI/);
+  assert.doesNotMatch(landing.html,/student-next-button|Continue ·|Next module|Choose a module/);
+  assert.match(landing.html,/<details class="assigned-modules">/);
+  assert.deepEqual(JSON.parse(landing.storage[key]).records["6-B2"],records["6-B2"]);
+ }
+ const shared=app(h.storage,"#/student/6/B2");
+ assert.match(shared.html,/Idea 2 of 3/);
+ assert.ok(JSON.parse(shared.storage[key]).records["6-A1"].completed);
 });

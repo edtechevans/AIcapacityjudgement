@@ -120,7 +120,7 @@ test("Grade 6 distinguishes kinds from a total and can resume after a retry",asy
   localStorage.setItem(key,JSON.stringify({grade:6,recommendedGrade:6,gradeChosen:true,name:"Learner",records}));
  });
  await page.goto("/#/student/6");
- const lesson=page.locator('.student-work-card[data-lesson="6-B2"]');
+ const lesson=page.locator('.student-next-button[data-lesson="6-B2"]');
  await lesson.click();
  const work=page.locator(".case-work");
  await expect(work).toContainText("23 kinds of butterfly");
@@ -175,4 +175,32 @@ test("a teacher can copy 6-B2, preview it, reload and return to the same filtere
  await expect(page.locator("#stage-title")).toHaveText("What is a source?");
  await expect(page.locator('[data-stage="1"]')).toBeDisabled();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
+});
+
+test("one teacher assignment ends on My Learning, even with another module in progress",async({page})=>{
+ await page.addInitScript(()=>{
+  const key="aicj-studio-v2";
+  if(localStorage.getItem(key))return;
+  const records={
+   "9-A3":{knowledgePassed:true,modelSeen:true,practicePassed:true,applied:true,lastStage:4,project:{step:18,priorities:[[1,2],[2,3]]},decisionPassed:true,transferPassed:true},
+   "9-B1":{topicIndex:1,lastOpenedAt:1}
+  };
+  localStorage.setItem(key,JSON.stringify({grade:9,gradeChosen:true,records}));
+ });
+ await page.goto("/#/student/9/A3");
+ await page.getByRole("button",{name:"Complete module",exact:true}).click();
+ await expect(page).toHaveURL(/#\/student\/9$/);
+ await expect(page.locator("#finished-title")).toBeFocused();
+ for(const reload of [false,true]){
+  if(reload)await page.reload();
+  await expect(page.locator("#main-title")).toHaveText("My Learning");
+  await expect(page.locator(".module-receipt")).toContainText("9-A3");
+  await expect(page.locator(".module-receipt")).toContainText("Wait for your teacher");
+  await expect(page.locator(".student-view-count")).toContainText("1 / 6");
+  await expect(page.locator(".student-next-button,[data-lesson]:visible,[data-certificate]")).toHaveCount(0);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
+ }
+ await page.locator(".assigned-modules summary").click();
+ await page.locator('[data-lesson="9-B1"]').click();
+ await expect(page.locator(".lesson-subprogress")).toHaveText("Idea 2 of 3");
 });

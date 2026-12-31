@@ -1,8 +1,14 @@
 # AI Capacity × Judgement
 
+## One module at a time
+
+Teachers can select **Copy student link** in a teaching guide and share one module when the class is ready. After the last check, the student selects **Complete module**. This records completion and returns to **My Learning**, which names the finished module. Other modules stay folded away. A student who closes the page before confirming can reopen the same module to finish. An older unfinished module does not become the next assignment.
+
+A new teacher link can open any module in that grade. Students with a code can find it under **Modules for this grade**. These pages guide pacing. They have no class roster, release dates or school account permissions to enforce assignments.
+
 ## Grade certificates and case updates
 
-Students can finish their grade in any order. The finish screen and **My Learning** show **Get certificate** once all four elementary modules or all six secondary modules for that grade are complete. Grade previews cannot issue certificates. The download is a single A4 PDF containing the AISG logo, school name, course, grade, student-entered name and date. The name for the PDF is kept in the open dialog only. Do not collect real names for classroom demonstrations.
+Students can finish their grade in any order. **My Learning** shows **Get certificate** once all four elementary modules or all six secondary modules for that grade are complete. Grade previews cannot issue certificates. The download is a single A4 PDF containing the AISG logo, school name, course, grade, student-entered name and date. The name for the PDF is kept in the open dialog only. Do not collect real names for classroom demonstrations.
 
 A module’s first completion time is recorded on the device, with dates displayed in Guangzhou time. Reviewing a completed module does not move that date. When a whole grade already has credit without completion times, the PDF says **Issued on** and uses the export date. This is a local record of completion. It does not verify identity, signed-in attendance, an oral explanation or mastery. Keep a copy on a private device. Clearing browser data removes the local progress used to generate it.
 

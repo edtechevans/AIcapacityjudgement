@@ -77,6 +77,7 @@ function getRecord(id){if(!state.records[id])state.records[id]={attempts:0,pract
 function stageName(record){
  if(!record)return "Not started";
  if(record.completed)return "Completed";
+ if(record.transferPassed&&record.currentStage===4)return "Ready to finish";
  if(record.currentStage===0&&Number.isInteger(record.topicIndex))return "Idea "+(record.topicIndex+1)+" of 3";
  if(record.currentStage===1)return "Compare responses";
  if(record.currentStage===2)return "Practice";
@@ -194,7 +195,11 @@ function seniorPortfolioHtml(l,w){
  '<div class="senior-portfolio-checklist">'+guide.phases.map((phase,i)=>'<label class="senior-portfolio-check"><input type="checkbox" data-senior-milestone="'+i+'" '+(checks[i]?"checked":"")+'><span><strong>Phase '+(i+1)+'</strong>'+esc(phase)+'</span></label>').join("")+'</div>'+
  '<p class="small muted">Keep your files and feedback in the place your school recommends.</p></section>';
 }
+function studentHome(justFinished){
+ return window.StudentModeUI.home(LESSONS,state.records,studentPreview,state.grade,GRADES[state.grade].headline,hasLearningCheckpoint,stageName,saveFailed,!studentMode,justFinished);
+}
 function home(){
+ if(window.StudentModeUI.latestFinish(LESSONS.filter(l=>l.grade===state.grade),state.records))return studentHome();
  const n=count(state.grade),pct=summary(state.grade),resume=resumeLesson(state.grade),taken=score(state.grade);
  const target=resume?'data-lesson="'+resume.id+'"':'data-action="courses"';
  const label=resume?'Continue '+esc(resume.id):'Choose a module';
@@ -458,12 +463,27 @@ function gradeRecords(){
 function certificate(){
  return window.GradeCertificate?.panel(state.grade,gradeRecords())||"";
 }
-function finishModule(l,r){
- if(!r.completed)r.completedAt=Date.now();
+// Passing the last check saves a checkpoint. Only Complete module awards credit.
+function readyToFinish(r){
+ return !r.completed&&r.transferPassed&&r.decisionPassed&&r.applied&&cleanProject(r.project).step===18;
+}
+function finishModule(){
+ const l=currentLesson();
+ if(!l||!(studentMode?studentActiveLesson:state.page==="lesson"))return;
+ const r=getRecord(l.id);
+ if(getPractice(l.id).stage!==4||!readyToFinish(r))return;
  r.completed=true;
+ r.completedAt=Date.now();
+ checkpoint(l.id,4);
+ state.lessonId="";
+ goto("home",{replace:true,finish:l});
+}
+function passedFinalCheck(l,r){
  // The oral reply is private. Only record the check that we actually marked.
  r.transferPassed=true;
  checkpoint(l.id,4);
+ render(true,"stage-title");
+ $("#stage-title")?.scrollIntoView?.({block:"start"});
 }
 // Two different questions about the same facts. After a mismatch a third
 // reader asks about another detail. A reload keeps this extra check.
@@ -498,16 +518,16 @@ function checkTransfer(){
  if(w.stage!==4||!r.applied||!r.decisionPassed||r.completed||cleanProject(r.project).step!==18||w.transferChoice===null)return;
  const passed=t.options[w.transferChoice]?.[1]===1;
  w.transferFeedback={passed};
- if(passed&&!syn){finishModule(l,r);}
- render(true,passed&&!syn?"stage-title":"transfer-feedback");
+ if(passed&&!syn)return passedFinalCheck(l,r);
+ render(true,"transfer-feedback");
 }
 function checkSynthesis(){
  const l=currentLesson(),w=getPractice(l.id),r=getRecord(l.id),syn=synthesisSpec(l);
  if(w.stage!==4||!r.applied||cleanProject(r.project).step!==18||!r.decisionPassed||r.completed||!syn||w.synthesisChoice===null)return;
  const passed=syn.options[w.synthesisChoice]?.[1]===1;
  w.synthesisFeedback={passed};
- if(passed&&w.transferFeedback?.passed){finishModule(l,r);}
- render(true,passed?"stage-title":"synthesis-feedback");
+ if(passed&&w.transferFeedback?.passed)return passedFinalCheck(l,r);
+ render(true,"synthesis-feedback");
 }
 function activityHtml(l,w){const a=ACTIVITIES[l.id];if(!a)return '<p>Activity unavailable.</p>';let body='<div class="eyebrow">Interactive challenge · '+esc(a.kind==="sort"?"Sort the examples":a.kind==="sequence"?"Order the steps":a.kind==="prompt"?"Compare prompts":a.kind==="evidence"?"Check the evidence":"Make a decision")+'</div><h2>'+esc(a.title)+'</h2><p>'+esc(activityDescription(a))+'</p>';
 if(a.kind==="sort")body+='<div class="sort-list">'+a.items.map((item,i)=>'<div class="sort-item"><div class="item-number">'+(i+1)+'</div><div class="sort-question"><p>'+esc(item[0])+'</p><label class="small" for="sort-'+i+'">Choose a group</label><select id="sort-'+i+'" data-sort="'+i+'"><option value="">Choose…</option>'+a.categories.map((x,n)=>'<option value="'+n+'" '+(w.sort[i]===n?"selected":"")+'>'+esc(x)+'</option>').join("")+'</select>'+(w.checked?'<div class="item-feedback '+(w.sort[i]===item[1]?"right":"try-again")+'">'+(w.sort[i]===item[1]?"✓ ":"↗ ")+esc(item[2])+'</div>':"")+'</div></div>').join("")+'</div>';
@@ -732,11 +752,12 @@ if(stage===2){
  applicationInteractionHtml(l,w);
 }
 else if(stage===4){
- if(r.completed){
-  body='<div class="eyebrow">Module complete</div><h2 id="stage-title" tabindex="-1">You’ve finished this module.</h2>'+certificate()+
+ if(r.completed||readyToFinish(r)){
+  body=(r.completed?'<div class="eyebrow">Module complete</div><h2 id="stage-title" tabindex="-1">You’ve finished this module.</h2>'+certificate():
+   '<div class="eyebrow">End of module '+esc(l.id)+'</div><h2 id="stage-title" tabindex="-1">You’ve passed all the checks.</h2>')+
   '<div class="completed-evidence"><div><strong>New situation</strong><span>'+esc(transferSpec(l).reason)+'</span></div>'+(synthesisSpec(l)?'<div><strong>Putting ideas together</strong><span>'+esc(synthesisSpec(l).reason)+'</span></div>':'')+'</div>'+
-  projectRecap(l,r,true)+(cleanProject(r.project).step<18?'<section class="case-recap"><h3>'+esc(STUDENT_PROJECTS[l.id].title)+'</h3><p>You already have credit. You can try this new case for practice.</p><button class="btn" data-action="review-case">Open case →</button></section>':'')+talkPrompt(l)+
-  (studentMode?"":'<div class="hero-buttons"><button class="btn btn-outline" data-action="snapshot">Review my learning →</button></div>');
+  projectRecap(l,r,!!r.completed)+(cleanProject(r.project).step<18?'<section class="case-recap"><h3>'+esc(STUDENT_PROJECTS[l.id].title)+'</h3><p>You already have credit. You can try this new case for practice.</p><button class="btn" data-action="review-case">Open case →</button></section>':'')+talkPrompt(l)+
+  (r.completed?"":'<div class="module-finish"><p>Choose “Complete module” to save your work and return to My Learning.</p><button type="button" class="btn" data-action="complete-module">Complete module</button></div>');
  }else if(!r.decisionPassed){
   body=decisionHtml(l,w,r);
  }else{
@@ -748,7 +769,8 @@ if(!studentMode&&stage===3&&l.grade>=11&&l.strand==="A3"){
  body+='<details class="case-files"><summary>Optional class project · Planning and feedback</summary>'+seniorPortfolioHtml(l,w)+evidenceGuideHtml(l)+'</details>';
 }
 const canContinue=stage===0?!!r.knowledgePassed:stage===1?!!w.modelSeen:stage===2?!!r.practicePassed:stage===3?!!r.applied:false;
-return '<main id="main-content" class="lesson-layout page"><button class="back" data-action="courses">'+(studentMode?"← My Learning":"← Grade "+l.grade+" modules")+'</button><article class="lesson-panel"><div class="breadcrumb"><b class="module-id">'+esc(l.id)+'</b> · '+trackLabel(l.track)+'</div><h1 id="main-title" tabindex="-1">'+esc(l.title)+'</h1><div class="sr-only">Stage '+(stage+1)+' of 5 · '+labels[stage]+'</div><nav class="step-track" aria-label="Lesson stages">'+labels.map((x,i)=>{const locked=(i===1&&!r.knowledgePassed)||(i===2&&!w.modelSeen)||(i===3&&!r.practicePassed)||(i===4&&!r.applied);return '<button class="step-dot '+(i===stage?"active":i<stage?"done":"")+'" data-action="stage" data-stage="'+i+'" '+(locked?"disabled":"")+' '+(i===stage?'aria-current="step"':"")+'><span class="step-number">'+(i<stage?"✓":i+1)+'</span><span>'+x+'</span></button>'}).join("")+'</nav>'+readingTools(wordHelp(k),state.reading==='comfortable')+'<section class="step-content" aria-label="Current learning stage">'+body+'</section><div class="step-controls">'+(stage>0?'<button class="btn btn-outline" data-action="prev">← '+labels[stage-1]+'</button>':'<button class="btn btn-outline" data-action="courses">'+(studentMode?"Back to My Learning":"Back to modules")+'</button>')+(stage===0&&(!canContinue||w.topicIndex<2)?'':stage<3?'<div class="continue-stack"><button class="btn" data-action="next" '+(!canContinue?"disabled":"")+'>Next · '+labels[stage+1]+' →</button>'+(!canContinue?'<span class="small muted">'+(stage===0?"Read all three ideas and pass the short check.":stage===1?"Choose “Show another way” first.":"Complete the practice activity to continue.")+'</span>':"")+'</div>':stage===3?'<button class="btn btn-outline" data-action="courses">'+(studentMode?"Back to My Learning":"Back to modules")+'</button>':'<button class="btn btn-outline" data-action="courses">'+(studentMode?"Back to My Learning":"Back to modules")+'</button>')+'</div><div class="privacy-note">You can think through the choices in any language.</div></article></main>';}
+const finishing=stage===4&&readyToFinish(r);
+return '<main id="main-content" class="lesson-layout page">'+(finishing?'':'<button class="back" data-action="courses">'+(studentMode?"← My Learning":"← Grade "+l.grade+" modules")+'</button>')+'<article class="lesson-panel"><div class="breadcrumb"><b class="module-id">'+esc(l.id)+'</b> · '+trackLabel(l.track)+'</div><h1 id="main-title" tabindex="-1">'+esc(l.title)+'</h1><div class="sr-only">Stage '+(stage+1)+' of 5 · '+labels[stage]+'</div><nav class="step-track" aria-label="Lesson stages">'+labels.map((x,i)=>{const locked=(i===1&&!r.knowledgePassed)||(i===2&&!w.modelSeen)||(i===3&&!r.practicePassed)||(i===4&&!r.applied);return '<button class="step-dot '+(i===stage?"active":i<stage?"done":"")+'" data-action="stage" data-stage="'+i+'" '+(locked?"disabled":"")+' '+(i===stage?'aria-current="step"':"")+'><span class="step-number">'+(i<stage?"✓":i+1)+'</span><span>'+x+'</span></button>'}).join("")+'</nav>'+readingTools(wordHelp(k),state.reading==='comfortable')+'<section class="step-content" aria-label="Current learning stage">'+body+'</section>'+(finishing?'':'<div class="step-controls">'+(stage>0?'<button class="btn btn-outline" data-action="prev">← '+labels[stage-1]+'</button>':'<button class="btn btn-outline" data-action="courses">'+(studentMode?"Back to My Learning":"Back to modules")+'</button>')+(stage===0&&(!canContinue||w.topicIndex<2)?'':stage<3?'<div class="continue-stack"><button class="btn" data-action="next" '+(!canContinue?"disabled":"")+'>Next · '+labels[stage+1]+' →</button>'+(!canContinue?'<span class="small muted">'+(stage===0?"Read all three ideas and pass the short check.":stage===1?"Choose “Show another way” first.":"Complete the practice activity to continue.")+'</span>':"")+'</div>':stage===3?'<button class="btn btn-outline" data-action="courses">'+(studentMode?"Back to My Learning":"Back to modules")+'</button>':'<button class="btn btn-outline" data-action="courses">'+(studentMode?"Back to My Learning":"Back to modules")+'</button>')+'</div>')+'<div class="privacy-note">You can think through the choices in any language.</div></article></main>';}
 
 function about(){
  const journey=[["01","Learn","Build understanding through clear explanations, examples and useful vocabulary."],["02","Model","Compare approaches and notice what makes a decision more thoughtful."],["03","Practise","Try an interactive challenge, use feedback and improve your reasoning."],["04","Apply","Use the idea in a new context through a structured decision, classification or workflow challenge."],["05","Transfer","Use the principle again in an unfamiliar situation and learn from immediate feedback."]];
@@ -844,11 +866,11 @@ function welcome(){
  '<p class="privacy-note grade-entry-privacy">Your progress stays in this browser.</p></main>';
 }
 window.refreshEducators=function(){if(state.page==="educators")render(false)};
-function render(focus,targetId="main-title"){stopLearningVoice();
+function render(focus,targetId="main-title",justFinished=null){stopLearningVoice();
  $("dialog.cj-dialog[open]")?.close?.();
  const keepWords=!focus&&$(".reading-tools details[open]");
  if(saveFailed&&!studentPreview&&!notice)notice="This browser could not save your progress.";
- if(document.documentElement?.dataset)document.documentElement.dataset.reading=state.reading;$("#app").innerHTML='<div class="site '+(studentMode?"student-simple":"")+'"><button type="button" class="skip-link" data-action="skip-main">Skip to main content</button>'+(studentMode?window.StudentModeUI.header(BRAND_MARK,studentPreview,state.grade):nav())+(studentMode?(studentActiveLesson?lesson():window.StudentModeUI.home(LESSONS,state.records,studentPreview,state.grade,GRADES[state.grade].headline,hasLearningCheckpoint,stageName,saveFailed)):state.page==="welcome"?welcome():state.page==="home"?home():state.page==="courses"?courses():state.page==="diagnostic"?diagnostic():state.page==="snapshot"?snapshot():state.page==="lesson"?lesson():state.page==="about"?about():state.page==="educators"?window.renderEducators():state.page==="teacher-guides"?window.renderTeacherGuides():state.page==="curriculum"?publicCurriculum({grade:curriculumView.grade,strand:curriculumView.strand,escape:esc,gradeChosen:state.gradeChosen,assignedGrade:state.grade}):state.page==="stages"?stageExplorer():profile())+(studentMode?'':studentPreviewPicker())+(studentMode?'':foot())+'<div id="global-announcer" class="site-toast '+(notice?"is-visible":"")+'" role="status" aria-live="polite">'+esc(notice)+'</div></div>';
+ if(document.documentElement?.dataset)document.documentElement.dataset.reading=state.reading;$("#app").innerHTML='<div class="site '+(studentMode?"student-simple":"")+'"><button type="button" class="skip-link" data-action="skip-main">Skip to main content</button>'+(studentMode?window.StudentModeUI.header(BRAND_MARK,studentPreview,state.grade):nav())+(studentMode?(studentActiveLesson?lesson():studentHome(justFinished)):state.page==="welcome"?welcome():state.page==="home"?(justFinished?studentHome(justFinished):home()):state.page==="courses"?courses():state.page==="diagnostic"?diagnostic():state.page==="snapshot"?snapshot():state.page==="lesson"?lesson():state.page==="about"?about():state.page==="educators"?window.renderEducators():state.page==="teacher-guides"?window.renderTeacherGuides():state.page==="curriculum"?publicCurriculum({grade:curriculumView.grade,strand:curriculumView.strand,escape:esc,gradeChosen:state.gradeChosen,assignedGrade:state.grade}):state.page==="stages"?stageExplorer():profile())+(studentMode?'':studentPreviewPicker())+(studentMode?'':foot())+'<div id="global-announcer" class="site-toast '+(notice?"is-visible":"")+'" role="status" aria-live="polite">'+esc(notice)+'</div></div>';
 if(keepWords){const words=$(".reading-tools details");if(words)words.open=true;}
 const track=$(".step-track");
 if(track?.querySelector){
@@ -912,7 +934,7 @@ function readRoute(){
  if(["/home","/about","/profile","/stages","/educators","/teacher-guides"].includes(path)){state.page=path.slice(1);return true;}
  return false;
 }
-function goto(page,opts={}){if(studentMode){studentActiveLesson=page==="lesson";state.page="student";notice="";writeRoute(!!opts.replace);render(true,opts.focusStage?"stage-title":"main-title");if(window.scrollTo)window.scrollTo({top:0,behavior:"auto"});return;}if(!state.gradeChosen&&!["welcome","curriculum","educators","teacher-guides","about"].includes(page))page="welcome";if(window.speechSynthesis?.speaking)window.speechSynthesis.cancel();if(page==="educators"&&typeof window.educatorOpenOverview==="function")window.educatorOpenOverview();if(page==="teacher-guides"&&typeof window.teacherGuidesReset==="function")window.teacherGuidesReset();if(page!=="profile")confirmClear=false;state.page=page;notice="";if(!opts.fromHistory)writeRoute(!!opts.replace);render(true,opts.focusStage?"stage-title":"main-title");if(window.scrollTo)window.scrollTo({top:0,behavior:"auto"});}
+function goto(page,opts={}){const focusId=opts.finish?"finished-title":opts.focusStage?"stage-title":"main-title";if(studentMode){studentActiveLesson=page==="lesson";state.page="student";notice="";writeRoute(!!opts.replace);render(true,focusId,opts.finish);if(window.scrollTo)window.scrollTo({top:0,behavior:"auto"});return;}if(!state.gradeChosen&&!["welcome","curriculum","educators","teacher-guides","about"].includes(page))page="welcome";if(window.speechSynthesis?.speaking)window.speechSynthesis.cancel();if(page==="educators"&&typeof window.educatorOpenOverview==="function")window.educatorOpenOverview();if(page==="teacher-guides"&&typeof window.teacherGuidesReset==="function")window.teacherGuidesReset();if(page!=="profile")confirmClear=false;state.page=page;notice="";if(!opts.fromHistory)writeRoute(!!opts.replace);render(true,focusId,opts.finish);if(window.scrollTo)window.scrollTo({top:0,behavior:"auto"});}
 function gradeTo(g){
  if(!Object.prototype.hasOwnProperty.call(GRADES,String(g)))return;
  if(state.gradeChosen&&window.AUTH_CONFIG?.deployment==="sharepoint"&&state.recommendedGrade!==+g){showNotice("Your school controls stage access.");return;}
@@ -1018,6 +1040,7 @@ if(action==="review-case"){
 if(action==="check-application"){checkApplication();return}
 if(action==="check-decision"){checkDecision();return}
 if(action==="check-transfer"){checkTransfer();return}
+if(action==="complete-module"){finishModule();return}
 if(action==="check-synthesis"){checkSynthesis();return}
 if(action==="go-transfer"){const w=getPractice(state.lessonId),r=getRecord(state.lessonId);if(!r.applied)return;w.stage=4;checkpoint(state.lessonId,4);goto("lesson",{focusStage:true});return}
 if(action==="apply-move"){const w=getPractice(state.lessonId),i=+t.dataset.index,j=i+(+t.dataset.dir);if(j<0||j>=w.applyOrder.length)return;const temp=w.applyOrder[i];w.applyOrder[i]=w.applyOrder[j];w.applyOrder[j]=temp;w.applyFeedback=null;render();return}

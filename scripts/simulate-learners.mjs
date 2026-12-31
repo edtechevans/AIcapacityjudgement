@@ -214,19 +214,32 @@ async function secondary(l){
  }
  assert.ok(r().decisionPassed&&h.html.includes('name="transfer-choice"'));
  const t=DATA.V21_TRANSFER[id],syn=DATA.V21_SYNTHESIS[id];
- await ordinary('transfer','transfer-choice','check-transfer',t.options.map(o=>o[0]),blind?null:t.options.findIndex(o=>o[1]),()=>h.html.includes('name="synthesis-choice"')||h.html.includes('Module complete'));
- if(syn)await ordinary('synthesis','synthesis-choice','check-synthesis',syn.options.map(o=>o[0]),blind?null:syn.options.findIndex(o=>o[1]),()=>h.html.includes('Module complete'));
+ await ordinary('transfer','transfer-choice','check-transfer',t.options.map(o=>o[0]),blind?null:t.options.findIndex(o=>o[1]),()=>h.html.includes('name="synthesis-choice"')||h.html.includes('data-action="complete-module"'));
+ if(syn)await ordinary('synthesis','synthesis-choice','check-synthesis',syn.options.map(o=>o[0]),blind?null:syn.options.findIndex(o=>o[1]),()=>h.html.includes('data-action="complete-module"'));
+ assert.ok(!r().completed&&!r().completedAt&&r().transferPassed);
+ assert.ok(!h.html.includes("data-certificate"));
+ if(profile===7){reloadSec('before confirmation');await go();}
+ await tap("complete-module");
+ assert.equal(h.hash,"#/student/"+grade);
+ checkHome(h.html,lessonNumber===6);
  item.done=r().completed===true;item.recordedAttempts=r().attempts;item.reflected=r().reflected;item.priority=r().project.priorities;
  assert.ok(item.done&&item.casePass===18);
  assert.equal(r().reflected,false); assert.ok(r().transferPassed);
- assert.equal(h.html.includes("data-certificate"),lessonNumber===6);
- runs.push(item);await tap('courses');
- assert.equal(h.html.includes("data-certificate"),lessonNumber===6);
+ runs.push(item);
+}
+function checkHome(html,final){
+ assert.match(html,/>My Learning<\/h1>/);
+ assert.ok(html.includes(id+" · "),id);
+ assert.match(html,/Module complete/);
+ assert.doesNotMatch(html,/next-panel|student-next-button|Next module|lesson-panel|lesson-shell/);
+ assert.equal(html.includes("Wait for your teacher"),!final);
+ assert.equal(html.includes('<details class="assigned-modules">'),!final);
+ assert.equal(html.includes("data-certificate"),final);
 }
 function boot(store){
  const hooks={},el={innerHTML:'',querySelector:()=>null,addEventListener(k,fn){hooks[k]=fn}};
  const ctx=createContext({window:{scrollTo(){},addEventListener(){}},URLSearchParams,location:{search:'?grade='+grade},document:{getElementById:()=>el},localStorage:{getItem:k=>store[k],setItem:(k,v)=>store[k]=v},stopLearningVoice(){},MODULES:DATA.ELEMENTARY_MODULES});
- runInContext(read("content/read-aloud.js"),ctx);runInContext(read("content/certificate.js"),ctx);runInContext(elementarySource,ctx);
+ runInContext(read("content/read-aloud.js"),ctx);runInContext(read("content/certificate.js"),ctx);runInContext(read("content/student-mode.js"),ctx);runInContext(elementarySource,ctx);
  return {tap:d=>{item.events++;hooks.click({target:{closest:()=>({dataset:d})}});checkTools(el.innerHTML)},get html(){return el.innerHTML}};
 }
 function primary(m){
@@ -250,9 +263,17 @@ function primary(m){
    pauses.push({id,grade,where:'after Q1'});
   }
  }
- assert.ok(U.html.includes("Module complete!")&&get().completed);
- assert.equal(U.html.includes('data-certificate'),lessonNumber===4);
- item.done=true;runs.push(item);U.tap({home:1});assert.equal(U.html.includes("data-certificate"),lessonNumber===4);
+ assert.ok(!get().completed&&!get().completedAt);
+ assert.ok(!U.html.includes("data-certificate"));
+ if(profile===7){
+  U=boot(save);U.tap({open:m.code});item.reloads++;
+  pauses.push({id,grade,where:"before confirmation"});
+ }
+ assert.ok(U.html.includes('data-complete>Complete module'));
+ U.tap({complete:1});
+ assert.ok(get().completed&&get().completedAt);
+ checkHome(U.html,lessonNumber===4);
+ item.done=true;runs.push(item);
 }
 let lessonNumber=0;
 function reorder(arr){
@@ -273,7 +294,10 @@ for(grade=4;grade<=12;grade++){
  console.log('Grade',grade,'verified. Total runs',runs.length);
 }
 
-assert.equal(checks.length,672);assert.equal(runs.length,500);assert.equal(pauses.length,92);
+assert.equal(checks.length,672);assert.equal(runs.length,500);assert.equal(pauses.length,142);
+const atFinish=pauses.filter(p=>p.where==="before confirmation");
+assert.equal(atFinish.length,50);
+assert.equal(new Set(atFinish.map(p=>p.id)).size,50);
 console.log(checks.length,'wrong verdicts rejected,',pauses.length,'resumes,',runs.length,'runs passed');
 
 console.log("Verified after",verified,"lesson interactions");
