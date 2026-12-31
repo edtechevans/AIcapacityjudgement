@@ -470,14 +470,15 @@ const workload = {
 function onlinePlan(m){
  const {words,checks,lab,more,lo,mid,hi}=workload[m.id];
  const story=STUDENT_PROJECTS[m.id];
+ const sentence=text=>esc(/[.?!]$/.test(text)?text:text+".");
  const first=lab?11:9,caseMinutes=lab?12:13;
  return '<section class="tg-time"><h3>Plan a 40-minute lesson online</h3>'+
   '<p><strong>'+esc(story.title)+'</strong> · Allow about '+mid+' minutes for independent work. This is a planning estimate. A student can pause after each check and return in the same browser.</p>'+
   '<ol class="tg-steps">'+
   '<li><b>'+first+' min · Learn, model and practise</b><span>'+esc(story.rounds[0].brief)+(lab?' Compare two results in the interactive activity.':'')+'</span></li>'+
-  '<li><b>'+caseMinutes+' min · Apply</b><span>'+esc(story.rounds[0].task.replace(/[.?]$/,''))+'. Students check four claims against the notes, choose actions and give reasons. They decide which two actions come first.</span></li>'+
-  '<li><b>'+caseMinutes+' min · Transfer</b><span>'+esc(story.rounds[1].brief)+' Students work back from the new evidence. '+esc(story.rounds[1].task.replace(/[.?]$/,''))+'.</span></li>'+
-  '<li><b>5 min · Review and finish</b><span>'+esc(story.decision.title)+' · '+esc(story.reply)+' Students use the same facts to answer two different questions. If they need another try, a third question gives them a new detail to check. They can explain in any language.</span></li>'+
+  '<li><b>'+caseMinutes+' min · Apply</b><span>'+sentence(story.rounds[0].task)+' Students check four claims against the notes, choose actions and give reasons. They decide which two actions come first.</span></li>'+
+  '<li><b>'+caseMinutes+' min · Transfer</b><span>'+esc(story.rounds[1].brief)+' Students work back from the new evidence. '+sentence(story.rounds[1].task)+'</span></li>'+
+  '<li><b>5 min · Review and finish</b><span>'+sentence(story.decision.title)+' Students use the same facts to answer two questions. On a retry they check one more detail. Ask for a reply in any language. “'+esc(story.reply)+'”</span></li>'+
   '</ol><p>All four blocks are online. A discussion or a longer subject project needs separate time. A fast finish alone tells you little about the student’s reasoning.</p>'+
   '<details><summary>How much could the timing vary?</summary><p>Online estimate · '+lo+'–'+hi+' minutes across two example paces. These are scenarios, not observed student times or limits.</p>'+
   '<p>The middle example uses about '+(Math.round(words/10)*10)+' words at 90 words a minute, 30 seconds for each of 40 case choices, 45 seconds for each of '+checks+' other checks, an extra 45 seconds for each multi-part check ('+more+')'+(lab?' and 75 seconds for the exploration':'')+'.</p>'+
