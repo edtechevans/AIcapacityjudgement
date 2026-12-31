@@ -1,0 +1,17 @@
+.cj-award,.cj-dialog {color:#172d4e;background:white;border:1px solid #becddb;border-radius:18px;padding:clamp(16px,3vw,28px);font:inherit}
+.cj-award {margin:22px 0;display:flex;align-items:center;flex-wrap:wrap;gap:20px;border-top:4px solid #b32635}
+.cj-award img {width:130px;height:auto}
+.cj-award div {flex:1 1 240px}
+.cj-award h2,.cj-dialog h2 {font-size:1.3rem;line-height:1.3;margin:0}
+.cj-award p,.cj-dialog p {font-size:1rem;line-height:1.5;margin:6px 0;color:#45586f}
+.cj-dialog {margin:auto;max-height:92dvh;width:min(94vw,690px);max-width:94vw;overflow:auto;box-sizing:border-box}
+.cj-dialog::backdrop {background:rgba(10,30,50,.6)}
+.cj-dialog label {display:block;margin:14px 0 6px}
+.cj-dialog input {font:inherit;font-size:1.1rem;color:#172d4e;background:white;padding:9px 12px;width:100%;box-sizing:border-box;border:1.5px solid #596d82;border-radius:8px}
+.cj-dialog canvas {width:100%;height:auto;border:1px solid #c8d4e0}
+.cj-dialog form>div {display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px;margin-top:14px}
+.cj-award button,.cj-dialog button {padding:12px 20px;min-height:46px;font:inherit;font-weight:650;color:white;background:#172d4e;border-radius:12px;border:1px solid #172d4e;cursor:pointer}
+.cj-dialog button[type=button] {background:white;color:#172d4e}
+.cj-dialog button:disabled {opacity:.55;cursor:default}
+.cj-dialog :focus-visible,.cj-award button:focus-visible {outline:3px solid #b32635;outline-offset:3px}
+body:has(dialog.cj-dialog[open]) {overflow:hidden}

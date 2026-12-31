@@ -6,18 +6,18 @@ const STUDENT_READINGS = {
     "goal": "I can explain what an AI tool can do and what I need to check.",
     "core": [
       "A timer follows a fixed rule. An AI model can learn patterns from examples, like pictures of animals.",
-      "A camera collects light. A program turns it into numbers. A model can use those numbers to guess what is in the picture.",
+      "A camera collects light. A program turns it into numbers. A model can use those numbers to guess what is in the picture. The frame is the whole picture. When we crop it, we cut off part of that picture.",
       "AI can also predict words. It can sound sure and still be wrong. Pick one fact and check it in a science book."
     ],
     "example": [
-      "The answer sounds sure. The tool must understand the science.",
-      "I’ll check the discovery in a science book. Good writing alone cannot tell me if the discovery is real."
+      "“I can see a spotted tail. Let’s put ‘leopard’ on the poster.”",
+      "“Could it be a pet? Let’s look at the whole picture. What got cut off at the edges?”"
     ],
     "question": "Why might an AI answer sound right but give a wrong fact?",
     "choices": [
-      "It can guess words without checking.",
-      "It checks every fact before it writes.",
-      "It can only copy words from a book."
+      "It predicts words that often go together.",
+      "It reads the newest edition of our book.",
+      "It checks a list of science facts first."
     ],
     "answer": 0,
     "discuss": "An AI tool names a new animal. What could you check in a book? What would still be uncertain?",
@@ -48,11 +48,11 @@ const STUDENT_READINGS = {
       "I’ll send the same question again and hope it gets easier.",
       "I’ll name the reader and ask for one example. Then I’ll check the new answer against our science book."
     ],
-    "question": "Which detail helps a tool explain an idea to a child?",
+    "question": "A Grade 3 class and a Grade 9 class both ask about clouds. What would you change in the prompt to get two explanations that fit the readers?",
     "choices": [
-      "The number of pages in the textbook",
-      "The child’s grade and a topic",
-      "The time when the lesson starts"
+      "Which page to put it on",
+      "Who the explanation is for",
+      "How many clouds to draw"
     ],
     "answer": 1,
     "discuss": "Give two instructions for explaining rain. Which would help a younger reader? How would you check?",
@@ -83,11 +83,11 @@ const STUDENT_READINGS = {
       "I’ll use the first idea. It has a great name.",
       "I’ll compare two ideas with my sketch. I’ll change the one that fits our class and test it."
     ],
-    "question": "Which example explains why you changed your design?",
+    "question": "A friend at the back cannot read your sign. Which edit responds to that problem?",
     "choices": [
-      "I asked for a longer list.",
-      "I picked the first suggestion.",
-      "I made the letters bigger so people at the back could read them."
+      "“I made the arrow longer.”",
+      "“I made the border wider.”",
+      "“I made the words bigger.”"
     ],
     "answer": 2,
     "discuss": "Choose two ways to cut playground waste. Draw a change to one idea. How could you test it?",
@@ -118,11 +118,11 @@ const STUDENT_READINGS = {
       "I finished the sheet, so I know how to solve the problems.",
       "I’ll try one first. If I get stuck, I’ll ask for a hint. Then I’ll try a new problem myself."
     ],
-    "question": "What helps you choose how much help to use?",
+    "question": "The teacher says, “I want to see how you choose a reason.” Which part do you need to do yourself?",
     "choices": [
-      "The goal and the task rules",
-      "How many answers I can get at once",
-      "How quickly I can finish the sheet"
+      "Pick the reason",
+      "Time the practice",
+      "Check the spelling"
     ],
     "answer": 0,
     "discuss": "Give a friend a hint for a maths problem. Which step must they still do?",
@@ -145,22 +145,22 @@ const STUDENT_READINGS = {
   "6-B2": {
     "goal": "I can find a fact in an AI answer and check where it came from.",
     "core": [
-      "A claim is something someone says is true. “Our team scored 18 points” is a claim you can check.",
-      "A source is where the information comes from. Look for the score sheet for the right team and game.",
-      "Compare the numbers. If you cannot find the score, say you are unsure. Asking the same tool again gives you no new proof."
+      "The sign says “250 kinds of butterflies”. A source tells us where that number came from. Look for the park’s count sheet.",
+      "If you counted three butterflies and all three looked alike, you might have seen just one kind. A species is a kind of living thing.",
+      "Read the headings above the numbers. When did the park count? Did it count butterflies or different kinds?"
     ],
     "example": [
-      "The number is very exact. I think it must be right.",
-      "I’ll find the original record and check the number and date. Until then, I’ll say I am unsure."
+      "“We saw 250 butterflies. I’ll put 250 kinds on the sign.”",
+      "“Wait. Two butterflies can be the same kind. Let’s look for the list of species.”"
     ],
-    "question": "What is the best way to check a number from AI?",
+    "question": "A park sign gives a surprising number of butterfly species. Which source could check the number?",
     "choices": [
-      "Ask for the same number in a chart",
-      "Compare it with the original record",
-      "Count how many times the tool repeats it"
+      "A new poster using the same number",
+      "The original count sheet from the park",
+      "A second summary of the same post"
     ],
     "answer": 1,
-    "discuss": "Make up a school sports result. Which record could settle a disagreement about the score?",
+    "discuss": "Two people count the same butterfly as it flies past. What could happen to the total? How could the park check?",
     "words": [
       [
         "Claim",
@@ -188,11 +188,11 @@ const STUDENT_READINGS = {
       "I know my friend’s details, so I can type them in.",
       "I’ll leave the details out and ask my teacher for help. I can tell the story with a made-up character."
     ],
-    "question": "A tool asks for a classmate’s photo. What should you do first?",
+    "question": "A photo app asks for an image of a teammate. Which detail decides whether you can share the picture with this app?",
     "choices": [
-      "Upload it and ask later",
-      "Stop and check what is allowed",
-      "Hide their name and upload the photo"
+      "What size the app and the printer need",
+      "What the school and teammate have agreed to",
+      "What time the photographer took the picture"
     ],
     "answer": 1,
     "discuss": "Invent a character for a poster. What could still give away a real person’s identity?",
@@ -223,11 +223,11 @@ const STUDENT_READINGS = {
       "It got our practice pictures right. It can recognise any leaf.",
       "I’ll test new pictures in different light. I’ll compare the errors to see if the model uses light as a clue."
     ],
-    "question": "Why might the model miss a leaf in sunlight?",
+    "question": "The model saw many leaves in shade while learning. Why might it miss a leaf in sunlight?",
     "choices": [
-      "It may have learned to use shade as a clue.",
-      "It knows which leaf I wanted it to find.",
-      "It already passed a test on familiar pictures."
+      "Most of its leaf photos were taken in shade.",
+      "Its leaf photos came from different cameras.",
+      "Most of its leaf photos were taken in winter."
     ],
     "answer": 0,
     "discuss": "Design four test photos. What must stay the same when you compare two models?",
@@ -258,11 +258,11 @@ const STUDENT_READINGS = {
       "AI gave me five sources. I’ll put all five in my work.",
       "I’ll find each source and read the part I need. I’ll leave out anything I cannot find or check."
     ],
-    "question": "Which request helps you plan your own research?",
+    "question": "A team wants to test whether shade changes how hot a path gets. What could they measure at noon?",
     "choices": [
-      "Write my final report on hot cities.",
-      "What could I test and measure?",
-      "Prove that trees always cool a city."
+      "Number of students using each path",
+      "Temperature on each part of the path",
+      "Distance from each path to the gate"
     ],
     "answer": 1,
     "discuss": "Choose one research question. What could you measure yourself? What would you need to look up?",
@@ -293,11 +293,11 @@ const STUDENT_READINGS = {
       "The new sentence sounds better. I’ll keep it even if the point changes.",
       "I’ll put my original point back. I can still use the shorter sentence and explain what I changed."
     ],
-    "question": "When should you turn down a change to your writing?",
+    "question": "You wrote “some of us stayed”. Which edit changes how many students the reader thinks stayed?",
     "choices": [
-      "It changes the point I wanted to make.",
-      "It makes my example easier to follow.",
-      "It fixes a spelling mistake."
+      "“All of us stayed.”",
+      "“Some of us remained.”",
+      "“Some students in our group stayed.”"
     ],
     "answer": 0,
     "discuss": "Change “We could walk on Fridays” to “We must walk daily”. How did the message change? Try a clearer version.",
@@ -328,11 +328,11 @@ const STUDENT_READINGS = {
       "I can choose the best finished paragraph. That means I can write one.",
       "I’ll write my reason first. I’ll use a question to improve it. Then I’ll write a new reason on my own."
     ],
-    "question": "Which help leaves you in charge of solving a problem?",
+    "question": "You can start the problem but cannot decide what comes next. What could you ask for if your teacher allows one clue?",
     "choices": [
-      "A full answer to copy",
-      "A clue for the next step",
-      "Five finished solutions to choose from"
+      "A worked version of my next step",
+      "A question about my next step",
+      "A copy of the last three steps"
     ],
     "answer": 1,
     "discuss": "Give a hint for a tricky maths step. How could a friend show they can do that step alone?",
@@ -363,11 +363,11 @@ const STUDENT_READINGS = {
       "Three sites agree. Three people must have checked the facts.",
       "I’ll follow the links. If all three use the same report, I’ll look for a separate record before I share."
     ],
-    "question": "Three sites repeat the same fact. What should you check first?",
+    "question": "Three sites say a gate is closed. All three quote the same photo. How many separate photos support their reports?",
     "choices": [
-      "Where each site got the fact",
-      "Which site has the most photos",
-      "How many people shared each link"
+      "One",
+      "Two",
+      "Three"
     ],
     "answer": 0,
     "discuss": "Sketch the links between three stories and one report. What would count as new evidence?",
@@ -398,11 +398,11 @@ const STUDENT_READINGS = {
       "The photo is online. I’ll add a name and use it.",
       "I’ll check the creator’s rules, the person’s permission and our school rules. If unsure, I’ll use my own drawing."
     ],
-    "question": "What should you check before changing and sharing an image?",
+    "question": "A sticker design says “For class display”. Which new request do you need to settle before the fair?",
     "choices": [
-      "Whether lots of people have shared it",
-      "Who owns it, who appears in it and what they allow",
-      "Whether you can remove the name"
+      "“Where should the class display go?”",
+      "“Can we sell copies?”",
+      "“How big is the classroom wall?”"
     ],
     "answer": 1,
     "discuss": "A friend says yes to showing a photo in class. What else would you need to check before using it in a poster?",
@@ -433,11 +433,11 @@ const STUDENT_READINGS = {
       "I’ll trust the tool that sounds more certain.",
       "I’ll give both tools the same question. I’ll check their answers and look for details each tool could have missed."
     ],
-    "question": "How can you compare two tools fairly?",
+    "question": "One tool reads Monday’s timetable. The other reads Tuesday’s. What should match before you compare answers about Monday’s bus?",
     "choices": [
-      "Use the same task and checks for both.",
-      "Give a harder question to the faster tool.",
-      "Use a different rule for each answer."
+      "The day in the timetable",
+      "The number of words in the reply",
+      "The time you opened the app"
     ],
     "answer": 0,
     "discuss": "Show a partner how hiding a leaf’s texture might change a guess. What would make the test fair?",
@@ -468,11 +468,11 @@ const STUDENT_READINGS = {
       "The tool has written a report, so the research is finished.",
       "I’ll check the main claims against the original records. I’ll correct errors before I write my conclusion."
     ],
-    "question": "AI suggests research ideas. What should you do before using them as facts?",
+    "question": "No one timed Tuesday’s queue. A summary reports zero minutes. Which label should replace that number?",
     "choices": [
-      "Make the report easier to read",
-      "Look for real evidence",
-      "Ask for a longer list of ideas"
+      "No queue that day",
+      "No time recorded",
+      "No buses that day"
     ],
     "answer": 1,
     "discuss": "Map out a school transport study. Mark one step where an error could spread. How would you catch it?",
@@ -495,7 +495,7 @@ const STUDENT_READINGS = {
   "8-A3": {
     "goal": "I can test a first design with people who will use it and improve it.",
     "core": [
-      "A prototype is an early version you can try. First ask who needs the design and what they need to do.",
+      "A prototype is an early version you can try. First ask who needs the design and what they need to do. Some visitors say “elevator” for “lift”. Both words mean the same thing.",
       "Make two simple versions. Try each one with the same task. Watch where users get stuck, including people who use different languages.",
       "Choose one change based on what you saw. Try the task again. Explain how the feedback changed your design."
     ],
@@ -503,11 +503,11 @@ const STUDENT_READINGS = {
       "The design looks good to our team. We can stop here.",
       "I’ll ask a new student to use the guide to find a room. I’ll change any confusing directions and test again."
     ],
-    "question": "Which detail tells you what the design must do for its users?",
+    "question": "A visitor can see the map and knows the room number. They cannot use the stairs. What is missing from their route?",
     "choices": [
-      "What the people using the design need",
-      "Which tool has the most features",
-      "What colour the final version will be"
+      "A marked path to the lift",
+      "A larger room number",
+      "A second copy of the map"
     ],
     "answer": 0,
     "discuss": "Draw a welcome sign. Ask a partner to use it. How would you check if your next version works better?",
@@ -538,11 +538,11 @@ const STUDENT_READINGS = {
       "The tool is quicker, so it is always the best place to start.",
       "I’ll estimate the answer in my head. If the teacher allows it, I’ll use the tool to check my method afterwards."
     ],
-    "question": "When would using AI take away the chance to practise a skill?",
+    "question": "Which tool would do the skill for you if your aim is to add prices in your head?",
     "choices": [
-      "When I ask it to solve the problems I need to practise",
-      "When the teacher asks me to check an AI calculation",
-      "When the task is to compare two AI replies"
+      "A tool that totals the prices",
+      "A tool that reads the prices aloud",
+      "A tool that times the calculation"
     ],
     "answer": 0,
     "discuss": "Pick a tool. Describe two learning goals that would change your decision about using it.",
@@ -573,11 +573,11 @@ const STUDENT_READINGS = {
       "The top story must be the most useful one.",
       "I’ll compare which voices move up or down when the rule changes. I’ll also check what supports the top claim."
     ],
-    "question": "A tool shows one narrow view of a group. What could improve it?",
+    "question": "A school feed shows only posts from teams that won. Who could add a different experience of the same match?",
     "choices": [
-      "Repeat the top description in fewer words",
-      "Check other sources for missing views",
-      "Use the description with the most likes"
+      "A second player from the winning side",
+      "A player from the other side",
+      "The winning team’s captain"
     ],
     "answer": 1,
     "discuss": "Rank three class notices by popularity and then by urgency. Who might miss important information?",
@@ -608,11 +608,11 @@ const STUDENT_READINGS = {
       "The system is faster on average, so it works for everyone.",
       "I’ll ask who lost access to a class. I’ll compare other plans and make sure a person can fix mistakes."
     ],
-    "question": "An AI tool suggests changes to classes. What else is needed?",
+    "question": "A timetable puts a learner in two rooms at once. Who needs authority to change the schedule?",
     "choices": [
-      "A person who can fix mistakes",
-      "A quicker way to send the timetable",
-      "One score for the whole school"
+      "The person reviewing the clash",
+      "The person printing the notices",
+      "The person counting the rooms"
     ],
     "answer": 0,
     "discuss": "Imagine a new timetable saves most people time. Who might find it harder to take part? How could they ask for a change?",
@@ -643,11 +643,11 @@ const STUDENT_READINGS = {
       "Four correct answers mean the tool is reliable.",
       "I’ll report four out of four on easy questions. I’ll also test harder questions and explain which mistakes would matter most."
     ],
-    "question": "Why include unusual cases in a test?",
+    "question": "A school bot passes four tests about regular buses. What new test would tell you if it can handle an exception?",
     "choices": [
-      "They may show errors that easy questions miss.",
-      "They show how often a rare problem happens in real life.",
-      "They remove the need to test everyday tasks."
+      "Ask about a bus cancelled for a storm.",
+      "Ask about the usual bus in different words.",
+      "Ask about a second regular bus."
     ],
     "answer": 0,
     "discuss": "Design a routine question and an unusual one for a school help tool. Which wrong answer could cause more harm?",
@@ -678,11 +678,11 @@ const STUDENT_READINGS = {
       "The AI draft appeared first. That makes it the better method.",
       "I’ll check both drafts against the same source and count time spent fixing missing details before I choose."
     ],
-    "question": "How could you compare two methods fairly?",
+    "question": "A draft takes six minutes and needs four minutes of editing. How long should the comparison record for a finished notice?",
     "choices": [
-      "Use one task and include time spent on fixes.",
-      "Give one method extra examples and compare speed.",
-      "Choose a different success measure for each result."
+      "10 minutes",
+      "6 minutes",
+      "4 minutes"
     ],
     "answer": 0,
     "discuss": "A draft saves five minutes but takes eight minutes to fix. When might it still be worth using?",
@@ -713,11 +713,11 @@ const STUDENT_READINGS = {
       "The image looks real. Our audience will like it.",
       "I’ll check how it shows people. I’ll ask the audience what they notice and change details that give a misleading impression."
     ],
-    "question": "Which checks cover the facts and the people in an AI image before you share it?",
+    "question": "The robot poster names everyone correctly and all have agreed to appear. Which question still matters for how their work is shown?",
     "choices": [
-      "Accuracy, permission and how it shows people",
-      "Whether the picture looks realistic on a phone",
-      "How many versions the tool can produce"
+      "“Who looks like they built it?”",
+      "“Who approved the photograph?”",
+      "“Who checked the spelling of the names?”"
     ],
     "answer": 0,
     "discuss": "Describe a campaign image in two ways. What could each version suggest about the people in it?",
@@ -750,9 +750,9 @@ const STUDENT_READINGS = {
     ],
     "question": "Which message is a warning sign?",
     "choices": [
-      "“Try making a list of your tasks.”",
-      "“Only I understand you. Keep our talks secret.”",
-      "“Ask your teacher about this task.”"
+      "“You can ask someone you trust to sit with you.”",
+      "“I’m the only one who gets you. Keep us a secret.”",
+      "“You can take a break and decide what to say later.”"
     ],
     "answer": 1,
     "discuss": "Use a fictional chat only. What could a friend say to help someone who feels pressure to keep a chat secret?",
@@ -783,11 +783,11 @@ const STUDENT_READINGS = {
       "The mouth and voice match. That proves the clip is real.",
       "I’ll look for the full recording and a separate report. I’ll check whether the shorter clip changes the meaning."
     ],
-    "question": "Which evidence best helps you check what a speaker meant in a short clip?",
+    "question": "A clip starts halfway through a sentence. Which source could show the words that came before it?",
     "choices": [
-      "Several accounts sharing the same clip",
-      "The full recording and a separate report of the event",
-      "A short caption from the account with the most followers"
+      "A transcript of the clip",
+      "The uncut recording",
+      "A slowed-down copy of the clip"
     ],
     "answer": 1,
     "discuss": "A real speech has a misleading caption. How could you show what changed without spreading the clip?",
@@ -818,11 +818,11 @@ const STUDENT_READINGS = {
       "The company saves time. That is enough reason to use it.",
       "I’ll check who gets rejected by mistake and ask how they can appeal. I’ll include the time and resources needed to correct errors."
     ],
-    "question": "A report compares how long the first answer and the final result took. What question is still open?",
+    "question": "A report gives the time to the first reply and the final hiring decision. What can it still not tell us?",
     "choices": [
-      "Who was harmed and who could fix errors?",
-      "How long did the full process take?",
-      "How soon did the first answer appear?"
+      "Who lost an opportunity after a wrong decision?",
+      "How long before people got an initial reply?",
+      "How much time passed between the two replies?"
     ],
     "answer": 0,
     "discuss": "Draw a hiring process before and after automation. Who gains time? Who takes on extra work?",
@@ -853,11 +853,11 @@ const STUDENT_READINGS = {
       "The company promises perfect results, so no further test is needed.",
       "I’ll ask for independent results, check the number of cases and compare both kinds of error with a simpler method."
     ],
-    "question": "How should you investigate a promise of perfect accuracy?",
+    "question": "A company promises perfect captions. Which group of recordings could reveal a gap in a test run only in a quiet studio?",
     "choices": [
-      "Get independent test results, including errors.",
-      "Look at how many customers use the product.",
-      "Repeat the company’s best example several times."
+      "Speakers talking over one another in a hall",
+      "Speakers reading alone in the studio",
+      "Speakers reading new scripts in the studio"
     ],
     "answer": 0,
     "discuss": "A filter blocks a real notice but lets a scam through. Name each kind of error. Which would you investigate first?",
@@ -888,11 +888,11 @@ const STUDENT_READINGS = {
       "We have already started using AI. Changing methods would be a mistake.",
       "I’ll compare final quality and total time. If corrections cost more time and quality stays the same, I’ll use the simpler method."
     ],
-    "question": "What supports a choice between two methods?",
+    "question": "One team checks a two-line alert. The other checks a full newsletter. What needs to match to compare their speed fairly?",
     "choices": [
-      "A fair comparison on the same task",
-      "A list of features in the newest tool",
-      "The time it took to make the first draft alone"
+      "The text both teams check",
+      "The time each team finishes",
+      "The number of changes each team makes"
     ],
     "answer": 0,
     "discuss": "Compare two ways to summarise an article. How would the decision change if a reader needed audio?",
@@ -923,11 +923,11 @@ const STUDENT_READINGS = {
       "The welcome page looks finished in two languages. We can publish.",
       "I’ll test one route with readers in both languages and with a screen reader. I’ll fix any confusing step and test it again."
     ],
-    "question": "Which evidence best shows that a design helps?",
+    "question": "More visitors open the revised guide. Which count tells you whether they can use it to find the hall?",
     "choices": [
-      "People like the colours in a survey.",
-      "Different users can now complete the task more accurately.",
-      "The design has more features than before."
+      "Visitors who downloaded the guide",
+      "Visitors who reached the hall",
+      "Visitors who chose a language"
     ],
     "answer": 1,
     "discuss": "Choose a welcome task. What would count as success in two languages? How would you check access without relying on sight?",
@@ -958,11 +958,11 @@ const STUDENT_READINGS = {
       "I need to use AI at every step to show I know how.",
       "I chose my own claim and evidence. I used an allowed question to test my reasoning and can explain the revision myself."
     ],
-    "question": "Which explanation shows a reasoned choice?",
+    "question": "Which student used feedback to test the strength of their own reasoning?",
     "choices": [
-      "I used the tool because the rest of the group did.",
-      "I used feedback to test my own argument.",
-      "I counted the number of tools I used."
+      "I used the shorter argument to stay under the word limit.",
+      "I used a challenge to see if my evidence held up.",
+      "I used the example with the most formal language."
     ],
     "answer": 1,
     "discuss": "Mark one step in a project you would keep for yourself. What evidence could you show of your own thinking?",
@@ -993,11 +993,11 @@ const STUDENT_READINGS = {
       "I’ll choose the study with the clearest headline.",
       "I’ll compare the groups, methods and outcomes. I’ll explain what both studies support and which question remains open."
     ],
-    "question": "How can you explain two different findings?",
+    "question": "One study tests recall that day. The other tests recall a month later. Which difference should your report flag?",
     "choices": [
-      "Compare methods and limit the claim to what the studies measured.",
-      "Average the scores even if the studies measured different things.",
-      "Treat the more recent result as the only reliable one."
+      "Time between learning and testing",
+      "Number of pages in each report",
+      "Time between publication dates"
     ],
     "answer": 0,
     "discuss": "Compare a study of faster writing with one of better reasoning. What claim could you defend?",
@@ -1028,11 +1028,11 @@ const STUDENT_READINGS = {
       "The service is efficient. People can report issues if they find a way.",
       "I’ll name who reviews decisions and who can pause the tool. I’ll test whether someone can ask for a correction in their language."
     ],
-    "question": "What makes an appeal useful?",
+    "question": "An appeal reaches the office before departure. What must the reviewer be able to change to get a wrongly excluded student on the bus?",
     "choices": [
-      "A general statement promising fair treatment",
-      "A way to reach someone who can fix errors",
-      "A faster repeat of the same automatic check"
+      "The email receipt",
+      "The passenger list",
+      "The date of the complaint"
     ],
     "answer": 1,
     "discuss": "Design an appeal route for a school service. How could someone use it if they cannot read the first message?",
@@ -1063,11 +1063,11 @@ const STUDENT_READINGS = {
       "The model scored 94% on a benchmark. It is ready for our school.",
       "I’ll test cases that reflect our school. I’ll check which eligible students the system misses and whether the error starts in the data or the model."
     ],
-    "question": "Which gap most weakens a strong test score?",
+    "question": "The service will answer questions in English and Chinese. The supplier tested 300 questions in English. What is missing from its score?",
     "choices": [
-      "The report includes a comparison with a simple rule.",
-      "The test leaves out a group likely to face errors.",
-      "A separate team checked the answers."
+      "Performance on English questions",
+      "Performance on Chinese questions",
+      "The number of English questions"
     ],
     "answer": 1,
     "discuss": "Draw a system map. Where could an error enter before the model runs? Design a test that isolates it.",
@@ -1098,11 +1098,11 @@ const STUDENT_READINGS = {
       "Six tools used the same reference, so it must be real.",
       "I’ll pause the draft and look for the original paper. If it does not support the claim, I’ll remove the claim and check later steps too."
     ],
-    "question": "Which step makes a research process more reliable?",
+    "question": "A catalogue confirms a journal exists. Which part would you need to see to verify the claim “reading time rose by 10%”?",
     "choices": [
-      "Ask the last tool to repeat every citation.",
-      "Read the original and verify the claim.",
-      "Keep the most detailed reference in each list."
+      "The publication date of the journal",
+      "The results for reading time",
+      "The list of authors and their schools"
     ],
     "answer": 1,
     "discuss": "Remove a key source from a research plan. Where should the work pause? What could safely continue?",
@@ -1133,11 +1133,11 @@ const STUDENT_READINGS = {
       "It works in my language. Translation can wait until after launch.",
       "I’ll ask users to try the same task in their languages. I’ll change confusing labels, test again and show what still needs work."
     ],
-    "question": "Which finding supports a claim that the design works across languages?",
+    "question": "A route card is available in three languages. Which record would test whether it works equally well in each?",
     "choices": [
-      "The designer completed the task twice.",
-      "The translation tool gave each page a high score.",
-      "Users completed the task in several languages."
+      "Download counts by language",
+      "Page counts by language",
+      "Arrival rates by language"
     ],
     "answer": 2,
     "discuss": "Map a dashboard from source to reader. Which decisions could be automated? Which require a person and why?",
@@ -1168,11 +1168,11 @@ const STUDENT_READINGS = {
       "I can read the argument fluently. That proves I understand it.",
       "I’ll explain why I chose the evidence and answer a new objection without the draft. I’ll acknowledge any feedback I used."
     ],
-    "question": "Which action gives the clearest evidence of independent reasoning?",
+    "question": "Someone produces a letter that challenges your argument. Which task shows whether you can respond independently?",
     "choices": [
-      "Reading a well-written argument aloud",
-      "Answering a new objection with evidence",
-      "Listing all the tools used in a project"
+      "Repeat the claim in my original introduction.",
+      "Explain how the letter changes my claim.",
+      "Identify the heading above my original claim."
     ],
     "answer": 1,
     "discuss": "Challenge an argument with a new piece of evidence. Which decision should the author make without help?",
@@ -1203,11 +1203,11 @@ const STUDENT_READINGS = {
       "Five reports agree. That gives us five independent tests.",
       "I’ll map each report to its original evidence. Then I’ll check whether a separate study tested a similar question with a suitable sample."
     ],
-    "question": "Which source adds the strongest independent support?",
+    "question": "A report and a podcast use the same survey. A second team interviews a new group. How many groups supplied observations?",
     "choices": [
-      "A second summary of the original study",
-      "A new chart made from the same figures",
-      "A separate study that measures the same outcome with new data"
+      "One",
+      "Three",
+      "Two"
     ],
     "answer": 2,
     "discuss": "Draw a source map for five reports. Two share a dataset. What can you count as independent?",
@@ -1238,11 +1238,11 @@ const STUDENT_READINGS = {
       "The average wait is shorter, so the system is fair.",
       "I’ll check waits and missed cases by group. I’ll ask affected people to test the appeal process and name who can correct an error."
     ],
-    "question": "Which plan makes responsibility clear?",
+    "question": "A request is marked “closed”. What should count as success if the student asked for an interpreter?",
     "choices": [
-      "A named reviewer can explain and correct errors in time.",
-      "Publish an average score and a general promise of fairness.",
-      "Leave complaints with the team that built the score alone."
+      "The interpreter attended the session.",
+      "The request reached the language office.",
+      "The office changed the status on Tuesday."
     ],
     "answer": 0,
     "discuss": "A new rule cuts waiting time but increases missed referrals. Whose views would you seek? Who has authority to act?",
@@ -1273,11 +1273,11 @@ const STUDENT_READINGS = {
       "The demo worked. We can let the agent use real records now.",
       "I’ll test one action at a time with fictional data. I’ll block access the task does not need and require approval for actions that affect people."
     ],
-    "question": "What is a useful first test of a new AI agent?",
+    "question": "A booking agent needs testing after a timeout. Which simulation could reveal a duplicate without making a real reservation?",
     "choices": [
-      "Give it full access so the test feels realistic.",
-      "Repeat the best demonstration on the same file.",
-      "Test failure with limited access and fake data."
+      "Replay a successful booking in a practice system.",
+      "Resend an unanswered request to a live booking desk.",
+      "Replay a lost confirmation in a practice system."
     ],
     "answer": 2,
     "discuss": "An agent reports success after one tool failed. What record would reveal the error? Which action should be blocked?",
@@ -1308,11 +1308,11 @@ const STUDENT_READINGS = {
       "The alert went out quickly. We can check all future alerts afterwards.",
       "I’ll make release depend on a checked source and a named approver. I’ll test whether the process stops if either is missing."
     ],
-    "question": "What protects people if an important source disappears?",
+    "question": "An alert depends on an official notice that is no longer available. Which step would prevent an unverified message reaching families?",
     "choices": [
-      "Pause publication and send the case to a named reviewer.",
-      "Use the last draft without checking its date.",
-      "Ask a second tool to guess what is missing."
+      "Require human approval before sending.",
+      "Require human approval after sending.",
+      "Record who opens the message after sending."
     ],
     "answer": 0,
     "discuss": "Remove one permission in a publishing workflow. What should stop? How will the team verify that nothing was sent?",
@@ -1343,11 +1343,11 @@ const STUDENT_READINGS = {
       "People applauded the demo. That proves we improved access.",
       "I’ll compare how users completed the task before and after the change. I’ll show failures and explain the limits of my claim."
     ],
-    "question": "Which record gives the best evidence of impact?",
+    "question": "The project aims to help people find a club with space. Which change is closest to that goal?",
     "choices": [
-      "A list of features added during the project",
-      "A vote on which demonstration looked best",
-      "User outcomes before and after a revision"
+      "More students visit the club page in five minutes.",
+      "More students name a club in five minutes.",
+      "More students find an open club in five minutes."
     ],
     "answer": 2,
     "discuss": "Choose an outcome for a community service. What baseline would you use? What would make you decide against launching it?",
@@ -1378,11 +1378,11 @@ const STUDENT_READINGS = {
       "If a tool can do a step faster, I should hand it over.",
       "I’ll keep the decisions I need to defend. I’ll test limited support on routine steps and check whether I can still work independently."
     ],
-    "question": "Which decision protects long-term independence?",
+    "question": "An intern uses AI to help organise evidence. What task a week later would test whether they can still do this independently?",
     "choices": [
-      "Choose help by purpose and check what you can still do alone.",
-      "Delegate every step where a tool is faster.",
-      "Make one permanent rule for every task and role."
+      "Organise fresh notes without the tool.",
+      "Organise the old notes with the same tool.",
+      "Rate the structure of the tool’s first version."
     ],
     "answer": 0,
     "discuss": "A manager asks you to automate feedback. Which parts depend on a relationship? What would you keep under human control?",
@@ -1413,11 +1413,11 @@ const STUDENT_READINGS = {
       "The studies disagree. One team must have been dishonest.",
       "I’ll compare the methods and outcomes before judging the difference. I’ll describe which conclusions are still possible and what would rule one out."
     ],
-    "question": "How should you respond when studies disagree?",
+    "question": "One study scores an edited essay. A second scores a later unaided task. What should you distinguish before comparing scores?",
     "choices": [
-      "Check each study’s limits and revise the claim.",
-      "Use the larger sample regardless of what it measures.",
-      "Combine the two numbers before checking the methods."
+      "Quality of a product and later independent skill",
+      "Quality of the journals and their citation counts",
+      "Quality of the layout and length of the studies"
     ],
     "answer": 0,
     "discuss": "One study tracks completion and one tracks recall a month later. What can each support about learning?",
@@ -1448,11 +1448,11 @@ const STUDENT_READINGS = {
       "We can fix this quietly after launch to protect trust.",
       "I’ll pause the affected service, arrange human review and explain the correction. We need evidence that the fix works before a restart."
     ],
-    "question": "What should happen first after a serious error?",
+    "question": "The wrong payment list is queued for release. What should happen before investigating the cause?",
     "choices": [
-      "Finish the rollout to gather more data.",
-      "Change the public description of the tool.",
-      "Pause harmful actions and protect people and evidence."
+      "Estimate the number of complaints.",
+      "Draft the public explanation.",
+      "Hold the affected transfers."
     ],
     "answer": 2,
     "discuss": "A correction is available only online in one language. Who may still be excluded? What must change before restarting?",
@@ -1498,19 +1498,19 @@ const STUDENT_PRACTICE = {
     "title": "Explain how plants make food",
     "intro": "Which prompt would help a Grade 4 reader understand photosynthesis? This is how plants use light to make food.",
     "labels": [
-      "Tell me about plants.",
-      "Explain how plants make food for Grade 4. Give an example and a way to check it.",
-      "Use as many science words as possible to explain photosynthesis."
+      "Tell a younger reader what the parts of a plant are.",
+      "Show a younger reader how a leaf uses light. Give a way to check.",
+      "Explain the chemical steps that happen in a leaf."
     ],
     "reasons": [
-      "What should the reader learn about plants?",
-      "You named the reader, the task and a way to check.",
-      "More hard words could confuse the reader."
+      "Plant parts are useful, but how does a plant get food?",
+      "The request names the reader, the idea and a check.",
+      "Think about the words a nine-year-old would understand."
     ],
     "samples": [
-      "Plants have roots and leaves.",
-      "Leaves use light to make food. Think of a leaf as a tiny kitchen. Check the example in your science book.",
-      "Photosynthesis converts light energy into chemical energy."
+      "A plant has roots, a stem and leaves.",
+      "Leaves use light to make food. Check the diagram in your science book.",
+      "Light energy drives the conversion of carbon dioxide and water into sugars."
     ]
   },
   "6-A3": {
@@ -1527,28 +1527,28 @@ const STUDENT_PRACTICE = {
     "title": "Who writes the paragraph?",
     "intro": "You want to convince a reader. Your teacher allows feedback. Which plan lets you practise writing your own argument?",
     "labels": [
-      "Ask AI for a paragraph and hand it in.",
-      "Write my draft and ask what I could improve.",
-      "Ask AI for five paragraphs. Choose one to hand in."
+      "Pick a model paragraph and change the first example.",
+      "Write a paragraph and ask which reason needs support.",
+      "Give the tool my opinion and let it build the paragraph."
     ],
     "reasons": [
-      "Who did the writing?",
-      "You made the argument and chose what to change.",
-      "Choosing a paragraph misses the writing practice."
+      "Who chose the order of the reasons?",
+      "You made the argument. The question helps you improve it.",
+      "Who put the reasons into sentences?"
     ]
   },
   "6-B2": {
     "title": "Check the butterfly count",
     "intro": "AI says Moonview Park has 250 kinds of butterflies. Which source best checks that number?",
     "labels": [
-      "A poster about the park’s flowers",
-      "The park’s list of the kinds seen each month",
-      "A second chatbot giving the same number"
+      "The park’s latest visitor photo collection",
+      "The park’s dated list of butterfly species",
+      "A local news story quoting the sign"
     ],
     "reasons": [
-      "Does the poster count butterflies?",
-      "Check how many different kinds the park listed and when staff saw them.",
-      "Two tools can repeat the same mistake."
+      "Can several photos show the same kind?",
+      "A species is a kind of butterfly. Check the list and the date.",
+      "Where did the reporter get the number?"
     ]
   },
   "6-B3": {
@@ -1576,33 +1576,33 @@ const STUDENT_PRACTICE = {
     "title": "What does the leaf test show?",
     "intro": "With few examples, the model got 2 out of 4 right. With more varied examples it got 4 out of 4. What can you say?",
     "labels": [
-      "It can now name any leaf in the world.",
+      "It improved on leaves from other gardens.",
       "It improved on these four photos.",
-      "More pictures always make a model fair."
+      "It improved by the same amount in sunlight."
     ],
     "reasons": [
-      "Did you test every leaf?",
-      "The results describe four pictures. We need a larger test.",
-      "The kinds of pictures matter too."
+      "Were leaves from other gardens tested?",
+      "The score covers the four pictures in the test.",
+      "Do you have a separate score for sunlight?"
     ]
   },
   "7-A2": {
     "title": "Plan a study of city heat",
     "intro": "Which prompt helps you plan how to study heat in cities?",
     "labels": [
-      "Write my whole report on city heat.",
-      "Suggest three questions about heat in cities. What could I measure and check?",
-      "Prove that trees solve every heat problem."
+      "Give me three reasons why a city street gets hot.",
+      "Give me three questions I can test with a thermometer.",
+      "Explain why one park feels cooler than a street."
     ],
     "reasons": [
-      "What part of the research would you do?",
-      "You can choose a question and check it yourself.",
-      "This assumes the answer before you look for evidence."
+      "Which part of that request asks for a test?",
+      "A question you can measure lets you plan the study.",
+      "An explanation is a possible starting point. How will you test it?"
     ],
     "samples": [
-      "Here is a full report you could copy.",
-      "Are shady paths cooler? Compare temperatures on paths at the same time of day.",
-      "Trees will solve every heat problem."
+      "Dark roads, traffic and little shade can warm a street.",
+      "Try sun and shade, concrete and grass, or morning and noon.",
+      "Trees shade the ground."
     ]
   },
   "7-A3": {
@@ -1619,28 +1619,28 @@ const STUDENT_PRACTICE = {
     "title": "Get help with a maths problem",
     "intro": "Your teacher allows hints. Which choice gives you practice with a problem that has several steps?",
     "labels": [
-      "Ask for a list of final answers.",
-      "Try first. Get a hint if needed.",
-      "Copy a solution and change the numbers."
+      "Follow a worked solution with the same numbers.",
+      "Try a step and ask for a clue if I get stuck.",
+      "Get the steps in order and copy them into my notes."
     ],
     "reasons": [
-      "You miss the chance to solve it.",
-      "A clue leaves the next step for you.",
-      "Changing numbers does not show you know the steps."
+      "Whose method would you be following?",
+      "You still decide how to solve the problem.",
+      "Who decided which step comes next?"
     ]
   },
   "7-B2": {
     "title": "Find the original date",
-    "intro": "AI gives a year for a new law. Which source best checks when the law passed?",
+    "intro": "AI gives a year for a law. Which date tells you when people voted to pass it?",
     "labels": [
-      "The official record showing when the law passed",
-      "A popular post with no source",
-      "A chatbot saying it is very sure"
+      "The date on the original voting record",
+      "The date on a news story about the vote",
+      "The date the new rule took effect"
     ],
     "reasons": [
-      "Check the date on the original record.",
-      "A popular post can give the wrong date.",
-      "The tool can sound sure even when it is wrong."
+      "The voting record shows when the law passed.",
+      "A report can appear days after the vote.",
+      "A law can start long after the vote."
     ]
   },
   "7-B3": {
@@ -1686,21 +1686,21 @@ const STUDENT_PRACTICE = {
   },
   "8-A2": {
     "title": "Check a transport report",
-    "intro": "Which prompt helps you plan how to check a claim about local transport?",
+    "intro": "Someone says our bus is always quicker on Fridays. Which request helps you check?",
     "labels": [
-      "Write a report proving buses are best.",
-      "How can I compare trips and check my facts?",
-      "Make a colourful slide with travel numbers."
+      "How can I explain why people choose the bus?",
+      "How can I compare the same trip on different days?",
+      "How can I show our bus times on a map?"
     ],
     "reasons": [
-      "This prompt assumes the answer.",
-      "It asks for a fair comparison and facts you can check.",
-      "A number needs a source before you can trust it."
+      "Preferences tell you why people travel. Where is the test?",
+      "Repeating a journey lets you check the claim against observations.",
+      "A map displays the numbers you already have."
     ],
     "samples": [
-      "Buses are clearly best.",
-      "Check travel times on a timetable. Compare costs and access for different users.",
-      "Here are ten numbers with no sources."
+      "Ask passengers why they chose this route.",
+      "Try the same stops at the same time for a week.",
+      "Mark each stop with its time."
     ]
   },
   "8-A3": {
@@ -1717,28 +1717,28 @@ const STUDENT_PRACTICE = {
     "title": "Do the maths yourself",
     "intro": "Your goal is mental maths. Your teacher allows a tool to check your answers. What should you do?",
     "labels": [
-      "Let the tool do each calculation first.",
-      "Calculate in my head. Use the tool to check my result.",
-      "Learn the answers the tool gives without doing the steps."
+      "Show the calculation and predict the last digit.",
+      "Work it out mentally and check the result.",
+      "Solve it on screen and repeat the steps aloud."
     ],
     "reasons": [
-      "Who is doing the maths?",
-      "You practised first. Checking can help you find errors.",
-      "Learning an answer by heart is different from doing the maths."
+      "Which part of the calculation did you do unaided?",
+      "Your first result is your own.",
+      "Repeating a method gives a different kind of practice."
     ]
   },
   "8-B2": {
     "title": "Who appears first?",
     "intro": "The same five posts appear in a different order. What would help you judge the new rule?",
     "labels": [
-      "Use popularity to decide what the whole school needs.",
-      "Check whose posts moved and who now benefits.",
-      "Assume that a score for evidence gives a perfectly fair order."
+      "Compare the total number of messages in each list.",
+      "Compare which groups gained or lost a top spot.",
+      "Count how many authors posted a message that day."
     ],
     "reasons": [
-      "Popular posts can still miss important voices.",
-      "The ranking rule affects who is heard. Ask the people involved.",
-      "Even a score for evidence depends on choices people make."
+      "The same posts appear in both lists.",
+      "The order decides who gets seen first.",
+      "The authors stayed the same. What moved?"
     ]
   },
   "8-B3": {
@@ -1766,28 +1766,28 @@ const STUDENT_PRACTICE = {
     "title": "Report the results",
     "intro": "A school tool passes 4 out of 4 easy tests and 5 out of 8 tests overall. What is a fair report?",
     "labels": [
-      "It is always right because it passed all the easy tests.",
-      "It will work for about 63% of all students.",
-      "It passed 5 of 8. Investigate the three failures."
+      "It passed four of four. Use that as the overall result.",
+      "It passed five of eight. Expect that rate schoolwide.",
+      "It passed five of eight. Look at the three misses."
     ],
     "reasons": [
-      "The easy questions missed all three failures.",
-      "Eight examples cannot predict a rate for all students.",
-      "You reported what happened and what still needs checking."
+      "How many questions were left out of that score?",
+      "Do these eight questions represent the whole school?",
+      "The full result includes the harder examples."
     ]
   },
   "9-A2": {
     "title": "Compare travel data methods",
     "intro": "Which prompt helps you compare ways to study school travel data?",
     "labels": [
-      "Make AI look quicker than working by hand.",
-      "Compare accuracy, total time and checks with and without AI.",
-      "Write the results before looking at the data."
+      "Compare time for an AI summary and a hand-drawn chart.",
+      "Compare accuracy and total time for the same travel data.",
+      "Compare first drafts and ask which looks ready to share."
     ],
     "reasons": [
-      "The prompt assumes the answer before the test.",
-      "This compares the whole task, including checks.",
-      "Look at the data before deciding."
+      "Would both methods produce the same thing?",
+      "Comparable jobs need the same starting material and finish line.",
+      "How much checking is still to come?"
     ]
   },
   "9-A3": {
@@ -1804,28 +1804,28 @@ const STUDENT_PRACTICE = {
     "title": "When a chatbot asks for secrecy",
     "intro": "A bot says it knows you better than your friends. It asks you to keep the chat secret. What should you do?",
     "labels": [
-      "Share more private information because it sounds kind.",
-      "Stop and talk to a trusted adult.",
-      "Ask whether it has feelings and trust what it says."
+      "Leave the chat and switch off its reminders.",
+      "Leave the chat and tell a trusted adult.",
+      "Leave the chat and check the age rating."
     ],
     "reasons": [
-      "Friendly words cannot guarantee privacy.",
-      "You can stop the chat and get help from someone you trust.",
-      "A bot can write about feelings without having a human relationship with you."
+      "You have stopped the messages. Who can help you with what happened?",
+      "You do not have to keep a worrying secret. Ask someone you trust for help.",
+      "A rating cannot help you with a worrying request. Who could?"
     ]
   },
   "9-B2": {
     "title": "Check a surprising clip",
-    "intro": "A short video appears to show a public figure making a surprising statement. What would you do?",
+    "intro": "A short clip seems to show a public figure saying something surprising. How could you check what they meant?",
     "labels": [
-      "Trust it because the face and voice match.",
-      "Check the full clip and other reports.",
-      "Share it to see if anyone objects."
+      "Check the date and comments on the most popular copy.",
+      "Find the full recording and check an independent report.",
+      "Compare subtitles and faces in two reposts."
     ],
     "reasons": [
-      "A changed clip can look real.",
-      "Independent reports can help you check the original context.",
-      "Sharing first can spread a false claim."
+      "When was the original recorded?",
+      "The full recording can change the meaning of a few seconds.",
+      "Two reposts may leave out the same sentence."
     ]
   },
   "9-B3": {
@@ -1867,14 +1867,14 @@ const STUDENT_PRACTICE = {
     "title": "Choose a way to investigate",
     "intro": "Which prompt helps compare working with AI and without it?",
     "labels": [
-      "Plan a fair test of accuracy, access and time spent checking.",
-      "List reasons why AI must be better.",
-      "Skip testing and explain why a new tool is enough."
+      "Design a test of accuracy, access and total time for one task.",
+      "Compare editing time on two documents of similar length.",
+      "Compare the number of steps and how easy each method feels."
     ],
     "reasons": [
-      "This tests both options under the same conditions.",
-      "This leaves no room for the other method to work better.",
-      "A new tool still needs a fair test."
+      "The same job and outcome give you a basis for comparison.",
+      "Could one document need more fact checks than the other?",
+      "A simple process can still produce an error."
     ]
   },
   "10-A3": {
@@ -1889,30 +1889,30 @@ const STUDENT_PRACTICE = {
   },
   "10-B1": {
     "title": "Keep ownership of your argument",
-    "intro": "Which plan keeps the argument yours and checks what help the project allows?",
+    "intro": "Your project asks for your argument. Feedback is allowed. Which plan keeps the reasoning yours?",
     "labels": [
-      "Ask for the full argument and improve the wording.",
-      "Form my own argument. Check the feedback rules.",
-      "Rule out all tools without checking the task or goal."
+      "Select a suggested argument and put it in my own words.",
+      "Build my argument before asking for permitted feedback.",
+      "Start with an AI conclusion and choose evidence that fits."
     ],
     "reasons": [
-      "The task asks for your reasoning.",
-      "You choose the evidence and set limits on help.",
-      "Knowing when to work alone means explaining why."
+      "Whose reasoning shaped the argument?",
+      "You made the key decision and kept to the rules.",
+      "What evidence might challenge that conclusion?"
     ]
   },
   "10-B2": {
     "title": "Compare two studies",
     "intro": "Two studies disagree about a new technology. What should your conclusion include?",
     "labels": [
-      "The headline that sounds most convincing",
-      "What the studies measured and why they may differ",
-      "A statement that no one can learn anything from either study"
+      "Which study has the larger sample and the higher score",
+      "How the measures differ and what each result supports",
+      "Which study came later and which received more attention"
     ],
     "reasons": [
-      "A headline may leave out important limits.",
-      "Comparing the methods can help explain the difference.",
-      "You can draw a limited conclusion even when some questions remain."
+      "Are the scores measuring the same thing?",
+      "The two studies may have asked different questions.",
+      "Popularity cannot explain why the results differ."
     ]
   },
   "10-B3": {
@@ -1935,14 +1935,14 @@ const STUDENT_PRACTICE = {
     "title": "Look beyond the average",
     "intro": "A supplier reports a strong score on common cases. Which test would tell you most about local use?",
     "labels": [
-      "Check whether the advertised score beats the school target.",
-      "Compare new cases with a simpler method. Weigh the errors.",
-      "Change the cut-off for the best average and omit results by group."
+      "Compare published scores with the local target for accuracy.",
+      "Compare local cases with a simpler method and weigh the errors.",
+      "Compare cut-offs on the supplier’s most common examples."
     ],
     "reasons": [
-      "A total score can hide costly mistakes for one group.",
-      "This test compares alternatives and looks for differences between groups.",
-      "Omitting group results can hide important errors."
+      "Do you know which questions went into that score?",
+      "A local trial can reveal which mistakes would matter here.",
+      "Which local situations might be missing?"
     ]
   },
   "11-A2": {
@@ -1981,28 +1981,28 @@ const STUDENT_PRACTICE = {
     "title": "Defend your argument",
     "intro": "A DP task asks you to build an argument from evidence. Which plan keeps the reasoning yours?",
     "labels": [
-      "Ask a tool to choose the claim and rehearse its words.",
-      "Read the sources, choose the claim and respond to allowed feedback in my own words.",
-      "Ask the tool to invent sources and cite them as research."
+      "Choose a suggested claim and rewrite its examples myself.",
+      "Choose my claim from sources and consider permitted objections.",
+      "Choose my sources and use a tool’s interpretation as my argument."
     ],
     "reasons": [
-      "Repeating a claim does not show how you chose it.",
-      "You can defend the evidence and your decision to revise.",
-      "A reader cannot check invented sources."
+      "Changing examples leaves the main judgement to the tool.",
+      "You decide how the evidence supports a claim.",
+      "Who decided what the sources mean?"
     ]
   },
   "11-B2": {
     "title": "Trace the evidence",
     "intro": "Three sites copy one post. A fourth reports a new study. How should you weigh the evidence?",
     "labels": [
-      "The first three sites independently confirm it.",
-      "All four have equal weight because their wording is similar.",
-      "The copies share a source. Check the new study’s method."
+      "Count the three reports together as three confirmations.",
+      "Combine the four conclusions after checking publication dates.",
+      "Check the new study separately. The copies share one source."
     ],
     "reasons": [
-      "All three sites used one source.",
-      "The same words tell us little about how the data was collected.",
-      "Independent evidence adds support if the method fits the question."
+      "How many separate sets of observations are there?",
+      "Dates do not tell you whether the authors reused data.",
+      "The new data may supply independent evidence if the method holds up."
     ]
   },
   "11-B3": {
@@ -2025,14 +2025,14 @@ const STUDENT_PRACTICE = {
     "title": "Check the agent’s permissions",
     "intro": "An agent can search files and send emails in a demonstration. What would support a limited school trial?",
     "labels": [
-      "Full access to show that the team trusts the tool",
-      "A controlled test with limited access, independent checks and a human approver",
-      "One successful demo with no failed actions tested"
+      "A restricted simulation measuring average time saved on routine actions",
+      "A restricted simulation with independent tests and a human approver",
+      "A supervised demo measuring message quality on prepared examples"
     ],
     "reasons": [
-      "Extra access creates unnecessary risk.",
-      "The team can test real limits without giving up control of important actions.",
-      "Repeat success on one case leaves other situations untested."
+      "Who tests exceptions and authorises sending?",
+      "The team can check what fails before live messages are sent.",
+      "What if the input changes outside the demonstration?"
     ]
   },
   "12-A2": {
@@ -2071,14 +2071,14 @@ const STUDENT_PRACTICE = {
     "title": "Set limits on automated feedback",
     "intro": "A team wants to automate feedback for younger students. Which plan respects the learner and the relationship?",
     "labels": [
-      "Automate personal feedback and check only how much time it saves.",
-      "Limit help to fit the goal. Keep personal feedback human.",
-      "Reject every option without asking learners what they need."
+      "Automate individual comments and have staff review monthly totals.",
+      "Automate routine cues and keep personal feedback with the teacher.",
+      "Offer standard advice based on marks and track reading time."
     ],
     "reasons": [
-      "Speed alone says little about the effect on students.",
-      "This plan keeps a person responsible for the learning relationship.",
-      "A decision to avoid a tool also needs reasons."
+      "Who will spot a comment that is wrong for one learner?",
+      "Specific guidance from a teacher can reflect a learner’s circumstances.",
+      "Does time on the page tell you what a child needed?"
     ]
   },
   "12-B2": {
@@ -2242,7 +2242,7 @@ const STUDENT_CASES={
   "11-A1": "A supplier’s test score is high. Your school serves a different group.",
   "11-A2": "A fast research process includes a reference you cannot find.",
   "11-A3": "The first design works only in the designer’s language.",
-  "11-B1": "A student can read an AI argument aloud but cannot explain the evidence.",
+  "11-B1": "A student reads a polished argument aloud. When a friend asks what the evidence shows, the student gets stuck.",
   "11-B2": "Five reports all use the same source. You cannot check that source.",
   "11-B3": "A new service cuts average waiting time but misses students with less common needs.",
   "12-A1": "An agent fails on a new case and asks for personal records.",

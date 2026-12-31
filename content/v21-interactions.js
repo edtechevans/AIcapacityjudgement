@@ -52,18 +52,18 @@ const V21_APPLY = {
   },
   "6-A3": {
     "kind": "single",
-    "prompt": "AI suggests 20 projects. What would help you create your own design?",
+    "prompt": "A tool suggests a cup shelf with hooks. Your sketch has a tray. Which test combines part of each idea?",
     "options": [
       [
-        "Choose the one with the best title and copy it.",
+        "Try hooks on an empty wall.",
         0
       ],
       [
-        "Compare the length of each idea and use the longest.",
+        "Try a second tray under mine.",
         0
       ],
       [
-        "Compare two ideas with my sketch and test a change.",
+        "Try hooks above my tray.",
         1
       ]
     ]
@@ -138,18 +138,18 @@ const V21_APPLY = {
   },
   "7-A2": {
     "kind": "single",
-    "prompt": "You cannot find two of five sources from AI. What should you do?",
+    "prompt": "Of five suggested papers, three open in the library. The other two titles cannot be traced. How many originals can you read and check now?",
     "options": [
       [
-        "Keep both if their titles match the topic.",
+        "Two",
         0
       ],
       [
-        "Use only work you can find and check.",
+        "Three",
         1
       ],
       [
-        "Ask AI to give both titles a more formal style.",
+        "Five",
         0
       ]
     ]
@@ -214,36 +214,36 @@ const V21_APPLY = {
   },
   "7-B3": {
     "kind": "single",
-    "prompt": "A classmate’s photo would fit an AI poster. What should you do before using it?",
+    "prompt": "The photographer and the school have agreed to a public poster. Who still needs a choice about appearing in it?",
     "options": [
       [
-        "Check consent, photo rights and school rules.",
+        "The classmate in the photo",
         1
       ],
       [
-        "Ask a friend who also has a copy of the photo.",
+        "The person who prints the poster",
         0
       ],
       [
-        "Put the person’s name on the poster as credit.",
+        "The person who orders the paper",
         0
       ]
     ]
   },
   "8-A1": {
     "kind": "single",
-    "prompt": "Two tools disagree about one fact. How would you investigate?",
+    "prompt": "Two tools give different times for the same bus. You have the current timetable. What test would tell you which time to trust?",
     "options": [
       [
-        "Choose the answer that gives more detail.",
+        "Match each time to the next available route.",
         0
       ],
       [
-        "Trust the tool that answers the question first.",
+        "Match each time to the most common reply.",
         0
       ],
       [
-        "Use the same evidence to check both answers.",
+        "Match each time to the same route and date.",
         1
       ]
     ]
@@ -308,18 +308,18 @@ const V21_APPLY = {
   },
   "8-B2": {
     "kind": "single",
-    "prompt": "A news feed changes the order of five posts. What should you check?",
+    "prompt": "Two posts fit. A new rule ranks by replies. Art has three, drama has eight and coding has five. Whose post drops off the screen?",
     "options": [
       [
-        "Which ranking rule changed and whose posts moved",
+        "Art",
         1
       ],
       [
-        "How many colours the page uses",
+        "Drama",
         0
       ],
       [
-        "Whether the top writer posts every day",
+        "Coding",
         0
       ]
     ]
@@ -406,18 +406,18 @@ const V21_APPLY = {
   },
   "9-B1": {
     "kind": "single",
-    "prompt": "A chatbot asks you to keep your conversations secret. What is the safest response?",
+    "prompt": "A chatbot asks for secrecy. You close it and want help today without showing classmates. Which route fits both needs?",
     "options": [
       [
-        "Ask the bot to explain why it trusts you.",
+        "A meeting with the adviser next week",
         0
       ],
       [
-        "End the chat and talk to a trusted adult.",
+        "A private meeting with an adult on duty",
         1
       ],
       [
-        "Keep chatting as long as you avoid using names.",
+        "A class discussion at lunch today",
         0
       ]
     ]
@@ -508,18 +508,18 @@ const V21_APPLY = {
   },
   "10-A3": {
     "kind": "single",
-    "prompt": "A school guide fails for some readers. What should drive the next change?",
+    "prompt": "Visitors reach the right floor but cannot tell which door leads to the office. What should you test with them first?",
     "options": [
       [
-        "Find the problem with readers. Retest the fix.",
+        "Labels on the doors",
         1
       ],
       [
-        "Add translations without testing the current layout.",
+        "Labels at the lift entrance downstairs",
         0
       ],
       [
-        "Choose the layout most popular with the design team.",
+        "Labels at the front gate",
         0
       ]
     ]
@@ -594,18 +594,18 @@ const V21_APPLY = {
   },
   "11-A2": {
     "kind": "single",
-    "prompt": "A research process adds a citation you cannot verify. What should happen?",
+    "prompt": "One unverified citation appears in paragraphs 2 and 4. Paragraph 3 uses a different study. Which paragraphs need a new evidence check because of this citation?",
     "options": [
       [
-        "Let the last tool decide whether the title sounds real.",
+        "2 and 3",
         0
       ],
       [
-        "Pause and check the source and any claims using it.",
+        "2 and 4",
         1
       ],
       [
-        "Keep the citation until someone questions it.",
+        "3 and 4",
         0
       ]
     ]
@@ -670,36 +670,36 @@ const V21_APPLY = {
   },
   "11-B3": {
     "kind": "single",
-    "prompt": "A resource tool misses less common needs. Which response addresses the problem?",
+    "prompt": "A tool misses requests written in Korean. The team has identified the affected students. What would show whether the problem was put right?",
     "options": [
       [
-        "Compare average speed with the previous year.",
+        "How many had their request translated",
         0
       ],
       [
-        "Ask the supplier for a general fairness statement.",
+        "How many received an automatic reply",
         0
       ],
       [
-        "Check missed cases with affected groups and give reviewers power to correct them.",
+        "How many received the requested support",
         1
       ]
     ]
   },
   "12-A1": {
     "kind": "single",
-    "prompt": "An agent fails on new inputs and asks for personal records. What should you do?",
+    "prompt": "An agent requests live files after a fictional booking fails. Which next test reproduces the problem within the original permission limit?",
     "options": [
       [
-        "Block the request and test the failure with fictional cases.",
+        "Retry the failed input in the practice system.",
         1
       ],
       [
-        "Allow access for one day to see if the problem disappears.",
+        "Retry a working input in the practice system.",
         0
       ],
       [
-        "Repeat the scripted demo before deciding whether to expand access.",
+        "Retry the failed input using the live directory.",
         0
       ]
     ]
@@ -764,18 +764,18 @@ const V21_APPLY = {
   },
   "12-B2": {
     "kind": "single",
-    "prompt": "Two studies disagree about AI and learning. How would you assess the disagreement?",
+    "prompt": "One study uses a delayed test and the other tests immediately. Which comparison would most directly investigate whether timing explains the gap?",
     "options": [
       [
-        "Choose the largest study before comparing its outcome.",
+        "Two different tasks at the same delay",
         0
       ],
       [
-        "Compare methods, outcomes and possible causes.",
+        "The same task at two different delays",
         1
       ],
       [
-        "Treat the difference as evidence that one team was dishonest.",
+        "Two different tasks with two different delays",
         0
       ]
     ]
@@ -805,1055 +805,1055 @@ const V21_APPLY = {
 };
 const V21_TRANSFER = {
   "6-A1": {
-    "context": "A museum screen names an object you have never seen.",
-    "prompt": "How could you check the name?",
+    "context": "A screen labels a museum object “bronze bell”. Its number is 126. Labels can move when a cabinet is cleaned.",
+    "prompt": "Which record would tell you what object 126 is?",
     "options": [
       [
-        "Compare it with the museum guide or ask a curator.",
+        "The museum guide entry for 126",
         1
       ],
       [
-        "Ask the screen to say the name more clearly.",
+        "The label on the next shelf",
         0
       ],
       [
-        "Check whether the screen gives the same name twice.",
+        "The room list for the bronze gallery",
         0
       ]
     ],
     "reason": "The guide or a museum expert gives you another source."
   },
   "6-A2": {
-    "context": "A younger child asks what a half means. The AI tutor uses words the child finds hard.",
-    "prompt": "Which new prompt would help most?",
+    "context": "A younger child asks what a half means. They have a paper circle but find number words hard.",
+    "prompt": "Which request gives them a way to see two equal parts?",
     "options": [
       [
-        "Give me the same explanation with extra maths words.",
+        "Show how to count by twos around the circle.",
         0
       ],
       [
-        "Show halves with a paper circle in two sentences.",
+        "Show how to fold the circle in half.",
         1
       ],
       [
-        "Give me five more fraction problems and their answers.",
+        "Show how to draw two circles side by side.",
         0
       ]
     ],
-    "reason": "A familiar object can make the meaning of a half easier to see."
+    "reason": "Folding one circle so the edges meet shows two equal parts of one whole."
   },
   "6-A3": {
-    "context": "Your class wants to waste less food at lunch.",
-    "prompt": "How could you find out if the suggestion works at your school?",
+    "context": "Your lunch team tries smaller first servings. People can come back for more. You want to know whether less food ends up in the bin.",
+    "prompt": "What would you compare on similar lunch days?",
     "options": [
       [
-        "Use the most popular idea from another school.",
+        "The number of second servings",
         0
       ],
       [
-        "Adapt it for our lunch and try it out.",
+        "The weight of food thrown away",
         1
       ],
       [
-        "Pick the suggestion that uses the fewest words.",
+        "The weight of a first serving",
         0
       ]
     ],
-    "reason": "A small trial can show whether the idea works in your school."
+    "reason": "The bin tells you what was wasted. The serving size tells you what was offered."
   },
   "6-B1": {
-    "context": "A spelling tool offers to finish every word for you.",
-    "prompt": "How can you practise spelling?",
+    "context": "Your spelling app can hide words, show the first letter or fill in the whole word. Today you want to find out what you remember unaided.",
+    "prompt": "When should the word appear?",
     "options": [
       [
-        "Choose each full word from the list.",
+        "When I type the first letter",
         0
       ],
       [
-        "Read the finished list after copying it.",
+        "Before I hear the word",
         0
       ],
       [
-        "Try each word, then check it.",
+        "After I finish writing",
         1
       ]
     ],
-    "reason": "Writing from memory lets you find out which words you know."
+    "reason": "Seeing the word afterwards lets you check your own attempt."
   },
   "6-B2": {
-    "context": "A chat says a player scored 32 points. There is no link.",
-    "prompt": "Which check gives the best evidence?",
+    "context": "A chat says a player scored 32 points in Friday’s game. You find Friday’s score sheet.",
+    "prompt": "Where on the sheet would you look?",
     "options": [
       [
-        "Find the score sheet for that player and game.",
+        "The player’s row under points",
         1
       ],
       [
-        "Ask the chat for a longer report of the game.",
+        "The team’s row under points",
         0
       ],
       [
-        "Find a fan page that calls the player talented.",
+        "The player’s row under minutes",
         0
       ]
     ],
-    "reason": "A match record can confirm both the player and the number."
+    "reason": "Match both the person and the unit. Playing for 32 minutes is different from scoring 32 points."
   },
   "6-B3": {
-    "context": "A poster app asks for a classmate’s name and photo.",
-    "prompt": "What is a safe way to make the poster?",
+    "context": "The class wants a poster about a fictional team. The teacher asks for invented names and drawings. Three drafts are ready.",
+    "prompt": "Which draft meets both rules?",
     "options": [
       [
-        "Use the photo but leave off the name.",
+        "A real captain with a hand-drawn face",
         0
       ],
       [
-        "Upload the photo and ask permission later.",
+        "An invented captain with a class photo",
         0
       ],
       [
-        "Check the rules. Invent a character.",
+        "An invented captain with a hand-drawn face",
         1
       ]
     ],
-    "reason": "Even without a name, a face can identify a real person."
+    "reason": "You can tell the whole story without sharing a classmate’s name or image."
   },
   "7-A1": {
-    "context": "A plant app works indoors but makes mistakes outside after rain.",
-    "prompt": "How could you test whether water matters?",
+    "context": "A plant app works indoors. It struggles after rain. You have one plant, a lamp and a camera.",
+    "prompt": "Which two photos test the effect of water alone?",
     "options": [
       [
-        "Keep the light fixed. Test each plant wet and dry.",
+        "Dry and wet under the lamp",
         1
       ],
       [
-        "Compare wet outdoor trees with dry indoor flowers.",
+        "Dry indoors and wet outdoors",
         0
       ],
       [
-        "Count the number of indoor plants it gets right.",
+        "Wet in shade and wet under the lamp",
         0
       ]
     ],
-    "reason": "Changing only the water helps you see whether it affects the result."
+    "reason": "Hold the light and distance steady while you change the wetness of the leaves."
   },
   "7-A2": {
-    "context": "Two links in a local history report do not open.",
-    "prompt": "How could you check the dates in the report?",
+    "context": "Two links about an old bridge fail. The report says the bridge first opened in 1952. You find three dated records.",
+    "prompt": "Which record could verify that year directly?",
     "options": [
       [
-        "Count the dates repeated in the report.",
+        "A photo of repairs to the bridge",
         0
       ],
       [
-        "Choose the dates with the most detail.",
+        "A plan for the first road to the bridge",
         0
       ],
       [
-        "Check local records from that time.",
+        "A newspaper account of the opening day",
         1
       ]
     ],
-    "reason": "A dated record gives you evidence beyond the report."
+    "reason": "A report from the day can date the actual opening. Plans and repairs may have different dates."
   },
   "7-A3": {
-    "context": "A rewrite changes “we could cycle” to “everyone must cycle”.",
-    "prompt": "What would keep the original climate message?",
+    "context": "“We could cycle to school” became “Everyone must cycle.” The writer wants to offer a choice.",
+    "prompt": "Which replacement keeps that meaning?",
     "options": [
       [
-        "Keep “must” because it sounds more powerful.",
+        "Cycling is our new rule.",
         0
       ],
       [
-        "Keep cycling as a choice and explain why that matters.",
+        "Cycling is an option for us.",
         1
       ],
       [
-        "Remove cycling from the message to avoid disagreement.",
+        "Cycling is what we all do.",
         0
       ]
     ],
-    "reason": "A choice and a rule ask readers to do different things."
+    "reason": "An option leaves the decision open. A rule or a statement about everyone changes the claim."
   },
   "7-B1": {
-    "context": "A student tries one algebra question, then copies the next five solutions.",
-    "prompt": "What could show whether the student has learned the method?",
+    "context": "A student worked out one equation and copied the next five. A teacher wants to know whether the method makes sense to them.",
+    "prompt": "Which question would show that most clearly?",
     "options": [
       [
-        "Count how many steps the student copied.",
+        "“Which step came next in yesterday’s worked example?”",
         0
       ],
       [
-        "Have them explain a new solution on their own.",
+        "“Why does your next step work on this new equation?”",
         1
       ],
       [
-        "Ask them to recognise the neatest finished answer.",
+        "“How many steps were in the first equation?”",
         0
       ]
     ],
-    "reason": "A new problem shows which steps the student can do alone."
+    "reason": "Giving a reason on an unfamiliar problem shows more than recalling a sequence."
   },
   "7-B2": {
-    "context": "Three websites use the same words to describe a historic event.",
-    "prompt": "What would give you new evidence?",
+    "context": "Three websites describe a local march using the same words. All cite a newspaper story.",
+    "prompt": "Which source could give a separate account of the march?",
     "options": [
       [
-        "A fourth site copying the same paragraph",
+        "A translation of the newspaper story",
         0
       ],
       [
-        "A shorter version of the three stories",
+        "A timeline drawn from the three sites",
         0
       ],
       [
-        "A separate diary entry written during the event",
+        "A diary by someone who walked in it",
         1
       ]
     ],
-    "reason": "A separate account may add evidence. Check what the writer actually saw."
+    "reason": "Trace each account back to the observer. A translation can still come from the same reporter."
   },
   "7-B3": {
-    "context": "A class wants to turn a real student’s photo into an AI portrait.",
-    "prompt": "What does permission for the class photo allow?",
+    "context": "A pupil agreed to a class photograph in a printed yearbook. A club wants to turn it into an AI portrait for its public page.",
+    "prompt": "Which use did the pupil already agree to?",
     "options": [
       [
-        "Only the use the student agreed to.",
+        "A class photo in the yearbook",
         1
       ],
       [
-        "Any change, if the student still looks the same.",
+        "A portrait in the yearbook",
         0
       ],
       [
-        "Any poster, if the photographer gets credit.",
+        "A class photo on the club page",
         0
       ]
     ],
-    "reason": "Sharing a class photo and sending it to an AI tool are different uses."
+    "reason": "Changing the picture or the audience needs a new conversation. Check school rules too."
   },
   "8-A1": {
-    "context": "Two tools describe the same video differently.",
-    "prompt": "What is the fairest next step?",
+    "context": "Two tools describe the same clip. Only one mentions a bell. One tool may have received a silent copy.",
+    "prompt": "What would you compare before scoring the descriptions?",
     "options": [
       [
-        "Use the description with more confident language.",
+        "The lengths of the written descriptions",
         0
       ],
       [
-        "Replay it. Check what each tool saw and heard.",
+        "The sound tracks each tool received",
         1
       ],
       [
-        "Ask each tool to rate how certain it is.",
+        "The file names of the two copies",
         0
       ]
     ],
-    "reason": "A tool that missed the audio may have missed important information."
+    "reason": "Hearing a bell depends on whether the recording included sound."
   },
   "8-A2": {
-    "context": "AI has summarised interviews for a research team.",
-    "prompt": "How could the team catch a change in meaning?",
+    "context": "A summary says “everyone agreed”. In an interview, one student says “I agreed at first, until the price changed.”",
+    "prompt": "Which phrase explains why the speaker changed their mind?",
     "options": [
       [
-        "Check the summary against the interview.",
+        "“until the price changed”",
         1
       ],
       [
-        "Ask a second tool to shorten the same summary.",
+        "“I agreed”",
         0
       ],
       [
-        "Ask readers whether the summary sounds professional.",
+        "“at first”",
         0
       ]
     ],
-    "reason": "The speaker’s words are the best place to check what they meant."
+    "reason": "The speaker changed their mind. Check the rest of the answer before quoting its first words."
   },
   "8-A3": {
-    "context": "New families cannot find a room using a translated guide.",
-    "prompt": "What would give the best reason to change a label?",
+    "context": "A family guide has the correct room number. Three visitors turn at the first of two staircases when they need the second.",
+    "prompt": "Where would you test a new direction first?",
     "options": [
       [
-        "The team prefers a different font.",
+        "At the classroom door",
         0
       ],
       [
-        "The guide took a long time to translate.",
+        "Inside the second staircase",
         0
       ],
       [
-        "Families turn the wrong way there.",
+        "At the first staircase",
         1
       ]
     ],
-    "reason": "Seeing where people get stuck points to a change you can test."
+    "reason": "Help people at the point where they choose the wrong route."
   },
   "8-B1": {
-    "context": "An app can estimate the size of a room instantly. You are practising estimation.",
-    "prompt": "How would you use it if checks are allowed?",
+    "context": "An app measures a room at 32 m². Your aim is to practise estimating area before measuring.",
+    "prompt": "Which entry on your worksheet should come first?",
     "options": [
       [
-        "Copy its answer and round the number.",
+        "The measured area rounded to the nearest ten",
         0
       ],
       [
-        "Estimate first, then compare and explain any difference.",
+        "My rough area from counting floor tiles",
         1
       ],
       [
-        "Look at its answer before making your own guess.",
+        "The gap between my result and the app",
         0
       ]
     ],
-    "reason": "An estimate made first shows how you judged the size."
+    "reason": "An estimate needs to come before the measurement if it is to test your judgement."
   },
   "8-B2": {
-    "context": "A school feed now rewards posts that get the most replies.",
-    "prompt": "How could you check whose posts are now harder to find?",
+    "context": "A feed now puts posts with most replies first. The drama post goes from 2nd to 8th. Chess moves from 8th to 2nd. Art stays 4th.",
+    "prompt": "Which group lost visibility under this rule?",
     "options": [
       [
-        "Count all replies across the site.",
+        "Chess",
         0
       ],
       [
-        "Check whether the first post is more popular.",
+        "Art",
         0
       ],
       [
-        "See whose posts moved down the list.",
+        "Drama",
         1
       ]
     ],
-    "reason": "Comparing the same posts can show whose views became harder to find."
+    "reason": "Moving from second to eighth puts drama further down the screen."
   },
   "8-B3": {
-    "context": "A scheduling tool keeps giving one small group late sessions.",
-    "prompt": "What should the school do?",
+    "context": "Two groups share ten late sessions. One group has eight of them. The planner reports five per group on average.",
+    "prompt": "Which display would show why the smaller group might ask for a change?",
     "options": [
       [
-        "Check times by group and allow change requests.",
+        "Late sessions by group",
         1
       ],
       [
-        "Compare the average time with last year’s average.",
+        "All sessions by weekday",
         0
       ],
       [
-        "Send the same timetable again with a clearer explanation.",
+        "Late sessions by room",
         0
       ]
     ],
-    "reason": "Averages can hide repeated problems for one group."
+    "reason": "Show how late slots are shared and give each group a way to request a different slot."
   },
   "9-A1": {
-    "context": "A product works in normal conditions. There are no results for rare cases.",
-    "prompt": "What should limit the recommendation?",
+    "context": "A product passes every classroom test in quiet rooms. The canteen is noisy. No one tested a crowd.",
+    "prompt": "Where is the current evidence strongest?",
     "options": [
       [
-        "The product has a long list of features.",
+        "A busy lunch queue",
         0
       ],
       [
-        "Rare cases still need testing.",
+        "A quiet study room",
         1
       ],
       [
-        "The normal test was repeated by the same team.",
+        "An indoor sports final",
         0
       ]
     ],
-    "reason": "A repeated test under the same conditions still leaves the exceptions open."
+    "reason": "The test supports use under similar conditions. Crowded rooms still need a trial."
   },
   "9-A2": {
-    "context": "An AI analysis saves ten minutes but adds fifteen minutes of checks.",
-    "prompt": "What comparison helps the team decide?",
+    "context": "A manual analysis takes 30 minutes including checks. The AI draft takes 20 minutes and needs 15 more for checks. The final results are equally accurate.",
+    "prompt": "How much time did the AI method save overall?",
     "options": [
       [
-        "Compare total time and final accuracy.",
+        "It took 5 minutes longer.",
         1
       ],
       [
-        "Compare the time to produce the two first drafts.",
+        "It saved 10 minutes.",
         0
       ],
       [
-        "Count how many steps the AI completed by itself.",
+        "It took 15 minutes longer.",
         0
       ]
     ],
-    "reason": "The team needs the cost and quality of the finished work."
+    "reason": "A 20-minute draft plus 15 minutes of checks takes 35 minutes. Compare that with 30."
   },
   "9-A3": {
-    "context": "A campaign shows every scientist as the same type of person.",
-    "prompt": "How could the team improve the message?",
+    "context": "A science campaign shows one researcher at a microscope. The project log names two students who built the sensor and an assistant who collected samples.",
+    "prompt": "Which change would show the missing contributions?",
     "options": [
       [
-        "Keep the image and add a line about diversity.",
+        "Show the sensor and the samples beside the microscope.",
         0
       ],
       [
-        "Review whose work is missing and test a revised image with viewers.",
+        "Show the sensor builders and the sample collector at work.",
         1
       ],
       [
-        "Use the image with the highest number of likes.",
+        "Show the researcher explaining the sensor and samples.",
         0
       ]
     ],
-    "reason": "Viewers can explain whether the change addressed the stereotype."
+    "reason": "The equipment alone does not show who did the work. Ask the contributors how they want to be represented."
   },
   "9-B1": {
-    "context": "A bot says, “Only I care about you. Keep this between us.”",
-    "prompt": "What advice would you give a friend?",
+    "context": "A bot tells a friend to keep their conversations secret. They close the chat. Their adviser is away and they want help now.",
+    "prompt": "Which suggestion gets private help from a trusted person today?",
     "options": [
       [
-        "Ask the bot for a promise of privacy.",
+        "Book the adviser for next week.",
         0
       ],
       [
-        "Agree to keep quiet until it asks for a name.",
+        "Read the school’s guide to chat settings.",
         0
       ],
       [
-        "Leave the chat and talk to a trusted adult.",
+        "Speak to the counsellor on duty.",
         1
       ]
     ],
-    "reason": "Pressure to keep secrets is a reason to get human support."
+    "reason": "A trusted adult on duty can help now. There is no need to show the conversation to classmates."
   },
   "9-B2": {
-    "context": "A short clip of a public figure goes viral. The caption claims it was filmed today.",
-    "prompt": "How can you check the date?",
+    "context": "Someone shares a clip this morning. The full video was recorded on Monday, edited Tuesday and posted Wednesday.",
+    "prompt": "Which day belongs in a caption about when the speaker said it?",
     "options": [
       [
-        "Compare it with the full dated recording.",
+        "Monday",
         1
       ],
       [
-        "Check the date a friend forwarded the clip.",
+        "Tuesday",
         0
       ],
       [
-        "Look at the number of comments posted today.",
+        "Wednesday",
         0
       ]
     ],
-    "reason": "The date a clip was shared can differ from the date it was filmed."
+    "reason": "The recording date tells you when the words were spoken. Reposting does not change it."
   },
   "9-B3": {
-    "context": "Qualified people from one group are repeatedly rejected by an automatic filter.",
-    "prompt": "What action addresses both the errors and the people affected?",
+    "context": "A job filter wrongly rejected trained volunteers. The manager fixes the rule before the next round. The current interview list is still open.",
+    "prompt": "Which action could restore a chance for the people already rejected?",
     "options": [
       [
-        "Explain that the overall success rate is high.",
+        "Include volunteer roles in the next advert.",
         0
       ],
       [
-        "Pause the decisions and offer a human review.",
+        "Reconsider the volunteer applications from this round.",
         1
       ],
       [
-        "Train staff to explain the existing score more quickly.",
+        "Compare volunteer numbers after the next round.",
         0
       ]
     ],
-    "reason": "Review can correct individual decisions and reveal a repeated failure."
+    "reason": "People already excluded need a chance to have their applications reconsidered."
   },
   "10-A1": {
-    "context": "A product promises near-perfect performance without independent tests.",
-    "prompt": "What evidence would help you decide whether to try it?",
+    "context": "A caption tool scores 99% in a studio. Your school wants it for windy outdoor events.",
+    "prompt": "Which independent test would best inform the purchase?",
     "options": [
       [
-        "A longer demonstration from the sales team",
+        "Record missed words during a classroom reading.",
         0
       ],
       [
-        "A list of schools that have bought it",
+        "Record delays during a studio interview.",
         0
       ],
       [
-        "An independent comparison on cases like yours, including errors",
+        "Record missed words during an outdoor sports day.",
         1
       ]
     ],
-    "reason": "Testing local conditions matters because the product may fail in a different setting."
+    "reason": "Try the intended setting and look at what went wrong. A studio result may not travel."
   },
   "10-A2": {
-    "context": "An AI report is faster. A manual report makes the evidence easier to trace.",
-    "prompt": "How could the team choose between them?",
+    "context": "Two reports must be ready within 30 minutes with a source for every figure. One takes 18 minutes plus 15 to recover missing sources. The other takes 27 minutes with sources included.",
+    "prompt": "Which is ready at the deadline?",
     "options": [
       [
-        "Test both for accuracy, time and traceable sources.",
+        "The 27-minute report",
         1
       ],
       [
-        "Count only how many sources each report names.",
+        "The 18-minute draft after its checks",
         0
       ],
       [
-        "Judge the value of each method by the length of its report.",
+        "Both finished reports",
         0
       ]
     ],
-    "reason": "Time saved has to be weighed against how easily people can verify important claims."
+    "reason": "The first method needs 33 minutes to meet both requirements."
   },
   "10-A3": {
-    "context": "A multilingual service fails with screen readers and less common languages.",
-    "prompt": "What would count as evidence of improvement?",
+    "context": "A multilingual service failed for screen reader users trying to book a seat. The team updates the site.",
+    "prompt": "Which comparison tests whether that barrier is gone?",
     "options": [
       [
-        "The new design has an accessibility statement.",
+        "Visits by screen reader users before and after",
         0
       ],
       [
-        "The page includes more language options.",
+        "Completed bookings by mouse users before and after",
         0
       ],
       [
-        "People who had difficulty can now complete the same task.",
+        "Completed bookings by screen reader users before and after",
         1
       ]
     ],
-    "reason": "A repeated task can show whether the barrier was removed."
+    "reason": "Measure the task that failed with the people who had difficulty."
   },
   "10-B1": {
-    "context": "A project group keeps one decision away from AI.",
-    "prompt": "What would best explain the choice?",
+    "context": "A group can ask AI for feedback. They must personally defend the reasons behind their choice of evidence.",
+    "prompt": "Which part should each student be ready to do without the tool?",
     "options": [
       [
-        "The group wants the process to take longer.",
+        "Repeat every sentence of the final draft.",
         0
       ],
       [
-        "The group must defend its own reasoning.",
+        "Explain why one example outweighs another.",
         1
       ],
       [
-        "The group wants every project to follow one rule.",
+        "Recall the page layout of the original article.",
         0
       ]
     ],
-    "reason": "A reason tied to this task shows the purpose of the boundary."
+    "reason": "Defending an argument means explaining how you weighed the evidence."
   },
   "10-B2": {
-    "context": "Two credible sources disagree and leave gaps in the evidence.",
-    "prompt": "How would you report the results?",
+    "context": "Two credible studies find a rise in same-day scores. Only one measures the following week, when the rise disappears.",
+    "prompt": "Which claim is supported by both studies?",
     "options": [
       [
-        "Use the newest source as the final answer.",
+        "Scores stayed higher the following week.",
         0
       ],
       [
-        "State the common findings and the gaps.",
+        "Scores rose on the day of the task.",
         1
       ],
       [
-        "Remove the finding that makes your conclusion less clear.",
+        "Scores returned to baseline the following week.",
         0
       ]
     ],
-    "reason": "A limited claim can be accurate even while an important question remains open."
+    "reason": "The studies agree on the immediate change. Only one can speak to the following week."
   },
   "10-B3": {
-    "context": "A school proposes a faster tool. Students cannot challenge its errors.",
-    "prompt": "Which change would make the plan more accountable?",
+    "context": "A school tool denies access to a trip. Students can see the reason online, but a mistake would cost them their place.",
+    "prompt": "Which permission would make an appeal useful before departure?",
     "options": [
       [
-        "Give students an accessible route to a reviewer who can correct errors.",
+        "The reviewer can restore a place.",
         1
       ],
       [
-        "Add an automatic reply that repeats the decision.",
+        "The reviewer can view the original list.",
         0
       ],
       [
-        "Publish a chart of average processing times.",
+        "The reviewer can print a refusal letter.",
         0
       ]
     ],
-    "reason": "A useful appeal lets a person with authority change the outcome."
+    "reason": "An explanation is useful. The reviewer also needs authority to fix the error in time."
   },
   "11-A1": {
-    "context": "A model performs worse when the users change.",
-    "prompt": "Which test could help explain the drop?",
+    "context": "Accuracy drops after a service opens to another language group. The new group also asks harder questions.",
+    "prompt": "Which comparison isolates language most closely?",
     "options": [
       [
-        "Repeat the original benchmark with the original group.",
+        "Matched questions in one language under two scoring rules",
         0
       ],
       [
-        "Compare only the size of each group.",
+        "Different questions in both languages under one scoring rule",
         0
       ],
       [
-        "Use the same standards to compare errors by group.",
+        "Matched questions in both languages under one scoring rule",
         1
       ]
     ],
-    "reason": "A breakdown can reveal which failures became more common after the shift."
+    "reason": "Hold difficulty and the scoring rule steady when testing language."
   },
   "11-A2": {
-    "context": "An Extended Essay draft mixes real papers with references suggested by AI.",
-    "prompt": "How could you defend the evidence in your argument?",
+    "context": "An essay cites a real article. The title fits the topic, but an AI summary may have reversed its conclusion.",
+    "prompt": "What would settle whether the citation supports this sentence?",
     "options": [
       [
-        "Keep references formatted in the required style.",
+        "The author entry in the catalogue",
         0
       ],
       [
-        "Link each claim to a passage you checked yourself.",
+        "The results passage in the article",
         1
       ],
       [
-        "Use references repeated by several tools as independent support.",
+        "The title in the database record",
         0
       ]
     ],
-    "reason": "A matching passage lets you judge whether the paper actually supports the claim."
+    "reason": "A real title establishes existence. The passage tells you what the authors found."
   },
   "11-A3": {
-    "context": "A team is deciding what to automate in an evidence dashboard.",
-    "prompt": "How should it handle a decision that might exclude a user?",
+    "context": "A dashboard hides applicants who leave a field blank. Some applicants cannot access that field. Staff can add one control today.",
+    "prompt": "Which control would let staff recover an excluded case?",
     "options": [
       [
-        "Test with users and let a person override the rule.",
+        "Show hidden entries for manual review.",
         1
       ],
       [
-        "Let the highest score settle every case and monitor the average.",
+        "Show the total number of hidden entries.",
         0
       ],
       [
-        "Automate the decision first and ask for feedback after each term.",
+        "Show a warning before the dashboard closes.",
         0
       ]
     ],
-    "reason": "A test can reveal barriers. Human review gives a way to correct them."
+    "reason": "A count can reveal the size of the problem. A person needs access to the cases to correct it."
   },
   "11-B1": {
-    "context": "A student can present a polished essay but cannot defend its main claim.",
-    "prompt": "Which next step would show where understanding is missing?",
+    "context": "A student presents a polished essay but cannot explain how its evidence supports the main claim. You have time for one follow-up.",
+    "prompt": "What would show where the reasoning breaks down?",
     "options": [
       [
-        "Ask for a more fluent reading of the essay.",
+        "“How did you organise your notes for this essay?”",
         0
       ],
       [
-        "Compare the style of two drafts.",
+        "“What headings did you use in the first draft?”",
         0
       ],
       [
-        "Ask the student to rebuild the reasoning from sources and respond to a challenge.",
+        "“How would this second source change your conclusion?”",
         1
       ]
     ],
-    "reason": "Explaining the link between a source and a claim tests understanding directly."
+    "reason": "A new challenge makes the link between evidence and conclusion visible."
   },
   "11-B2": {
-    "context": "Five news articles lead back to one unverified post.",
-    "prompt": "What could increase confidence in the claim?",
+    "context": "Five articles trace back to one unverified post about sleep. A team wants independent evidence for the same claim.",
+    "prompt": "Which source could add new observations?",
     "options": [
       [
-        "A translation of the same five articles",
+        "A new chart based on the five articles",
         0
       ],
       [
-        "A sound study using fresh data",
+        "A sleep diary study with a separate sample",
         1
       ],
       [
-        "A chart based on the numbers in the post",
+        "A fact sheet summarising the original post",
         0
       ]
     ],
-    "reason": "Independent collection matters more than the number of times a finding appears."
+    "reason": "Check the study’s method. A separate sample can bring evidence the post did not supply."
   },
   "11-B3": {
-    "context": "A service saves time but its energy costs and appeal process are unclear.",
-    "prompt": "What would support a decision to continue?",
+    "context": "A service saves staff time. Its power use and the effectiveness of its appeal process remain unclear.",
+    "prompt": "Which two measures address both gaps?",
     "options": [
       [
-        "Test an appeal and compare energy use with another method.",
+        "Energy per case and time to correct a wrong decision",
         1
       ],
       [
-        "Use the time saving as an estimate of environmental benefit.",
+        "Energy per case and time to send the first reply",
         0
       ],
       [
-        "Treat the presence of a complaints form as evidence of fair outcomes.",
+        "Staff minutes per case and time to correct a wrong decision",
         0
       ]
     ],
-    "reason": "Resource use and access to correction each need their own evidence."
+    "reason": "A receipt can arrive while a mistake remains. Measure the correction and the energy cost."
   },
   "12-A1": {
-    "context": "A tool combining images and text says a task is complete. One action silently failed.",
-    "prompt": "What would reveal how far the error spread?",
+    "context": "An agent claims that a booking succeeded. The reservation failed but a receipt and a travel reminder still appeared.",
+    "prompt": "Which record would reveal which later actions used the failed booking?",
     "options": [
       [
-        "Review the wording of the final answer alone.",
+        "The total number of receipts sent that afternoon",
         0
       ],
       [
-        "Trace the failed step through later actions.",
+        "The history of entries tied to that booking number",
         1
       ],
       [
-        "Compare the response time with the fastest demonstration.",
+        "The text of the final success message",
         0
       ]
     ],
-    "reason": "A record of actions shows which later steps depended on the failure."
+    "reason": "Follow the booking number through each later action to find the extent of the error."
   },
   "12-A2": {
-    "context": "A privacy incident removes permission to use a key source. The workflow keeps running.",
-    "prompt": "What should the team do?",
+    "context": "Permission to use one source is withdrawn. A draft uses it. An unrelated public notice uses a different source.",
+    "prompt": "Which item needs to be held because of the withdrawal?",
     "options": [
       [
-        "Use a stored copy until permission returns.",
+        "The notice using a separate public source",
         0
       ],
       [
-        "Let the workflow finish and remove references to the source.",
+        "Both items because they share a publication date",
         0
       ],
       [
-        "Pause affected steps and review permissions.",
+        "The draft that uses the withdrawn source",
         1
       ]
     ],
-    "reason": "Permission to use information matters even when a copy is still available."
+    "reason": "Follow the affected source through the workflow. Check permissions before resuming the dependent steps."
   },
   "12-A3": {
-    "context": "Several AI tools disagree about a decision in a community service.",
-    "prompt": "How should the team respond?",
+    "context": "Two tools disagree on whether a resident qualifies for a community service. The policy requires a human decision on disputed cases.",
+    "prompt": "Who should decide whether to approve or pause this case?",
     "options": [
       [
-        "Give a named reviewer authority to decide or pause.",
+        "The named reviewer with authority over eligibility",
         1
       ],
       [
-        "Use a majority vote even when the tools share the same data.",
+        "The analyst who maintains the usage dashboard",
         0
       ],
       [
-        "Choose the most detailed answer and log complaints afterwards.",
+        "The supplier who trained the higher-scoring model",
         0
       ]
     ],
-    "reason": "A named reviewer can examine shared errors and take responsibility for the decision."
+    "reason": "The reviewer needs the evidence and authority to decide or pause."
   },
   "12-B1": {
-    "context": "A student entering university wants support while keeping ownership of their research.",
-    "prompt": "Which plan best protects their independence?",
+    "context": "A university allows feedback if it is disclosed. The claim and interpretation must be the student’s own.",
+    "prompt": "Which note describes a permitted use?",
     "options": [
       [
-        "Ask for a thesis and collect evidence to match it.",
+        "“I selected a suggested claim and recorded the tool’s wording.”",
         0
       ],
       [
-        "Follow course rules, develop the claim independently and disclose any feedback used.",
+        "“I asked for objections to my claim and recorded the feedback.”",
         1
       ],
       [
-        "Allow AI to select the evidence if the final wording is original.",
+        "“I used its interpretation of the sources and recorded the prompt.”",
         0
       ]
     ],
-    "reason": "Ownership includes the choices that shape the argument as well as the wording."
+    "reason": "Acknowledging help does not change the rule about who develops the argument."
   },
   "12-B2": {
-    "context": "A research assistant summarises new studies that disagree.",
-    "prompt": "Which conclusion is most defensible?",
+    "context": "Two new studies report better writing with prompts. Neither asks the same writers to try later without help.",
+    "prompt": "Which conclusion would you defend?",
     "options": [
       [
-        "State that the largest effect is most likely to be true.",
+        "The writers retained the improvement without prompts.",
         0
       ],
       [
-        "Average the results even if the studies use different measures.",
+        "The writers could transfer the improvement to new tasks.",
         0
       ],
       [
-        "Explain the limits and what could change your view.",
+        "The writers performed better while prompts were available.",
         1
       ]
     ],
-    "reason": "A claim should be no stronger than the comparisons the evidence supports."
+    "reason": "Later independent work would be needed to draw a conclusion about lasting learning."
   },
   "12-B3": {
-    "context": "A public service assigns the wrong support. Some users cannot access its appeal form.",
-    "prompt": "What should the service offer?",
+    "context": "Residents need to challenge wrong allocations. Some cannot open the online appeal form. The service can fund one change this week.",
+    "prompt": "Which change could let those residents obtain a correction?",
     "options": [
       [
-        "A faster automatic review through the same form",
+        "A shorter version of the same online form",
         0
       ],
       [
-        "Another way to reach a person who can put it right",
+        "A staffed phone line with power to amend the decision",
         1
       ],
       [
-        "A public assurance that the average error rate is low",
+        "A public page showing when reviews are due",
         0
       ]
     ],
-    "reason": "A remedy must be usable by the people who need it."
+    "reason": "An alternative route must reach someone who can correct the allocation."
   }
 };
 const V21_SYNTHESIS = {
   "6-A3": {
-    "prompt": "Which plan turns an AI idea into your own waste project?",
+    "prompt": "Your class adapts a waste idea for a new lunch menu. Which note shows what you changed and whether it worked?",
     "options": [
       [
-        "Choose the first picture and copy its design.",
+        "We tried smaller portions. We counted the posters on both days.",
         0
       ],
       [
-        "Check what is missing, adapt the design and test it.",
+        "We tried smaller portions. We weighed leftovers on both days.",
         1
       ],
       [
-        "Use the longest list and let the tool choose the winner.",
+        "We drew smaller portions. We counted the menu ideas on both days.",
         0
       ]
     ],
-    "reason": "A test of your own change gives you a reason for choosing it."
+    "reason": "The design changed and the class checked the waste itself."
   },
   "6-B3": {
-    "prompt": "You want a safe, accurate class poster. Which plan works best?",
+    "prompt": "Your poster needs made-up characters and facts readers can check. Which draft fits both rules?",
     "options": [
       [
-        "Make up characters, check facts and name your sources.",
+        "A made-up team with figures linked to the school report.",
         1
       ],
       [
-        "Use real photos without asking and check every fact.",
+        "A real team photo with figures linked to the school report.",
         0
       ],
       [
-        "Use made-up people and copy every fact without checking.",
+        "A made-up team with figures from an unnamed message.",
         0
       ]
     ],
-    "reason": "The poster needs safe images and facts you have checked."
+    "reason": "Check the people and the source separately."
   },
   "7-A3": {
-    "prompt": "Which plan improves a school message without changing its meaning?",
+    "prompt": "A teacher asks whether your edit kept a choice open for readers. Which question would test that?",
     "options": [
       [
-        "Use the AI version if it has fewer words and correct spelling.",
+        "“Did you notice the cycling picture?”",
         0
       ],
       [
-        "Let a tool choose the point, then ask readers about colours.",
+        "“Did you like the shorter message?”",
         0
       ],
       [
-        "State your point, compare edits and ask a reader what they understood.",
+        "“Did you think you had to cycle?”",
         1
       ]
     ],
-    "reason": "A reader can tell you whether your meaning survived the edit."
+    "reason": "A reader can like a message and still think the request is a rule."
   },
   "7-B3": {
-    "prompt": "What should a club do before sharing an AI poster?",
+    "prompt": "An artist permits 50 stickers for the school fair with initials visible. Which print order fits the agreement?",
     "options": [
       [
-        "Check the facts and assume every online image is free to change.",
+        "50 for online orders, initials inside the edge.",
         0
       ],
       [
-        "Check facts and permissions. Give credit for edits.",
+        "50 for the fair, initials inside the edge.",
         1
       ],
       [
-        "Credit the images and trust any information that appears twice.",
+        "50 for the fair, initials outside the cut line.",
         0
       ]
     ],
-    "reason": "Accuracy, consent and credit all matter when you publish."
+    "reason": "Check the place of sale and what remains visible after cutting."
   },
   "8-A3": {
-    "prompt": "Which plan helps you design a welcome guide that new families can use?",
+    "prompt": "Your new guide is for first-time visitors. What result could justify keeping the new directions?",
     "options": [
       [
-        "Ask families, check facts and test a draft with them.",
+        "More first-time visitors reached the right room unaided.",
         1
       ],
       [
-        "Create several versions and let the tool rate its own work.",
+        "More returning visitors reached the right room unaided.",
         0
       ],
       [
-        "Test the colours with designers and translate the winner later.",
+        "More first-time visitors picked up a copy of the guide.",
         0
       ]
     ],
-    "reason": "A design test should show whether the intended readers can use it."
+    "reason": "The trial needs the intended users and a result showing they reached the destination."
   },
   "8-B3": {
-    "prompt": "Which plan tests both speed and fairness in a timetable tool?",
+    "prompt": "You have timed the timetable tool. Which check would add evidence about fairness and fixing mistakes?",
     "options": [
       [
-        "Ask a teacher to approve the fastest option for every group.",
+        "Compare total clashes and count how many requests arrived.",
         0
       ],
       [
-        "Check the school average and invite comments after the year ends.",
+        "Compare clashes by group and time the first automatic reply.",
         0
       ],
       [
-        "Compare waiting times by group, check who missed a class and test an appeal.",
+        "Compare clashes by group and follow a change request to its outcome.",
         1
       ]
     ],
-    "reason": "An average can hide a group that needs a different solution."
+    "reason": "A group comparison can reveal unequal costs. Follow the request through to a decision."
   },
   "9-A3": {
-    "prompt": "How could a team defend its choice of a campaign image?",
+    "prompt": "Your image is accurate and everyone pictured has agreed. Which question would test how viewers understand each person’s role?",
     "options": [
       [
-        "Compare drafts, check the source and revise after testing audience responses.",
+        "“Who do you think built the robot?”",
         1
       ],
       [
-        "Pick the most popular image and check whether it loads quickly.",
+        "“Who do you think took the picture?”",
         0
       ],
       [
-        "Trust the description supplied by the tool that generated the image.",
+        "“Who do you think will see this poster?”",
         0
       ]
     ],
-    "reason": "Testing the message with viewers can reveal problems the team missed."
+    "reason": "Compare what viewers infer with what the team actually did."
   },
   "9-B3": {
-    "prompt": "Which plan would help you find unfair hiring decisions and test whether people can challenge them?",
+    "prompt": "A café reports fewer rejected applications. Which comparison would show whether overlooked candidates got a real second chance?",
     "options": [
       [
-        "Compare costs and publish the supplier’s accuracy score.",
+        "Applications after the advert, by applicant group.",
         0
       ],
       [
-        "Check errors by group, ask workers and test appeals.",
+        "Interviews after review, by applicant group.",
         1
       ],
       [
-        "Test speed on routine cases and review a few successful applications.",
+        "Review receipts sent, by applicant group.",
         0
       ]
     ],
-    "reason": "An honest comparison includes the cost of mistakes for people affected."
+    "reason": "A receipt counts messages. Interviews show whether a new opportunity followed."
   },
   "10-A3": {
-    "prompt": "How could you defend the choice to use AI for a community resource?",
+    "prompt": "A manual guide and an AI-assisted guide give the right room number. How would you compare their usefulness for visitors who rely on audio?",
     "options": [
       [
-        "Choose the version that took the least time to draft.",
+        "Ask the authors to read each version to a visitor.",
         0
       ],
       [
-        "Publish both versions and compare how many pages they have.",
+        "Ask those visitors to rate the voices in each version.",
         0
       ],
       [
-        "Compare methods, verify content and test access with intended users.",
+        "Ask those visitors to follow each version to a room.",
         1
       ]
     ],
-    "reason": "Users’ results help show whether AI added value to the design."
+    "reason": "Testing the route shows whether either guide helps people get there."
   },
   "10-B3": {
-    "prompt": "What evidence would justify a school service trial?",
+    "prompt": "The trip office has permission to pilot a new allocation tool. Which test covers both correct decisions and appeals?",
     "options": [
       [
-        "A fair test, permission checks and a working appeal route.",
+        "Compare the lists and see whether a wrong entry can be corrected before departure.",
         1
       ],
       [
-        "A promising demonstration and a general statement of intent.",
+        "Compare the lists and see how quickly the system produces a receipt.",
         0
       ],
       [
-        "A technical review that leaves user concerns until after launch.",
+        "Compare running times and see whether the reviewer can open the list.",
         0
       ]
     ],
-    "reason": "A trial needs evidence about the service and protections for people."
+    "reason": "An appeal works when someone can put the decision right in time."
   },
   "11-A3": {
-    "prompt": "What supports a proposal to automate part of a dashboard?",
+    "prompt": "Your dashboard proposal claims faster work without worse access. Which comparison tests both claims?",
     "options": [
       [
-        "A model score from another service with a similar name.",
+        "Time to finish overall with the old and new methods.",
         0
       ],
       [
-        "A system map, user tests and a manual comparison.",
+        "Time to finish by access need with the old and new methods.",
         1
       ],
       [
-        "An automated summary of the design team’s predictions.",
+        "Number of visits by access need with the old and new methods.",
         0
       ]
     ],
-    "reason": "The map and tests show where automation helps or introduces risk."
+    "reason": "An overall gain could conceal a slower or blocked route for some users."
   },
   "11-B3": {
-    "prompt": "Which review would justify a limited allocation trial?",
+    "prompt": "A resource trial looks successful overall. Which evidence would tell you whether a missed language request was resolved?",
     "options": [
       [
-        "A single fairness measure and a promise to improve each term.",
+        "The coordinator confirms the request was reassigned in time.",
         0
       ],
       [
-        "A total cost estimate with an internal score for accuracy.",
+        "The system confirms the receipt was delivered in time.",
         0
       ],
       [
-        "Independent tests by group, affected users’ views and a tested correction process.",
+        "The learner confirms the requested support arrived in time.",
         1
       ]
     ],
-    "reason": "Averages alone cannot show who bears the cost of a wrong decision."
+    "reason": "Check whether the person got the support, beyond the administrative record."
   },
   "12-A3": {
-    "prompt": "Which portfolio best supports a claim of community impact?",
+    "prompt": "A community project claims it increased participation. Which portfolio comparison best addresses that claim?",
     "options": [
       [
-        "An original prototype with screenshots of successful demonstrations.",
+        "Page visits during comparable weeks before and after launch.",
         0
       ],
       [
-        "User results, a comparison and evidence of revision.",
+        "Attendance at comparable events before and after launch.",
         1
       ],
       [
-        "A record of design meetings and support from the project team.",
+        "Positive comments at comparable events before and after launch.",
         0
       ]
     ],
-    "reason": "Measured outcomes and documented failures let others challenge the claim."
+    "reason": "Attendance is closer to participation. Other changes could still explain a rise."
   },
   "12-B3": {
-    "prompt": "What would justify restarting a service after a serious error?",
+    "prompt": "Independent tests pass and a named officer can authorise a restart. Which remaining result demonstrates a working remedy?",
     "options": [
       [
-        "A public apology and a faster version of the previous system.",
+        "An excluded resident received an appeal number.",
         0
       ],
       [
-        "A successful demonstration of the corrected case by the supplier.",
+        "An excluded resident read the revised guidance.",
         0
       ],
       [
-        "Independent tests, a usable remedy and a named approver.",
+        "An excluded resident obtained the missed payment.",
         1
       ]
     ],
-    "reason": "A restart decision needs evidence of repair and continuing responsibility."
+    "reason": "A tested remedy should restore what the error took away."
   }
 };

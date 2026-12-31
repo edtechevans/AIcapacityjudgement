@@ -8,7 +8,7 @@
 
 Teachers reported some finishes in under ten minutes on the earlier version. We have no measured completion times for the revised modules. These examples estimate a first pass through each module. They are neither minimum times nor measured percentiles. A student who recognises a pattern or guesses quickly may finish considerably earlier. Some students may need another session. There are no countdowns or waiting periods.
 
-A scripted successful path counts approximate on-screen words in the activity area, counting repeated strings once and excluding navigation, collapsed notes and retries. It includes first-pass feedback and the final prompt. The two-part case adds 16 paired decisions and two three-part reviews, giving 38 selections across 18 steps. Each original check counts once, even when it contains several parts. The tables exclude breaks, teacher input, additional discussion and extended projects.
+A scripted successful path counts approximate on-screen words in the activity area, counting repeated strings once and excluding navigation, collapsed notes and retries. It includes first-pass feedback and the final prompt. Each case has 16 paired decisions, two three-part reviews and two final questions using the same facts. These 40 selections include a mix of checking claims, choosing actions and matching evidence. A third question on a retry is excluded from the first-pass estimate. Each original check counts once, even when it contains several parts. The tables exclude breaks, teacher input, additional discussion and extended projects.
 
 | Assumption | Quicker example | Planning example | More time |
 |---|---:|---:|---:|
@@ -18,56 +18,56 @@ A scripted successful path counts approximate on-screen words in the activity ar
 | Extra time per original multi-part check | 30 s | 45 s | 60 s |
 | Additional exploration where present | 45 s | 75 s | 90 s |
 
-These assumptions describe pace, independent of language background or age. Add the reading time and task allowances, then round to whole minutes. Changing the case allowance from 30 seconds to 15 saves nine and a half minutes. Validate that assumption in class before promising a duration. The [Teaching Guides](https://edtechevans.github.io/AIcapacityjudgement/#/teacher-guides) give an online plan for each story.
+These assumptions describe pace, independent of language background or age. Add the reading time and task allowances, then round to whole minutes. Changing the case allowance from 30 seconds to 15 saves ten minutes. Validate that assumption in class before promising a duration. The [Teaching Guides](https://edtechevans.github.io/AIcapacityjudgement/#/teacher-guides) give an online plan for each story.
 
 ## Grades 6–12
 
-Across the 42 modules, the planning estimates range from 35 to 43 minutes online, with a median of 38 minutes. The quicker example ranges from 20 to 25 minutes. The additional time example ranges from 50 to 60 minutes. These figures use the revised headings and exclude optional reading.
+Across the 42 modules, the planning estimates range from 37 to 44 minutes online, with a median of 39 minutes. The quicker example ranges from 21 to 26 minutes. The additional time example ranges from 52 to 61 minutes. These figures use the revised cases and decisions and exclude optional reading.
 
 | Module | Topic | Words | Original checks | Multi-part | Exploration | Quicker | Planning | More time |
 |---|---|---:|---:|---:|---|---:|---:|---:|
-| [6-A1](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=6&guideModule=6-A1#/teacher-guides) | What is AI, really? | 1404 | 4 | 2 | Yes | 24 | **40** | 56 |
-| [6-A2](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=6&guideModule=6-A2#/teacher-guides) | Ask, compare, improve | 1259 | 4 | 1 | No | 21 | **37** | 51 |
-| [6-A3](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=6&guideModule=6-A3#/teacher-guides) | Ideas into possibilities | 1285 | 5 | 1 | No | 22 | **38** | 53 |
-| [6-B1](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=6&guideModule=6-B1#/teacher-guides) | Who is doing the learning? | 1173 | 4 | 1 | No | 21 | **36** | 50 |
-| [6-B2](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=6&guideModule=6-B2#/teacher-guides) | Can I trust this? | 1188 | 4 | 1 | No | 21 | **36** | 50 |
-| [6-B3](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=6&guideModule=6-B3#/teacher-guides) | Keep it private, keep it fair | 1290 | 5 | 2 | No | 22 | **39** | 54 |
-| [7-A1](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=7&guideModule=7-A1#/teacher-guides) | How do models learn? | 1495 | 4 | 1 | Yes | 24 | **41** | 56 |
-| [7-A2](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=7&guideModule=7-A2#/teacher-guides) | AI as an inquiry partner | 1204 | 4 | 0 | No | 20 | **35** | 50 |
-| [7-A3](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=7&guideModule=7-A3#/teacher-guides) | Create, critique, revise | 1241 | 5 | 2 | No | 22 | **38** | 53 |
-| [7-B1](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=7&guideModule=7-B1#/teacher-guides) | Help or shortcut? | 1172 | 4 | 1 | No | 21 | **36** | 50 |
-| [7-B2](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=7&guideModule=7-B2#/teacher-guides) | Verify before sharing | 1168 | 4 | 1 | No | 21 | **36** | 50 |
-| [7-B3](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=7&guideModule=7-B3#/teacher-guides) | Credit, consent, and ownership | 1309 | 5 | 1 | No | 22 | **38** | 53 |
-| [8-A1](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=8&guideModule=8-A1#/teacher-guides) | Inside the black box | 1378 | 4 | 1 | Yes | 23 | **39** | 55 |
-| [8-A2](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=8&guideModule=8-A2#/teacher-guides) | Design a better workflow | 1198 | 4 | 1 | No | 21 | **36** | 51 |
-| [8-A3](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=8&guideModule=8-A3#/teacher-guides) | Prototype for a purpose | 1301 | 5 | 2 | No | 23 | **39** | 54 |
-| [8-B1](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=8&guideModule=8-B1#/teacher-guides) | When not to use AI | 1240 | 4 | 1 | No | 21 | **37** | 51 |
-| [8-B2](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=8&guideModule=8-B2#/teacher-guides) | Who shapes what we see? | 1430 | 4 | 0 | Yes | 23 | **39** | 54 |
-| [8-B3](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=8&guideModule=8-B3#/teacher-guides) | Who benefits? Who decides? | 1349 | 5 | 2 | No | 23 | **39** | 55 |
-| [9-A1](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=9&guideModule=9-A1#/teacher-guides) | Test the claims | 1443 | 4 | 1 | Yes | 23 | **40** | 56 |
-| [9-A2](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=9&guideModule=9-A2#/teacher-guides) | Test, compare, improve | 1202 | 4 | 1 | No | 21 | **36** | 51 |
-| [9-A3](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=9&guideModule=9-A3#/teacher-guides) | Build for real audiences | 1341 | 5 | 2 | No | 23 | **39** | 55 |
-| [9-B1](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=9&guideModule=9-B1#/teacher-guides) | AI companions, confidence and control | 1433 | 4 | 0 | Yes | 23 | **39** | 54 |
-| [9-B2](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=9&guideModule=9-B2#/teacher-guides) | The misinformation challenge | 1186 | 4 | 1 | No | 21 | **36** | 50 |
-| [9-B3](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=9&guideModule=9-B3#/teacher-guides) | The costs of automation | 1308 | 5 | 2 | No | 23 | **39** | 54 |
-| [10-A1](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=10&guideModule=10-A1#/teacher-guides) | Explain and investigate AI | 1230 | 4 | 2 | No | 22 | **37** | 52 |
-| [10-A2](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=10&guideModule=10-A2#/teacher-guides) | Choose the right approach | 1221 | 4 | 1 | No | 21 | **36** | 51 |
-| [10-A3](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=10&guideModule=10-A3#/teacher-guides) | Create, test, transfer | 1527 | 5 | 1 | Yes | 24 | **42** | 58 |
-| [10-B1](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=10&guideModule=10-B1#/teacher-guides) | Defend your decisions | 1196 | 4 | 1 | No | 21 | **36** | 51 |
-| [10-B2](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=10&guideModule=10-B2#/teacher-guides) | Evaluate evidence and uncertainty | 1168 | 4 | 1 | No | 21 | **36** | 50 |
-| [10-B3](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=10&guideModule=10-B3#/teacher-guides) | Lead responsibly | 1359 | 5 | 2 | No | 23 | **39** | 55 |
-| [11-A1](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=11&guideModule=11-A1#/teacher-guides) | Beyond the Model | 1546 | 4 | 1 | Yes | 24 | **41** | 57 |
-| [11-A2](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=11&guideModule=11-A2#/teacher-guides) | Designing Intelligent Workflows | 1272 | 4 | 1 | No | 21 | **37** | 52 |
-| [11-A3](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=11&guideModule=11-A3#/teacher-guides) | From Problem to System | 1381 | 5 | 2 | No | 23 | **40** | 55 |
-| [11-B1](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=11&guideModule=11-B1#/teacher-guides) | The Architecture of Choice | 1241 | 4 | 1 | No | 21 | **37** | 51 |
-| [11-B2](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=11&guideModule=11-B2#/teacher-guides) | Evidence, Knowledge & Uncertainty | 1444 | 4 | 1 | Yes | 23 | **40** | 56 |
-| [11-B3](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=11&guideModule=11-B3#/teacher-guides) | Systems, Power & Fairness | 1370 | 5 | 1 | No | 23 | **39** | 54 |
-| [12-A1](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=12&guideModule=12-A1#/teacher-guides) | AI at the Frontier | 1254 | 4 | 0 | No | 21 | **36** | 50 |
-| [12-A2](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=12&guideModule=12-A2#/teacher-guides) | Orchestrate, Verify, Govern | 1472 | 4 | 2 | Yes | 24 | **41** | 57 |
-| [12-A3](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=12&guideModule=12-A3#/teacher-guides) | The Impact Project | 1389 | 5 | 2 | No | 23 | **40** | 55 |
-| [12-B1](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=12&guideModule=12-B1#/teacher-guides) | Human Intelligence in an AI World | 1284 | 4 | 1 | No | 21 | **37** | 52 |
-| [12-B2](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=12&guideModule=12-B2#/teacher-guides) | Defending What We Know | 1267 | 4 | 1 | No | 21 | **37** | 52 |
-| [12-B3](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=12&guideModule=12-B3#/teacher-guides) | Stewardship & Accountability | 1590 | 5 | 2 | Yes | 25 | **43** | 60 |
+| [6-A1](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=6&guideModule=6-A1#/teacher-guides) | What is AI, really? | 1471 | 4 | 2 | Yes | 25 | **42** | 59 |
+| [6-A2](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=6&guideModule=6-A2#/teacher-guides) | Ask, compare, improve | 1305 | 4 | 1 | No | 22 | **38** | 54 |
+| [6-A3](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=6&guideModule=6-A3#/teacher-guides) | Ideas into possibilities | 1317 | 5 | 1 | No | 23 | **39** | 55 |
+| [6-B1](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=6&guideModule=6-B1#/teacher-guides) | Who is doing the learning? | 1201 | 4 | 1 | No | 21 | **37** | 52 |
+| [6-B2](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=6&guideModule=6-B2#/teacher-guides) | Can I trust this? | 1223 | 4 | 1 | No | 22 | **37** | 52 |
+| [6-B3](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=6&guideModule=6-B3#/teacher-guides) | Keep it private, keep it fair | 1330 | 5 | 2 | No | 23 | **40** | 56 |
+| [7-A1](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=7&guideModule=7-A1#/teacher-guides) | How do models learn? | 1540 | 4 | 1 | Yes | 25 | **42** | 59 |
+| [7-A2](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=7&guideModule=7-A2#/teacher-guides) | AI as an inquiry partner | 1253 | 4 | 0 | No | 21 | **37** | 52 |
+| [7-A3](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=7&guideModule=7-A3#/teacher-guides) | Create, critique, revise | 1252 | 5 | 2 | No | 23 | **39** | 55 |
+| [7-B1](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=7&guideModule=7-B1#/teacher-guides) | Help or shortcut? | 1249 | 4 | 1 | No | 22 | **38** | 53 |
+| [7-B2](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=7&guideModule=7-B2#/teacher-guides) | Verify before sharing | 1224 | 4 | 1 | No | 22 | **37** | 52 |
+| [7-B3](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=7&guideModule=7-B3#/teacher-guides) | Credit, consent, and ownership | 1339 | 5 | 1 | No | 23 | **39** | 55 |
+| [8-A1](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=8&guideModule=8-A1#/teacher-guides) | Inside the black box | 1453 | 4 | 1 | Yes | 24 | **41** | 57 |
+| [8-A2](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=8&guideModule=8-A2#/teacher-guides) | Design a better workflow | 1240 | 4 | 1 | No | 22 | **38** | 53 |
+| [8-A3](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=8&guideModule=8-A3#/teacher-guides) | Prototype for a purpose | 1345 | 5 | 2 | No | 23 | **40** | 56 |
+| [8-B1](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=8&guideModule=8-B1#/teacher-guides) | When not to use AI | 1256 | 4 | 1 | No | 22 | **38** | 53 |
+| [8-B2](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=8&guideModule=8-B2#/teacher-guides) | Who shapes what we see? | 1436 | 4 | 0 | Yes | 23 | **40** | 56 |
+| [8-B3](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=8&guideModule=8-B3#/teacher-guides) | Who benefits? Who decides? | 1378 | 5 | 2 | No | 24 | **41** | 57 |
+| [9-A1](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=9&guideModule=9-A1#/teacher-guides) | Test the claims | 1474 | 4 | 1 | Yes | 24 | **41** | 58 |
+| [9-A2](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=9&guideModule=9-A2#/teacher-guides) | Test, compare, improve | 1238 | 4 | 1 | No | 22 | **38** | 53 |
+| [9-A3](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=9&guideModule=9-A3#/teacher-guides) | Build for real audiences | 1380 | 5 | 2 | No | 24 | **41** | 57 |
+| [9-B1](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=9&guideModule=9-B1#/teacher-guides) | AI companions, confidence and control | 1477 | 4 | 0 | Yes | 24 | **41** | 57 |
+| [9-B2](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=9&guideModule=9-B2#/teacher-guides) | The misinformation challenge | 1204 | 4 | 1 | No | 21 | **37** | 52 |
+| [9-B3](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=9&guideModule=9-B3#/teacher-guides) | The costs of automation | 1324 | 5 | 2 | No | 23 | **40** | 56 |
+| [10-A1](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=10&guideModule=10-A1#/teacher-guides) | Explain and investigate AI | 1264 | 4 | 2 | No | 22 | **39** | 54 |
+| [10-A2](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=10&guideModule=10-A2#/teacher-guides) | Choose the right approach | 1269 | 4 | 1 | No | 22 | **38** | 53 |
+| [10-A3](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=10&guideModule=10-A3#/teacher-guides) | Create, test, transfer | 1573 | 5 | 1 | Yes | 25 | **43** | 60 |
+| [10-B1](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=10&guideModule=10-B1#/teacher-guides) | Defend your decisions | 1249 | 4 | 1 | No | 22 | **38** | 53 |
+| [10-B2](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=10&guideModule=10-B2#/teacher-guides) | Evaluate evidence and uncertainty | 1187 | 4 | 1 | No | 21 | **37** | 52 |
+| [10-B3](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=10&guideModule=10-B3#/teacher-guides) | Lead responsibly | 1421 | 5 | 2 | No | 24 | **41** | 57 |
+| [11-A1](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=11&guideModule=11-A1#/teacher-guides) | Beyond the Model | 1590 | 4 | 1 | Yes | 25 | **43** | 59 |
+| [11-A2](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=11&guideModule=11-A2#/teacher-guides) | Designing Intelligent Workflows | 1311 | 4 | 1 | No | 22 | **38** | 54 |
+| [11-A3](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=11&guideModule=11-A3#/teacher-guides) | From Problem to System | 1410 | 5 | 2 | No | 24 | **41** | 57 |
+| [11-B1](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=11&guideModule=11-B1#/teacher-guides) | The Architecture of Choice | 1280 | 4 | 1 | No | 22 | **38** | 53 |
+| [11-B2](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=11&guideModule=11-B2#/teacher-guides) | Evidence, Knowledge & Uncertainty | 1469 | 4 | 1 | Yes | 24 | **41** | 57 |
+| [11-B3](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=11&guideModule=11-B3#/teacher-guides) | Systems, Power & Fairness | 1401 | 5 | 1 | No | 23 | **40** | 56 |
+| [12-A1](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=12&guideModule=12-A1#/teacher-guides) | AI at the Frontier | 1296 | 4 | 0 | No | 22 | **37** | 53 |
+| [12-A2](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=12&guideModule=12-A2#/teacher-guides) | Orchestrate, Verify, Govern | 1523 | 4 | 2 | Yes | 25 | **43** | 59 |
+| [12-A3](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=12&guideModule=12-A3#/teacher-guides) | The Impact Project | 1459 | 5 | 2 | No | 24 | **41** | 58 |
+| [12-B1](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=12&guideModule=12-B1#/teacher-guides) | Human Intelligence in an AI World | 1317 | 4 | 1 | No | 22 | **38** | 54 |
+| [12-B2](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=12&guideModule=12-B2#/teacher-guides) | Defending What We Know | 1320 | 4 | 1 | No | 22 | **38** | 54 |
+| [12-B3](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=12&guideModule=12-B3#/teacher-guides) | Stewardship & Accountability | 1604 | 5 | 2 | Yes | 26 | **44** | 61 |
 
 ## Grades 4–5
 
@@ -75,14 +75,14 @@ The earlier planning range uses the quicker and more-time assumptions above, wit
 
 | Module | Topic | Words | Checks | Multi-part | Exploration | Online estimate | Online / partner practice |
 |---|---|---:|---:|---:|---|---|---|
-| [4-A1](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=4&guideModule=4-A1#/teacher-guides) | AI or not AI? | 443 | 3 | 0 | Yes | 5–11 min | 10 / 20 min |
-| [4-A2](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=4&guideModule=4-A2#/teacher-guides) | Clear instructions | 458 | 3 | 0 | Yes | 5–12 min | 10 / 20 min |
-| [4-B1](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=4&guideModule=4-B1#/teacher-guides) | My brain first | 414 | 3 | 0 | Yes | 5–11 min | 10 / 20 min |
-| [4-B2](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=4&guideModule=4-B2#/teacher-guides) | Stop, check, protect | 428 | 3 | 0 | Yes | 5–11 min | 10 / 20 min |
-| [5-A1](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=5&guideModule=5-A1#/teacher-guides) | How does AI learn? | 471 | 3 | 0 | Yes | 5–12 min | 10 / 20 min |
-| [5-A2](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=5&guideModule=5-A2#/teacher-guides) | Ask, compare and create | 434 | 3 | 0 | Yes | 5–11 min | 10 / 20 min |
-| [5-B1](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=5&guideModule=5-B1#/teacher-guides) | Help or shortcut? | 450 | 3 | 0 | Yes | 5–11 min | 10 / 20 min |
-| [5-B2](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=5&guideModule=5-B2#/teacher-guides) | Check before you trust | 424 | 3 | 0 | Yes | 5–11 min | 10 / 20 min |
+| [4-A1](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=4&guideModule=4-A1#/teacher-guides) | AI or not AI? | 445 | 3 | 0 | Yes | 5–11 min | 10 / 20 min |
+| [4-A2](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=4&guideModule=4-A2#/teacher-guides) | Clear instructions | 486 | 3 | 0 | Yes | 5–12 min | 10 / 20 min |
+| [4-B1](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=4&guideModule=4-B1#/teacher-guides) | My brain first | 433 | 3 | 0 | Yes | 5–11 min | 10 / 20 min |
+| [4-B2](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=4&guideModule=4-B2#/teacher-guides) | Stop, check, protect | 453 | 3 | 0 | Yes | 5–11 min | 10 / 20 min |
+| [5-A1](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=5&guideModule=5-A1#/teacher-guides) | How does AI learn? | 472 | 3 | 0 | Yes | 5–12 min | 10 / 20 min |
+| [5-A2](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=5&guideModule=5-A2#/teacher-guides) | Ask, compare and create | 492 | 3 | 0 | Yes | 5–12 min | 10 / 20 min |
+| [5-B1](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=5&guideModule=5-B1#/teacher-guides) | Help or shortcut? | 471 | 3 | 0 | Yes | 5–12 min | 10 / 20 min |
+| [5-B2](https://edtechevans.github.io/AIcapacityjudgement/?guideGrade=5&guideModule=5-B2#/teacher-guides) | Check before you trust | 478 | 3 | 0 | Yes | 5–12 min | 10 / 20 min |
 
 ## Check the estimates with students
 

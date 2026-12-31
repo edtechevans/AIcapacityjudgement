@@ -17,7 +17,7 @@ function full(id){const e=elementaryIndex[id];if(e)return {...e,id,strand:e.code
 // One pass through the rendered student steps. See docs/STUDENT_TIMING.md.
 const workload = {
  "4-A1": {
-  "words": 443,
+  "words": 445,
   "checks": 3,
   "lab": true,
   "more": 0,
@@ -26,7 +26,7 @@ const workload = {
   "block": 10
  },
  "4-A2": {
-  "words": 458,
+  "words": 486,
   "checks": 3,
   "lab": true,
   "more": 0,
@@ -35,7 +35,7 @@ const workload = {
   "block": 10
  },
  "4-B1": {
-  "words": 414,
+  "words": 433,
   "checks": 3,
   "lab": true,
   "more": 0,
@@ -44,7 +44,7 @@ const workload = {
   "block": 10
  },
  "4-B2": {
-  "words": 428,
+  "words": 453,
   "checks": 3,
   "lab": true,
   "more": 0,
@@ -53,7 +53,7 @@ const workload = {
   "block": 10
  },
  "5-A1": {
-  "words": 471,
+  "words": 472,
   "checks": 3,
   "lab": true,
   "more": 0,
@@ -62,313 +62,232 @@ const workload = {
   "block": 10
  },
  "5-A2": {
-  "words": 434,
+  "words": 492,
   "checks": 3,
   "lab": true,
   "more": 0,
   "lo": 5,
-  "hi": 11,
+  "hi": 12,
   "block": 10
  },
  "5-B1": {
-  "words": 450,
+  "words": 471,
   "checks": 3,
   "lab": true,
   "more": 0,
   "lo": 5,
-  "hi": 11,
+  "hi": 12,
   "block": 10
  },
  "5-B2": {
-  "words": 424,
+  "words": 478,
   "checks": 3,
   "lab": true,
   "more": 0,
   "lo": 5,
-  "hi": 11,
+  "hi": 12,
   "block": 10
  },
  "6-A1": {
-  "words": 1404,
+  "words": 1471,
   "checks": 4,
   "lab": true,
   "more": 2,
-  "lo": 24,
-  "hi": 56,
-  "mid": 40
+  "lo": 25,
+  "hi": 59,
+  "mid": 42
  },
  "6-A2": {
-  "words": 1259,
+  "words": 1305,
   "checks": 4,
   "lab": false,
   "more": 1,
-  "lo": 21,
-  "hi": 51,
-  "mid": 37
+  "lo": 22,
+  "hi": 54,
+  "mid": 38
  },
  "6-A3": {
-  "words": 1285,
+  "words": 1317,
   "checks": 5,
   "lab": false,
-  "more": 1,
-  "lo": 22,
-  "hi": 53,
-  "mid": 38
- },
- "6-B1": {
-  "words": 1173,
-  "checks": 4,
-  "lab": false,
-  "more": 1,
-  "lo": 21,
-  "hi": 50,
-  "mid": 36
- },
- "6-B2": {
-  "words": 1188,
-  "checks": 4,
-  "lab": false,
-  "more": 1,
-  "lo": 21,
-  "hi": 50,
-  "mid": 36
- },
- "6-B3": {
-  "words": 1290,
-  "checks": 5,
-  "lab": false,
-  "more": 2,
-  "lo": 22,
-  "hi": 54,
-  "mid": 39
- },
- "7-A1": {
-  "words": 1495,
-  "checks": 4,
-  "lab": true,
-  "more": 1,
-  "lo": 24,
-  "hi": 56,
-  "mid": 41
- },
- "7-A2": {
-  "words": 1204,
-  "checks": 4,
-  "lab": false,
-  "more": 0,
-  "lo": 20,
-  "hi": 50,
-  "mid": 35
- },
- "7-A3": {
-  "words": 1241,
-  "checks": 5,
-  "lab": false,
-  "more": 2,
-  "lo": 22,
-  "hi": 53,
-  "mid": 38
- },
- "7-B1": {
-  "words": 1172,
-  "checks": 4,
-  "lab": false,
-  "more": 1,
-  "lo": 21,
-  "hi": 50,
-  "mid": 36
- },
- "7-B2": {
-  "words": 1168,
-  "checks": 4,
-  "lab": false,
-  "more": 1,
-  "lo": 21,
-  "hi": 50,
-  "mid": 36
- },
- "7-B3": {
-  "words": 1309,
-  "checks": 5,
-  "lab": false,
-  "more": 1,
-  "lo": 22,
-  "hi": 53,
-  "mid": 38
- },
- "8-A1": {
-  "words": 1378,
-  "checks": 4,
-  "lab": true,
   "more": 1,
   "lo": 23,
   "hi": 55,
   "mid": 39
  },
- "8-A2": {
-  "words": 1198,
+ "6-B1": {
+  "words": 1201,
   "checks": 4,
   "lab": false,
   "more": 1,
   "lo": 21,
-  "hi": 51,
-  "mid": 36
+  "hi": 52,
+  "mid": 37
  },
- "8-A3": {
-  "words": 1301,
+ "6-B2": {
+  "words": 1223,
+  "checks": 4,
+  "lab": false,
+  "more": 1,
+  "lo": 22,
+  "hi": 52,
+  "mid": 37
+ },
+ "6-B3": {
+  "words": 1330,
   "checks": 5,
   "lab": false,
   "more": 2,
   "lo": 23,
-  "hi": 54,
+  "hi": 56,
+  "mid": 40
+ },
+ "7-A1": {
+  "words": 1540,
+  "checks": 4,
+  "lab": true,
+  "more": 1,
+  "lo": 25,
+  "hi": 59,
+  "mid": 42
+ },
+ "7-A2": {
+  "words": 1253,
+  "checks": 4,
+  "lab": false,
+  "more": 0,
+  "lo": 21,
+  "hi": 52,
+  "mid": 37
+ },
+ "7-A3": {
+  "words": 1252,
+  "checks": 5,
+  "lab": false,
+  "more": 2,
+  "lo": 23,
+  "hi": 55,
   "mid": 39
  },
- "8-B1": {
+ "7-B1": {
+  "words": 1249,
+  "checks": 4,
+  "lab": false,
+  "more": 1,
+  "lo": 22,
+  "hi": 53,
+  "mid": 38
+ },
+ "7-B2": {
+  "words": 1224,
+  "checks": 4,
+  "lab": false,
+  "more": 1,
+  "lo": 22,
+  "hi": 52,
+  "mid": 37
+ },
+ "7-B3": {
+  "words": 1339,
+  "checks": 5,
+  "lab": false,
+  "more": 1,
+  "lo": 23,
+  "hi": 55,
+  "mid": 39
+ },
+ "8-A1": {
+  "words": 1453,
+  "checks": 4,
+  "lab": true,
+  "more": 1,
+  "lo": 24,
+  "hi": 57,
+  "mid": 41
+ },
+ "8-A2": {
   "words": 1240,
   "checks": 4,
   "lab": false,
   "more": 1,
-  "lo": 21,
-  "hi": 51,
-  "mid": 37
+  "lo": 22,
+  "hi": 53,
+  "mid": 38
  },
- "8-B2": {
-  "words": 1430,
-  "checks": 4,
-  "lab": true,
-  "more": 0,
-  "lo": 23,
-  "hi": 54,
-  "mid": 39
- },
- "8-B3": {
-  "words": 1349,
+ "8-A3": {
+  "words": 1345,
   "checks": 5,
   "lab": false,
   "more": 2,
-  "lo": 23,
-  "hi": 55,
-  "mid": 39
- },
- "9-A1": {
-  "words": 1443,
-  "checks": 4,
-  "lab": true,
-  "more": 1,
   "lo": 23,
   "hi": 56,
   "mid": 40
  },
- "9-A2": {
-  "words": 1202,
+ "8-B1": {
+  "words": 1256,
   "checks": 4,
   "lab": false,
   "more": 1,
-  "lo": 21,
-  "hi": 51,
-  "mid": 36
+  "lo": 22,
+  "hi": 53,
+  "mid": 38
  },
- "9-A3": {
-  "words": 1341,
-  "checks": 5,
-  "lab": false,
-  "more": 2,
-  "lo": 23,
-  "hi": 55,
-  "mid": 39
- },
- "9-B1": {
-  "words": 1433,
+ "8-B2": {
+  "words": 1436,
   "checks": 4,
   "lab": true,
   "more": 0,
   "lo": 23,
-  "hi": 54,
-  "mid": 39
+  "hi": 56,
+  "mid": 40
  },
- "9-B2": {
-  "words": 1186,
-  "checks": 4,
-  "lab": false,
-  "more": 1,
-  "lo": 21,
-  "hi": 50,
-  "mid": 36
- },
- "9-B3": {
-  "words": 1308,
+ "8-B3": {
+  "words": 1378,
   "checks": 5,
   "lab": false,
   "more": 2,
-  "lo": 23,
-  "hi": 54,
-  "mid": 39
+  "lo": 24,
+  "hi": 57,
+  "mid": 41
  },
- "10-A1": {
-  "words": 1230,
+ "9-A1": {
+  "words": 1474,
   "checks": 4,
-  "lab": false,
-  "more": 2,
-  "lo": 22,
-  "hi": 52,
-  "mid": 37
- },
- "10-A2": {
-  "words": 1221,
-  "checks": 4,
-  "lab": false,
-  "more": 1,
-  "lo": 21,
-  "hi": 51,
-  "mid": 36
- },
- "10-A3": {
-  "words": 1527,
-  "checks": 5,
   "lab": true,
   "more": 1,
   "lo": 24,
   "hi": 58,
-  "mid": 42
+  "mid": 41
  },
- "10-B1": {
-  "words": 1196,
+ "9-A2": {
+  "words": 1238,
   "checks": 4,
   "lab": false,
   "more": 1,
-  "lo": 21,
-  "hi": 51,
-  "mid": 36
+  "lo": 22,
+  "hi": 53,
+  "mid": 38
  },
- "10-B2": {
-  "words": 1168,
-  "checks": 4,
-  "lab": false,
-  "more": 1,
-  "lo": 21,
-  "hi": 50,
-  "mid": 36
- },
- "10-B3": {
-  "words": 1359,
+ "9-A3": {
+  "words": 1380,
   "checks": 5,
   "lab": false,
   "more": 2,
-  "lo": 23,
-  "hi": 55,
-  "mid": 39
- },
- "11-A1": {
-  "words": 1546,
-  "checks": 4,
-  "lab": true,
-  "more": 1,
   "lo": 24,
   "hi": 57,
   "mid": 41
  },
- "11-A2": {
-  "words": 1272,
+ "9-B1": {
+  "words": 1477,
+  "checks": 4,
+  "lab": true,
+  "more": 0,
+  "lo": 24,
+  "hi": 57,
+  "mid": 41
+ },
+ "9-B2": {
+  "words": 1204,
   "checks": 4,
   "lab": false,
   "more": 1,
@@ -376,95 +295,176 @@ const workload = {
   "hi": 52,
   "mid": 37
  },
- "11-A3": {
-  "words": 1381,
+ "9-B3": {
+  "words": 1324,
   "checks": 5,
   "lab": false,
   "more": 2,
   "lo": 23,
-  "hi": 55,
+  "hi": 56,
   "mid": 40
  },
- "11-B1": {
-  "words": 1241,
+ "10-A1": {
+  "words": 1264,
+  "checks": 4,
+  "lab": false,
+  "more": 2,
+  "lo": 22,
+  "hi": 54,
+  "mid": 39
+ },
+ "10-A2": {
+  "words": 1269,
+  "checks": 4,
+  "lab": false,
+  "more": 1,
+  "lo": 22,
+  "hi": 53,
+  "mid": 38
+ },
+ "10-A3": {
+  "words": 1573,
+  "checks": 5,
+  "lab": true,
+  "more": 1,
+  "lo": 25,
+  "hi": 60,
+  "mid": 43
+ },
+ "10-B1": {
+  "words": 1249,
+  "checks": 4,
+  "lab": false,
+  "more": 1,
+  "lo": 22,
+  "hi": 53,
+  "mid": 38
+ },
+ "10-B2": {
+  "words": 1187,
   "checks": 4,
   "lab": false,
   "more": 1,
   "lo": 21,
-  "hi": 51,
+  "hi": 52,
   "mid": 37
  },
- "11-B2": {
-  "words": 1444,
+ "10-B3": {
+  "words": 1421,
+  "checks": 5,
+  "lab": false,
+  "more": 2,
+  "lo": 24,
+  "hi": 57,
+  "mid": 41
+ },
+ "11-A1": {
+  "words": 1590,
   "checks": 4,
   "lab": true,
+  "more": 1,
+  "lo": 25,
+  "hi": 59,
+  "mid": 43
+ },
+ "11-A2": {
+  "words": 1311,
+  "checks": 4,
+  "lab": false,
+  "more": 1,
+  "lo": 22,
+  "hi": 54,
+  "mid": 38
+ },
+ "11-A3": {
+  "words": 1410,
+  "checks": 5,
+  "lab": false,
+  "more": 2,
+  "lo": 24,
+  "hi": 57,
+  "mid": 41
+ },
+ "11-B1": {
+  "words": 1280,
+  "checks": 4,
+  "lab": false,
+  "more": 1,
+  "lo": 22,
+  "hi": 53,
+  "mid": 38
+ },
+ "11-B2": {
+  "words": 1469,
+  "checks": 4,
+  "lab": true,
+  "more": 1,
+  "lo": 24,
+  "hi": 57,
+  "mid": 41
+ },
+ "11-B3": {
+  "words": 1401,
+  "checks": 5,
+  "lab": false,
   "more": 1,
   "lo": 23,
   "hi": 56,
   "mid": 40
  },
- "11-B3": {
-  "words": 1370,
-  "checks": 5,
-  "lab": false,
-  "more": 1,
-  "lo": 23,
-  "hi": 54,
-  "mid": 39
- },
  "12-A1": {
-  "words": 1254,
+  "words": 1296,
   "checks": 4,
   "lab": false,
   "more": 0,
-  "lo": 21,
-  "hi": 50,
-  "mid": 36
+  "lo": 22,
+  "hi": 53,
+  "mid": 37
  },
  "12-A2": {
-  "words": 1472,
+  "words": 1523,
   "checks": 4,
-  "lab": true,
-  "more": 2,
-  "lo": 24,
-  "hi": 57,
-  "mid": 41
- },
- "12-A3": {
-  "words": 1389,
-  "checks": 5,
-  "lab": false,
-  "more": 2,
-  "lo": 23,
-  "hi": 55,
-  "mid": 40
- },
- "12-B1": {
-  "words": 1284,
-  "checks": 4,
-  "lab": false,
-  "more": 1,
-  "lo": 21,
-  "hi": 52,
-  "mid": 37
- },
- "12-B2": {
-  "words": 1267,
-  "checks": 4,
-  "lab": false,
-  "more": 1,
-  "lo": 21,
-  "hi": 52,
-  "mid": 37
- },
- "12-B3": {
-  "words": 1590,
-  "checks": 5,
   "lab": true,
   "more": 2,
   "lo": 25,
-  "hi": 60,
+  "hi": 59,
   "mid": 43
+ },
+ "12-A3": {
+  "words": 1459,
+  "checks": 5,
+  "lab": false,
+  "more": 2,
+  "lo": 24,
+  "hi": 58,
+  "mid": 41
+ },
+ "12-B1": {
+  "words": 1317,
+  "checks": 4,
+  "lab": false,
+  "more": 1,
+  "lo": 22,
+  "hi": 54,
+  "mid": 38
+ },
+ "12-B2": {
+  "words": 1320,
+  "checks": 4,
+  "lab": false,
+  "more": 1,
+  "lo": 22,
+  "hi": 54,
+  "mid": 38
+ },
+ "12-B3": {
+  "words": 1604,
+  "checks": 5,
+  "lab": true,
+  "more": 2,
+  "lo": 26,
+  "hi": 61,
+  "mid": 44
  }
 };
 function onlinePlan(m){
@@ -475,12 +475,12 @@ function onlinePlan(m){
   '<p><strong>'+esc(story.title)+'</strong> · Allow about '+mid+' minutes for independent work. This is a planning estimate. A student can pause after each check and return in the same browser.</p>'+
   '<ol class="tg-steps">'+
   '<li><b>'+first+' min · Learn, model and practise</b><span>'+esc(story.rounds[0].brief)+(lab?' Compare two results in the interactive activity.':'')+'</span></li>'+
-  '<li><b>'+caseMinutes+' min · Apply</b><span>'+esc(story.rounds[0].task)+'. Students check four claims against the notes, choose actions and give reasons. They decide which two actions come first.</span></li>'+
-  '<li><b>'+caseMinutes+' min · Transfer</b><span>'+esc(story.rounds[1].brief)+' Students work back from the new evidence. '+esc(story.rounds[1].task)+'.</span></li>'+
-  '<li><b>5 min · Review and finish</b><span>'+esc(story.reply)+' Students review their choices and finish the online checks. They can work out a reply in any language.</span></li>'+
+  '<li><b>'+caseMinutes+' min · Apply</b><span>'+esc(story.rounds[0].task.replace(/[.?]$/,''))+'. Students check four claims against the notes, choose actions and give reasons. They decide which two actions come first.</span></li>'+
+  '<li><b>'+caseMinutes+' min · Transfer</b><span>'+esc(story.rounds[1].brief)+' Students work back from the new evidence. '+esc(story.rounds[1].task.replace(/[.?]$/,''))+'.</span></li>'+
+  '<li><b>5 min · Review and finish</b><span>'+esc(story.decision.title)+' · '+esc(story.reply)+' Students use the same facts to answer two different questions. If they need another try, a third question gives them a new detail to check. They can explain in any language.</span></li>'+
   '</ol><p>All four blocks are online. A discussion or a longer subject project needs separate time. A fast finish alone tells you little about the student’s reasoning.</p>'+
   '<details><summary>How much could the timing vary?</summary><p>Online estimate · '+lo+'–'+hi+' minutes across two example paces. These are scenarios, not observed student times or limits.</p>'+
-  '<p>The middle example uses about '+(Math.round(words/10)*10)+' words at 90 words a minute, 30 seconds for each of 38 case choices, 45 seconds for each of '+checks+' other checks, an extra 45 seconds for each multi-part check ('+more+')'+(lab?' and 75 seconds for the exploration':'')+'.</p>'+
+  '<p>The middle example uses about '+(Math.round(words/10)*10)+' words at 90 words a minute, 30 seconds for each of 40 case choices, 45 seconds for each of '+checks+' other checks, an extra 45 seconds for each multi-part check ('+more+')'+(lab?' and 75 seconds for the exploration':'')+'.</p>'+
   '<p>Compare start-to-finish times across a few classes, excluding breaks. Ask which line sounded odd or which decision felt obvious. Record only anonymous group summaries.</p></details></section>';
 }
 function plan(m){

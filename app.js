@@ -83,7 +83,7 @@ function stageName(record){
  if(record.currentStage>=3){
   const n=cleanProject(record.project).step;
   if(record.currentStage===3)return !record.applied&&n<9?"Case 1 · Step "+(n+1)+" of 9":"Apply";
-  return n<18?"Case 2 · Step "+(Math.max(0,n-9)+1)+" of 9":"Final check";
+  return n<18?"Case 2 · Step "+(Math.max(0,n-9)+1)+" of 9":record.decisionPassed?"Final check":"Use the evidence";
  }
  if(record.applied)return "Ready to transfer";if(record.practicePassed)return "Ready to apply";if(record.knowledgePassed&&record.modelSeen)return "Practising";if(record.knowledgePassed)return "Exploring examples";if(Number.isInteger(record.topicIndex))return "Idea "+(record.topicIndex+1)+" of 3";return "Not started";}
 function hasLearningCheckpoint(record){return !!(record&&(Number.isInteger(record.topicIndex)||record.knowledgePassed||record.modelSeen||record.practicePassed||(record.lastStage||0)>=1));}
@@ -207,7 +207,7 @@ function home(){
  '<button class="btn btn-text" data-action="switch-grade">Change grade</button><button class="btn btn-text" data-action="snapshot">My progress</button></div></div>'+
  '<a class="dashboard-meter dashboard-meter--action" href="'+(resume?'#/lesson/'+resume.id:'#/grade/'+state.grade)+'" '+target+'>'+
  '<div class="progress-orbit" style="--progress:'+pct+'%"><div class="orbit-inner"><strong>'+n.done+'<span> / '+n.total+'</span></strong><small>Modules completed</small></div></div><span class="dashboard-meter-action">'+label+' →</span></a></section>'+
- seniorStudioBanner()+'<section class="dashboard-main max" aria-label="Your modules">'+
+ (n.done===n.total?'<div class="max">'+certificate()+'</div>':"")+seniorStudioBanner()+'<section class="dashboard-main max" aria-label="Your modules">'+
  '<div class="dashboard-lanes"><button class="dashboard-lane capacity-lane" data-action="track" data-track="capacity"><span class="lane-tag">PATHWAY 01 <span aria-hidden="true">◇</span></span><h3>AI Capacity</h3><p>Understand, work with and create using AI.</p>'+gradeLane(state.grade,"capacity")+'<span class="lane-link">Explore Capacity →</span></button>'+
  '<button class="dashboard-lane judgement-lane" data-action="track" data-track="judgement"><span class="lane-tag">PATHWAY 02 <span aria-hidden="true">✳</span></span><h3>AI Judgement</h3><p>Question, evaluate and decide when AI belongs.</p>'+gradeLane(state.grade,"judgement")+'<span class="lane-link">Explore Judgement →</span></button></div>'+
 
@@ -215,7 +215,7 @@ function home(){
 }
 function trackCards(){return '<div class="track-grid">'+Object.entries(TRACKS).map(([track,t])=>'<div class="track-card '+t.color+'"><div class="track-label">Pathway '+(track==="capacity"?"01":"02")+'</div><h2>'+esc(t.name)+'</h2><p>'+esc(t.tagline)+'</p><button class="btn btn-small" data-action="track" data-track="'+track+'">Explore '+(track==="capacity"?"capacity":"judgement")+' →</button></div>').join("")+'</div>';}
 function courses(){const g=GRADES[state.grade],k=count(state.grade),s=score(state.grade),resuming=resumeLesson(state.grade),showResume=resuming&&(state.track==="all"||state.track===resuming.track),all=LESSONS.filter(l=>l.grade===state.grade&&(state.track==="all"||l.track===state.track)),total=LESSONS.filter(l=>l.grade===state.grade).length;return '<main id="main-content" class="course-page max page"><section class="course-intro"><div class="course-heading-row"><div><div class="eyebrow">Grade '+state.grade+(state.grade>=11?' · DP'+(state.grade-10):'')+'</div><h1 id="main-title" tabindex="-1" class="course-title">'+esc(g.headline)+'</h1><p class="stage-recommendation">Choose the module your teacher gave you.</p></div><div class="course-progress"><strong>'+k.done+' <small>/ '+total+'</small></strong><span>Modules practised</span>'+progressBar(summary(state.grade))+'</div></div><div class="course-grade-scope"><span aria-hidden="true">◈</span> Six modules · Allow about 40 minutes online for each</div><button type="button" class="btn btn-outline btn-small" data-action="switch-grade">Change grade →</button></section><nav class="course-switcher" aria-label="Module pathways">'+[["all","All modules",total],["capacity","AI Capacity",LESSONS.filter(l=>l.grade===state.grade&&l.track==="capacity").length],["judgement","AI Judgement",LESSONS.filter(l=>l.grade===state.grade&&l.track==="judgement").length]].map(x=>'<button data-action="track" data-track="'+x[0]+'" class="course-filter '+(state.track===x[0]?"selected":"")+'" aria-pressed="'+(state.track===x[0])+'">'+x[1]+' <span>'+x[2]+'</span></button>').join("")+'</nav>'+
- (showResume?'<button type="button" class="btn resume-module" data-lesson="'+resuming.id+'">Continue '+resuming.id+' · '+esc(resuming.title)+' →</button>':'')+
+ certificate()+(showResume?'<button type="button" class="btn resume-module" data-lesson="'+resuming.id+'">Continue '+resuming.id+' · '+esc(resuming.title)+' →</button>':'')+
  '<section class="course-library" aria-labelledby="all-lessons-heading"><div class="section-top compact"><div><h2 id="all-lessons-heading" class="smaller-heading">'+(state.track==="all"?"All "+total+" modules":trackLabel(state.track))+'</h2></div><span class="small muted">'+all.filter(l=>state.records[l.id]?.completed).length+' of '+all.length+' practised</span></div>'+["capacity","judgement"].filter(track=>state.track==="all"||state.track===track).map(track=>'<div class="strand-heading">'+(track==="capacity"?"01 · AI Capacity":"02 · AI Judgement")+' <span class="strand-count">'+pathInfo(state.grade,track).done+' / 3 practised</span></div><div class="lesson-grid">'+all.filter(l=>l.track===track).map(l=>linkLesson(l)).join("")+'</div>').join("")+'</section><button class="btn btn-outline btn-small" data-action="'+(s?"snapshot":"diagnostic")+'">'+(s?"See my snapshot":"Optional check-in · 6 questions")+'</button>'+seniorStudioBanner()+gradeMissionHtml(state.grade)+'<div class="course-privacy"><span class="privacy-icon" aria-hidden="true">⌁</span> '+(saveFailed?"Your progress could not be saved.":"Your progress stays in this browser.")+'</div></main>';}
 function beginDiagnostic(){diagnosticRun={grade:state.grade,index:0,answers:Array(6).fill(null)};goto("diagnostic")}
 function diagnostic(){if(!diagnosticRun||diagnosticRun.grade!==state.grade){diagnosticRun={grade:state.grade,index:0,answers:Array(6).fill(null)}}const d=diagnosticRun,idx=d.index,q=DIAGNOSTICS[d.grade][idx],strand=STRANDS.find(s=>s.id===q[0]);return '<main id="main-content" class="lesson-layout page"><button class="back" data-action="courses">← Back to modules</button><div class="lesson-panel"><div class="eyebrow">Grade '+d.grade+' · Starting snapshot</div><h1 id="main-title" tabindex="-1">Which ideas could you practise?</h1><div class="check-progress"><span>Question '+(idx+1)+' of 6</span><span>'+trackLabel(strand.track)+'</span></div><div class="step-meter" role="progressbar" aria-label="Check-in question progress" aria-valuemin="0" aria-valuemax="6" aria-valuenow="'+(idx+1)+'"><div style="width:'+((idx+1)/6*100)+'%"></div></div>'+readingTools(wordHelp(KNOWLEDGE[d.grade+"-"+q[0]]),state.reading==="comfortable")+'<div class="step-content"><fieldset class="challenge-box"><legend id="diagnostic-question" tabindex="-1">'+esc(q[1])+'</legend><p class="small muted">Choose one answer.</p><div class="option-list">'+q[2].map((option,i)=>'<label class="option '+(d.answers[idx]===i?"chosen":"")+'"><input type="radio" name="diagnostic-choice" value="'+i+'" '+(d.answers[idx]===i?"checked":"")+'><span class="option-letter">'+String.fromCharCode(65+i)+'</span><span>'+esc(option)+'</span></label>').join("")+'</div></fieldset></div><div class="step-controls"><button class="btn btn-outline" data-action="diag-prev" '+(idx===0?"disabled":"")+'>← Previous</button><button class="btn" data-action="diag-next" '+(d.answers[idx]===null?"disabled":"")+'>'+(idx===5?"See my learning snapshot →":"Continue →")+'</button></div><p class="privacy-note">Only your choices and the resulting practice suggestions are saved to this browser. You can retake the snapshot whenever you want.</p></div></main>';}
@@ -452,20 +452,61 @@ function transferChallengeHtml(l,w){
  return finalQuestion(transferSpec(l),"transfer",w.transferChoice,w.transferFeedback)+
   (syn && w.transferFeedback?.passed?finalQuestion(syn,"synthesis",w.synthesisChoice,w.synthesisFeedback):"");
 }
+function gradeRecords(){
+ return studentPreview?[]:LESSONS.filter(l=>l.grade===state.grade).map(l=>state.records[l.id]);
+}
+function certificate(){
+ return window.GradeCertificate?.panel(state.grade,gradeRecords())||"";
+}
+function finishModule(l,r){
+ if(!r.completed)r.completedAt=Date.now();
+ r.completed=true;
+ // The oral reply is private. Only record the check that we actually marked.
+ r.transferPassed=true;
+ checkpoint(l.id,4);
+}
+// Two different questions about the same facts. After a mismatch a third
+// reader asks about another detail. A reload keeps this extra check.
+function decisionHtml(l,w,r){
+ const d=STUDENT_PROJECTS[l.id].decision, count=r.decisionRetry?3:2;
+ const prompts=d.items.slice(0,count).map((q,i)=>
+  '<fieldset class="case-group"><legend>'+esc(q.ask)+'</legend><div class="case-choices case-line">'+q.options.map((v,j)=>
+   '<label><input type="radio" name="decision-'+i+'" value="'+j+'" '+(w.decisionAnswers?.[i]===j?'checked':'')+'><span>'+esc(v)+'</span></label>').join("")+'</div></fieldset>').join("");
+ return '<section class="case-work"><h2 id="stage-title" tabindex="-1">'+esc(d.title)+'</h2>'+
+  '<p class="case-opening">'+esc(d.brief)+'</p>'+prompts+
+  (w.decisionMessage?'<p class="case-retry" role="alert" id="decision-help" tabindex="-1">'+esc(w.decisionMessage)+'</p>':'')+
+  '<div class="case-submit"><button class="btn" data-action="check-decision">Check my answers →</button></div></section>';
+}
+function checkDecision(){
+ const l=currentLesson(),r=getRecord(l.id),w=getPractice(l.id);
+ if(w.stage!==4||!r.applied||cleanProject(r.project).step!==18||r.decisionPassed||r.completed)return;
+ const d=STUDENT_PROJECTS[l.id].decision,items=d.items.slice(0,r.decisionRetry?3:2);
+ if(items.some((q,i)=>w.decisionAnswers?.[i]===undefined)){
+  w.decisionMessage="Choose an answer to each question first.";
+ }else if(items.every((q,i)=>w.decisionAnswers[i]===q.answer)){
+  r.decisionPassed=true;w.decisionAnswers={};w.decisionMessage="";
+ }else{
+  w.decisionMessage=(r.decisionRetry?"Try again. ":"One more question has appeared. Check all three. ")+d.hint;
+  r.decisionRetry=true;
+ }
+ checkpoint(l.id,4);
+ const target=r.decisionPassed?"stage-title":"decision-help";
+ render(true,target);$("#"+target)?.scrollIntoView?.({block:"center"});
+}
 function checkTransfer(){
  const l=currentLesson(),w=getPractice(l.id),r=getRecord(l.id),t=transferSpec(l),syn=synthesisSpec(l);
- if(w.stage!==4||!r.applied||cleanProject(r.project).step!==18||w.transferChoice===null)return;
+ if(w.stage!==4||!r.applied||!r.decisionPassed||r.completed||cleanProject(r.project).step!==18||w.transferChoice===null)return;
  const passed=t.options[w.transferChoice]?.[1]===1;
  w.transferFeedback={passed};
- if(passed&&!syn){r.reflected=true;r.completed=true;checkpoint(l.id,4);persist();}
+ if(passed&&!syn){finishModule(l,r);}
  render(true,passed&&!syn?"stage-title":"transfer-feedback");
 }
 function checkSynthesis(){
  const l=currentLesson(),w=getPractice(l.id),r=getRecord(l.id),syn=synthesisSpec(l);
- if(w.stage!==4||!r.applied||cleanProject(r.project).step!==18||!syn||w.synthesisChoice===null)return;
+ if(w.stage!==4||!r.applied||cleanProject(r.project).step!==18||!r.decisionPassed||r.completed||!syn||w.synthesisChoice===null)return;
  const passed=syn.options[w.synthesisChoice]?.[1]===1;
  w.synthesisFeedback={passed};
- if(passed&&w.transferFeedback?.passed){r.reflected=true;r.completed=true;checkpoint(l.id,4);persist();}
+ if(passed&&w.transferFeedback?.passed){finishModule(l,r);}
  render(true,passed?"stage-title":"synthesis-feedback");
 }
 function activityHtml(l,w){const a=ACTIVITIES[l.id];if(!a)return '<p>Activity unavailable.</p>';let body='<div class="eyebrow">Interactive challenge · '+esc(a.kind==="sort"?"Sort the examples":a.kind==="sequence"?"Order the steps":a.kind==="prompt"?"Compare prompts":a.kind==="evidence"?"Check the evidence":"Make a decision")+'</div><h2>'+esc(a.title)+'</h2><p>'+esc(activityDescription(a))+'</p>';
@@ -496,8 +537,10 @@ function projectState(l,r){
  const saved=cleanProject(r.project);
  const part=Math.floor(saved.step/9),pos=saved.step%9;
  const project=STUDENT_PROJECTS[l.id],round=project.rounds[part];
- const kind=pos<4?"source":pos<8?"plan":"review";
- const index=kind==="review"?null:round?.[kind==="source"?"claims":"edits"]?.[pos%4];
+ // Keep the original order for anyone already part-way through an older case.
+ const slot=round&&(r.caseFlow||!saved.step)?round.flow[pos]:pos;
+ const kind=slot<4?"source":slot<8?"plan":"review";
+ const index=kind==="review"?null:round?.[kind==="source"?"claims":"edits"]?.[slot%4];
  return {project,saved,part,pos,kind,round,index,note:round?.notes[index]};
 }
 function onProject(r,w){
@@ -526,9 +569,9 @@ function projectHtml(l,w,r){
  const {project,saved,round,part,pos,kind,note,index}=projectState(l,r);
  const a=w.caseAnswers||{},first=kind==="source",last=kind==="review";
  const label=first?(part?"Read the update":"Check a claim"):last?(part?"Which two choices matter most?":"What would you do first?"):round.task;
- function group(slot,question,labels,layout=""){
-  return '<fieldset class="case-group"><legend>'+esc(question)+'</legend><div class="case-choices '+layout+'">'+labels.map((label,i)=>
-   '<label><input type="radio" name="case-'+slot+'" value="'+i+'" '+(a[slot]===i?"checked":"")+'><span>'+label+'</span></label>').join("")+'</div></fieldset>';
+ function group(slot,question,labels,layout="",order=labels.map((_,i)=>i)){
+  return '<fieldset class="case-group"><legend>'+esc(question)+'</legend><div class="case-choices '+layout+'">'+order.map(i=>
+   '<label><input type="radio" name="case-'+slot+'" value="'+i+'" '+(a[slot]===i?"checked":"")+'><span>'+labels[i]+'</span></label>').join("")+'</div></fieldset>';
  }
  const cards=round.notes.map(n=>'<strong>'+esc(n.name)+'</strong> '+esc(n.text));
  const notes='<details class="case-files"><summary>Read the four notes again</summary>'+cards.map(c=>'<p>'+c+'</p>').join("")+'</details>';
@@ -537,23 +580,23 @@ function projectHtml(l,w,r){
   body=part?'<p class="case-source">'+cards[index]+'</p>'+
    group("a","Which claim is about the same detail as this note?",round.edits.map(i=>esc(round.notes[i].claim)),"case-grid"):
    '<p class="case-claim">'+esc(note.claim)+'</p>'+
-   group("a","Which note would you use to check this claim?",cards,"case-grid");
+   group("a","Which note would you use to check this claim?",cards,"case-grid",round.display);
   body+=group("b","What does this note tell you about the claim?",caseVerdicts,"case-line")+
    '<details class="case-files"><summary>How do I choose?</summary><p>A claim is something someone says is true. Imagine a note says, “Our team scored 3 goals on Monday.”</p>'+
    '<ul><li><strong>Agrees</strong> — “We scored 3 goals on Monday.”</li><li><strong>Disagrees</strong> — “We scored 4 goals on Monday.”</li>'+
    '<li><strong>Doesn’t say enough</strong> — “We scored 3 goals on Tuesday.” We only know about Monday.</li></ul></details>';
  }else if(!last&&part){
   body='<p class="case-claim">'+esc(note.reason)+'</p>'+
-   group("a","What would you do now?",note.options.map(esc),"case-grid")+
+   group("a","Both actions could help. Which one fits the reason above?",note.options.map(esc),"case-grid")+
    group("b","Which note would you use to explain why?",round.reasons[index].map(i=>cards[i]),"case-grid");
  }else if(!last){
   body='<p class="case-source">'+cards[index]+'</p>'+
-   group("a","Which line belongs in your plan?",note.options.map(esc),"case-grid")+
+   group("a","Which choice fits this note?",note.options.map(esc),"case-grid")+
    group("b","Which reason best explains your choice?",round.reasons[index].map(i=>esc(round.notes[i].reason)),"case-grid");
  }else{
   const plans=round.notes.map(n=>esc(n.options[n.pick]));
   body='<p>You can start with any two actions. Decide which matters most to you and which comes next.</p>'+
-   group("a","First",plans,"case-grid")+group("b","Next",plans,"case-grid")+
+   group("a","First",plans,"case-grid",round.display)+group("b","Next",plans,"case-grid",round.display)+
    group("c","Which claim needs more evidence before you can decide?",round.claims.map(i=>esc(round.notes[i].claim)),"case-grid")+notes;
  }
  const feedback=w.caseMessage?'<p class="case-retry" tabindex="-1" id="case-retry" role="alert">'+esc(w.caseMessage)+'</p>':"";
@@ -577,17 +620,14 @@ function checkProject(step){
  if(a===undefined||b===undefined||(kind==="review"&&c===undefined)){
   w.caseMessage="Choose one answer in each group before you check.";
  }else if(kind==="source"){
-  if(part&&round.edits[a]!==index)w.caseMessage="Look for a claim about the same detail. It can still be wrong.";
-  else if(!part&&a!==index)w.caseMessage="Look at “"+note.name+"”. Which detail there relates to the claim?";
-  else if(b!==note.verdict)w.caseMessage=note.hint||[
-   "Compare the two sentences. Can they say the same thing in different words?",
-   "Find the detail in the note that makes the claim impossible.",
-   "What would you need to know to decide? A missing detail alone does not make a claim wrong."
-  ][note.verdict];
+  if((part?round.edits[a]:a)!==index||b!==note.verdict){
+   w.caseMessage=note.hint||"Look at the words in “"+note.name+"”. Compare the claim with that note. Does it agree, show a mistake or leave a question open?";
+  }
   else w.caseSuccess=note.name+" · "+caseVerdicts[b]+".";
  }else if(kind==="plan"){
-  if(a!==note.pick)w.caseMessage=(part?note.text:note.reason)+" Which action takes that into account?";
-  else if(round.reasons[index][b]!==index)w.caseMessage=part?"Keep your action. Look for the note about “"+note.name+"”.":"Keep that action. Find the reason that fits “"+note.name+"”.";
+  if(a!==note.pick||round.reasons[index][b]!==index){
+   w.caseMessage="Read “"+note.name+"” again. "+(part?note.text:note.reason)+" Which two choices fit together?";
+  }
   else w.caseSuccess="Added to your plan · "+note.options[a];
  }else{
   if(a===b)w.caseMessage="Pick two different actions. You decide the order.";
@@ -596,6 +636,7 @@ function checkProject(step){
  }
  let target="case-retry";
  if(!w.caseMessage){
+  if(!saved.step)r.caseFlow=true;
   r.project={step:saved.step+1,priorities:saved.priorities};
   w.caseAnswers={};
   if(pos===8){w.caseSuccess="";if(saved.step===17)w.reviewProject=false;}
@@ -692,13 +733,14 @@ if(stage===2){
 }
 else if(stage===4){
  if(r.completed){
-  body='<div class="eyebrow">Module complete</div><h2 id="stage-title" tabindex="-1">You’ve finished this module.</h2>'+
+  body='<div class="eyebrow">Module complete</div><h2 id="stage-title" tabindex="-1">You’ve finished this module.</h2>'+certificate()+
   '<div class="completed-evidence"><div><strong>New situation</strong><span>'+esc(transferSpec(l).reason)+'</span></div>'+(synthesisSpec(l)?'<div><strong>Putting ideas together</strong><span>'+esc(synthesisSpec(l).reason)+'</span></div>':'')+'</div>'+
   projectRecap(l,r,true)+(cleanProject(r.project).step<18?'<section class="case-recap"><h3>'+esc(STUDENT_PROJECTS[l.id].title)+'</h3><p>You already have credit. You can try this new case for practice.</p><button class="btn" data-action="review-case">Open case →</button></section>':'')+talkPrompt(l)+
   (studentMode?"":'<div class="hero-buttons"><button class="btn btn-outline" data-action="snapshot">Review my learning →</button></div>');
+ }else if(!r.decisionPassed){
+  body=decisionHtml(l,w,r);
  }else{
-  body='<h2 id="stage-title" tabindex="-1">One last message</h2><p class="case-opening">'+esc(STUDENT_PROJECTS[l.id].reply)+'</p><p>Use your choices below to work out a reply. You can say it in any language. There’s no microphone or text box.</p>'+projectRecap(l,r,true)+'<h3>Now try a different situation</h3>'+
-  '<p>Choose one answer.'+(synthesisSpec(l)?' Then try one last question that connects the ideas.':'')+'</p>'+
+  body='<h2 id="stage-title" tabindex="-1">'+esc(STUDENT_PROJECTS[l.id].title)+'</h2><p class="case-opening">'+esc(STUDENT_PROJECTS[l.id].reply)+'</p><p>Talk, draw or point to a detail that supports your answer. Use any language. Your explanation stays private.</p>'+projectRecap(l,r)+'<h3>Try it somewhere else</h3>'+
   transferChallengeHtml(l,w);
  }
 }
@@ -754,9 +796,11 @@ async function importProgress(file){
    const knowledgePassed=!!r.knowledgePassed,practicePassed=!!r.practicePassed,modelSeen=!!r.modelSeen,applied=!!r.applied;
    cleanRecords[id]={
     knowledgePassed,practicePassed,modelSeen,applied,
-    project:cleanProject(r.project),
+    project:cleanProject(r.project),caseFlow:r.caseFlow===true,
+    decisionRetry:r.decisionRetry===true,decisionPassed:r.decisionPassed===true&&applied&&cleanProject(r.project).step===18,
     completed:!!r.completed&&knowledgePassed&&practicePassed&&applied,
-    reflected:!!r.reflected,
+    reflected:!!r.reflected,transferPassed:!!r.transferPassed,
+    ...(r.completed&&Number.isSafeInteger(r.completedAt)&&r.completedAt>0&&r.completedAt<=Date.now()?{completedAt:r.completedAt}:{}),
     attempts:Math.min(1000,Math.max(0,Math.trunc(+r.attempts||0))),
     ...(Number.isInteger(r.topicIndex)?{topicIndex:ideaIndex(r.topicIndex),maxTopic:ideaIndex(r.maxTopic)}:{}),
     ...(Number.isInteger(r.currentStage)?{currentStage:Math.max(0,Math.min(4,r.currentStage))}:{}),
@@ -801,6 +845,7 @@ function welcome(){
 }
 window.refreshEducators=function(){if(state.page==="educators")render(false)};
 function render(focus,targetId="main-title"){stopLearningVoice();
+ $("dialog.cj-dialog[open]")?.close?.();
  const keepWords=!focus&&$(".reading-tools details[open]");
  if(saveFailed&&!studentPreview&&!notice)notice="This browser could not save your progress.";
  if(document.documentElement?.dataset)document.documentElement.dataset.reading=state.reading;$("#app").innerHTML='<div class="site '+(studentMode?"student-simple":"")+'"><button type="button" class="skip-link" data-action="skip-main">Skip to main content</button>'+(studentMode?window.StudentModeUI.header(BRAND_MARK,studentPreview,state.grade):nav())+(studentMode?(studentActiveLesson?lesson():window.StudentModeUI.home(LESSONS,state.records,studentPreview,state.grade,GRADES[state.grade].headline,hasLearningCheckpoint,stageName,saveFailed)):state.page==="welcome"?welcome():state.page==="home"?home():state.page==="courses"?courses():state.page==="diagnostic"?diagnostic():state.page==="snapshot"?snapshot():state.page==="lesson"?lesson():state.page==="about"?about():state.page==="educators"?window.renderEducators():state.page==="teacher-guides"?window.renderTeacherGuides():state.page==="curriculum"?publicCurriculum({grade:curriculumView.grade,strand:curriculumView.strand,escape:esc,gradeChosen:state.gradeChosen,assignedGrade:state.grade}):state.page==="stages"?stageExplorer():profile())+(studentMode?'':studentPreviewPicker())+(studentMode?'':foot())+'<div id="global-announcer" class="site-toast '+(notice?"is-visible":"")+'" role="status" aria-live="polite">'+esc(notice)+'</div></div>';
@@ -910,6 +955,7 @@ function checkActivity(){
  const feedbackEl=$("#activity-feedback");if(feedbackEl)feedbackEl.focus({preventScroll:true});
 }
 document.addEventListener("click",async(e)=>{
+if(e.target.closest("[data-certificate]")?.dataset?.certificate!==undefined){window.GradeCertificate?.open(state.grade,gradeRecords());return;}
 if(studentPickerOpen&&!e.target.closest(".student-preview-picker")){studentPickerOpen=false;if(!e.target.closest("[data-action],[data-grade],[data-lesson]")){render();return;}}
 const t=e.target.closest("[data-action],[data-grade],[data-lesson]");if(!t)return;if(t.tagName==="A"&&typeof e.preventDefault==="function")e.preventDefault();
 if(t.dataset.grade){gradeTo(t.dataset.grade);return;}
@@ -970,6 +1016,7 @@ if(action==="review-case"){
  return;
 }
 if(action==="check-application"){checkApplication();return}
+if(action==="check-decision"){checkDecision();return}
 if(action==="check-transfer"){checkTransfer();return}
 if(action==="check-synthesis"){checkSynthesis();return}
 if(action==="go-transfer"){const w=getPractice(state.lessonId),r=getRecord(state.lessonId);if(!r.applied)return;w.stage=4;checkpoint(state.lessonId,4);goto("lesson",{focusStage:true});return}
@@ -1014,6 +1061,13 @@ if(action==="confirm-clear"){try{localStorage.removeItem(KEY);localStorage.remov
 });
 document.addEventListener("change",(e)=>{
 const t=e.target;
+if(/^decision-[012]$/.test(t.name)&&/^[012]$/.test(t.value)){
+ const w=getPractice(state.lessonId);
+ w.decisionAnswers=w.decisionAnswers||{};
+ w.decisionAnswers[t.name.slice(-1)]=+t.value;
+ const alert=$("#decision-help");if(alert)alert.hidden=true;
+ return;
+}
 if(/^case-[abc]$/.test(t.name)&&Number.isInteger(+t.value)&&+t.value>=0&&+t.value<4){
  const w=getPractice(state.lessonId);
  if(onProject(getRecord(state.lessonId),w)){

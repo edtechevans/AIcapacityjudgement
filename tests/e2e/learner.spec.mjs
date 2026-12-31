@@ -6,9 +6,9 @@ async function tryProject(page,part){
  const round=await page.evaluate(i=>STUDENT_PROJECTS["6-A1"].rounds[i],part);
  for(let p=0;p<9;p++){
   await expect(page.locator(".case-work")).toBeVisible();
-  const i=p<4?round.claims[p]:round.edits[p-4];
-  const values=p<4?[part?round.edits.indexOf(i):i,round.notes[i].verdict]:
-   p<8?[round.notes[i].pick,round.reasons[i].indexOf(i)]:[2,0,round.claims.findIndex(n=>round.notes[n].verdict===2)];
+  const slot=round.flow[p],i=slot<4?round.claims[slot]:round.edits[slot-4];
+  const values=slot<4?[part?round.edits.indexOf(i):i,round.notes[i].verdict]:
+   slot<8?[round.notes[i].pick,round.reasons[i].indexOf(i)]:[2,0,round.claims.findIndex(n=>round.notes[n].verdict===2)];
   for(const [slot,n] of values.entries())await page.locator('input[name="case-'+"abc"[slot]+'"][value="'+n+'"]').check();
   if(p===0)await assertNoOverflow(page,"Project");
   await page.locator('[data-action="case-check"]').click();
@@ -109,6 +109,9 @@ test("complete a lesson including both project rounds and resume the completed s
   await page.locator('[data-action="go-transfer"]').click();
   await expect(page.locator(".lesson-panel")).toContainText("Stage 5 of 5 · Transfer");
   await tryProject(page,1);
+  const items=await page.evaluate(()=>STUDENT_PROJECTS["6-A1"].decision.items);
+  for(const [i,q] of items.slice(0,2).entries())await page.locator('input[name="decision-'+i+'"][value="'+q.answer+'"]').check();
+  await page.locator('[data-action="check-decision"]').click();
   await page.locator('input[name="transfer-choice"][value="0"]').check();
   await page.locator('[data-action="check-transfer"]').click();
   await expect(page.locator("#stage-title")).toContainText("You’ve finished this module.");

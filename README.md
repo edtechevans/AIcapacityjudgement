@@ -1,5 +1,16 @@
 # AI Capacity × Judgement
 
+## Grade certificates and case updates
+
+Students can finish their grade in any order. The finish screen and **My Learning** show **Get certificate** once all four elementary modules or all six secondary modules for that grade are complete. Grade previews cannot issue certificates. The download is a single A4 PDF containing the AISG logo, school name, course, grade, student-entered name and date. The name for the PDF is kept in the open dialog only. Do not collect real names for classroom demonstrations.
+
+A module’s first completion time is recorded on the device, with dates displayed in Guangzhou time. Reviewing a completed module does not move that date. When a whole grade already has credit without completion times, the PDF says **Issued on** and uses the export date. This is a local record of completion. It does not verify identity, signed-in attendance, an oral explanation or mastery. Keep a copy on a private device. Clearing browser data removes the local progress used to generate it.
+
+The existing grade, module, checkpoint and priority keys remain valid. Existing cases continue in their original order. New cases mix evidence and planning in different sequences. A pair of questions asks students to use one set of facts in different ways. A mismatch brings in another question, with the retry checkpoint retained on reload. Elementary checks offer a smaller example after repeated errors. Existing credits do not require a repeat.
+
+For release checks run `npm run test:unit` and `node scripts/simulate-learners.mjs`. The latter tests 500 journeys, including a different last module, within isolated storage. These scripts check behaviour only. For classroom timing and limits see [the planning notes](docs/STUDENT_TIMING.md).
+
+
 A Grades 4–12 and educator formative learning experience, with 50 student modules, two four-module educator pathways and six connected strands. Two connected curricula: **AI Capacity** (understanding, working with, and creating with AI) and **AI Judgement** (agency, truth, trust, ethics and consequences).
 
 **Live website:** https://edtechevans.github.io/AIcapacityjudgement/

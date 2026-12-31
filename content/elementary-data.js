@@ -8,45 +8,48 @@ globalThis.ELEMENTARY_MODULES=[
     "goal": "I can say how a timer and an AI tool work differently.",
     "teach": [
       "A timer follows a rule. It rings when time runs out.",
-      "Some AI tools learn from examples. A photo app can learn from many pictures of cats.",
-      "The app may call a toy cat a real cat. You can check what it says."
+      "Some AI tools learn from examples. A photo app can learn from many pictures of dogs.",
+      "The app may call a toy dog a real dog. You can check what it says."
     ],
     "example": "A torch turns on when you press a button. It can do this without learning from examples.",
     "activity": "Choose two tools in your classroom. What does each tool do? Tell a partner which one might learn from examples.",
     "words": "AI: short for artificial intelligence. Some AI tools learn from examples; Pattern: something you see many times",
     "questions": [
       [
-        "Which tool probably learned from examples?",
+        "Which tool uses examples to make a new guess?",
         [
-          "A timer that rings after five minutes",
-          "An app that spots animals in new photos",
-          "A calculator that adds two numbers"
+          "A camera taking a photo every minute.",
+          "A photo app naming a dog it has never seen.",
+          "A photo album sorting pictures by date."
         ],
         1,
-        "The app can learn from pictures of many animals.",
-        "Which tool needs to spot an animal it has never seen?"
+        "The app has seen other dogs. It looks for a match in a new photo.",
+        "Which tool would need to see other dogs first?",
+        "A clock rings at noon every day. Would it need a photo of noon to do that? Now look for the tool that needs examples."
       ],
       [
-        "An app calls a toy dog a real dog. Why might it do this?",
+        "My toy dog is sitting on my bed. Why might the app call it a real dog?",
         [
-          "The toy looks like dogs in other photos",
-          "The app checked that the dog could move",
-          "The app knows why I took the photo"
+          "Its ears look like ears in dog photos.",
+          "The picture was taken inside my room.",
+          "I took a close photo with the flash on."
         ],
         0,
-        "The ears and nose may look the same on both dogs.",
-        "Think about what a toy and a real dog look like."
+        "A toy can have the same shape as a real dog.",
+        "Cover the background. What still looks like a dog?",
+        "Draw a toy with floppy ears. Could you tell from the drawing whether the ears move?"
       ],
       [
-        "A tool suggests a word for your story. How can you check that it fits your idea?",
+        "I wrote “My dog ran home.” The app suggests “My dog walked home.” What changed?",
         [
-          "Use it because it knows my idea",
-          "Use it if the spelling is right",
-          "Check if it says what I mean"
+          "Where my dog went.",
+          "Who was going home.",
+          "How my dog moved."
         ],
         2,
-        "You know what you want to say. A tool makes a guess.",
-        "Who knows how you want your story to end?"
+        "Both words are spelled correctly. Only “ran” tells my story.",
+        "Act out each sentence. What did you do differently?",
+        "Replace “ran” with “skipped”. Point to the part that tells you where the dog went. Did that part change?"
       ]
     ],
     "subject": "How the World Works / technology",
@@ -88,41 +91,44 @@ globalThis.ELEMENTARY_MODULES=[
       "Read the answer. Does it help you do your task?"
     ],
     "example": "“Tell me about frogs” may give a long answer. Try “Give our class two facts about frogs.” Check the facts in a book.",
-    "activity": "Ask a partner to draw a house. Look at the drawing. Give one clearer instruction. Compare the two drawings.",
+    "activity": "Draw a water-saving poster with a partner. Cover the words. Can a younger child tell what to do from the picture? Add one short instruction.",
     "words": "Prompt: a question or instruction you give an AI tool",
     "questions": [
       [
-        "Your class needs a poster about saving water. Which prompt helps most?",
+        "Our poster needs two things children can do to save water at school. What should we ask for?",
         [
-          "Tell us what water is",
-          "List ten places to find water",
-          "Give our class two ways to save water"
+          "Two ways our school uses water.",
+          "Two facts about water in our city.",
+          "Two ways to use less water in class."
         ],
         2,
-        "The prompt says what the class needs for the poster.",
-        "What should people learn from the poster?"
+        "A poster needs actions people can try.",
+        "Which request could give you something to do tomorrow?",
+        "Try “We use water for drinking.” Is that a way to save it or a way we use it?"
       ],
       [
-        "The words in the answer are hard. What could you ask?",
+        "Our poster says “Reduce water consumption.” Younger readers look puzzled. What would help?",
         [
-          "Please use everyday words for Grade 4.",
-          "Give me the same answer again",
-          "Tell me five more facts"
+          "Make the letters much bigger.",
+          "Give a number for the water used.",
+          "Say it in words children know."
+        ],
+        2,
+        "“Use less water” keeps the idea and is easier to read.",
+        "They can see the words. Can they tell you what the words mean?",
+        "Imagine the whole sentence is on the board in huge letters. Do you know what “consumption” means now?"
+      ],
+      [
+        "The poster says our class can save 20 bottles of water a day. What would help us check that number?",
+        [
+          "Measure what we use before and after the change.",
+          "Count the full bottles in our room this morning.",
+          "Find the size of the bottles in our lunch bags."
         ],
         0,
-        "You told the tool who is reading and asked for easier words.",
-        "Which prompt tells the tool who will read the answer?"
-      ],
-      [
-        "The tool says to grow plants on the school roof. What should you do first?",
-        [
-          "Choose the idea because it sounds fun",
-          "Check with a teacher first",
-          "Ask for a picture of the garden"
-        ],
-        1,
-        "An adult can help you check if the idea is safe.",
-        "Who can help you check what your school allows?"
+        "We need to see how much less water we use after the change.",
+        "What two days could you compare?",
+        "Suppose we used 50 bottles yesterday and 30 today. Which two numbers help you see what we saved?"
       ]
     ],
     "subject": "Language / How We Express Ourselves",
@@ -168,37 +174,40 @@ globalThis.ELEMENTARY_MODULES=[
     "words": "Hint: a small clue that helps you keep going",
     "questions": [
       [
-        "You want to practise adding. Which help lets you do the maths?",
+        "I’m stuck on 8 + 7. Which friend helps me get started and leaves the sum for me?",
         [
-          "Get a hint, then try it myself",
-          "Ask someone to tell me the answer",
-          "Copy the answers and read them later"
+          "“How many more does eight need to make ten?”",
+          "“I made ten and added five. It’s fifteen.”",
+          "“Copy my sum first. I got fifteen too.”"
         ],
         0,
-        "A hint leaves the adding for you to do.",
-        "Who will add the numbers?"
+        "You still have to split the seven and finish the sum.",
+        "Which friend leaves the answer for you to find?",
+        "Try 9 + 5 instead. Would “How many more to make ten?” leave you a job to do?"
       ],
       [
-        "You want to write your own story. How could you start?",
+        "I need to think of my own ending. Which help still leaves that job for me?",
         [
-          "Copy a story and change the names",
-          "Choose my characters and give them a problem",
-          "Use a whole story from an AI tool"
+          "“Try my ending in your own words.”",
+          "“What did your character want most?”",
+          "“Choose one of these two endings.”"
         ],
         1,
-        "You decided who was in the story and what happened.",
-        "Which choice lets you invent something?"
+        "A question can bring back your own idea for the ending.",
+        "Who thought of the ending in each choice?",
+        "Your character wants to find a lost pet. Does knowing that tell you how the story ends?"
       ],
       [
-        "Your teacher says to work on your own. You get stuck. What do you do?",
+        "I must solve a puzzle by myself. I don’t know what “circle” means in the instructions. What could I ask my teacher?",
         [
-          "Get a hint from AI without asking",
-          "Ask a friend to solve it for me",
-          "Ask my teacher what help I can use"
+          "“Which answer should I circle?”",
+          "“Can you show me how to circle a word?”",
+          "“Is the last answer right?”"
         ],
-        2,
-        "Your teacher can explain the rules for this task.",
-        "Who set the task?"
+        1,
+        "You can ask about an instruction and still solve the puzzle yourself.",
+        "What part of the task is about English?",
+        "Pretend the teacher shows you a circle on a blank page. Does that give away the puzzle answer?"
       ]
     ],
     "subject": "Approaches to Learning / any subject",
@@ -244,37 +253,40 @@ globalThis.ELEMENTARY_MODULES=[
     "words": "Private: something to keep safe, like your address; Check: find out if an idea is true",
     "questions": [
       [
-        "An AI tool says penguins can fly. How can you check this without using AI?",
+        "Can penguins fly through the air? Which page would help you decide?",
         [
-          "Ask the same tool twice",
-          "See if another chatbot agrees",
-          "Look in a class animal book or ask a teacher"
+          "A picture of one jumping out of the sea.",
+          "A diagram showing where penguins live.",
+          "A page about how penguins use their wings."
         ],
         2,
-        "A class book can show you how penguins move.",
-        "Where could you look outside the chat?"
+        "A jump can look like flight in one photo. Find out how the bird moves.",
+        "Can a single photo show what happens next?",
+        "A dolphin jumps out of the water. Would that single picture prove it can fly?"
       ],
       [
-        "You are making up a story. Which detail should you keep private?",
+        "Which line gives away where a real classmate lives?",
         [
-          "My real home address",
-          "My pretend hero’s favourite colour",
-          "The name of a made-up planet"
+          "“My friend lives at Flat 4, 8 Cloud Road.”",
+          "“My story takes place on a floating island.”",
+          "“My character has a yellow front door.”"
         ],
         0,
-        "Your address tells someone where to find you.",
-        "Which detail is about the real you?"
+        "A real home address can help someone find a person. Use a made-up place.",
+        "Which detail could someone use to find a front door?",
+        "Imagine giving someone directions to a house. Which line would take them right to a door?"
       ],
       [
-        "An app asks for a photo of your friend. How can you finish without sharing their photo?",
+        "Our story app asks for a picture. We have no permission to share class photos. What can we use?",
         [
-          "Share it because I have a copy",
-          "Make up a person instead",
-          "Cut off part of the photo and share it"
+          "A class photo with the names rubbed out.",
+          "A dragon we drew for the story.",
+          "A photo of a friend wearing a hat."
         ],
         1,
-        "A made-up person keeps your friend’s photo private.",
-        "Which choice keeps the photo out of the app?"
+        "Our own dragon drawing works without sharing a photo of anyone.",
+        "Could a classmate still recognise someone?",
+        "Imagine a family member sees the picture. Could they still recognise your friend by their clothes?"
       ]
     ],
     "subject": "Digital citizenship / library",
@@ -320,37 +332,40 @@ globalThis.ELEMENTARY_MODULES=[
     "words": "Model: a system that learns patterns from examples; Prediction: a guess based on a pattern",
     "questions": [
       [
-        "Which set of photos helps a model recognise many kinds of dogs?",
+        "Which set would teach a model to recognise many kinds of dogs?",
         [
-          "The same dog in many places",
-          "Dogs of many shapes, sizes and colours",
-          "Many photos of two small brown dogs"
-        ],
-        1,
-        "The model sees more sizes, colours and shapes.",
-        "How many kinds of dogs will the model see?"
-      ],
-      [
-        "A model misses green apples in our test photos. How can we teach it and check again?",
-        [
-          "Show it more red apples and test only red ones",
-          "Remove green apples from the test",
-          "Train it with other green apple photos. Use the same test photos again."
-        ],
-        2,
-        "The model learns from new photos. We use the same test photos to compare its guesses.",
-        "How can you make the test fair for both models?"
-      ],
-      [
-        "The new model gets two pictures right. What do you know?",
-        [
-          "It got these two right. It needs more tests.",
-          "It can name every fruit now.",
-          "It has seen every kind of fruit."
+          "Ten dogs of different sizes and colours.",
+          "One dog in ten different rooms.",
+          "Ten close photos of the same puppy."
         ],
         0,
-        "Two pictures tell us about two cases.",
-        "Did you test every fruit?"
+        "The first set shows how different dogs can look.",
+        "What changes in each set, the room or the dog?",
+        "Imagine ten pictures of the same tiny puppy. Has the app seen a large dog yet?"
+      ],
+      [
+        "We added green apples to the photos the model learned from. Which photo could test a new green apple?",
+        [
+          "One green apple photo it learned from.",
+          "Another copy of the same photo.",
+          "A green apple photo we took today."
+        ],
+        2,
+        "A fresh photo tells us if the tool can use what it learned on a new example.",
+        "Has the model seen the picture before?",
+        "Cover the colour of an apple the model has already seen. Is a copy a new example?"
+      ],
+      [
+        "The model got two test pictures right. What can we tell the class so far?",
+        [
+          "It knows every apple in our fruit bowl.",
+          "It named both apples in this test.",
+          "It knows more fruit than the old model."
+        ],
+        1,
+        "We only have results for those two photos.",
+        "How many pictures did we actually test?",
+        "If the next photo shows a yellow apple, do we know the answer yet?"
       ]
     ],
     "subject": "How the World Works / mathematics",
@@ -396,37 +411,40 @@ globalThis.ELEMENTARY_MODULES=[
     "words": "Prompt: what you ask an AI tool to do; Revise: change your work to improve it",
     "questions": [
       [
-        "Which prompt asks for an answer that Grade 2 can understand?",
+        "A younger child asks why a plant leans towards a window. Which request gives the child a way to test the idea?",
         [
-          "Write a long report on plant science",
-          "Explain light and plants for Grade 2",
-          "List words for a plant dictionary"
+          "Explain how a leaf uses light in three lines.",
+          "Show how to turn the pot and watch the plant grow.",
+          "Tell a short story about a plant by a window."
         ],
         1,
-        "It says who will read it and how long it should be.",
-        "Which prompt tells us the age of the readers?"
+        "Turning the pot gives the child a change they can observe over several days.",
+        "Which answer lets the child do something with a real plant?",
+        "Imagine you have a real pot and a window. Which request would give you something to do with them?"
       ],
       [
-        "The answer is easy to read. You are unsure about one fact. What next?",
+        "The tool says the plant will turn in one hour. How could we check the time?",
         [
-          "Use it because the words are easy",
-          "Choose a longer answer instead",
-          "Check it in a class book first."
+          "Read a page about the parts of a leaf.",
+          "Mark its position now and look again in an hour.",
+          "Ask for the same idea in shorter words."
+        ],
+        1,
+        "You can compare the plant with your mark. Keep watching if it takes longer.",
+        "What would you need to record at the start?",
+        "Draw the plant now. How will you find out if it moved by the time lunch ends?"
+      ],
+      [
+        "A tool suggests a reuse box. Our class loses pencils every day. How could we adapt the idea?",
+        [
+          "Copy a picture of a paper box into our plan.",
+          "Ask for three more names for a reuse box.",
+          "Draw a pencil return box beside the door."
         ],
         2,
-        "Clear words can still give wrong information.",
-        "Where could you check the fact?"
-      ],
-      [
-        "How could you use a suggestion in your own design?",
-        [
-          "Change my sketch and explain my choice",
-          "Copy the design and sign my name",
-          "Pick the nicest picture and use it all"
-        ],
-        0,
-        "You chose what to change and can say why.",
-        "Who made the important design choices?"
+        "A pencil box by the door gives people a place to put found pencils.",
+        "What keeps going missing in our classroom?",
+        "A book box helps return books. What would a pencil box help you return?"
       ]
     ],
     "subject": "How We Express Ourselves / Sharing the Planet",
@@ -472,37 +490,40 @@ globalThis.ELEMENTARY_MODULES=[
     "words": "Learning goal: the skill you want to practise; Credit: saying who or what helped you",
     "questions": [
       [
-        "Your teacher allows hints. You want to practise fractions. What would help?",
+        "I want to work out one half of twelve. What help leaves the counting to me?",
         [
-          "Ask for a clue and try the next step",
-          "Copy a finished answer with all the steps",
-          "Read the answers instead of trying"
-        ],
-        0,
-        "You still work with the fractions.",
-        "Who will solve the problem?"
-      ],
-      [
-        "Your teacher allowed AI tips. You used one tip to change your draft. How would you explain the help?",
-        [
-          "I typed it, so I got no help",
-          "AI gave me a tip. I rewrote this part.",
-          "AI did all the writing for me"
-        ],
-        1,
-        "You explained the help and the part you did.",
-        "What did the tool do? What did you do?"
-      ],
-      [
-        "When can you use a sample paragraph to practise reading?",
-        [
-          "When I need to write my own paragraph",
-          "When I need to describe my weekend in my own words",
-          "When I need to find the main idea"
+          "Show six dots on each side of a line.",
+          "Give me the answer so I can draw it.",
+          "Give me twelve dots to split into two equal groups."
         ],
         2,
-        "You can find the main idea in someone else’s paragraph. You still have to do the thinking.",
-        "Are you learning to write or to find an idea?"
+        "You still have to make the two groups and count one of them.",
+        "Which picture would you get to finish?",
+        "Try one half of eight instead. Draw eight dots. What do you still have to work out?"
+      ],
+      [
+        "I used one AI tip about my story and wrote a new ending myself. Which note explains what happened?",
+        [
+          "AI suggested a change. I wrote the ending.",
+          "AI wrote the ending. I changed a few words.",
+          "I wrote the ending. AI checked the spelling."
+        ],
+        0,
+        "This tells the teacher who gave the tip and who wrote the words.",
+        "Who actually wrote the last sentence?",
+        "Imagine your friend says “Try a happier ending.” Who decides the words you write next?"
+      ],
+      [
+        "When would a short paragraph written by a tool be useful for practice?",
+        [
+          "When I need a new text to read aloud.",
+          "When the teacher wants my own story idea.",
+          "When I need to describe my weekend in my words."
+        ],
+        0,
+        "Reading aloud is the skill you are practising. Someone else can supply the text.",
+        "Is your job to write the words or read them?",
+        "Would you use a poem someone else wrote to practise reading? What if your job was to write the poem?"
       ]
     ],
     "subject": "Approaches to Learning / language / mathematics",
@@ -544,41 +565,44 @@ globalThis.ELEMENTARY_MODULES=[
       "Use made-up names and details to protect real people."
     ],
     "example": "“Everyone likes quiet rooms.” Some people like music as they work. Ask whose ideas you are missing.",
-    "activity": "Imagine someone says, “All students learn best in silence.” Think of a different view. How could you check without naming anyone?",
+    "activity": "Imagine your team built a machine. Each person draws the part they worked on. What would be missing if you only showed the person holding the tools?",
     "words": "Evidence: facts or examples that help you check a claim; Fairness: giving people a fair chance and listening to different needs",
     "questions": [
       [
-        "An AI tool says whales are fish. Which check helps most?",
+        "A tool says whales are fish. Which page would help you check?",
         [
-          "Ask the tool to sound certain",
-          "Check a class animal book",
-          "Find a photo of a whale swimming"
+          "A map of places whales swim.",
+          "A diagram comparing whale and fish breathing.",
+          "A photo of a whale beside a large fish."
         ],
         1,
-        "The book explains how whales feed their young.",
-        "Which source explains what kind of animal a whale is?"
+        "Whales use lungs to breathe air. Fish use gills. A shared home can be misleading.",
+        "Which page compares how the animals work?",
+        "A seal and a fish can both swim. Would a map show how they breathe?"
       ],
       [
-        "A tool says only boys like building machines. How would you respond?",
+        "Only the students holding tools appear on our machine poster. Others designed and tested it. How could we show everyone’s work?",
         [
-          "Use the idea because I have heard it before",
-          "Ask for more examples of boys building machines",
-          "Ask who the idea leaves out."
+          "Give everyone the same tool in the picture.",
+          "Show the people standing nearest the machine.",
+          "Ask who made each part and show their work."
         ],
         2,
-        "People of any gender can enjoy building machines.",
-        "Who does this idea leave out?"
+        "The class can tell us who designed, built and tested the machine.",
+        "Would you know what each person did from where they stood?",
+        "Someone made the wheels but missed photo day. How could you find out who it was?"
       ],
       [
-        "How can you protect a classmate in a pretend example?",
+        "Our story is about a classmate. How could we share the idea without classmates guessing who it is?",
         [
-          "Make up a person and follow school rules",
-          "Use my friend’s first name and photo",
-          "Use a real photo without a name"
+          "Invent a new character and change the details.",
+          "Use the first letter of their name and their real team.",
+          "Keep their photo and give them a different name."
         ],
         0,
-        "Someone can recognise a classmate in a photo.",
-        "Which choice leaves real people out?"
+        "A photo or a team can give a person away even if we change the name.",
+        "What might a friend recognise?",
+        "Imagine a pupil is the only goalkeeper in the year. Would changing their name hide who they are?"
       ]
     ],
     "subject": "Who We Are / library / digital citizenship",

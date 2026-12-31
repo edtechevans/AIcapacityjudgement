@@ -15,7 +15,7 @@ function app(seed={},hash=""){
  const window={location,history:{pushState(a,b,p){location.hash=p},replaceState(a,b,p){location.hash=p}},addEventListener(k,fn){listeners[k]=fn},scrollTo(){},renderEducators(){return '<main id="main-content"><h1 id="main-title">Educator Course</h1></main>'},educatorOpenOverview(){},renderTeacherGuides(){return '<main id="main-content"><h1 id="main-title">Teaching Guides</h1></main>'},teacherGuidesReset(){}};
  const localStorage={getItem:k=>store[k]??null,setItem(k,v){store[k]=v},removeItem:k=>delete store[k]};
  const navigator={clipboard:{writeText:async()=>{}}};const URL={createObjectURL(){return "blob:test"},revokeObjectURL(){}};
- const ctx=createContext({window,document,localStorage,Date,console,Blob,URL,navigator,setTimeout:(fn)=>fn()});content(ctx);runInContext(read("content/student-mode.js"),ctx,{filename:"content/student-mode.js"});runInContext(read("app.js"),ctx,{filename:"app.js"});
+ const ctx=createContext({window,document,localStorage,Date,console,Blob,URL,navigator,setTimeout:(fn)=>fn()});content(ctx);runInContext(read("content/certificate.js"),ctx);runInContext(read("content/student-mode.js"),ctx,{filename:"content/student-mode.js"});runInContext(read("app.js"),ctx,{filename:"app.js"});
  return {get html(){return el.innerHTML},get hash(){return location.hash},get storage(){return store},click:async ds=>hooks.click({target:{dataset:ds,tagName:"BUTTON",closest(){return this}}}),change:t=>hooks.change({target:t}),back:hash=>{location.hash=hash;listeners.popstate?.()}};
 }
 async function exploreLab(h,id){const lab=DATA.LEARNING_LABS[id];if(!lab)return;for(const [mode] of lab.modes.slice(0,2))await h.click({action:"lab-mode",mode});}
@@ -27,6 +27,7 @@ async function completePractice(h,l){
  await h.click({action:"check"});
 }
 function caseSelection(round,p,part=0){
+ p=round.flow[p];
  if(p<4){
   const i=round.claims[p];return [part?round.edits.indexOf(i):i,round.notes[i].verdict];
  }
@@ -61,6 +62,12 @@ async function completeApplication(h,l){
  else if(a.kind==="sort")a.items.forEach((x,i)=>h.change({dataset:{applySort:String(i)},value:String(x[1])}));
  else if(a.kind==="sequence"){const order=[1,3,0,2];for(let n=0;n<a.steps.length;n++){let j=order.indexOf(n);while(j>n){await h.click({action:"apply-move",index:String(j),dir:"-1"});const q=order[j];order[j]=order[j-1];order[j-1]=q;j--;}}}
  await h.click({action:"check-application"});await h.click({action:"go-transfer"});await projectRound(h,l,1);
+ const decision=DATA.STUDENT_PROJECTS[l.id].decision;
+ assert.ok(h.html.includes('name="decision-0"'));
+ decision.items.slice(0,2).forEach((q,i)=>h.change({name:"decision-"+i,value:String(q.answer)}));
+ await h.click({action:"check-decision"});
+ assert.ok(h.html.includes('name="transfer-choice"'),l.id);
+
 }
 async function finish(h,l){
  const k=DATA.KNOWLEDGE[l.id];await h.click({lesson:l.id});await h.click({action:"concept-next"});await h.click({action:"concept-next"});
@@ -380,12 +387,12 @@ test("all 50 guides have a class plan, an estimate and a separate application ta
    assert.doesNotMatch(guide,/undefined|NaN/);
    if(DATA.STUDENT_PROJECTS[id]){
     assert.ok(guide.includes("40-minute lesson online"));
-    assert.ok(guide.includes("38 case choices"));
+    assert.ok(guide.includes("40 case choices"));
     const mins=Number(guide.match(/Allow about (\d+) minutes/)[1]);
     assert.ok(mins>=35&&mins<=45,id);
     const row=read("docs/STUDENT_TIMING.md").split("\n").find(line=>line.startsWith("| ["+id+"]")).split(" | ");
     const words=Number(row[2]),checks=Number(row[3]),multi=Number(row[4]),lab=row[5]==="Yes";
-    const planned=Math.round(words/90+(45*checks+45*multi+(lab?75:0)+30*38)/60);
+    const planned=Math.round(words/90+(45*checks+45*multi+(lab?75:0)+30*40)/60);
     assert.equal(planned,mins,id);
     assert.equal(row[7],"**"+mins+"**",id);
     assert.ok(guide.includes("about "+Math.round(words/10)*10+" words"),id);
@@ -405,7 +412,7 @@ test("every elementary lesson can resume, finish and reopen for review",()=>{
     const hooks={},el={innerHTML:"",querySelector:()=>null,addEventListener(k,fn){hooks[k]=fn}};
     const ctx=createContext({window:{scrollTo(){},addEventListener(){}},URLSearchParams,location:{search:"?grade="+m.grade+"&module="+m.code},document:{getElementById:()=>el},localStorage:{getItem:k=>store[k],setItem:(k,v)=>store[k]=v},stopLearningVoice(){},MODULES:data.ELEMENTARY_MODULES});
     runInContext(read("content/read-aloud.js"),ctx);
-    runInContext(source,ctx);
+    runInContext(read("content/certificate.js"),ctx);runInContext(source,ctx);
     const verify=()=>verifyLesson(el.innerHTML,m.grade+"-"+m.code,true);
     verify();
     return {tap:dataset=>{hooks.click({target:{closest:()=>({dataset})}});verify()},get html(){return el.innerHTML}};
@@ -456,7 +463,7 @@ test("wrong choices, duplicates and premature actions cannot skip a case, and a 
  let h=app(seed,"#/student");await h.click({lesson:l.id});
  const initial=caseSelection(round,0);
  await attemptCase(h,0,[]);assert.match(h.html,/each group/);
- await attemptCase(h,0,[(initial[0]+1)%4,initial[1]]);assert.match(h.html,/Look at/);
+ await attemptCase(h,0,[(initial[0]+1)%4,initial[1]]);assert.match(h.html,/case-retry/);
  await attemptCase(h,0,[initial[0],(initial[1]+1)%3]);assert.match(h.html,/case-retry/);
  await h.click({action:"check-application"});await h.click({action:"go-transfer"});
  await h.click({action:"stage",stage:"4"});await h.click({action:"check-transfer"});
@@ -654,4 +661,67 @@ test("all 56 educator decisions keep the reading tools through choices, retries 
   assert.ok(show().includes("✓ Module completed"),m.id);
  }
  assert.equal(checks,56);
+});
+
+test("each grade award requires every module, regardless of the last one completed",()=>{
+ const window={};runInContext(read("content/certificate.js"),createContext({window}));
+ const {panel,details}=window.GradeCertificate;
+ for(let g=4;g<=12;g++){
+  const n=g<6?4:6;
+  for(let last=0;last<n;last++){
+   const records=Array.from({length:n},()=>({completed:true}));
+   const original="2025-09-06T17:30:00Z";
+   records[last].completed=false;
+   assert.equal(panel(g,records),"");
+   records[last].completed=true;
+   assert.match(details(g,records).date,/^Issued on /);
+   records[last].completedAt=Date.parse(original);
+   records[last].lastOpenedAt=Date.now();
+   assert.equal(details(g,records).date,"Completed on 7 September 2025");
+   assert.match(panel(g,records),/data-certificate/);
+   assert.equal(panel(g,records.slice(1)),"");
+  }
+ }
+});
+test("retries persist across reload and finish requires the new checks in all 42 modules",async()=>{
+ const key="aicj-studio-v2";
+ for(const l of DATA.LESSONS){
+  const {id,grade}=l,story=DATA.STUDENT_PROJECTS[id],d=story.decision;
+  assert.equal(d.items.length,3);
+  for(const q of d.items){assert.equal(new Set(q.options).size,3);assert.ok(q.options[q.answer]);}
+  for(const round of story.rounds){
+   assert.equal([...round.flow].sort().join(""),"012345678");
+   assert.equal(round.flow[8],8);
+   assert.equal([...round.display].sort().join(""),"0123");
+  }
+  const records={[id]:{knowledgePassed:true,modelSeen:true,practicePassed:true,applied:true,lastStage:4,project:{step:18,priorities:[[0,2],[2,3]]}}};
+  let h=app({[key]:JSON.stringify({grade,gradeChosen:true,records})},"#/student/"+grade);
+  await h.click({lesson:id});
+  await h.click({action:"check-decision"});assert.match(h.html,/each question first/);
+  const submit=async (list)=>{list.forEach((val,i)=>h.change({name:"decision-"+i,value:String(val)}));await h.click({action:"check-decision"});};
+  const right=d.items.map(x=>x.answer);
+  await submit([(right[0]+1)%3,right[1]]);
+  assert.match(h.html,/name="decision-2"/);
+  h=app(h.storage,"#/student/"+grade);
+  await h.click({lesson:id});assert.match(h.html,/name="decision-2"/);
+  await submit(right.slice(0,2));assert.match(h.html,/each question first/);
+  h.change({name:"transfer-choice",value:String(DATA.V21_TRANSFER[id].options.findIndex(x=>x[1]))});
+  await h.click({action:"check-transfer"});
+  assert.ok(!JSON.parse(h.storage[key]).records[id].completed);
+  await submit(right);assert.match(h.html,/name="transfer-choice"/);
+  assert.deepEqual(JSON.parse(h.storage[key]).records[id].project,records[id].project);
+ }
+});
+test("a saved grade shows its certificate after a reload and no award leaks to previews",async()=>{
+ const key="aicj-studio-v2";
+ for(let grade=6;grade<=12;grade++){
+  const records=Object.fromEntries(DATA.LESSONS.filter(l=>l.grade===grade).map(l=>[l.id,{knowledgePassed:true,modelSeen:true,practicePassed:true,applied:true,completed:true,lastStage:4}]));
+  const seed={[key]:JSON.stringify({grade,gradeChosen:true,records})};
+  const h=app(seed,"#/student/"+grade);
+  assert.match(h.html,/data-certificate/);
+  assert.doesNotMatch(app(seed,"#/preview/"+grade).html,/data-certificate/);
+  await h.click({lesson:Object.keys(records)[0]});
+  assert.match(h.html,/Module complete/);assert.match(h.html,/Issued on /);
+  assert.ok(Object.values(JSON.parse(h.storage[key]).records).every(r=>r.completed&&!r.completedAt));
+ }
 });
