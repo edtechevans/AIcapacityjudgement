@@ -10,9 +10,9 @@
 .matrix-page li{margin:.35rem 0}
 .matrix-intro{max-width:850px;margin-bottom:1.35rem}
 .matrix-intro .matrix-lead{font-size:clamp(1.1rem,2vw,1.4rem);font-weight:650;line-height:1.4;color:var(--brand-ink-mid)}
-.matrix-byline{font-size:.92rem;color:var(--brand-muted)}
 .matrix-figure{margin:0;background:#fff;border:1px solid var(--brand-line);padding:clamp(8px,1.4vw,16px);border-radius:16px;box-shadow:var(--shadow)}
-.matrix-figure>a{display:block;line-height:0;border-radius:6px;overflow:hidden}
+/* Display the matrix itself here. The full-size originals and printable PDF retain their original footers. */
+.matrix-figure>a{display:block;line-height:0;border-radius:6px;overflow:hidden;aspect-ratio:2560/1344}
 .matrix-figure img{display:block;width:100%;height:auto;aspect-ratio:16/9}
 .matrix-figure figcaption{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.2rem 1rem;font-size:.93rem;padding-top:.65rem}
 .matrix-page a:not(.btn){color:var(--brand-capacity);text-decoration:underline;text-underline-offset:3px}

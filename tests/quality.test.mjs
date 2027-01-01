@@ -974,6 +974,8 @@ test("Effectiveness Matrix is a public reference with all seven conditions and m
  assert.match(h.html,/Is this information mine to share\?/);
  assert.match(h.html,/Am I allowed to use AI for this task\?/);
  assert.match(h.html,/CC BY-NC-SA 4\.0/);
+ assert.match(h.html,/Lippitt–Knoster Model/);
+ assert.doesNotMatch(h.html,/Tim Evans|Developed by/);
  assert.doesNotMatch(h.html,/data-edu-check|data-edu-finish|data-action="check"|<input|<textarea/);
  for(const asset of ["effectiveness-matrix.webp","effectiveness-matrix-student.webp","AI-Effectiveness-Matrix.pdf"]){
   assert.ok(h.html.includes("./assets/matrix/"+asset));

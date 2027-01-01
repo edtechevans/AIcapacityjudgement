@@ -1,4 +1,4 @@
-// Tim Evans's AI Effectiveness Matrix. A public reference, independent of course progress.
+// AI Effectiveness Matrix. A public reference, independent of course progress.
 (function(){
 "use strict";
 const conditions=[
@@ -72,9 +72,9 @@ const escape=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 const jump=(id,label,cls="matrix-jump")=>'<button type="button" class="'+cls+'" data-action="matrix-jump" data-matrix-target="'+id+'">'+escape(label)+'</button>';
 function visual(student=false){
  const name=student?"effectiveness-matrix-student.webp":"effectiveness-matrix.webp";
- const alt=student?"Student AI Effectiveness Matrix. Seven learning questions from Purpose to Ownership and the possible outcomes when each condition is missing. The complete text follows.":"AI Effectiveness Matrix by Tim Evans. Seven conditions, from Purpose to Ownership, and a row showing each possible outcome when a condition is missing. The complete text and explanation follow.";
+ const alt=student?"Student AI Effectiveness Matrix. Seven learning questions from Purpose to Ownership and the possible outcomes when each condition is missing. The complete text follows.":"AI Effectiveness Matrix. Seven conditions, from Purpose to Ownership, and a row showing each possible outcome when a condition is missing. The complete text and explanation follow.";
  const title=student?"Open student graphic at full size":"Open main graphic at full size";
- return '<figure class="matrix-figure"><a href="'+base+name+'" target="_blank" rel="noopener" aria-label="'+title+' (opens in a new tab)"><img src="'+base+name+'" alt="'+alt+'" width="2560" height="1440" '+(student?'loading="lazy"':'fetchpriority="high"')+' decoding="async"></a><figcaption><span>'+(student?"Student version · Is AI helping me learn?":"AI Effectiveness Matrix · Tim Evans")+'</span><a href="'+base+name+'" target="_blank" rel="noopener">'+title+' ↗</a></figcaption></figure>';
+ return '<figure class="matrix-figure"><a href="'+base+name+'" target="_blank" rel="noopener" aria-label="'+title+' (opens in a new tab)"><img src="'+base+name+'" alt="'+alt+'" width="2560" height="1440" '+(student?'loading="lazy"':'fetchpriority="high"')+' decoding="async"></a><figcaption><span>'+(student?"Student version · Is AI helping me learn?":"AI Effectiveness Matrix")+'</span><a href="'+base+name+'" target="_blank" rel="noopener">'+title+' ↗</a></figcaption></figure>';
 }
 function card(c){
  return '<section class="matrix-condition" id="matrix-'+c.id+'" aria-labelledby="matrix-title-'+c.id+'" tabindex="-1">'+
@@ -91,7 +91,7 @@ function studentText(){
 }
 window.renderEffectivenessMatrix=function(){
  return '<main id="main-content" class="page max section matrix-page">'+
- '<header class="matrix-intro"><div class="eyebrow">AI Capacity × Judgement · Reference resource</div><h1 id="main-title" tabindex="-1">AI Effectiveness Matrix</h1><p class="matrix-lead">Seven conditions to guide informed decisions before and during AI use.</p><p>The matrix brings together the questions that help us decide whether, when and how to use AI. Use it when planning a task, return to it as the work develops, and use it to understand why an AI-supported process may be going wrong.</p><p class="matrix-byline">Developed by Tim Evans · Inspired by the Lippitt–Knoster Model for Managing Complex Change</p></header>'+
+ '<header class="matrix-intro"><div class="eyebrow">AI Capacity × Judgement · Reference resource</div><h1 id="main-title" tabindex="-1">AI Effectiveness Matrix</h1><p class="matrix-lead">Seven conditions to guide informed decisions before and during AI use.</p><p>The matrix brings together the questions that help us decide whether, when and how to use AI. Use it when planning a task, return to it as the work develops, and use it to understand why an AI-supported process may be going wrong.</p></header>'+
  visual()+
  '<div class="matrix-actions"><a class="btn" href="'+base+'AI-Effectiveness-Matrix.pdf" download>Download both matrices (PDF)</a>'+jump("matrix-conditions","Explore the seven conditions","btn btn-outline")+jump("matrix-student","Student version","btn btn-outline")+'</div>'+
  '<section class="matrix-reading" id="matrix-use" tabindex="-1" aria-labelledby="matrix-use-title"><h2 id="matrix-use-title">How to use the matrix</h2>'+
@@ -106,6 +106,6 @@ window.renderEffectivenessMatrix=function(){
  '<div class="matrix-actions"><a class="btn btn-outline" href="'+base+'AI-Effectiveness-Matrix.pdf" download>Download both matrices (PDF)</a>'+jump("main-title","Back to the main matrix","btn btn-outline")+'</div>'+
  '<aside class="matrix-safety"><h3>Before I send anything</h3><p>Am I allowed to use AI for this task? Have I left out private information?</p></aside>'+
  '<p class="matrix-student-intro"><strong>Deeper learning</strong> · AI can help me understand more when I work through the questions before starting and revisit them as I go. Use the guide below alongside the graphic.</p>'+studentText()+'</section>'+
- '<footer class="matrix-credit"><h2>About this resource</h2><p>The AI Effectiveness Matrix is a framework by Tim Evans, inspired by the Lippitt–Knoster Model for Managing Complex Change. It supports the relationship between AI capacity and human judgement by connecting intention, process, evidence and responsibility.</p><p>The matrix is a practical reflection guide. It does not assign a score or certify a person’s AI competence. Use it within your setting’s expectations and seek appropriate advice for consequential decisions.</p><p>AI Effectiveness Matrix © 2026 Tim Evans · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>.</p></footer></main>';
+ '<footer class="matrix-credit"><h2>About this resource</h2><p>The AI Effectiveness Matrix is inspired by the Lippitt–Knoster Model for Managing Complex Change. It supports the relationship between AI capacity and human judgement by connecting intention, process, evidence and responsibility.</p><p>The matrix is a practical reflection guide. It does not assign a score or certify a person’s AI competence. Use it within your setting’s expectations and seek appropriate advice for consequential decisions.</p><p>Resource licence · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>.</p></footer></main>';
 };
 })();

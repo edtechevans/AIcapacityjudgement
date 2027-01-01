@@ -2,7 +2,7 @@
 
 ## AI Effectiveness Matrix
 
-[Open the reference resource](https://edtechevans.github.io/AIcapacityjudgement/#/effectiveness-matrix). It includes the original and student graphics, the seven conditions and possible missing-condition outcomes, practical guidance and the downloadable two-page PDF. It is available without grade selection or course progress. The original graphics are by Tim Evans, CC BY-NC-SA 4.0.
+[Open the reference resource](https://edtechevans.github.io/AIcapacityjudgement/#/effectiveness-matrix). It includes the original and student graphics, the seven conditions and possible missing-condition outcomes, practical guidance and the downloadable two-page PDF. It is available without grade selection or course progress. The original downloadable graphics are available under CC BY-NC-SA 4.0.
 
 ## One module at a time
 
