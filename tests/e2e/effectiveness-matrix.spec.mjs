@@ -1,7 +1,7 @@
 import {test,expect} from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-test("public matrix tab, seven explanations, student version and PDF are available without starting a course",async({page,request})=>{
+test("one public matrix guide, seven paired examples, both posters and PDF are available without starting a course",async({page,request})=>{
  await page.goto("/#/effectiveness-matrix");
  await expect(page.getByRole("heading",{name:"AI Effectiveness Matrix",exact:true})).toBeVisible();
  await expect(page.locator(".matrix-condition")).toHaveCount(7);
@@ -12,11 +12,25 @@ test("public matrix tab, seven explanations, student version and PDF are availab
  }
  await page.getByRole("button",{name:"Explore the seven conditions",exact:true}).click();
  await expect(page.locator("#matrix-conditions")).toBeFocused();
- await page.getByRole("button",{name:"Evaluation",exact:true}).click();
+ await page.locator('.matrix-index [data-matrix-target="matrix-evaluation"]').click();
  await expect(page.locator("#matrix-evaluation")).toBeFocused();
  await expect(page.locator("#matrix-evaluation")).toContainText("False confidence");
  await expect(page.locator("#matrix-evaluation")).toContainText("How to recover");
- await expect(page.locator(".matrix-page input,.matrix-page textarea")).toHaveCount(0);
+ await expect(page.locator(".matrix-page input,.matrix-page textarea,.student-preview-picker")).toHaveCount(0);
+ await expect(page.locator("body")).not.toContainText("Tim Evans");
+ await expect(page.locator(".matrix-index li")).toHaveCount(7);
+ for(const item of await page.locator(".matrix-index li button").all()){
+  const id=await item.getAttribute("data-matrix-target");
+  await item.focus();await page.keyboard.press("Enter");
+  const panel=page.locator("#"+id);
+  await expect(panel).toBeFocused();
+  await expect(panel.locator(".matrix-student-item")).toBeVisible();
+  await expect(panel.locator(".matrix-teacher")).toBeVisible();
+  await panel.getByRole("button",{name:/All seven conditions/}).click();
+  await expect(page.locator("#matrix-conditions")).toBeFocused();
+ }
+ await page.getByRole("button",{name:"Student graphic",exact:true}).click();
+ await expect(page.locator("#matrix-student")).toBeFocused();
  await page.getByRole("button",{name:"Back to the main matrix",exact:true}).click();
  await expect(page.locator("#main-title")).toBeFocused();
  const href=await page.getByRole("link",{name:"Download both matrices (PDF)"}).first().getAttribute("href");

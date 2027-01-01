@@ -967,10 +967,22 @@ test("Effectiveness Matrix is a public reference with all seven conditions and m
   assert.match(h.html,new RegExp('data-matrix-target="matrix-'+id+'"'));
   const card=h.html.split('id="matrix-'+id+'"')[1].split('</section>')[0];
   assert.ok(card.includes(outcome),id);
-  for(const label of ["What it means","What to consider","What you might notice","How to recover","In practice"])assert.ok(card.includes(label),id+" "+label);
-  assert.ok(h.html.includes(student));
+  for(const label of ["Learning · The playground","Teaching · The family notice","What I can do","How to recover",student])assert.ok(card.includes(label),id+" "+label);
+  assert.ok(card.includes('aria-controls="matrix-'+id+'-reading"'));
+  assert.ok(card.includes('data-matrix-target="matrix-conditions"'));
  }
  assert.match(h.html,/Informed action/);assert.match(h.html,/Deeper learning/);
+ assert.equal((h.html.match(/<main /g)||[]).length,1);
+ assert.equal((h.html.match(/<h1 /g)||[]).length,1);
+ assert.doesNotMatch(h.html,/student-preview-picker|effectiveness-matrix\/student/);
+ const ids=Array.from(h.html.matchAll(/ id="([^"]+)"/g),m=>m[1]);
+ assert.equal(ids.length,new Set(ids).size);
+ for(const [,id] of h.html.matchAll(/(?:aria-controls|aria-labelledby|data-matrix-target)="([^"]+)"/g)){
+  assert.ok(ids.includes(id),"Missing matrix target "+id);
+ }
+ assert.equal((h.html.match(/data-action="matrix-listen"/g)||[]).length,11);
+ assert.ok(h.html.includes("26°C")&&h.html.includes("31°C")&&h.html.includes("this Friday only"));
+ assert.ok(h.html.includes("every Friday"));
  assert.match(h.html,/Is this information mine to share\?/);
  assert.match(h.html,/Am I allowed to use AI for this task\?/);
  assert.match(h.html,/CC BY-NC-SA 4\.0/);
@@ -993,4 +1005,33 @@ test("Effectiveness Matrix is a public reference with all seven conditions and m
  await g.click({action:"effectiveness-matrix"});
  assert.match(g.html,/The seven conditions explained/);
  assert.equal(g.storage["aicj-studio-v2"],progress);
+});
+
+test("the shared guide reads only the selected passage and stops when switching sections",()=>{
+ const makeGroup=()=>{
+  const status={isConnected:true,textContent:""},stop={hidden:true};
+  return {status,stop,querySelector:s=>s==="[data-voice-stop]"?stop:status};
+ };
+ const first=makeGroup(),second=makeGroup(),lesson=makeGroup(),spoken=[];
+ const speech={getVoices:()=>[{lang:"en",localService:false}],speak:part=>spoken.push(part),cancel(){}};
+ const window={addEventListener(){},speechSynthesis:speech,SpeechSynthesisUtterance:class{constructor(text){this.text=text}}};
+ const document={getElementById:()=>lesson.status,querySelector:()=>lesson.stop};
+ const ctx=createContext({window,document});
+ runInContext(read("content/read-aloud.js"),ctx);
+ ctx.readLearningStep({innerText:"Test"},first);
+ assert.match(first.status.textContent,/No English voice/);
+ assert.equal(spoken.length,0);
+ speech.getVoices=()=>[{lang:"en-GB",localService:true}];
+ ctx.readLearningStep({innerText:"One. Extra."},first);
+ assert.equal(first.stop.hidden,false);
+ ctx.readLearningStep({innerText:"Two."},second);
+ assert.equal(first.stop.hidden,true);assert.equal(first.status.textContent,"");
+ assert.equal(second.stop.hidden,false);
+ spoken[0].onend();
+ assert.deepEqual(spoken.map(s=>s.text),["One.","Two."]);
+ ctx.stopLearningVoice();
+ assert.equal(second.stop.hidden,true);assert.equal(second.status.textContent,"");
+ ctx.readLearningStep({innerText:"Lesson."});
+ assert.equal(lesson.stop.hidden,false);spoken.at(-1).onend();
+ assert.equal(lesson.stop.hidden,true);
 });

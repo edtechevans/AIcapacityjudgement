@@ -8,8 +8,8 @@
 .matrix-page :is(p,ul,ol){overflow-wrap:break-word}
 .matrix-page :is(ul,ol){padding-inline-start:1.35rem;margin:.4rem 0 .6rem}
 .matrix-page li{margin:.35rem 0}
-.matrix-intro{max-width:850px;margin-bottom:1.35rem}
-.matrix-intro .matrix-lead{font-size:clamp(1.1rem,2vw,1.4rem);font-weight:650;line-height:1.4;color:var(--brand-ink-mid)}
+.matrix-intro{max-width:850px;margin-bottom:1rem}
+.matrix-intro p{font-size:clamp(1.1rem,2vw,1.4rem);font-weight:650;line-height:1.4;color:var(--brand-ink-mid)}
 .matrix-figure{margin:0;background:#fff;border:1px solid var(--brand-line);padding:clamp(8px,1.4vw,16px);border-radius:16px;box-shadow:var(--shadow)}
 /* Display the matrix itself here. The full-size originals and printable PDF retain their original footers. */
 .matrix-figure>a{display:block;line-height:0;border-radius:6px;overflow:hidden;aspect-ratio:2560/1344}
@@ -17,60 +17,65 @@
 .matrix-figure figcaption{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.2rem 1rem;font-size:.93rem;padding-top:.65rem}
 .matrix-page a:not(.btn){color:var(--brand-capacity);text-decoration:underline;text-underline-offset:3px}
 .matrix-figure figcaption a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
-.matrix-actions{display:flex;flex-wrap:wrap;gap:9px;margin:1rem 0 1.7rem}
-.matrix-actions .btn{font-family:inherit;display:inline-flex;align-items:center;justify-content:center;min-height:46px;max-width:100%;white-space:normal;text-align:center;line-height:1.4}
-.matrix-reading,.matrix-troubleshooting,.matrix-student,.matrix-credit{padding:clamp(16px,2.6vw,32px);background:white;border:1px solid var(--brand-line);border-radius:18px;margin:2rem 0}
-.matrix-safety{border-left:4px solid var(--brand-judgement);background:var(--brand-judgement-soft);padding:1rem 1.15rem;margin:1rem 0 1.25rem;border-radius:0 10px 10px 0}
-.matrix-safety p:last-child,.matrix-success p:last-child{margin-bottom:0}
-.matrix-use-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;margin:1.3rem 0}
-.matrix-use-grid>div{border-top:3px solid var(--brand-capacity);padding-top:.8rem;min-width:0}
-.matrix-success{background:var(--brand-capacity-soft);border-radius:12px;padding:1rem 1.15rem}
-.matrix-guide{margin:2.5rem 0}
-.matrix-guide>p{max-width:80ch}
-.matrix-contents{display:flex;flex-wrap:wrap;gap:8px;margin:1rem 0 1.25rem}
-.matrix-jump{border:1px solid #AAB9CB;border-radius:9px;background:#fff;color:var(--brand-ink);font:inherit;font-weight:700;padding:.55rem .9rem;min-height:44px}
-.matrix-jump:hover{background:var(--brand-capacity-soft);border-color:var(--brand-capacity)}
-.matrix-condition{background:white;border:1px solid var(--brand-line);border-radius:15px;margin:0 0 1.15rem;overflow:hidden}
-.matrix-condition-heading{border-bottom:1px solid var(--brand-line);background:var(--brand-capacity-soft);padding:1rem clamp(14px,2.3vw,24px)}
-.matrix-condition-heading h3{font-size:1.45rem;line-height:1.2}
-.matrix-condition-heading .matrix-question{font-size:1.06rem;font-weight:650;margin:.25rem 0 0}
-.matrix-condition-body{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;padding:clamp(14px,2.3vw,24px);align-items:start}
-.matrix-explain,.matrix-missing{min-width:0}
-.matrix-explain h4:not(:first-child){margin-top:1.1rem}
-.matrix-missing{background:#FCF3F4;border-left:4px solid var(--brand-judgement);padding:clamp(13px,1.6vw,20px);border-radius:0 9px 9px 0}
-.matrix-missing h4{color:#812632}
-.matrix-consequence{display:block;font-size:1.2rem;color:#842331;line-height:1.3}
-.matrix-missing h5{margin-top:1rem}
-.matrix-example{border-top:1px solid var(--brand-line);padding:1rem clamp(14px,2.3vw,24px);background:#F7F8FA}
-.matrix-example p{margin:.15rem 0 0}
-.matrix-troubleshooting ol{max-width:85ch}
-.matrix-troubleshooting li{margin:.7rem 0}
-.matrix-student .matrix-figure{box-shadow:none}
-.matrix-student-intro{margin-top:1.3rem}
-.matrix-student-text{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
-.matrix-student-item{border:1px solid var(--brand-line);border-radius:10px;padding:1rem;min-width:0}
-.matrix-student-item h3{color:var(--brand-capacity)}
-.matrix-student-question{font-weight:650}
-.matrix-student-outcome{background:var(--brand-judgement-soft);padding:.7rem;border-radius:7px;margin-bottom:0!important}
-.matrix-student-outcome strong{color:#842331}
-.matrix-credit{font-size:.96rem}
-.matrix-page [tabindex="-1"]{scroll-margin-top:100px}
+.matrix-page{padding-top:clamp(1.3rem,3vw,2.6rem);overflow-wrap:anywhere}
+.matrix-page [tabindex="-1"],.matrix-page button,.matrix-page a{scroll-margin-block:6rem 1rem}
 .matrix-page [tabindex="-1"]:focus-visible{outline:3px solid var(--brand-focus);outline-offset:3px}
-html[data-reading="comfortable"] .matrix-page :is(p,li,button,a){font-size:1.12rem}
+.matrix-page :is(.matrix-tools,.matrix-end,.matrix-audio,.matrix-condition header){display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.matrix-page button{min-height:44px;border:1px solid #a4b5ca;background:white;color:var(--brand-capacity);border-radius:10px;padding:.5rem .95rem;font:inherit;font-size:.96rem;font-weight:700;line-height:1.4;white-space:normal}
+.matrix-tools button:first-child{background:var(--brand-ink);color:white;border-color:var(--brand-ink)}
+.matrix-page button:hover{background:#eaf1f8;color:var(--brand-ink);border-color:var(--brand-capacity)}
+.matrix-page .matrix-audio button{padding:.45rem .85rem}
+.matrix-audio [role=status]{color:var(--brand-ink-mid);font-size:.94rem}
+.matrix-audio [role=status]:empty,.matrix-page button[hidden]{display:none}
+.matrix-page :is(.matrix-safety,.matrix-cases,.matrix-condition,.matrix-close){padding:clamp(16px,2.3vw,28px);margin:1.35rem 0;border-radius:16px;background:white;border:1px solid var(--brand-line)}
+.matrix-page .matrix-safety{background:#fdf3f4;border-left:4px solid var(--brand-judgement);border-radius:0 12px 12px 0;display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem}
+.matrix-safety h2{font-size:1.12rem;color:#842331;letter-spacing:normal;margin-bottom:.2rem}
+.matrix-safety p{margin:0}
+.matrix-safety .matrix-audio{max-width:15rem}
+.matrix-page .matrix-usage,.matrix-index,.matrix-poster{margin:2.2rem 0}
+.matrix-usage p,.matrix-index p,.matrix-close>div>p,.matrix-poster p{max-width:78ch}
+.matrix-page .matrix-columns,.matrix-index li button{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 1.2rem;gap:1rem;align-items:center;text-align:left;width:100%;border-radius:0;padding:.8rem 1.2rem}
+.matrix-index .matrix-columns{background:var(--brand-ink);border-radius:12px 12px 0 0;color:white;font-weight:700;line-height:1.35}
+.matrix-index ul{list-style:none;margin:0;padding:0}
+.matrix-index li{margin:0}
+.matrix-index li button{font-weight:500;border:1px solid var(--brand-line);border-top:none;color:var(--brand-ink);font-size:1rem}
+.matrix-index li button:focus-visible{position:relative;z-index:1}
+.matrix-index li:last-child button{border-radius:0 0 12px 12px}
+.matrix-index button strong{font-weight:750}
+.matrix-index button small,.matrix-index button strong span,.matrix-condition header h3 span{font-weight:500;color:#455c77}
+.matrix-index button small{display:block;font-size:.94em}
+.matrix-index button span[aria-hidden]{font-size:1.2rem}
+.matrix-condition header{justify-content:space-between}
+.matrix-condition h3{font-size:clamp(1.3rem,2vw,1.6rem);margin:0}
+.matrix-page .matrix-question{font-size:1.12rem;font-weight:700;margin-bottom:.2rem;color:var(--brand-capacity)}
+.matrix-condition>div>p{max-width:80ch}
+.matrix-sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1rem 0}
+.matrix-sides>div{background:#eef4fa;border-top:3px solid var(--brand-capacity);padding:clamp(14px,2vw,22px);border-radius:0 0 10px 10px}
+.matrix-sides>div+div{border-color:var(--brand-judgement);background:#fbf3f4}
+.matrix-sides :is(h3,h4){font-size:1.11rem;color:var(--brand-capacity)}
+.matrix-sides>div+div :is(h3,h4){color:#852737}
+.matrix-sides p:last-child,.matrix-sides blockquote:last-child{margin-bottom:0}
+.matrix-page .matrix-sides h5{margin-bottom:.15rem}
+.matrix-sides h5+p{margin-top:0}
+.matrix-page blockquote{font-family:inherit;font-style:normal;color:var(--brand-ink);font-weight:600;padding:0;margin:.65rem 0;border:none}
+.matrix-page .matrix-credit{font-size:.94rem;color:#48596e;border-top:1px solid var(--brand-line);margin-top:1.5rem;padding-top:.8rem}
+html[data-reading="comfortable"] .matrix-page :is(p,li,button,a,h4,h5,blockquote,.matrix-audio span){font-size:1.18rem;line-height:1.65}
 @media(max-width:760px){
- .matrix-use-grid,.matrix-condition-body,.matrix-student-text{grid-template-columns:1fr}
- .matrix-use-grid{gap:.8rem}
- .matrix-actions .btn{flex:1 1 100%}
  .matrix-page{padding-inline:clamp(12px,4vw,24px)}
- .matrix-student .matrix-figure{margin-inline:-7px;padding:6px}
- .matrix-contents{gap:6px}
- .matrix-jump{padding:.55rem .7rem}
+ .matrix-page .matrix-safety{display:block}
+ .matrix-safety .matrix-audio{margin-top:.75rem;max-width:none}
+ .matrix-sides{grid-template-columns:minmax(0,1fr)}
+ .matrix-page :is(.matrix-columns,.matrix-index li button){gap:.55rem;padding:.8rem .65rem;grid-template-columns:minmax(0,1fr) minmax(0,1fr) .9rem}
+ .matrix-index button strong span{display:block}
+ .matrix-page .matrix-tools button:first-child{flex-basis:100%}
+ .matrix-page :is(.matrix-tools,.matrix-end) button{flex:1 1 auto}
+ .matrix-page .matrix-figure figcaption{padding:.4rem .4rem 0}
 }
 @media print{
  .matrix-page{max-width:none;padding:0;background:white;font-size:10pt}
- .matrix-page .matrix-actions,.matrix-page .matrix-contents,.matrix-page .matrix-figure figcaption a,.site:has(.matrix-page) .student-preview-picker,.site:has(.matrix-page) .topbar,.site:has(.matrix-page) .footer{display:none!important}
- .matrix-page :is(.matrix-figure,.matrix-condition,.matrix-student-item){break-inside:avoid;box-shadow:none}
- .matrix-page :is(.matrix-reading,.matrix-troubleshooting,.matrix-student,.matrix-credit){margin:1rem 0;padding:1rem}
+ .matrix-page :is(.matrix-tools,.matrix-end,.matrix-jump,.matrix-audio,.matrix-index,figcaption),.site:has(.matrix-page) :is(.topbar,.footer,.skip-link){display:none!important}
+ .matrix-page :is(.matrix-figure,.matrix-condition,.matrix-cases,.matrix-sides>div){break-inside:avoid;box-shadow:none}
+ .matrix-page .matrix-sides{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 /* Six labels need more room than five. Switch the existing menu before they collide. */
 @media(min-width:651px) and (max-width:1090px){

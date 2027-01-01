@@ -8,21 +8,22 @@ function readingTools(words,large,early=false){
  button("stop-listen","stop","Stop reading",' data-voice-stop hidden')+
  words+'<span role="status" id="voice-status"></span></div>';
 }
-let learningVoiceActive=false,voiceRun=0;
+let learningVoiceActive=false,voiceRun=0,voiceScope=null;
 function voiceControls(active){
- const stop=document.querySelector?.("[data-voice-stop]");
+ const stop=(voiceScope||document).querySelector?.("[data-voice-stop]");
+ if(!active)voiceScope=null;
  if(stop)stop.hidden=!active;
 }
 function stopLearningVoice(){
  if(!learningVoiceActive)return;
+ const status=voiceScope?voiceScope.querySelector('[role="status"]'):document.getElementById("voice-status");
  learningVoiceActive=false;voiceRun++;voiceControls(false);
  window.speechSynthesis?.cancel();
- const status=document.getElementById("voice-status");
  if(status)status.textContent="";
 }
-function readLearningStep(section){
+function readLearningStep(section,controls=null){
  stopLearningVoice();
- const status=document.getElementById("voice-status");
+ const status=controls?controls.querySelector('[role="status"]'):document.getElementById("voice-status");
  const speech=window.speechSynthesis,Voice=window.SpeechSynthesisUtterance;
  const unavailable=()=>{status.textContent="No English voice is available here. Ask a partner or teacher to read with you.";};
  if(!section||!speech||!Voice)return unavailable();
@@ -32,7 +33,7 @@ function readLearningStep(section){
  if(!words.length)return;
  const voice=voices[0];
  let n=0;
- learningVoiceActive=true;const run=++voiceRun;voiceControls(true);
+ voiceScope=controls;learningVoiceActive=true;const run=++voiceRun;voiceControls(true);
  status.textContent="Reading aloud…";
  function next(){
   if(run!==voiceRun||!learningVoiceActive||!status.isConnected)return;

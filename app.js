@@ -66,6 +66,7 @@ function enterStudentView(fromTeacherButton=false,grade=6){
  notice="";
 }
 function studentPreviewPicker(){
+ if(state.page==="effectiveness-matrix")return "";
  return '<div class="student-preview-picker '+(studentPickerOpen?'is-open':'')+'">'+
  '<button type="button" id="student-preview-trigger" class="student-preview-fab" data-action="student-preview-menu" aria-controls="student-preview-options" aria-expanded="'+studentPickerOpen+'" aria-label="Choose the grade for Student View">Student View <span aria-hidden="true">⌃</span></button>'+
  '<div class="student-preview-options" id="student-preview-options" role="group" aria-label="Select grade to preview">'+
@@ -1126,7 +1127,12 @@ if(action==="student-preview-menu"){studentPickerOpen=!studentPickerOpen;display
 if(action==="student-preview"){const chosen=Number(t.dataset.studentGrade||6);if(chosen===4||chosen===5){window.location.assign("./elementary.html?grade="+chosen+"&preview=1");return;}enterStudentView(true,chosen);writeRoute(false);render(true);if(window.scrollTo)window.scrollTo({top:0,behavior:"auto"});return;}
 if(action==="student-exit"){exitStudentPreview();return;}
 if(studentMode&&["home","courses","about","curriculum","teacher-guides","educators","effectiveness-matrix","snapshot","profile","stages","enter","explore-stages","diagnostic","retake"].includes(action)){studentActiveLesson=false;state.page="student";writeRoute(false);render(true);if(window.scrollTo)window.scrollTo({top:0,behavior:"auto"});return;}
-if(action==="matrix-jump"&&!studentMode&&state.page==="effectiveness-matrix"){const id=t.dataset.matrixTarget;if(!/^(main-title|matrix-[a-z-]+)$/.test(id||""))return;const target=$("#"+id);if(!target)return;target.focus?.({preventScroll:true});target.scrollIntoView?.({block:"start"});return;}
+if(action==="matrix-listen"&&!studentMode&&state.page==="effectiveness-matrix"){
+ const section=document.getElementById(t.getAttribute("aria-controls")),controls=t.closest(".matrix-audio");
+ if(controls&&section?.closest(".matrix-page"))readLearningStep(section,controls);
+ return;
+}
+if(action==="matrix-jump"&&!studentMode&&state.page==="effectiveness-matrix"){stopLearningVoice();const id=t.dataset.matrixTarget;if(!/^(main-title|matrix-[a-z-]+)$/.test(id||""))return;const target=$("#"+id);if(!target)return;target.focus?.({preventScroll:true});target.scrollIntoView?.({block:"start"});return;}
 if(action==="skip-main"){const main=$("#main-content");if(main?.focus)main.focus({preventScroll:true});return}
 if(["home","courses","about","curriculum","teacher-guides","educators","effectiveness-matrix","snapshot","profile","stages"].includes(action)){goto(action);return}
 if(action==="copy-student"){
