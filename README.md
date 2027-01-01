@@ -1,5 +1,9 @@
 # AI Capacity × Judgement
 
+## AI Effectiveness Matrix
+
+[Open the reference resource](https://edtechevans.github.io/AIcapacityjudgement/#/effectiveness-matrix). It includes the original and student graphics, the seven conditions and possible missing-condition outcomes, practical guidance and the downloadable two-page PDF. It is available without grade selection or course progress. The original graphics are by Tim Evans, CC BY-NC-SA 4.0.
+
 ## One module at a time
 
 Teachers can select **Copy student link** in a teaching guide and share one module when the class is ready. After the last check, the student selects **Complete module**. This records completion and returns to **My Learning**, which names the finished module. Other modules stay folded away. A student who closes the page before confirming can reopen the same module to finish. An older unfinished module does not become the next assignment.

@@ -15,7 +15,7 @@ function app(seed={},hash=""){
  const window={location,history:{pushState(a,b,p){location.hash=p},replaceState(a,b,p){location.hash=p}},addEventListener(k,fn){listeners[k]=fn},scrollTo(){},renderEducators(){return '<main id="main-content"><h1 id="main-title">Educator Course</h1></main>'},educatorOpenOverview(){},renderTeacherGuides(){return '<main id="main-content"><h1 id="main-title">Teaching Guides</h1></main>'},teacherGuidesReset(){}};
  const localStorage={getItem:k=>store[k]??null,setItem(k,v){store[k]=v},removeItem:k=>delete store[k]};
  const navigator={clipboard:{writeText:async()=>{}}};const URL={createObjectURL(){return "blob:test"},revokeObjectURL(){}};
- const ctx=createContext({window,document,localStorage,Date,console,Blob,URL,navigator,setTimeout:(fn)=>fn()});content(ctx);runInContext(read("content/certificate.js"),ctx);runInContext(read("content/student-mode.js"),ctx,{filename:"content/student-mode.js"});runInContext(read("app.js"),ctx,{filename:"app.js"});
+ const ctx=createContext({window,document,localStorage,Date,console,Blob,URL,navigator,setTimeout:(fn)=>fn()});content(ctx);runInContext(read("content/certificate.js"),ctx);runInContext(read("content/effectiveness-matrix.js"),ctx);runInContext(read("content/student-mode.js"),ctx,{filename:"content/student-mode.js"});runInContext(read("app.js"),ctx,{filename:"app.js"});
  return {get html(){return el.innerHTML},get hash(){return location.hash},get storage(){return store},click:async ds=>hooks.click({target:{dataset:ds,tagName:"BUTTON",closest(){return this}}}),change:t=>hooks.change({target:t}),back:hash=>{location.hash=hash;listeners.popstate?.()}};
 }
 async function exploreLab(h,id){const lab=DATA.LEARNING_LABS[id];if(!lab)return;for(const [mode] of lab.modes.slice(0,2))await h.click({action:"lab-mode",mode});}
@@ -263,11 +263,11 @@ test("teacher Student View preview returns without saving temporary progress",as
  assert.match(h.html,/Grade 8/);
 });
 
-test("five consistent primary navigation links appear on every teacher-facing page",async()=>{
- const expected=["home","curriculum","teacher-guides","educators","about"];
+test("six consistent primary navigation links appear on every teacher-facing page",async()=>{
+ const expected=["home","curriculum","teacher-guides","educators","effectiveness-matrix","about"];
  const h=app();
  await h.click({action:"pick-grade",pick:"6"});
- for(const page of ["home","courses","snapshot","stages","curriculum","teacher-guides","educators","about"]){
+ for(const page of ["home","courses","snapshot","stages","curriculum","teacher-guides","educators","effectiveness-matrix","about"]){
   await h.click({action:page});
   const match=h.html.match(/<nav class="top-actions" aria-label="Primary navigation">([\s\S]*?)<\/nav>/);
   assert.ok(match,"Missing desktop navigation on "+page);
@@ -443,7 +443,7 @@ test("every elementary lesson can resume, finish and reopen for review",()=>{
     const hooks={},el={innerHTML:"",querySelector:()=>null,addEventListener(k,fn){hooks[k]=fn}};
     const ctx=createContext({window:{scrollTo(){},addEventListener(){}},URLSearchParams,location:{search:"?grade="+m.grade+"&module="+m.code},document:{getElementById:()=>el},localStorage:{getItem:k=>store[k],setItem:(k,v)=>store[k]=v},stopLearningVoice(){},MODULES:data.ELEMENTARY_MODULES});
     runInContext(read("content/read-aloud.js"),ctx);
-    runInContext(read("content/certificate.js"),ctx);runInContext(read("content/student-mode.js"),ctx);runInContext(source,ctx);
+    runInContext(read("content/certificate.js"),ctx);runInContext(read("content/effectiveness-matrix.js"),ctx);runInContext(read("content/student-mode.js"),ctx);runInContext(source,ctx);
     const verify=()=>verifyLesson(el.innerHTML,m.grade+"-"+m.code,true);
     verify();
     return {tap:dataset=>{hooks.click({target:{closest:()=>({dataset})}});if(!dataset.complete)verify()},get html(){return el.innerHTML}};
@@ -949,4 +949,46 @@ test("examples, sequence starts and choice lengths do not signal a standard solu
    assert.ok(hits.length<=group.length*0.45,"Review the lengths of the correct and alternative answers");
   }
  }
+});
+
+test("Effectiveness Matrix is a public reference with all seven conditions and matching missing-condition outcomes",async()=>{
+ const h=app({},"#/effectiveness-matrix");
+ assert.match(h.html,/<h1[^>]*>AI Effectiveness Matrix<\/h1>/);
+ assert.match(h.html,/data-action="effectiveness-matrix" aria-current="page">Effectiveness Matrix/);
+ const mapping=[
+  ["purpose","Wasted effort","Lost focus"],["delegation","Overreliance","Missed practice"],
+  ["context","Faulty assumptions","Wrong assumptions"],["direction","Misalignment","Unhelpful answers"],
+  ["tool-fit","Unreliable results","Wasted time"],["evaluation","False confidence","Unchecked errors"],
+  ["ownership","Lack of accountability","Work I can’t explain"]
+ ];
+ assert.equal((h.html.match(/class="matrix-condition"/g)||[]).length,7);
+ assert.equal((h.html.match(/class="matrix-student-item"/g)||[]).length,7);
+ for(const [id,outcome,student] of mapping){
+  assert.match(h.html,new RegExp('data-matrix-target="matrix-'+id+'"'));
+  const card=h.html.split('id="matrix-'+id+'"')[1].split('</section>')[0];
+  assert.ok(card.includes(outcome),id);
+  for(const label of ["What it means","What to consider","What you might notice","How to recover","In practice"])assert.ok(card.includes(label),id+" "+label);
+  assert.ok(h.html.includes(student));
+ }
+ assert.match(h.html,/Informed action/);assert.match(h.html,/Deeper learning/);
+ assert.match(h.html,/Is this information mine to share\?/);
+ assert.match(h.html,/Am I allowed to use AI for this task\?/);
+ assert.match(h.html,/CC BY-NC-SA 4\.0/);
+ assert.doesNotMatch(h.html,/data-edu-check|data-edu-finish|data-action="check"|<input|<textarea/);
+ for(const asset of ["effectiveness-matrix.webp","effectiveness-matrix-student.webp","AI-Effectiveness-Matrix.pdf"]){
+  assert.ok(h.html.includes("./assets/matrix/"+asset));
+  assert.ok(readFileSync(join(root,"assets/matrix",asset)).length>1000);
+ }
+ await h.click({action:"curriculum"});
+ assert.equal(h.hash,"#/curriculum");
+ await h.click({action:"effectiveness-matrix"});
+ assert.equal(h.hash,"#/effectiveness-matrix");
+ assert.match(h.html,/The seven conditions explained/);
+ h.back("#/educators");assert.match(h.html,/Educator Course/);
+ h.back("#/effectiveness-matrix");assert.match(h.html,/The seven conditions explained/);
+ const g=app();await g.click({action:"pick-grade",pick:"8"});
+ const progress=g.storage["aicj-studio-v2"];
+ await g.click({action:"effectiveness-matrix"});
+ assert.match(g.html,/The seven conditions explained/);
+ assert.equal(g.storage["aicj-studio-v2"],progress);
 });

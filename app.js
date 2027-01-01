@@ -205,8 +205,8 @@ function trackLabel(track){return track==="capacity"?"AI Capacity":"AI Judgement
 const stageTitle=g=>GRADES[g]?.headline||"Learning stage";
 const stageLabel=g=>stageTitle(g)+" · Recommended Grade "+g;
 const BRAND_MARK='<img src="./assets/brand/mark.svg?v=aisg-grey-20261116f" alt="" class="brand-emblem" width="48" height="48" decoding="async">';
-// The same five primary links are used across every teacher-facing page.
-const PRIMARY_PAGES=[["home","Home"],["curriculum","Curriculum"],["teacher-guides","Teaching Guides"],["educators","Educator Course"],["about","About"]];
+// The same six primary links are used across every teacher-facing page.
+const PRIMARY_PAGES=[["home","Home"],["curriculum","Curriculum"],["teacher-guides","Teaching Guides"],["educators","Educator Course"],["effectiveness-matrix","Effectiveness Matrix"],["about","About"]];
 function siteMenuItems(item){return PRIMARY_PAGES.map(([page,label])=>item(page,label)).join("");}
 function mobileMenu(){
  const item=(action,label)=>'<button type="button" data-action="'+action+'" '+(state.page===action?'aria-current="page"':'')+'>'+label+'</button>';
@@ -995,7 +995,7 @@ function render(focus,targetId="main-title",justFinished=null){stopLearningVoice
  $("dialog.cj-dialog[open]")?.close?.();
  const keepWords=!focus&&$(".reading-tools details[open]");
  if(saveFailed&&!studentPreview&&!notice)notice="This browser could not save your progress.";
- if(document.documentElement?.dataset)document.documentElement.dataset.reading=state.reading;$("#app").innerHTML='<div class="site '+(studentMode?"student-simple":"")+'"><button type="button" class="skip-link" data-action="skip-main">Skip to main content</button>'+(studentMode?window.StudentModeUI.header(BRAND_MARK,studentPreview,state.grade):nav())+(studentMode?(studentActiveLesson?lesson():studentHome(justFinished)):state.page==="welcome"?welcome():state.page==="home"?(justFinished?studentHome(justFinished):home()):state.page==="courses"?courses():state.page==="diagnostic"?diagnostic():state.page==="snapshot"?snapshot():state.page==="lesson"?lesson():state.page==="about"?about():state.page==="educators"?window.renderEducators():state.page==="teacher-guides"?window.renderTeacherGuides():state.page==="curriculum"?publicCurriculum({grade:curriculumView.grade,strand:curriculumView.strand,escape:esc,gradeChosen:state.gradeChosen,assignedGrade:state.grade}):state.page==="stages"?stageExplorer():profile())+(studentMode?'':studentPreviewPicker())+(studentMode?'':foot())+'<div id="global-announcer" class="site-toast '+(notice?"is-visible":"")+'" role="status" aria-live="polite">'+esc(notice)+'</div></div>';
+ if(document.documentElement?.dataset)document.documentElement.dataset.reading=state.reading;$("#app").innerHTML='<div class="site '+(studentMode?"student-simple":"")+'"><button type="button" class="skip-link" data-action="skip-main">Skip to main content</button>'+(studentMode?window.StudentModeUI.header(BRAND_MARK,studentPreview,state.grade):nav())+(studentMode?(studentActiveLesson?lesson():studentHome(justFinished)):state.page==="welcome"?welcome():state.page==="home"?(justFinished?studentHome(justFinished):home()):state.page==="courses"?courses():state.page==="diagnostic"?diagnostic():state.page==="snapshot"?snapshot():state.page==="lesson"?lesson():state.page==="about"?about():state.page==="educators"?window.renderEducators():state.page==="teacher-guides"?window.renderTeacherGuides():state.page==="effectiveness-matrix"?window.renderEffectivenessMatrix():state.page==="curriculum"?publicCurriculum({grade:curriculumView.grade,strand:curriculumView.strand,escape:esc,gradeChosen:state.gradeChosen,assignedGrade:state.grade}):state.page==="stages"?stageExplorer():profile())+(studentMode?'':studentPreviewPicker())+(studentMode?'':foot())+'<div id="global-announcer" class="site-toast '+(notice?"is-visible":"")+'" role="status" aria-live="polite">'+esc(notice)+'</div></div>';
 if(keepWords){const words=$(".reading-tools details");if(words)words.open=true;}
 const track=$(".step-track");
 if(track?.querySelector){
@@ -1005,7 +1005,7 @@ if(track?.querySelector){
     track.scrollLeft=Math.max(0,left);
   }
 }
-const mainElement=$("#main-content");if(mainElement)mainElement.tabIndex=-1;const pageTitle=studentMode?(studentActiveLesson?(currentLesson()?.title||"Lesson"):"My Learning"):state.page==="lesson"?(currentLesson()?.title||"Lesson"):state.page==="courses"?"Grade "+state.grade+" modules":state.page==="snapshot"?"My learning":state.page==="diagnostic"?"Starting snapshot":state.page==="profile"?"My profile":state.page==="about"?"About":state.page==="educators"?"Educator Course":state.page==="teacher-guides"?"Teaching Guides":state.page==="curriculum"?"Curriculum and progression":state.page==="home"?"Home":state.page==="stages"?"Explore stages":"Welcome";document.title=state.page==="welcome"?"AI Capacity × Judgement":pageTitle+" · AI Capacity × Judgement";if(focus){const main=$("#"+targetId)||$("#main-title");if(main)main.focus({preventScroll:true})}}
+const mainElement=$("#main-content");if(mainElement)mainElement.tabIndex=-1;const pageTitle=studentMode?(studentActiveLesson?(currentLesson()?.title||"Lesson"):"My Learning"):state.page==="lesson"?(currentLesson()?.title||"Lesson"):state.page==="courses"?"Grade "+state.grade+" modules":state.page==="snapshot"?"My learning":state.page==="diagnostic"?"Starting snapshot":state.page==="profile"?"My profile":state.page==="about"?"About":state.page==="educators"?"Educator Course":state.page==="teacher-guides"?"Teaching Guides":state.page==="effectiveness-matrix"?"AI Effectiveness Matrix":state.page==="curriculum"?"Curriculum and progression":state.page==="home"?"Home":state.page==="stages"?"Explore stages":"Welcome";document.title=state.page==="welcome"?"AI Capacity × Judgement":pageTitle+" · AI Capacity × Judgement";if(focus){const main=$("#"+targetId)||$("#main-title");if(main)main.focus({preventScroll:true})}}
 function routePath(page){if(studentMode)return (studentPreview?"/preview":"/student")+"/"+state.grade+(studentActiveLesson?"/"+currentLesson().strand:"");if(page==="stages")return "/stages";if(page==="courses")return "/grade/"+state.grade+(state.track!=="all"?"/"+state.track:"");if(page==="snapshot")return "/grade/"+state.grade+"/snapshot";if(page==="diagnostic")return "/grade/"+state.grade+"/check-in";if(page==="lesson")return "/lesson/"+state.lessonId;return "/"+(page==="welcome"?"welcome":page);}
 function writeRoute(replace){
  const hash="#"+routePath(state.page);
@@ -1044,7 +1044,7 @@ function readRoute(){
  }
  if(studentPreview){exitStudentPreview();return false;}
  if(studentMode){studentActiveLesson=false;state.page="student";writeRoute(true);return true;}
- if(hash==="#/curriculum"){state.page="curriculum";return true;}if(hash==="#/educators"){state.page="educators";return true;}if(hash==="#/teacher-guides"){state.page="teacher-guides";return true;}if(hash==="#/about"){state.page="about";return true;}
+ if(hash==="#/curriculum"){state.page="curriculum";return true;}if(hash==="#/educators"){state.page="educators";return true;}if(hash==="#/teacher-guides"){state.page="teacher-guides";return true;}if(hash==="#/about"){state.page="about";return true;}if(hash==="#/effectiveness-matrix"){state.page="effectiveness-matrix";return true;}
  if(!state.gradeChosen||!hash.startsWith("#/"))return false;
  const path=hash.slice(1);
  const allowed=v=>Object.prototype.hasOwnProperty.call(GRADES,String(v));
@@ -1068,10 +1068,10 @@ function readRoute(){
   return true;
  }
  if(path==="/welcome"){state.page="courses";state.track="all";writeRoute(true);return true;}
- if(["/home","/about","/profile","/stages","/educators","/teacher-guides"].includes(path)){state.page=path.slice(1);return true;}
+ if(["/home","/about","/profile","/stages","/educators","/teacher-guides","/effectiveness-matrix"].includes(path)){state.page=path.slice(1);return true;}
  return false;
 }
-function goto(page,opts={}){const focusId=opts.finish?"finished-title":opts.focusStage?"stage-title":"main-title";if(studentMode){studentActiveLesson=page==="lesson";state.page="student";notice="";writeRoute(!!opts.replace);render(true,focusId,opts.finish);if(window.scrollTo)window.scrollTo({top:0,behavior:"auto"});return;}if(!state.gradeChosen&&!["welcome","curriculum","educators","teacher-guides","about"].includes(page))page="welcome";if(window.speechSynthesis?.speaking)window.speechSynthesis.cancel();if(page==="educators"&&typeof window.educatorOpenOverview==="function")window.educatorOpenOverview();if(page==="teacher-guides"&&typeof window.teacherGuidesReset==="function")window.teacherGuidesReset();if(page!=="profile")confirmClear=false;state.page=page;notice="";if(!opts.fromHistory)writeRoute(!!opts.replace);render(true,focusId,opts.finish);if(window.scrollTo)window.scrollTo({top:0,behavior:"auto"});}
+function goto(page,opts={}){const focusId=opts.finish?"finished-title":opts.focusStage?"stage-title":"main-title";if(studentMode){studentActiveLesson=page==="lesson";state.page="student";notice="";writeRoute(!!opts.replace);render(true,focusId,opts.finish);if(window.scrollTo)window.scrollTo({top:0,behavior:"auto"});return;}if(!state.gradeChosen&&!["welcome","curriculum","educators","teacher-guides","effectiveness-matrix","about"].includes(page))page="welcome";if(window.speechSynthesis?.speaking)window.speechSynthesis.cancel();if(page==="educators"&&typeof window.educatorOpenOverview==="function")window.educatorOpenOverview();if(page==="teacher-guides"&&typeof window.teacherGuidesReset==="function")window.teacherGuidesReset();if(page!=="profile")confirmClear=false;state.page=page;notice="";if(!opts.fromHistory)writeRoute(!!opts.replace);render(true,focusId,opts.finish);if(window.scrollTo)window.scrollTo({top:0,behavior:"auto"});}
 function gradeTo(g){
  if(!Object.prototype.hasOwnProperty.call(GRADES,String(g)))return;
  if(state.gradeChosen&&window.AUTH_CONFIG?.deployment==="sharepoint"&&state.recommendedGrade!==+g){showNotice("Your school controls stage access.");return;}
@@ -1125,9 +1125,10 @@ const action=t.dataset.action;
 if(action==="student-preview-menu"){studentPickerOpen=!studentPickerOpen;displayPicker(studentPickerOpen);$("#student-preview-trigger")?.focus?.({preventScroll:true});return;}
 if(action==="student-preview"){const chosen=Number(t.dataset.studentGrade||6);if(chosen===4||chosen===5){window.location.assign("./elementary.html?grade="+chosen+"&preview=1");return;}enterStudentView(true,chosen);writeRoute(false);render(true);if(window.scrollTo)window.scrollTo({top:0,behavior:"auto"});return;}
 if(action==="student-exit"){exitStudentPreview();return;}
-if(studentMode&&["home","courses","about","curriculum","teacher-guides","educators","snapshot","profile","stages","enter","explore-stages","diagnostic","retake"].includes(action)){studentActiveLesson=false;state.page="student";writeRoute(false);render(true);if(window.scrollTo)window.scrollTo({top:0,behavior:"auto"});return;}
+if(studentMode&&["home","courses","about","curriculum","teacher-guides","educators","effectiveness-matrix","snapshot","profile","stages","enter","explore-stages","diagnostic","retake"].includes(action)){studentActiveLesson=false;state.page="student";writeRoute(false);render(true);if(window.scrollTo)window.scrollTo({top:0,behavior:"auto"});return;}
+if(action==="matrix-jump"&&!studentMode&&state.page==="effectiveness-matrix"){const id=t.dataset.matrixTarget;if(!/^(main-title|matrix-[a-z-]+)$/.test(id||""))return;const target=$("#"+id);if(!target)return;target.focus?.({preventScroll:true});target.scrollIntoView?.({block:"start"});return;}
 if(action==="skip-main"){const main=$("#main-content");if(main?.focus)main.focus({preventScroll:true});return}
-if(["home","courses","about","curriculum","teacher-guides","educators","snapshot","profile","stages"].includes(action)){goto(action);return}
+if(["home","courses","about","curriculum","teacher-guides","educators","effectiveness-matrix","snapshot","profile","stages"].includes(action)){goto(action);return}
 if(action==="copy-student"){
  const status=$("#link-status"),field=$("#student-link");
  const url=new URL(t.dataset.link,window.location.href).href;
@@ -1267,7 +1268,7 @@ if(state.gradeChosen){if(!readRoute()||state.page==="welcome")state.page="home";
 const shared=initialHash.match(/^#\/lesson\/(\d+)-([A-Z]\d+)$/);
 if(shared&&LESSON_BY_ID[shared[1]+"-"+shared[2]]){pendingSharedLesson=shared[1]+"-"+shared[2];state.grade=+shared[1];}
 else{const requested=initialHash.match(/^#\/(?:grade\/|lesson\/)(\d+)/);if(requested&&GRADES[requested[1]])state.grade=+requested[1];}
-state.page=initialHash==="#/curriculum"?"curriculum":initialHash==="#/educators"?"educators":initialHash==="#/teacher-guides"?"teacher-guides":initialHash==="#/about"?"about":"welcome";}
+state.page=initialHash==="#/curriculum"?"curriculum":initialHash==="#/educators"?"educators":initialHash==="#/teacher-guides"?"teacher-guides":initialHash==="#/about"?"about":initialHash==="#/effectiveness-matrix"?"effectiveness-matrix":"welcome";}
 if(state.page==="diagnostic"&&!diagnosticRun)diagnosticRun={grade:state.grade,index:0,answers:Array(6).fill(null)};
 }
 render();
