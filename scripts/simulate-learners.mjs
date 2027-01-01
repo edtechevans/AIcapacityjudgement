@@ -8,14 +8,14 @@ import {join} from "node:path";
 import {runInContext,createContext} from "node:vm";
 const root=join(import.meta.dirname,"..");
 const read=p=>readFileSync(join(root,p),"utf8");
-const contentFiles=["curriculum.js","learning-data.js",...[6,7,8,9,10].map(x=>"content/grade"+x+".js"),"content/learning-scaffolds.js","content/investigations.js","content/labs.js","content/performance.js","content/senior-curriculum.js","content/senior-projects.js","content/senior-labs.js","content/representation-lab.js","content/progression.js","content/student-readings.js","content/student-projects.js","content/v21-interactions.js","content/read-aloud.js","content/elementary-data.js","content/public-curriculum.js"];
+const contentFiles=["curriculum.js","learning-data.js",...[6,7,8,9,10].map(x=>"content/grade"+x+".js"),"content/learning-scaffolds.js","content/investigations.js","content/labs.js","content/performance.js","content/senior-curriculum.js","content/senior-projects.js","content/senior-labs.js","content/representation-lab.js","content/progression.js","content/student-readings.js","content/student-projects.js","content/v21-interactions.js","content/reading-tools.js","content/elementary-data.js","content/public-curriculum.js"];
 function content(context){for(const f of contentFiles)runInContext(read(f),context,{filename:f});return runInContext("({ELEMENTARY_MODULES,STUDENT_PROJECTS,LESSONS,GRADES,STRANDS,TRACKS,LESSON_BY_ID,ACTIVITIES,DIAGNOSTICS,KNOWLEDGE,LEARNING_SCAFFOLDS,LEARNING_LABS,V21_APPLY,V21_TRANSFER,V21_SYNTHESIS,V21_GRADE_DEMAND})",context)}
 const DATA=content(createContext({}));
 let verified=0;
 function checkTools(html){
  if(!/class="(lesson-panel|lesson-shell)"/.test(html))return;
  assert.equal(html.split('class="reading-tools ').length,2);
- for(let v of ['Text size','>Listen<','data-voice-stop hidden','<summary>Key words</summary>','id="voice-status"','class="module-id">'+id+'<','aria-label="Lesson stages"'])assert.ok(html.includes(v),id+" "+v);
+ for(let v of ['Text size','<summary>Key words</summary>','class="module-id">'+id+'<','aria-label="Lesson stages"'])assert.ok(html.includes(v),id+" "+v);
  verified++;
 }
 function app(seed={},hash=""){
@@ -239,7 +239,7 @@ function checkHome(html,final){
 function boot(store){
  const hooks={},el={innerHTML:'',querySelector:()=>null,addEventListener(k,fn){hooks[k]=fn}};
  const ctx=createContext({window:{scrollTo(){},addEventListener(){}},URLSearchParams,location:{search:'?grade='+grade},document:{getElementById:()=>el},localStorage:{getItem:k=>store[k],setItem:(k,v)=>store[k]=v},stopLearningVoice(){},MODULES:DATA.ELEMENTARY_MODULES});
- runInContext(read("content/read-aloud.js"),ctx);runInContext(read("content/certificate.js"),ctx);runInContext(read("content/student-mode.js"),ctx);runInContext(elementarySource,ctx);
+ runInContext(read("content/reading-tools.js"),ctx);runInContext(read("content/certificate.js"),ctx);runInContext(read("content/student-mode.js"),ctx);runInContext(elementarySource,ctx);
  return {tap:d=>{item.events++;hooks.click({target:{closest:()=>({dataset:d})}});checkTools(el.innerHTML)},get html(){return el.innerHTML}};
 }
 function primary(m){

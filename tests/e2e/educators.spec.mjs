@@ -13,7 +13,7 @@ async function moduleData(page,id){
 async function answer(page,key,task){
  await expect(page.locator(".reading-tools")).toHaveCount(1);
  await expect(page.locator(".reading-tools summary")).toHaveText("Key words");
- await expect(page.locator("[data-voice-stop]")).toBeHidden();
+ await expect(page.locator("[data-voice-stop], [data-action=listen]")).toHaveCount(0);
  if(task.kind==="single"){
   const correct=task.options.findIndex(x=>x[1]===1);
   await page.locator('[data-edu-single="'+correct+'"][data-edu-task="'+key+'"]').click();

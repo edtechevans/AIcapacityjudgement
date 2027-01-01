@@ -26,7 +26,7 @@ For structured coverage sample:
 3. Grade 8 B2 algorithmic ranking; change objective and weighting; interpret source variety.
 4. Grade 9 A1 evidence and edge-case testing; Grade 9 B1 chatbot boundary scenario.
 5. Grade 10 A3 independent capstone, project creation steps, supported expression formats and unseen transfer.
-6. All shared flows: diagnostics, wrong answers, help/stretch, export, import failure, progress reset confirmation, keyboard skip, mobile navigation, read-aloud and local-only privacy note.
+6. All shared flows: diagnostics, wrong answers, help/stretch, export, import failure, progress reset confirmation, keyboard skip, mobile navigation and local-only privacy note.
 
 The evaluator must inspect representative page types **and complete processes** rather than only the first screen or a single static hash route. Record technologies used and anything that is not accessibility-supported.
 
@@ -37,7 +37,7 @@ The evaluator must inspect representative page types **and complete processes** 
 - VoiceOver on iOS/iPadOS with touch and an Android TalkBack pathway when available
 - 200% and 400% browser zoom, 320 CSS-pixel reflow at expected 400% zoom and increased text spacing
 - Reduced motion, high contrast, keyboard focus with sticky navigation
-- English locale and any supplied language alternatives; audio/read-aloud settings
+- English locale and any supplied language alternatives
 - No live AI service to confirm equivalent offline paths
 
 ## Evidence convention
@@ -47,7 +47,7 @@ For each criterion record **Pass / Fail / Not Applicable / Not Tested**, the aff
 | WCAG 2.2 criterion | Level | Main manual audit evidence | Result |
 | --- | --- | --- | --- |
 | 1.1.1 Non-text Content | A | Image alt text, logo, instructional images, icon-only controls | Not tested |
-| 1.2.1–1.2.3 Audio/Video alternatives | A | Applicable if recordings/video are added; inspect read-aloud | Not tested |
+| 1.2.1–1.2.3 Audio/Video alternatives | A | Applicable if recordings/video are added | Not tested |
 | 1.2.4–1.2.5 Captions/Audio description | AA | Applicable to any synced media | Not tested |
 | 1.3.1 Info and Relationships | A | Semantic headers, labels, table/caption structure, error/status relationships | Not tested |
 | 1.3.2 Meaningful Sequence | A | DOM and screen-reader reading order, responsive reflow | Not tested |
@@ -55,7 +55,7 @@ For each criterion record **Pass / Fail / Not Applicable / Not Tested**, the aff
 | 1.3.4 Orientation | AA | Portrait/landscape available without forced orientation | Not tested |
 | 1.3.5 Identify Input Purpose | AA | Any applicable personal-info inputs support programmatic purpose | Not tested |
 | 1.4.1 Use of Color | A | Correct/wrong, strands and ranking outcomes work without colour | Not tested |
-| 1.4.2 Audio Control | A | Device read-aloud can be stopped/controlled if automatically playing | Not tested |
+| 1.4.2 Audio Control | A | No built-in playback controls or automatically playing audio | Not tested |
 | 1.4.3 Contrast (Minimum) | AA | 4.5:1 normal, 3:1 large text including interactive states | Not tested |
 | 1.4.4 Resize Text | AA | 200% zoom/readability and no clipped content | Not tested |
 | 1.4.5 Images of Text | AA | Learning text is actual text where possible | Not tested |

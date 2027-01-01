@@ -42,7 +42,7 @@ function glyph(name,cls=""){return '<svg class="glyph '+cls+'" viewBox="0 0 48 4
 const theme=m=>THEMES[m.grade+"-"+m.code]||[["question","Think"],["eye","Explore"],["pencil","Try"]];
 function art(m){return '<div class="concept-art" aria-hidden="true">'+theme(m).map(([g,label])=>'<div class="art-tile">'+glyph(g)+'<span>'+esc(label)+'</span></div>').join("")+'</div>';}
 
-function shell(content,focus=true,focusId="heading"){stopLearningVoice();
+function shell(content,focus=true,focusId="heading"){
  const keepWords=!focus&&root.querySelector(".reading-tools details[open]");
  root.innerHTML='<header><div class="bar"><div class="brand"><img src="./assets/brand/mark.svg" alt="">'+(guide?"AI Capacity × Judgement":"My Learning")+'</div><span class="grade">'+(guide?"Teaching guide":'Grade '+grade+(preview?' · Preview':''))+'</span>'+(preview||guide?'<a class="action" href="'+(guide?"./?guideGrade="+grade+"#/teacher-guides":params.get("returnGuide")==="1"?guidePath(params.get("module")||params.get("guideModule")?.split("-")[1]):params.get("returnCurriculum")==="1"?"./?curriculumGrade="+grade+"#/curriculum":"./#/home")+'">Exit '+(guide?"guide":"preview")+'</a>':'')+'</div></header><main class="main" id="main" tabindex="-1">'+content+'</main>';
  if(keepWords){const words=root.querySelector(".reading-tools details");if(words)words.open=true;}
@@ -96,7 +96,7 @@ function move(n){step=n;chosen=null;feedback=false;if(!review){const r=record(ac
 root.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const d=t.dataset;
  if("certificate" in d){window.GradeCertificate?.open(grade,gradeRecords());return;}
  if("reading" in d){large=!large;updateSize();t.setAttribute?.("aria-pressed",String(large));if(!preview&&!guide){try{localStorage.setItem("aicj-elementary-size",large?"large":"standard");}catch(_){}}return;}
- if("listen" in d){readLearningStep(root.querySelector(".lesson-workspace"));return;}if("stop" in d){stopLearningVoice();return;}if("home" in d){returnHome();return;}
+ if("home" in d){returnHome();return;}
  if(d.open){if(!preview)window.history?.replaceState({},"",path(grade)+"&module="+d.open);open(d.open);return;}if(!active)return;const r=record(active);
  if("complete" in d){
   if(review||step!==active.questions.length||!active.questions.every((q,i)=>r.passed[i]===true))return;

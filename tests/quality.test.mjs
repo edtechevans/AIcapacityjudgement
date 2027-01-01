@@ -5,7 +5,7 @@ import {join} from "node:path";
 import {runInContext,createContext} from "node:vm";
 const root=join(import.meta.dirname,"..");
 const read=p=>readFileSync(join(root,p),"utf8");
-const contentFiles=["curriculum.js","learning-data.js",...[6,7,8,9,10].map(x=>"content/grade"+x+".js"),"content/learning-scaffolds.js","content/investigations.js","content/labs.js","content/performance.js","content/senior-curriculum.js","content/senior-projects.js","content/senior-labs.js","content/representation-lab.js","content/progression.js","content/student-readings.js","content/student-projects.js","content/v21-interactions.js","content/read-aloud.js","content/elementary-data.js","content/public-curriculum.js"];
+const contentFiles=["curriculum.js","learning-data.js",...[6,7,8,9,10].map(x=>"content/grade"+x+".js"),"content/learning-scaffolds.js","content/investigations.js","content/labs.js","content/performance.js","content/senior-curriculum.js","content/senior-projects.js","content/senior-labs.js","content/representation-lab.js","content/progression.js","content/student-readings.js","content/student-projects.js","content/v21-interactions.js","content/reading-tools.js","content/elementary-data.js","content/public-curriculum.js"];
 function content(context){for(const f of contentFiles)runInContext(read(f),context,{filename:f});return runInContext("({STUDENT_READINGS,STUDENT_CASES,STUDENT_PROJECTS,LESSONS,GRADES,STRANDS,TRACKS,LESSON_BY_ID,ACTIVITIES,DIAGNOSTICS,KNOWLEDGE,LEARNING_SCAFFOLDS,LEARNING_LABS,V21_APPLY,V21_TRANSFER,V21_SYNTHESIS,V21_GRADE_DEMAND})",context)}
 const DATA=content(createContext({}));
 function app(seed={},hash=""){
@@ -442,7 +442,7 @@ test("every elementary lesson can resume, finish and reopen for review",()=>{
   const start=()=>{
     const hooks={},el={innerHTML:"",querySelector:()=>null,addEventListener(k,fn){hooks[k]=fn}};
     const ctx=createContext({window:{scrollTo(){},addEventListener(){}},URLSearchParams,location:{search:"?grade="+m.grade+"&module="+m.code},document:{getElementById:()=>el},localStorage:{getItem:k=>store[k],setItem:(k,v)=>store[k]=v},stopLearningVoice(){},MODULES:data.ELEMENTARY_MODULES});
-    runInContext(read("content/read-aloud.js"),ctx);
+    runInContext(read("content/reading-tools.js"),ctx);
     runInContext(read("content/certificate.js"),ctx);runInContext(read("content/effectiveness-matrix.js"),ctx);runInContext(read("content/student-mode.js"),ctx);runInContext(source,ctx);
     const verify=()=>verifyLesson(el.innerHTML,m.grade+"-"+m.code,true);
     verify();
@@ -450,7 +450,7 @@ test("every elementary lesson can resume, finish and reopen for review",()=>{
   };
   let ui=start();
   assert.ok(m.opening && ui.html.includes(m.opening),m.grade+"-"+m.code+" opening");
-  assert.match(ui.html,/data-listen>Listen/);
+  assert.doesNotMatch(ui.html,/data-listen|data-voice-stop/);
   ui.tap({complete:1});
   assert.ok(!JSON.parse(store[key])[m.code].completed);
   ui.tap({next:1});
@@ -585,7 +585,7 @@ test("the park review accepts the missing butterfly total and keeps the learnerâ
 
 function verifyLesson(html,id,early=false){
  assert.equal(html.split('class="reading-tools ').length,2,id);
- for(const marker of ['>Text size<','>Listen<','data-voice-stop hidden','<summary>Key words</summary>','id="voice-status"','class="module-id">'+id+'<','aria-label="Lesson stages"']){
+ for(const marker of ['>Text size<','<summary>Key words</summary>','class="module-id">'+id+'<','aria-label="Lesson stages"']){
   assert.ok(html.includes(marker),id+" missing "+marker);
  }
  assert.doesNotMatch(html,/undefined|NaN/);
@@ -666,11 +666,11 @@ test("all 80 educator decisions keep the reading tools through choices, retries 
  const window={addEventListener(){},scrollTo(){}},hooks={},store={};
  const document={documentElement:{dataset:{}},querySelector(){return null},addEventListener(k,f){hooks[k]=f}};
  const ctx=createContext({window,document,localStorage:{getItem:k=>store[k],setItem:(k,v)=>store[k]=v}});
- for(const name of ["read-aloud","educator-v4-data","educators"])runInContext(read("content/"+name+".js"),ctx);
+ for(const name of ["reading-tools","educator-v4-data","educators"])runInContext(read("content/"+name+".js"),ctx);
  let checks=0;
  const show=()=>{
   const html=window.renderEducators();
-  for(const marker of ["reading-tools",">Text size<",">Listen<","data-voice-stop hidden","<summary>Key words</summary>"])assert.ok(html.includes(marker),marker);
+  for(const marker of ["reading-tools",">Text size<","<summary>Key words</summary>"])assert.ok(html.includes(marker),marker);
   assert.equal((html.match(/data-edu-stage="/g)||[]).length,5);
   return html;
  };
@@ -850,7 +850,7 @@ test("educators are warned before answering if the browser cannot save",()=>{
   const document={documentElement:{dataset:{}},querySelector(){return null},addEventListener(k,f){hooks[k]=f}};
   const localStorage={getItem(){if(blockedRead)throw Error("restricted");return null},setItem(){throw Error("no space")}};
   const ctx=createContext({window,document,localStorage});
-  for(const name of ["read-aloud","educator-v4-data","educators"])runInContext(read("content/"+name+".js"),ctx);
+  for(const name of ["reading-tools","educator-v4-data","educators"])runInContext(read("content/"+name+".js"),ctx);
   const click=dataset=>hooks.click({preventDefault(){},target:{closest:()=>({dataset})}});
   click({educatorOpen:"c1"});
   assert.match(window.renderEducators(),/role="alert"[^>]*>This browser cannot save/);
@@ -971,7 +971,7 @@ test("Effectiveness Matrix is a public reference with all seven conditions and m
   assert.ok(reading.includes('<strong>'+outcome+'.</strong>'),id);
   assert.match(reading,/<p class="matrix-question">[^<]+<\/p><p>[^<]+<\/p><p>[^<]+<\/p>/);
   assert.match(reading,/If this condition is missing/);
-  assert.ok(card.includes('aria-controls="matrix-'+id+'-reading"'));
+  assert.doesNotMatch(card,/matrix-listen|data-voice-stop/);
   assert.ok(card.includes('class="matrix-subtitle">'+subtitle+'</span>'));
   assert.ok(card.includes('aria-expanded="false" aria-controls="matrix-'+id+'-panel"'));
   assert.ok(card.includes('id="matrix-'+id+'-panel" hidden'));
@@ -986,7 +986,7 @@ test("Effectiveness Matrix is a public reference with all seven conditions and m
  for(const [,id] of h.html.matchAll(/(?:aria-controls|aria-labelledby|data-matrix-target)="([^"]+)"/g)){
   assert.ok(ids.includes(id),"Missing matrix target "+id);
  }
- assert.equal((h.html.match(/data-action="matrix-listen"/g)||[]).length,11);
+ assert.doesNotMatch(h.html,/matrix-listen|data-voice-stop|matrix-audio/);
  assert.doesNotMatch(h.html,/example|matrix-story|matrix-sides|playground|East Gate|Friday|Â°C|matrix-teacher|matrix-student-item/i);
  assert.match(h.html,/Is this information mine to share\?/);
  assert.match(h.html,/Am I allowed to use AI for this task\?/);
@@ -1059,11 +1059,11 @@ test("Every full and compact Matrix cell links its condition to the correct outc
  }
 });
 
-test("Matrix rows open independently, stop hidden audio and support reading all seven",()=>{
+test("Matrix rows open independently, support expanding and collapsing all seven",()=>{
  const all={textContent:"Expand all",closest:q=>q===".matrix-index"?guide:null};
- let focused,stops=0;
+ let focused;
  const rows=Array.from({length:7},(_,id)=>({
-  expanded:"false",panel:{hidden:true,stop:{hidden:true},querySelector(){return this.stop}},
+  expanded:"false",panel:{hidden:true},
   getAttribute(k){return k==="aria-controls"?id:this.expanded},
   setAttribute(k,value){assert.equal(k,"aria-expanded");this.expanded=value},
   closest(q){return q===".matrix-index"?guide:{querySelector:()=>this}},
@@ -1071,16 +1071,15 @@ test("Matrix rows open independently, stop hidden audio and support reading all 
  }));
  const guide={querySelector:()=>all,querySelectorAll:()=>rows};
  const window={innerHeight:800};
- const ctx=createContext({window,document:{getElementById:id=>rows[id].panel},stopLearningVoice(){stops++}});
+ const ctx=createContext({window,document:{getElementById:id=>rows[id].panel}});
  runInContext(read("content/effectiveness-matrix.js"),ctx);
  const toggle=window.toggleMatrixCondition;
  for(const row of rows){
   toggle(row);assert.equal(row.expanded,"true");assert.equal(row.panel.hidden,false);assert.equal(focused,row);
  }
  assert.equal(all.textContent,"Collapse all");
- rows[2].panel.stop.hidden=false;
  toggle({closest:q=>rows[2].closest(q)});
- assert.equal(stops,1);assert.equal(focused,rows[2]);assert.equal(rows[2].panel.hidden,true);
+ assert.equal(focused,rows[2]);assert.equal(rows[2].panel.hidden,true);
  assert.equal(rows.filter(r=>!r.panel.hidden).length,6);
  assert.equal(all.textContent,"Expand all");
  toggle(all);assert.ok(rows.every(r=>!r.panel.hidden));
@@ -1088,31 +1087,16 @@ test("Matrix rows open independently, stop hidden audio and support reading all 
  assert.equal(all.textContent,"Expand all");
 });
 
-test("the shared guide reads only the selected passage and stops when switching sections",()=>{
- const makeGroup=()=>{
-  const status={isConnected:true,textContent:""},stop={hidden:true};
-  return {status,stop,querySelector:s=>s==="[data-voice-stop]"?stop:status};
- };
- const first=makeGroup(),second=makeGroup(),lesson=makeGroup(),spoken=[];
- const speech={getVoices:()=>[{lang:"en",localService:false}],speak:part=>spoken.push(part),cancel(){}};
- const window={addEventListener(){},speechSynthesis:speech,SpeechSynthesisUtterance:class{constructor(text){this.text=text}}};
- const document={getElementById:()=>lesson.status,querySelector:()=>lesson.stop};
- const ctx=createContext({window,document});
- runInContext(read("content/read-aloud.js"),ctx);
- ctx.readLearningStep({innerText:"Test"},first);
- assert.match(first.status.textContent,/No English voice/);
- assert.equal(spoken.length,0);
- speech.getVoices=()=>[{lang:"en-GB",localService:true}];
- ctx.readLearningStep({innerText:"One. Extra."},first);
- assert.equal(first.stop.hidden,false);
- ctx.readLearningStep({innerText:"Two."},second);
- assert.equal(first.stop.hidden,true);assert.equal(first.status.textContent,"");
- assert.equal(second.stop.hidden,false);
- spoken[0].onend();
- assert.deepEqual(spoken.map(s=>s.text),["One.","Two."]);
- ctx.stopLearningVoice();
- assert.equal(second.stop.hidden,true);assert.equal(second.status.textContent,"");
- ctx.readLearningStep({innerText:"Lesson."});
- assert.equal(lesson.stop.hidden,false);spoken.at(-1).onend();
- assert.equal(lesson.stop.hidden,true);
+test("Reading tools offer text size and vocabulary without speech controls",()=>{
+ const ctx=createContext({});
+ runInContext(read("content/reading-tools.js"),ctx);
+ for(const early of [true,false]){
+  const html=ctx.readingTools("<summary>Key words</summary>",true,early);
+  assert.match(html,/Text size/);
+  assert.match(html,/Key words/);
+  assert.equal((html.match(/<button/g)||[]).length,1);
+ }
+ for(const path of ["app.js","elementary-app.js","content/reading-tools.js","content/educators.js","content/effectiveness-matrix.js"]){
+  assert.doesNotMatch(read(path),/speechSynthesis|readLearningStep|stopLearningVoice|>Listen<|data-voice-stop/i);
+ }
 });

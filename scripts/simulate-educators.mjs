@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {createContext, Script} from "node:vm";
-const files=["read-aloud","certificate","educator-v4-data","educators"].map(name=>
+const files=["reading-tools","certificate","educator-v4-data","educators"].map(name=>
  new Script(readFileSync(new URL("../content/"+name+".js",import.meta.url),"utf8"),{filename:name+".js"}));
 const key="aicj-educator-progress-v41";
 function start(store,blocked=false){

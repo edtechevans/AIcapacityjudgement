@@ -175,7 +175,7 @@ function moduleView(){
  (pending&&stage==="transfer"?'<section class="educator-finish"><h2>All checks passed</h2><p>Confirm completion to save this module and return to the educator course.</p><button class="btn" type="button" data-edu-finish>Complete module</button></section>':"")+
  (finished?'<section class="educator-finish" role="status"><strong>✓ Module completed</strong><p>Your credit stays in place when you practise again.</p><button type="button" class="btn" data-edu-home>Return to educator course</button></section>':"")+'</main>';
 }
-function rerender(selector){if(typeof stopLearningVoice==="function")stopLearningVoice();if(typeof window.refreshEducators==="function")window.refreshEducators();if(selector==="#main-title"&&typeof window.scrollTo==="function")window.scrollTo({top:0,behavior:"auto"});if(selector){const target=document.querySelector(selector);if(target&&typeof target.focus==="function")try{target.focus({preventScroll:true})}catch(_){target.focus()}}}
+function rerender(selector){if(typeof window.refreshEducators==="function")window.refreshEducators();if(selector==="#main-title"&&typeof window.scrollTo==="function")window.scrollTo({top:0,behavior:"auto"});if(selector){const target=document.querySelector(selector);if(target&&typeof target.focus==="function")try{target.focus({preventScroll:true})}catch(_){target.focus()}}}
 function attempt(key){
  if(!selected)return;const match=moduleData(selected);if(!match)return;
  const {module:m}=match,r=record(selected),stage=STAGES[r.stage]||"learn";

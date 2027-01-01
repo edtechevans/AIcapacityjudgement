@@ -30,7 +30,7 @@ Learner writing is deliberately **not auto-scored**. For students who cannot use
 ## What the student actually learns in every module
 
 The learning sequence is deliberately **explanation-first**:
-1. **Learn:** Three concept explanations with an optional device read-aloud, vocabulary and a short formative retrieval check.
+1. **Learn:** Three concept explanations, vocabulary and a short formative retrieval check.
 2. **Model:** Compare an inadequate approach with a better one and discuss what changed and why.
 3. **Practise:** Complete a guided interactive activity, including explaining choices for decisions, evidence evaluation and prompt comparison.
 4. **Apply:** Choose a relevant audience and challenge, select an appropriate mode of expression, make or test something authentic, and explain feedback and revision.

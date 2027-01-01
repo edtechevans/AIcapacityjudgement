@@ -122,25 +122,14 @@ test("changing grades, optional check-in, review, changing an alias and clearing
   expect(await p.evaluate(()=>localStorage.getItem("aicj-studio-v2"))).toBeNull();
  }
 });
-test("both curriculum shortcuts focus the explorer and the read-aloud controls start and stop a local voice",async({page})=>{
- await page.addInitScript(()=>{
-  Object.defineProperty(window,"speechSynthesis",{value:{
-   getVoices:()=>[{localService:true,lang:"en-GB"}],
-   speak:s=>window.spoken=s.text,
-   cancel:()=>window.spoken=null
-  }});
-  window.SpeechSynthesisUtterance=class {constructor(text){this.text=text}};
- });
+test("curriculum shortcuts focus the explorer and lessons retain text controls",async({page})=>{
  await page.goto("/#/curriculum");
  for(const shortcut of await action(page,"curriculum-jump").all()){
   await shortcut.click();
   await expect(page.locator("#curriculum-explorer-heading")).toBeFocused();
  }
  await page.goto("/#/student/8/A2");
- await action(page,"listen").click();
- await expect(action(page,"stop-listen")).toBeVisible();
- expect(await page.evaluate(()=>window.spoken)).toBeTruthy();
- await action(page,"stop-listen").click();
- expect(await page.evaluate(()=>window.spoken)).toBeNull();
- await expect(action(page,"stop-listen")).toBeHidden();
+ await expect(page.locator(".reading-tools")).toBeVisible();
+ await expect(page.locator(".reading-tools button")).toHaveText("Text size");
+ await expect(page.locator("[data-voice-stop], [data-action=listen]")).toHaveCount(0);
 });

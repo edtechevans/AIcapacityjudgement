@@ -208,7 +208,7 @@ The [Future-Readiness UI/UX Review](docs/FUTURE_READY_UI_REVIEW.md) contains the
 
 All **30 modules** across G6–10 now teach substantive content **before** assessment. Each module has:
 
-1. **Learn:** Three sequential concept explanations, optional local read-aloud, key vocabulary and a short retrieval check with corrective feedback.
+1. **Learn:** Three sequential concept explanations, key vocabulary and a short retrieval check with corrective feedback.
 2. **Model:** A relevant situation and a comparison between a weaker approach and a more considered response, with an explanation of the reasoning.
 3. **Practise:** An interactive classification, evidence, decision, prompt or sequencing activity, with feedback; selection-based tasks require students to explain their choices.
 4. **Apply:** Two authentic contexts to choose from, a choice of written, visual or discussion format, and a guided five-part work record (purpose, AI-use decision, evidence plan, created/tested work sample, and feedback/revision).

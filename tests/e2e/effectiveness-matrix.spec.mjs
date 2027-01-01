@@ -37,7 +37,7 @@ test("one public matrix guide, seven shared explanations, both posters and PDF a
   await expect(item).toHaveAttribute("aria-expanded","true");
   await expect(panel.locator(".matrix-question")).toBeVisible();
   await expect(panel.locator(".matrix-risk")).toBeVisible();
-  await expect(panel.getByRole("button",{name:/Listen to/})).toHaveAttribute("aria-controls",id.replace(/-panel$/,"-reading"));
+  await expect(panel.locator("[data-voice-stop], [data-action=matrix-listen]")).toHaveCount(0);
   await panel.getByRole("button",{name:/Close /}).click();
   await expect(item).toBeFocused();
   await expect(panel).toBeHidden();
