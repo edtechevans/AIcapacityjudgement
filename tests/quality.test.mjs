@@ -956,22 +956,26 @@ test("Effectiveness Matrix is a public reference with all seven conditions and m
  assert.match(h.html,/<h1[^>]*>AI Effectiveness Matrix<\/h1>/);
  assert.match(h.html,/data-action="effectiveness-matrix" aria-current="page">Effectiveness Matrix/);
  const mapping=[
-  ["purpose","Wasted effort"],["delegation","Overreliance"],
-  ["context","Faulty assumptions"],["direction","Misalignment"],
-  ["tool-fit","Unreliable results"],["evaluation","False confidence"],
-  ["ownership","Lack of accountability"]
+  ["purpose","My goal","Wasted effort"],["delegation","My role","Overreliance"],
+  ["context","Key details","Faulty assumptions"],["direction","My instructions","Misalignment"],
+  ["tool-fit","Choosing a tool","Unreliable results"],["evaluation","Checking the answer","False confidence"],
+  ["ownership","My responsibility","Lack of accountability"]
  ];
  assert.equal((h.html.match(/class="matrix-condition"/g)||[]).length,7);
  assert.equal((h.html.match(/class="matrix-risk"/g)||[]).length,7);
- for(const [id,outcome] of mapping){
-  assert.match(h.html,new RegExp('data-matrix-target="matrix-'+id+'"'));
+ assert.equal((h.html.match(/class="matrix-subtitle"/g)||[]).length,7);
+ assert.match(h.html,/data-action="matrix-all" aria-controls="matrix-rows">Expand all/);
+ for(const [id,subtitle,outcome] of mapping){
   const card=h.html.split('id="matrix-'+id+'"')[1].split('</section>')[0];
   const reading=card.split('id="matrix-'+id+'-reading">')[1];
   assert.ok(reading.includes('<strong>'+outcome+'.</strong>'),id);
   assert.match(reading,/<p class="matrix-question">[^<]+<\/p><p>[^<]+<\/p><p>[^<]+<\/p>/);
   assert.match(reading,/If this condition is missing/);
   assert.ok(card.includes('aria-controls="matrix-'+id+'-reading"'));
-  assert.ok(card.includes('data-matrix-target="matrix-conditions"'));
+  assert.ok(card.includes('class="matrix-subtitle">'+subtitle+'</span>'));
+  assert.ok(card.includes('aria-expanded="false" aria-controls="matrix-'+id+'-panel"'));
+  assert.ok(card.includes('id="matrix-'+id+'-panel" hidden'));
+  assert.ok(card.includes('data-action="matrix-fold"'));
  }
  assert.match(h.html,/Informed action/);assert.match(h.html,/Deeper learning/);
  assert.equal((h.html.match(/<main /g)||[]).length,1);
@@ -1006,6 +1010,35 @@ test("Effectiveness Matrix is a public reference with all seven conditions and m
  await g.click({action:"effectiveness-matrix"});
  assert.match(g.html,/The seven conditions explained/);
  assert.equal(g.storage["aicj-studio-v2"],progress);
+});
+
+test("Matrix rows open independently, stop hidden audio and support reading all seven",()=>{
+ const all={textContent:"Expand all",closest:q=>q===".matrix-index"?guide:null};
+ let focused,stops=0;
+ const rows=Array.from({length:7},(_,id)=>({
+  expanded:"false",panel:{hidden:true,stop:{hidden:true},querySelector(){return this.stop}},
+  getAttribute(k){return k==="aria-controls"?id:this.expanded},
+  setAttribute(k,value){assert.equal(k,"aria-expanded");this.expanded=value},
+  closest(q){return q===".matrix-index"?guide:{querySelector:()=>this}},
+  focus(){focused=this},getBoundingClientRect(){return {top:100,bottom:180}}
+ }));
+ const guide={querySelector:()=>all,querySelectorAll:()=>rows};
+ const window={innerHeight:800};
+ const ctx=createContext({window,document:{getElementById:id=>rows[id].panel},stopLearningVoice(){stops++}});
+ runInContext(read("content/effectiveness-matrix.js"),ctx);
+ const toggle=window.toggleMatrixCondition;
+ for(const row of rows){
+  toggle(row);assert.equal(row.expanded,"true");assert.equal(row.panel.hidden,false);assert.equal(focused,row);
+ }
+ assert.equal(all.textContent,"Collapse all");
+ rows[2].panel.stop.hidden=false;
+ toggle({closest:q=>rows[2].closest(q)});
+ assert.equal(stops,1);assert.equal(focused,rows[2]);assert.equal(rows[2].panel.hidden,true);
+ assert.equal(rows.filter(r=>!r.panel.hidden).length,6);
+ assert.equal(all.textContent,"Expand all");
+ toggle(all);assert.ok(rows.every(r=>!r.panel.hidden));
+ toggle(all);assert.ok(rows.every(r=>r.panel.hidden&&r.expanded==="false"));
+ assert.equal(all.textContent,"Expand all");
 });
 
 test("the shared guide reads only the selected passage and stops when switching sections",()=>{

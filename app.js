@@ -1127,6 +1127,9 @@ if(action==="student-preview-menu"){studentPickerOpen=!studentPickerOpen;display
 if(action==="student-preview"){const chosen=Number(t.dataset.studentGrade||6);if(chosen===4||chosen===5){window.location.assign("./elementary.html?grade="+chosen+"&preview=1");return;}enterStudentView(true,chosen);writeRoute(false);render(true);if(window.scrollTo)window.scrollTo({top:0,behavior:"auto"});return;}
 if(action==="student-exit"){exitStudentPreview();return;}
 if(studentMode&&["home","courses","about","curriculum","teacher-guides","educators","effectiveness-matrix","snapshot","profile","stages","enter","explore-stages","diagnostic","retake"].includes(action)){studentActiveLesson=false;state.page="student";writeRoute(false);render(true);if(window.scrollTo)window.scrollTo({top:0,behavior:"auto"});return;}
+if(state.page==="effectiveness-matrix"&&!studentMode&&["matrix-toggle","matrix-fold","matrix-all"].includes(action)){
+ window.toggleMatrixCondition(t);return;
+}
 if(action==="matrix-listen"&&!studentMode&&state.page==="effectiveness-matrix"){
  const section=document.getElementById(t.getAttribute("aria-controls")),controls=t.closest(".matrix-audio");
  if(controls&&section?.closest(".matrix-page"))readLearningStep(section,controls);
