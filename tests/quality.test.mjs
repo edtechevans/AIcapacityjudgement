@@ -994,9 +994,13 @@ test("Effectiveness Matrix is a public reference with all seven conditions and m
  assert.match(h.html,/Lippitt–Knoster Model/);
  assert.doesNotMatch(h.html,/Tim Evans|Developed by/);
  assert.doesNotMatch(h.html,/data-edu-check|data-edu-finish|data-action="check"|<input|<textarea/);
+ assert.equal((h.html.match(/src="\.\/assets\/matrix\//g)||[]).length,1);
+ assert.ok(h.html.indexOf('class="mx-poster"')<h.html.indexOf('id="matrix-live"'));
+ assert.ok(h.html.includes('src="./assets/matrix/effectiveness-matrix.webp"'));
+ assert.ok(h.html.includes('data-mx-return hidden'));
  for(const asset of ["effectiveness-matrix.webp","effectiveness-matrix-student.webp","AI-Effectiveness-Matrix.pdf"]){
   assert.ok(h.html.includes('href="./assets/matrix/'+asset+'"'));
-  assert.ok(!h.html.includes('src="./assets/matrix/'));
+
   assert.ok(readFileSync(join(root,"assets/matrix",asset)).length>1000);
  }
  await h.click({action:"curriculum"});

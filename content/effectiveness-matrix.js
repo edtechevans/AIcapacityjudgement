@@ -47,6 +47,7 @@ const conditions=[
  }
 ];
 const base="./assets/matrix/";
+const external='<svg class="mx-external" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13 17 3M9 3h8v8M5 4H3v13h13v-2"/></svg>';
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const jump=(id,label)=>'<button type="button" class="matrix-jump" data-action="matrix-jump" data-matrix-target="'+id+'">'+escape(label)+'</button>';
 // Row 0 has all seven conditions. Rows 1–7 each remove one condition.
@@ -57,20 +58,24 @@ const rowLabel=r=>r===0?"All seven in place":conditions[r-1].name+" missing";
 function gridButton(r,k,compact=false){
  const c=conditions[k],missing=r===k+1,header=r===-1;
  const attrs=' type="button" data-mx-row="'+r+'" data-mx-col="'+k+'" aria-haspopup="dialog"'+(compact||header&&k===0?'':' tabindex="-1"');
+ // Let compact buttons take their names directly from the visible text.
+ // Row and outcome context belongs in the description, outside the spoken label.
  if(!c){
   const label=header?"Possible outcome":outcomes[r];
-  return '<button'+attrs+' class="mx-end" aria-label="'+escape(header?label:rowLabel(r)+'. Possible outcome. '+label)+'">'+
-   (compact?'<span>Possible outcome</span>':'')+'<strong>'+escape(label)+'</strong><span aria-hidden="true">›</span></button>';
+  const context=header?'':' aria-description="'+escape(rowLabel(r))+'"';
+  return '<button'+attrs+' class="mx-end"'+context+'>'+
+   (compact?'<span>Possible outcome</span> ':'')+'<strong>'+escape(label)+'</strong><span aria-hidden="true">›</span></button>';
  }
  const name=escape(c.name);
- const title='<strong>'+name+'</strong><span>'+escape(c.subtitle)+'</span>';
+ const title='<strong>'+name+'</strong> <span>'+escape(c.subtitle)+'</span>';
  if(header)return '<button'+attrs+' class="mx-head">'+title+'</button>';
  const status=missing?"Missing":"In place";
- const label=c.name+'. '+status+'. '+(missing?'':rowLabel(r)+'. ')+'Possible outcome. '+outcomes[r];
- return '<button'+attrs+' class="mx-tile '+(missing?'mx-missing':'mx-present')+'" aria-label="'+escape(label)+'">'+
-  (compact?'<span class="mx-label">'+title+'</span>':'')+
-  '<span class="mx-symbol" aria-hidden="true">'+(missing?'×':'✓')+'</span>'+
-  (compact?'<span class="mx-status">'+status+'</span>':missing?'<strong>'+name+'</strong>':'')+'</button>';
+ const context=(missing?'':rowLabel(r)+'. ')+'Possible outcome. '+outcomes[r];
+ const label=compact?'':' aria-label="'+escape(c.name+' '+status)+'"';
+ return '<button'+attrs+' class="mx-tile '+(missing?'mx-missing':'mx-present')+'"'+label+' aria-description="'+escape(context)+'">'+
+  (compact?'<span class="mx-label">'+title+'</span> ':'')+
+  '<span class="mx-symbol" aria-hidden="true">'+(missing?'×':'✓')+'</span> '+
+  (compact?'<span class="mx-status">'+status+'</span><span class="mx-chevron" aria-hidden="true">›</span>':missing?'<strong>'+name+'</strong>':'')+'</button>';
 }
 function compactRow(r){
  return '<div class="mx-choice'+(r?'':' mx-complete')+'">'+gridButton(r,7,true)+conditions.map((c,k)=>gridButton(r,k,true)).join("")+'</div>';
@@ -80,18 +85,19 @@ function liveMatrix(){
  const rows=outcomes.map((o,r)=>'<tr'+(r===0?' class="mx-complete"':'')+'>'+
   conditions.map((c,k)=>'<td>'+gridButton(r,k)+'</td>').join("")+'<th scope="row">'+gridButton(r,7)+'</th></tr>').join("");
  return '<section class="mx-live" id="matrix-live" aria-label="Interactive matrix" tabindex="-1">'+
+  '<h2 id="mx-heading">Interactive matrix</h2>'+
   '<div class="mx-bar"><button type="button" class="mx-mode">View one row</button><p class="mx-wide" id="mx-hint">Select any cell to explore it. Use the arrow keys to move.</p>'+
   '<div class="mx-legend mx-wide"><span><b aria-hidden="true">✓</b> In place</span><span><b aria-hidden="true">×</b> Missing</span></div></div>'+
   '<div class="mx-wide"><table role="grid" aria-label="Seven conditions and possible outcomes" aria-describedby="mx-hint"><colgroup><col span="7"><col class="mx-last"></colgroup><thead><tr>'+header+'</tr></thead><tbody>'+rows+'</tbody></table></div>'+
   '<div class="mx-compact"><label for="mx-select">Which condition is missing?</label>'+
   '<select id="mx-select" aria-controls="mx-single">'+outcomes.map((o,r)=>'<option value="'+r+'">'+(r?escape(conditions[r-1].name):'None. All seven are in place.')+'</option>').join("")+'</select>'+
-  '<p>Select a condition or outcome to read more.</p><div role="status" class="sr-only" id="mx-announcement"></div>'+
+  '<p>Select a condition above to see what could change. Tap a row below for details.</p><div role="status" class="sr-only" id="mx-announcement"></div>'+
   '<div id="mx-single">'+compactRow(0)+'</div></div>'+
-  '<div class="mx-resources"><span>Original graphics</span><a href="'+base+'effectiveness-matrix.webp" target="_blank" rel="noopener">Main graphic ↗</a>'+
-  '<a href="'+base+'effectiveness-matrix-student.webp" target="_blank" rel="noopener">Student graphic ↗</a>'+
+  '<div class="mx-resources"><span>Original graphics</span><a href="'+base+'effectiveness-matrix.webp" target="_blank" rel="noopener">Main graphic'+external+'</a>'+
+  '<a href="'+base+'effectiveness-matrix-student.webp" target="_blank" rel="noopener">Student graphic'+external+'</a>'+
   '<a href="'+base+'AI-Effectiveness-Matrix.pdf" download>Download both matrices (PDF)</a></div>'+
-  '<dialog class="mx-dialog" aria-labelledby="mx-title"><div class="mx-dialog-top"><span id="mx-state"></span><button type="button" data-mx-close autofocus>Close ×</button></div>'+
-  '<div id="mx-reading"><h2 id="mx-title"></h2><div id="mx-copy"></div></div><div class="mx-actions">'+listen("mx-reading","this explanation")+
+  '<dialog class="mx-dialog" aria-labelledby="mx-title" aria-describedby="mx-state"><div class="mx-dialog-top"><span id="mx-state"></span><button type="button" data-mx-close autofocus>Close <span aria-hidden="true">×</span></button></div>'+
+  '<div id="mx-reading"><span class="sr-only" id="mx-spoken" aria-hidden="true"></span><h2 id="mx-title"></h2><div id="mx-copy"></div></div><div class="mx-actions">'+listen("mx-reading","this explanation")+
   '<button type="button" data-mx-more></button></div></dialog></section>';
 }
 function explain(r,k){
@@ -104,7 +110,7 @@ function explain(r,k){
  }else if(!absent){
   parts.push('<p class="mx-note">'+(col?'<strong>Informed action.</strong> ':'')+positive+'</p>');
  }else{
-  if(col&&absent!==col)parts.push('<p><strong>'+escape(col.name)+'</strong> is in place in this row. The missing condition is <strong>'+escape(absent.name)+'</strong>.</p>');
+  if(col&&absent!==col)parts.push('<p><strong>'+escape(col.name)+'</strong> is in place. The risk below relates to <strong>'+escape(absent.name)+'</strong>.</p>');
   parts.push('<p class="mx-note mx-warning">'+(col?'<strong>'+escape(absent.outcome)+'.</strong> ':'')+escape(absent.risk)+'</p>');
  }
  return {state,title,copy:parts.join(""),topic};
@@ -166,6 +172,8 @@ window.mountEffectivenessMatrix=function(root){
  });
  function updateCompact(){
   const r=Number(select.value);
+  // Keep the same row when moving back to the full table.
+  remember(cells[r+1][r===0?0:r-1]);
   root.querySelector("#mx-single").innerHTML=compactRow(r);
   root.querySelector("#mx-announcement").textContent=rowLabel(r)+". Possible outcome. "+outcomes[r]+".";
  }
@@ -188,17 +196,29 @@ window.mountEffectivenessMatrix=function(root){
   if(topic&&target.getAttribute("aria-expanded")!=="true")window.toggleMatrixCondition(target);
   target.focus({preventScroll:true});
   target.scrollIntoView({block:"start",behavior:"instant"});
+  const back=root.closest("main").querySelector("[data-mx-return]");
+  (target.closest(".matrix-condition")?.querySelector(".matrix-panel")||target.closest(".matrix-close")).append(back);
+  back.hidden=false;
+ });
+ root.closest("main").querySelector("[data-mx-return]").addEventListener("click",e=>{
+  stopLearningVoice();
+  const target=origin?.getClientRects().length?origin:grid.getClientRects().length?current:select;
+  e.currentTarget.hidden=true;
+  target.focus({preventScroll:true});
+  target.scrollIntoView({block:"center",behavior:"instant"});
  });
  root.addEventListener("click",e=>{
   const cell=e.target.closest("button[data-mx-col]");
   if(!cell)return;
   stopLearningVoice();
   origin=cell;
-  if(grid.contains(cell))remember(cell);
+  if(!grid.contains(cell))remember(cells[Number(cell.dataset.mxRow)+1][Number(cell.dataset.mxCol)]);
+  else remember(cell);
   const info=explain(Number(cell.dataset.mxRow),Number(cell.dataset.mxCol));
   topic=info.topic;
   dialog.querySelector("#mx-state").textContent=info.state;
   dialog.querySelector("#mx-title").textContent=info.title;
+  dialog.querySelector("#mx-spoken").textContent=info.state+".";
   dialog.querySelector("#mx-copy").innerHTML=info.copy;
   dialog.querySelector('[role="status"]').textContent="";
   more.textContent=topic?"More on "+topic.name:"About informed action";
@@ -266,13 +286,15 @@ window.toggleMatrixCondition=function(control){
 };
 window.renderEffectivenessMatrix=function(){
  return '<main id="main-content" class="page max section matrix-page">'+
- '<header class="matrix-intro"><h1 id="main-title" tabindex="-1">AI Effectiveness Matrix</h1><p>Seven conditions can help you decide when and how to use AI. See what can change when one is missing.</p></header>'+
+ '<header class="matrix-intro"><h1 id="main-title" tabindex="-1">AI Effectiveness Matrix</h1><p>Use the seven conditions to decide when and how to use AI.</p></header>'+
+ '<figure class="mx-poster"><a href="'+base+'effectiveness-matrix.webp" target="_blank" rel="noopener"><span class="mx-crop"><img src="'+base+'effectiveness-matrix.webp" alt="AI Effectiveness Matrix showing the seven conditions and the possible outcomes when one is missing." width="2560" height="1440" fetchpriority="high"></span><span class="mx-zoom">Open full-size graphic'+external+'<span class="sr-only"> in a new tab</span></span></a></figure>'+
  '<div class="matrix-tools">'+jump("matrix-live","Explore the matrix")+jump("matrix-conditions","The seven conditions explained")+'</div>'+
  '<aside class="matrix-safety" aria-label="Before sharing"><div id="matrix-before"><h2>Before you share information with AI</h2><p><strong>Am I allowed to use AI for this task? Is this information mine to share? Who else could be affected?</strong></p><p>Only share information you have permission to use. Keep personal and confidential information private. Even without a name, details can identify someone. If you’re unsure, ask a teacher or colleague before you share.</p></div>'+listen("matrix-before","the sharing guidance")+'</aside>'+
  liveMatrix()+
- '<section class="matrix-usage"><div id="matrix-directions"><h2>How to read the matrix</h2><p><strong>Before you start, begin with Purpose.</strong> Read the seven conditions in order. Each tick (✓) means a condition is in place. The first row shows what all seven can help you do.</p><p><strong>As you work, return to any question.</strong> A change in your goal or the information available can change the kind of help you need.</p><p><strong>If something goes wrong, start with the outcome.</strong> The cross (×) in that row marks a condition worth checking. More than one condition can contribute to the same problem.</p></div>'+listen("matrix-directions","how to read the matrix")+'</section>'+
+ '<section class="matrix-usage"><div id="matrix-directions"><h2>How to read the matrix</h2><p><strong>Start with Purpose.</strong> Read the seven conditions in order. Each tick (✓) means a condition is in place. The first row shows what all seven can help you do.</p><p><strong>As you work, return to any question.</strong> A change in your goal or the information available can change the kind of help you need.</p><p><strong>If something goes wrong, start with the outcome.</strong> The cross (×) in that row marks a condition worth checking. More than one condition can contribute to the same problem.</p></div>'+listen("matrix-directions","how to read the matrix")+'</section>'+
  lookup()+
  '<section class="matrix-close"><div id="matrix-result" tabindex="-1"><h2>Informed action</h2><p>Informed action means making a decision you can explain using the evidence you have. You understand what AI contributed, what you checked yourself and what remains uncertain. Sometimes the evidence is too weak to act on, or the task is better done without AI.</p><p><strong>Deeper learning</strong> means you understand more as a result of the work. You can explain how you reached your conclusion and use that understanding again. The seven conditions support this kind of learning, but they cannot guarantee it.</p></div>'+listen("matrix-result","informed action and deeper learning")+'</section>'+
+ '<button type="button" data-mx-return hidden>Back to my cell ↑</button>'+
  '<div class="matrix-end">'+jump("matrix-conditions","Return to the seven conditions")+jump("matrix-live","Back to the matrix")+'</div>'+
  '<footer class="matrix-credit"><p>Inspired by the Lippitt–Knoster Model for Managing Complex Change. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a></p></footer></main>';
 };

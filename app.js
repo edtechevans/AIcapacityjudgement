@@ -1161,7 +1161,7 @@ if(action==="guest"){if(!state.gradeChosen)gradeTo(state.grade);return}
 if(action==="switch-grade"){if(window.AUTH_CONFIG?.deployment==="sharepoint"){showNotice("Your grade is assigned by your school.");return;}state.gradeChosen=false;state.track="all";state.lessonId="";pendingSharedLesson="";persist();goto("welcome",{replace:true});return}
 if(action==="export-progress"){exportProgress();return}
 if(action==="reading"){state.reading=state.reading==="comfortable"?"standard":"comfortable";persist();
- if(t.closest?.(".reading-tools")){
+ if(t.closest?.(".reading-tools")||state.page==="effectiveness-matrix"){
   document.documentElement.dataset.reading=state.reading;
   const large=state.reading==="comfortable";
   document.querySelectorAll('[data-action="reading"]').forEach(el=>{

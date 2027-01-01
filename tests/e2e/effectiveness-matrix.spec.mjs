@@ -6,7 +6,12 @@ test("one public matrix guide, seven shared explanations, both posters and PDF a
  await expect(page.getByRole("heading",{name:"AI Effectiveness Matrix",exact:true})).toBeVisible();
  await expect(page.locator(".matrix-condition")).toHaveCount(7);
  await expect(page.locator(".matrix-page")).not.toContainText(/example|playground|East Gate/i);
- await expect(page.locator(".matrix-page img")).toHaveCount(0);
+ const poster=page.locator(".mx-poster img");
+ await expect(page.locator(".matrix-page img")).toHaveCount(1);
+ await expect.poll(()=>poster.evaluate(i=>i.complete&&i.naturalWidth===2560)).toBe(true);
+ await expect(page.locator(".mx-poster a")).toHaveAttribute("target","_blank");
+ await expect(page.locator(".mx-poster a")).toHaveAttribute("href","./assets/matrix/effectiveness-matrix.webp");
+ await expect(page.locator(".mx-poster + .matrix-tools")).toBeVisible();
  for(const poster of ["Main graphic","Student graphic"]){
   const link=page.getByRole("link",{name:new RegExp(poster)});
   const response=await request.get(new URL(await link.getAttribute("href"),page.url()).href);
@@ -123,5 +128,80 @@ test("Matrix cells respond to touch and keyboard and return focus to the selecte
  await dialog.getByRole("button",{name:"More on Evaluation"}).click();
  await expect(page.locator("#matrix-evaluation .matrix-trigger")).toBeFocused();
  await expect(page.locator("#matrix-evaluation-panel")).toBeVisible();
+ await page.locator("[data-mx-return]").click();
+ await expect(active.locator('[data-mx-row="6"][data-mx-col="7"]')).toBeFocused();
  await expect(page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+});
+
+const names=["Purpose","Delegation","Context","Direction","Tool fit","Evaluation","Ownership"];
+const risks=["Informed action","Wasted effort","Overreliance","Faulty assumptions","Misalignment","Unreliable results","False confidence","Lack of accountability"];
+test("Every Matrix cell opens, explains the correct row and closes back to its control",async({page},testInfo)=>{
+ test.setTimeout(155000);
+ const touch=testInfo.project.use.hasTouch;
+ const activate=control=>touch?control.tap():control.click();
+ const errors=[];
+ page.on("pageerror",e=>errors.push(e.message));
+ await page.emulateMedia({reducedMotion:"reduce"});
+ await page.goto("/#/effectiveness-matrix");
+ await activate(page.getByRole("button",{name:"Explore the matrix",exact:true}));
+ const wide=await page.getByRole("grid").isVisible();
+ const active=wide?page.getByRole("grid"):page.locator(".mx-compact");
+ const dialog=page.getByRole("dialog");
+ let checked=0;
+ for(let r=wide?-1:0;r<8;r++){
+  if(!wide)await page.locator("#mx-select").selectOption(String(r));
+  for(let k=0;k<8;k++){
+   const cell=active.locator('[data-mx-row="'+r+'"][data-mx-col="'+k+'"]');
+   const title=names[k]||(r===-1?"Possible outcome":risks[r]);
+   const bounds=await cell.boundingBox();
+   expect(bounds.width).toBeGreaterThanOrEqual(44);
+   expect(bounds.height).toBeGreaterThanOrEqual(44);
+   if(!wide){
+    const visible=await cell.evaluate(el=>[...el.querySelectorAll("strong,.mx-label span,.mx-status,.mx-end > span:first-child")].map(s=>s.innerText).join(" "));
+    await expect(cell).toHaveAccessibleName(visible);
+   }
+   await activate(cell);
+   await expect(dialog).toHaveAccessibleName(title);
+   if(r>=0){
+    await expect(dialog.locator("#mx-state")).toHaveText(r?names[r-1]+" missing":"All seven in place");
+    await expect(dialog).toContainText(risks[r]);
+   }
+   const topic=names[k]||names[r-1];
+   await expect(dialog.locator("[data-mx-more]")).toHaveText(topic?"More on "+topic:"About informed action");
+   expect(await dialog.evaluate(d=>d.scrollWidth<=d.clientWidth+1&&d.getBoundingClientRect().height<=innerHeight)).toBe(true);
+   await activate(dialog.locator("[data-mx-close]"));
+   await expect(dialog).toBeHidden();
+   await expect(cell).toBeFocused();
+   checked++;
+  }
+ }
+ expect(checked).toBe(wide?72:64);
+ expect(errors).toEqual([]);
+ console.log(testInfo.project.name+" checked "+checked+" Matrix cells");
+});
+
+test("Reading size preserves the chosen Matrix row and open guide, including at phone widths",async({page})=>{
+ await page.goto("/#/effectiveness-matrix");
+ await page.getByRole("button",{name:"Explore the matrix",exact:true}).click();
+ if(await page.getByRole("grid").isVisible())await page.locator(".mx-mode").click();
+ const select=page.locator("#mx-select");
+ await select.selectOption("7");
+ await page.locator("#matrix-ownership .matrix-trigger").click();
+ if(await page.locator(".comfort-toggle").isVisible())await page.locator(".comfort-toggle").click();
+ else{
+  await page.locator(".mobile-menu summary").click();
+  await page.locator('.mobile-menu-links [data-action="reading"]').click();
+  if(await page.locator(".mobile-menu[open]").count())await page.locator(".mobile-menu summary").click();
+ }
+ await expect(page.locator("html")).toHaveAttribute("data-reading","comfortable");
+ await expect(select).toHaveValue("7");
+ await expect(page.locator("#matrix-ownership-panel")).toBeVisible();
+ await page.locator(".mx-compact .mx-missing").click();
+ const dialog=page.getByRole("dialog");
+ await expect(dialog).toHaveAccessibleName("Ownership");
+ await dialog.locator("[data-mx-more]").scrollIntoViewIfNeeded();
+ await expect(dialog.locator("[data-mx-close]")).toBeInViewport();
+ expect(await dialog.evaluate(d=>d.scrollWidth<=d.clientWidth+1)).toBe(true);
+ await dialog.locator("[data-mx-close]").click();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 });

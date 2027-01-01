@@ -10,7 +10,7 @@
 .matrix-intro p{font-size:clamp(1.1rem,2vw,1.4rem);font-weight:650;line-height:1.4;color:var(--brand-ink-mid)}
 .matrix-page a:not(.btn){color:var(--brand-capacity);text-decoration:underline;text-underline-offset:3px}
 .matrix-page{padding-top:clamp(1.3rem,3vw,2.6rem);overflow-wrap:anywhere}
-.matrix-page [tabindex="-1"],.matrix-page button,.matrix-page a{scroll-margin-block:6rem 1rem}
+.matrix-page [tabindex="-1"],.matrix-page button,.matrix-page a{scroll-margin-block:.65rem 1rem}
 .matrix-page [tabindex="-1"]:focus-visible{outline:3px solid var(--brand-focus);outline-offset:3px}
 .matrix-page :is(.matrix-tools,.matrix-end,.matrix-audio){display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
 .matrix-page button{min-height:44px;border:1px solid #a4b5ca;background:white;color:var(--brand-capacity);border-radius:10px;padding:.5rem .95rem;font:inherit;font-size:.96rem;font-weight:700;line-height:1.4;white-space:normal}
@@ -23,7 +23,8 @@
 .matrix-page .matrix-safety{background:#fdf3f4;border-left:4px solid var(--brand-judgement);border-radius:0 12px 12px 0;display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem}
 .matrix-safety h2{font-size:1.12rem;color:#842331;letter-spacing:normal;margin-bottom:.2rem}
 .matrix-safety p{margin:0}
-.matrix-safety .matrix-audio{max-width:15rem}
+.matrix-safety .matrix-audio{max-width:15rem;flex-shrink:0}
+.matrix-safety .matrix-audio button{white-space:nowrap}
 .matrix-page .matrix-usage,.matrix-index{margin:2.2rem 0}
 .matrix-usage p,.matrix-index p,.matrix-close>div>p{max-width:78ch}
 /* The column labels and expandable rows share a grid. */
@@ -192,7 +193,6 @@ html[data-reading="comfortable"] .matrix-page :is(p,li,button,a,h4,.matrix-audio
 .mx-label strong{font-size:1.08em;font-weight:780}
 .mx-label span{margin-top:.18rem;color:#405974}
 .mx-status{font-size:.92em;min-width:4.1em}
-.mx-compact .mx-tile:after{content:"›";font-size:1.3em}
 @media screen and (max-width:1050px){
  .mx-compact{display:block}
  .mx-bar,.mx-wide{display:none}
@@ -202,7 +202,6 @@ html[data-reading="comfortable"] .matrix-page :is(p,li,button,a,h4,.matrix-audio
 }
 @media screen and (max-width:380px){
  .mx-live .mx-compact .mx-tile{padding:.75rem;gap:.4rem}
- .mx-compact .mx-tile:after{display:none}
 }
 html:has(.mx-dialog[open]){overflow:hidden}
 .mx-dialog{border:0;border-radius:20px;padding:clamp(1rem,3vw,1.8rem);color:var(--brand-ink);background:#fff;width:min(35rem,94vw);max-width:94vw;max-height:85vh;max-height:85dvh;box-shadow:0 18px 70px #0b1e3b44;overscroll-behavior:contain;margin:auto}
@@ -227,6 +226,49 @@ html:has(.mx-dialog[open]){overflow:hidden}
  .mx-live thead .mx-head,.mx-live thead .mx-end{background:white!important;color:#132f4a!important}
  .mx-head span{color:#314358}
  .mx-wide .mx-symbol{width:1rem;height:1rem;font-size:9pt}
+}
+/* The overview links to the original. Its credit line stays in the source graphic. */
+.mx-poster{margin:0 0 .5rem}
+.mx-poster a{display:block;border-radius:14px}
+.mx-crop{display:block;aspect-ratio:2560/1344;overflow:hidden;border-radius:14px;background:white;box-shadow:0 0 0 1px var(--brand-line),var(--shadow)}
+.mx-crop img{display:block;width:100%;height:auto}
+.mx-external{width:1em;height:1em;vertical-align:middle;margin-left:.2em}
+.mx-zoom{display:flex;gap:.35rem;align-items:center;justify-content:flex-end;min-height:44px;font-weight:700;font-size:.96rem;text-decoration:underline;text-underline-offset:.2em}
+.matrix-page .mx-poster a:hover .mx-crop,.matrix-page .mx-poster a:focus-visible .mx-crop{box-shadow:0 0 0 3px var(--brand-capacity)}
+.matrix-page [data-mx-return]{margin:.6rem 0;grid-column:1/-1;justify-self:start}
+.mx-dialog{padding-top:0;scroll-padding-top:5.5rem}
+.mx-dialog .mx-dialog-top{position:sticky;z-index:1;top:0;flex-wrap:nowrap;gap:.5rem;background:#fff;border-bottom:1px solid var(--brand-line);padding:.65rem 0}
+.mx-dialog-top button{flex:none}
+.mx-dialog .mx-actions{gap:.6rem}
+.mx-dialog .mx-actions button{max-width:100%}
+.mx-compact .mx-chevron{font-size:1.3em}
+.mx-compact .mx-status{flex:none}
+.mx-compact select{scroll-margin-top:.65rem}
+.mx-compact .mx-end:focus-visible,.mx-live .mx-compact .mx-end:focus-visible{outline-color:white;box-shadow:none}
+@media(max-width:600px){
+ .mx-crop{border-radius:8px}
+ .mx-zoom{justify-content:center}
+ .mx-dialog{width:96vw;max-width:96vw;max-height:90vh;max-height:90dvh;border-radius:16px}
+ .mx-dialog #mx-state{line-height:1.35}
+ .mx-dialog #mx-copy p{line-height:1.5}
+ .mx-dialog .mx-actions button{min-height:48px}
+ .mx-live .mx-compact .mx-tile{min-height:62px}
+}
+@media(max-width:380px){
+ .mx-compact .mx-chevron{display:none}
+ .mx-compact .mx-label strong{font-size:1em}
+ .mx-compact select{padding-inline:.4rem}
+ .mx-live .mx-compact .mx-tile{padding-inline:.65rem}
+}
+@media(max-width:420px){
+ html[data-reading="comfortable"] .mx-live .mx-compact .mx-tile{display:grid;grid-template-columns:1fr auto;row-gap:0}
+ html[data-reading="comfortable"] .mx-label{grid-column:1;grid-row:1/3}
+ html[data-reading="comfortable"] .mx-status{font-size:.83em;text-align:center}
+ html[data-reading="comfortable"] .mx-symbol{justify-self:center}
+ html[data-reading="comfortable"] .mx-chevron{display:none}
+}
+@media print{
+ .mx-poster,.matrix-page [data-mx-return]{display:none!important}
 }
 /* Six labels need more room than five. Switch the existing menu before they collide. */
 @media(min-width:651px) and (max-width:1090px){
