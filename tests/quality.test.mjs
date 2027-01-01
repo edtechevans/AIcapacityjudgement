@@ -956,18 +956,20 @@ test("Effectiveness Matrix is a public reference with all seven conditions and m
  assert.match(h.html,/<h1[^>]*>AI Effectiveness Matrix<\/h1>/);
  assert.match(h.html,/data-action="effectiveness-matrix" aria-current="page">Effectiveness Matrix/);
  const mapping=[
-  ["purpose","Wasted effort","Lost focus"],["delegation","Overreliance","Missed practice"],
-  ["context","Faulty assumptions","Wrong assumptions"],["direction","Misalignment","Unhelpful answers"],
-  ["tool-fit","Unreliable results","Wasted time"],["evaluation","False confidence","Unchecked errors"],
-  ["ownership","Lack of accountability","Work I can’t explain"]
+  ["purpose","Wasted effort"],["delegation","Overreliance"],
+  ["context","Faulty assumptions"],["direction","Misalignment"],
+  ["tool-fit","Unreliable results"],["evaluation","False confidence"],
+  ["ownership","Lack of accountability"]
  ];
  assert.equal((h.html.match(/class="matrix-condition"/g)||[]).length,7);
- assert.equal((h.html.match(/class="matrix-student-item"/g)||[]).length,7);
- for(const [id,outcome,student] of mapping){
+ assert.equal((h.html.match(/class="matrix-risk"/g)||[]).length,7);
+ for(const [id,outcome] of mapping){
   assert.match(h.html,new RegExp('data-matrix-target="matrix-'+id+'"'));
   const card=h.html.split('id="matrix-'+id+'"')[1].split('</section>')[0];
-  assert.ok(card.includes(outcome),id);
-  for(const label of ["Learning · The playground","Teaching · The family notice","What I can do","How to recover",student])assert.ok(card.includes(label),id+" "+label);
+  const reading=card.split('id="matrix-'+id+'-reading">')[1];
+  assert.ok(reading.includes('<strong>'+outcome+'.</strong>'),id);
+  assert.match(reading,/<p class="matrix-question">[^<]+<\/p><p>[^<]+<\/p><p>[^<]+<\/p>/);
+  assert.match(reading,/If this condition is missing/);
   assert.ok(card.includes('aria-controls="matrix-'+id+'-reading"'));
   assert.ok(card.includes('data-matrix-target="matrix-conditions"'));
  }
@@ -980,9 +982,8 @@ test("Effectiveness Matrix is a public reference with all seven conditions and m
  for(const [,id] of h.html.matchAll(/(?:aria-controls|aria-labelledby|data-matrix-target)="([^"]+)"/g)){
   assert.ok(ids.includes(id),"Missing matrix target "+id);
  }
- assert.equal((h.html.match(/data-action="matrix-listen"/g)||[]).length,11);
- assert.ok(h.html.includes("26°C")&&h.html.includes("31°C")&&h.html.includes("this Friday only"));
- assert.ok(h.html.includes("every Friday"));
+ assert.equal((h.html.match(/data-action="matrix-listen"/g)||[]).length,10);
+ assert.doesNotMatch(h.html,/example|matrix-story|matrix-sides|playground|East Gate|Friday|°C|matrix-teacher|matrix-student-item/i);
  assert.match(h.html,/Is this information mine to share\?/);
  assert.match(h.html,/Am I allowed to use AI for this task\?/);
  assert.match(h.html,/CC BY-NC-SA 4\.0/);

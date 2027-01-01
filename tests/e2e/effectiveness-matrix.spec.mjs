@@ -1,11 +1,11 @@
 import {test,expect} from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-test("one public matrix guide, seven paired examples, both posters and PDF are available without starting a course",async({page,request})=>{
+test("one public matrix guide, seven shared explanations, both posters and PDF are available without starting a course",async({page,request})=>{
  await page.goto("/#/effectiveness-matrix");
  await expect(page.getByRole("heading",{name:"AI Effectiveness Matrix",exact:true})).toBeVisible();
  await expect(page.locator(".matrix-condition")).toHaveCount(7);
- await expect(page.locator(".matrix-student-item")).toHaveCount(7);
+ await expect(page.locator(".matrix-page")).not.toContainText(/example|playground|East Gate/i);
  for(const img of await page.locator(".matrix-figure img").all()){
   await img.scrollIntoViewIfNeeded();
   await expect.poll(()=>img.evaluate(i=>i.complete&&i.naturalWidth>0)).toBe(true);
@@ -15,7 +15,7 @@ test("one public matrix guide, seven paired examples, both posters and PDF are a
  await page.locator('.matrix-index [data-matrix-target="matrix-evaluation"]').click();
  await expect(page.locator("#matrix-evaluation")).toBeFocused();
  await expect(page.locator("#matrix-evaluation")).toContainText("False confidence");
- await expect(page.locator("#matrix-evaluation")).toContainText("How to recover");
+ await expect(page.locator("#matrix-evaluation")).toContainText("If this condition is missing");
  await expect(page.locator(".matrix-page input,.matrix-page textarea,.student-preview-picker")).toHaveCount(0);
  await expect(page.locator("body")).not.toContainText("Tim Evans");
  await expect(page.locator(".matrix-index li")).toHaveCount(7);
@@ -24,8 +24,9 @@ test("one public matrix guide, seven paired examples, both posters and PDF are a
   await item.focus();await page.keyboard.press("Enter");
   const panel=page.locator("#"+id);
   await expect(panel).toBeFocused();
-  await expect(panel.locator(".matrix-student-item")).toBeVisible();
-  await expect(panel.locator(".matrix-teacher")).toBeVisible();
+  await expect(panel.locator(".matrix-question")).toBeVisible();
+  await expect(panel.locator(".matrix-risk")).toBeVisible();
+  await expect(panel.getByRole("button",{name:/Listen to/})).toHaveAttribute("aria-controls",id+"-reading");
   await panel.getByRole("button",{name:/All seven conditions/}).click();
   await expect(page.locator("#matrix-conditions")).toBeFocused();
  }
