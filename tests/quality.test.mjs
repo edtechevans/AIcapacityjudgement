@@ -995,7 +995,10 @@ test("Effectiveness Matrix is a public reference with all seven conditions and m
  assert.doesNotMatch(h.html,/Tim Evans|Developed by/);
  assert.doesNotMatch(h.html,/data-edu-check|data-edu-finish|data-action="check"|<input|<textarea/);
  assert.equal((h.html.match(/src="\.\/assets\/matrix\//g)||[]).length,1);
- assert.ok(h.html.indexOf('class="mx-poster"')<h.html.indexOf('id="matrix-live"'));
+ assert.ok(h.html.includes('</header><div class="matrix-tools">'));
+ assert.ok(h.html.indexOf('class="matrix-end"')>h.html.indexOf('id="matrix-conditions"'));
+ assert.ok(h.html.indexOf('class="mx-poster"')>h.html.indexOf('class="matrix-end"'));
+ assert.ok(h.html.includes('</figure><footer class="matrix-credit">'));
  assert.ok(h.html.includes('src="./assets/matrix/effectiveness-matrix.webp"'));
  assert.ok(h.html.includes('data-mx-return hidden'));
  for(const asset of ["effectiveness-matrix.webp","effectiveness-matrix-student.webp","AI-Effectiveness-Matrix.pdf"]){

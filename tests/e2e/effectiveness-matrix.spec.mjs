@@ -8,10 +8,12 @@ test("one public matrix guide, seven shared explanations, both posters and PDF a
  await expect(page.locator(".matrix-page")).not.toContainText(/example|playground|East Gate/i);
  const poster=page.locator(".mx-poster img");
  await expect(page.locator(".matrix-page img")).toHaveCount(1);
+ await expect(page.locator(".matrix-intro + .matrix-tools")).toBeVisible();
+ await expect(page.locator(".matrix-end + .mx-poster + .matrix-credit")).toHaveCount(1);
+ await poster.scrollIntoViewIfNeeded();
  await expect.poll(()=>poster.evaluate(i=>i.complete&&i.naturalWidth===2560)).toBe(true);
  await expect(page.locator(".mx-poster a")).toHaveAttribute("target","_blank");
  await expect(page.locator(".mx-poster a")).toHaveAttribute("href","./assets/matrix/effectiveness-matrix.webp");
- await expect(page.locator(".mx-poster + .matrix-tools")).toBeVisible();
  for(const poster of ["Main graphic","Student graphic"]){
   const link=page.getByRole("link",{name:new RegExp(poster)});
   const response=await request.get(new URL(await link.getAttribute("href"),page.url()).href);

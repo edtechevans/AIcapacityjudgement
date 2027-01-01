@@ -228,7 +228,7 @@ html:has(.mx-dialog[open]){overflow:hidden}
  .mx-wide .mx-symbol{width:1rem;height:1rem;font-size:9pt}
 }
 /* The overview links to the original. Its credit line stays in the source graphic. */
-.mx-poster{margin:0 0 .5rem}
+.mx-poster{margin:1.5rem 0 .5rem}
 .mx-poster a{display:block;border-radius:14px}
 .mx-crop{display:block;aspect-ratio:2560/1344;overflow:hidden;border-radius:14px;background:white;box-shadow:0 0 0 1px var(--brand-line),var(--shadow)}
 .mx-crop img{display:block;width:100%;height:auto}
