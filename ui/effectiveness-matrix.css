@@ -8,13 +8,7 @@
 .matrix-page :is(p,ul,ol){overflow-wrap:break-word}
 .matrix-intro{max-width:850px;margin-bottom:1rem}
 .matrix-intro p{font-size:clamp(1.1rem,2vw,1.4rem);font-weight:650;line-height:1.4;color:var(--brand-ink-mid)}
-.matrix-figure{margin:0;background:#fff;border:1px solid var(--brand-line);padding:clamp(8px,1.4vw,16px);border-radius:16px;box-shadow:var(--shadow)}
-/* Display the matrix itself here. The full-size originals and printable PDF retain their original footers. */
-.matrix-figure>a{display:block;line-height:0;border-radius:6px;overflow:hidden;aspect-ratio:2560/1344}
-.matrix-figure img{display:block;width:100%;height:auto;aspect-ratio:16/9}
-.matrix-figure figcaption{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.2rem 1rem;font-size:.93rem;padding-top:.65rem}
 .matrix-page a:not(.btn){color:var(--brand-capacity);text-decoration:underline;text-underline-offset:3px}
-.matrix-figure figcaption a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 .matrix-page{padding-top:clamp(1.3rem,3vw,2.6rem);overflow-wrap:anywhere}
 .matrix-page [tabindex="-1"],.matrix-page button,.matrix-page a{scroll-margin-block:6rem 1rem}
 .matrix-page [tabindex="-1"]:focus-visible{outline:3px solid var(--brand-focus);outline-offset:3px}
@@ -30,8 +24,8 @@
 .matrix-safety h2{font-size:1.12rem;color:#842331;letter-spacing:normal;margin-bottom:.2rem}
 .matrix-safety p{margin:0}
 .matrix-safety .matrix-audio{max-width:15rem}
-.matrix-page .matrix-usage,.matrix-index,.matrix-poster{margin:2.2rem 0}
-.matrix-usage p,.matrix-index p,.matrix-close>div>p,.matrix-poster p{max-width:78ch}
+.matrix-page .matrix-usage,.matrix-index{margin:2.2rem 0}
+.matrix-usage p,.matrix-index p,.matrix-close>div>p{max-width:78ch}
 /* The column labels and expandable rows share a grid. */
 .matrix-index{--inset:clamp(1rem,2.5vw,2rem);--icon:2.65rem;--offset:calc(var(--icon) + 1rem);--gap:1rem}
 .matrix-index-head{display:flex;align-items:center;justify-content:space-between;gap:.7rem 1rem;flex-wrap:wrap}
@@ -118,14 +112,121 @@ html[data-reading="comfortable"] .matrix-page :is(p,li,button,a,h4,.matrix-audio
  .matrix-safety .matrix-audio{margin-top:.75rem;max-width:none}
  .matrix-page .matrix-tools button:first-child{flex-basis:100%}
  .matrix-page :is(.matrix-tools,.matrix-end) button{flex:1 1 auto}
- .matrix-page .matrix-figure figcaption{padding:.4rem .4rem 0}
 }
 @media print{
  .matrix-page{max-width:none;padding:0;background:white;font-size:10pt}
  .matrix-page :is(.matrix-tools,.matrix-end,.matrix-jump,.matrix-audio,.matrix-index-head button,.matrix-fold,.matrix-chevron,.matrix-index>p,figcaption),.site:has(.matrix-page) :is(.topbar,.footer,.skip-link){display:none!important}
  .matrix-page .matrix-panel[hidden],.matrix-page .matrix-panel{display:block!important;padding:.5rem}
  .matrix-page .matrix-trigger{box-shadow:none;padding:.5rem}
- .matrix-page :is(.matrix-figure,.matrix-condition,.matrix-close){break-inside:avoid;box-shadow:none}
+ .matrix-page :is(.matrix-condition,.matrix-close){break-inside:avoid;box-shadow:none}
+}
+/* One set of row data, with a compact view below the full grid's readable width. */
+.mx-live{--teal:#006658;--red:#a52832;--line:#dae4ef;min-width:0;margin:1.8rem 0}
+.mx-bar,.mx-legend,.mx-resources,.mx-dialog-top,.mx-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1rem}
+.mx-bar,.mx-dialog-top,.mx-actions{justify-content:space-between}
+.mx-bar{margin-bottom:.7rem}
+.mx-bar p{margin:0}
+.mx-bar .mx-mode{order:3}
+@media screen{
+ .mx-single-view .mx-wide{display:none}
+ .mx-single-view .mx-compact{display:block}
+ .mx-single-view .mx-bar{justify-content:flex-end}
+}
+
+.mx-legend span{display:flex;gap:.35rem;align-items:center;font-weight:650;font-size:.95rem}
+.mx-symbol,.mx-legend b{display:inline-grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:50%;font-weight:800;font-size:1.02rem;line-height:1;background:#dce9f4;color:#355a79;flex:none}
+.mx-legend span:first-child b,.mx-complete .mx-symbol{background:var(--teal);color:white}
+.mx-legend span:last-child b,.mx-missing .mx-symbol{background:var(--red);color:white;font-size:1.35rem}
+.mx-wide table{table-layout:fixed;border-collapse:separate;border-spacing:2px;width:100%;border-radius:16px;overflow:hidden;background:white;box-shadow:0 0 0 1px var(--line),var(--shadow)}
+.mx-last{width:19%}
+.mx-wide :is(th,td){border:0;padding:0;vertical-align:middle;height:1px;background:white}
+.mx-live .mx-wide button,.mx-live .mx-compact button{display:flex;align-items:center;justify-content:center;gap:.35rem;line-height:1.28;letter-spacing:normal;transform:none;border:none;box-shadow:none;width:100%;padding:.45rem .25rem;border-radius:0;color:var(--brand-ink);font-size:.98rem;font-weight:550;overflow-wrap:anywhere}
+.mx-live .mx-wide button{min-height:3.6rem;height:100%}
+.mx-live .mx-wide .mx-head,.mx-live thead .mx-end{flex-direction:column;min-height:6rem;background:var(--brand-ink);color:white;padding:.65rem .25rem}
+.mx-live .mx-head strong{font-size:1.02em;font-weight:800}
+.mx-head span,.mx-label span{font-size:.91em;font-weight:500}
+.mx-head span{color:#d8e8fb}
+.mx-live thead .mx-end{background:var(--teal)}
+.mx-wide thead .mx-end span{display:none}
+.mx-live .mx-wide .mx-present{background:#f0f5fa}
+.mx-live .mx-complete .mx-present{background:#daf4eb}
+.mx-live button.mx-missing{background:#fee5e1;color:var(--red)}
+.mx-live .mx-wide .mx-missing{flex-direction:column;font-size:.9rem;gap:.15rem}
+.mx-wide .mx-missing strong{font-size:.92em}
+.mx-live tbody .mx-end,.mx-live .mx-compact .mx-end{justify-content:space-between;text-align:left;padding-inline:.85rem;background:#e4edf6}
+.mx-end strong{font-weight:750}
+.mx-end span:last-child{line-height:1;font-size:1.45rem}
+.mx-live .mx-complete .mx-end{background:#b6eada;color:#074d44}
+.mx-live .mx-wide .mx-track{box-shadow:inset 0 0 0 2px #85a4c2}
+.mx-live .mx-wide .mx-track.mx-present{background:#dceaf6}
+.mx-live .mx-wide .mx-complete .mx-track.mx-present{background:#bfecde}
+.mx-live .mx-wide .mx-track.mx-missing{box-shadow:inset 0 0 0 2px var(--red)}
+.mx-live .mx-wide .mx-axis{box-shadow:inset 0 -4px 0 #51ccba}
+.mx-live tbody .mx-end.mx-axis{background:var(--brand-capacity);color:white}
+.mx-live :is(.mx-wide,.mx-compact) button:focus-visible,.mx-live select:focus-visible{outline:3px solid #1e3d64;outline-offset:-4px;box-shadow:inset 0 0 0 6px white}
+.mx-live .mx-wide thead button:focus-visible{outline-color:white;box-shadow:none}
+@media(hover:hover) and (pointer:fine){
+ .mx-live .mx-wide button:hover,.mx-live .mx-compact button:hover{box-shadow:inset 0 0 0 3px var(--brand-capacity)}
+ .mx-live .mx-wide thead button:hover{box-shadow:inset 0 0 0 3px #70e7d5}
+ .mx-wide button:hover .mx-symbol{transform:scale(1.14)}
+}
+.mx-resources{margin-top:.65rem;gap:.1rem 1.2rem;font-size:.96rem}
+.mx-resources span{color:#465e77;font-weight:650}
+.mx-resources a{display:flex;align-items:center;font-weight:700;min-height:44px}
+.mx-resources a:last-child{margin-left:auto}
+.mx-compact{display:none}
+.mx-compact label{display:block;font-weight:750;font-size:1.08rem}
+.mx-compact select{display:block;padding:.75rem .6rem;background:white;border:1px solid #8ca3ba;border-radius:.65rem;font:inherit;font-size:1rem;font-weight:650;color:var(--brand-ink);width:100%;margin:.5rem 0;min-height:48px}
+.mx-compact p{font-size:.96rem}
+.mx-choice{border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--line),var(--shadow)}
+.mx-live .mx-compact .mx-end{display:grid;grid-template-columns:1fr auto;gap:.18rem .7rem;padding:1rem;background:var(--brand-ink);color:#fff}
+.mx-live .mx-compact .mx-complete .mx-end{background:var(--teal)}
+.mx-compact .mx-end span:first-child{font-size:.9em;font-weight:550}
+.mx-compact .mx-end strong{font-size:1.18em}
+.mx-compact .mx-end span:last-child{grid-area:1/2/3/3;font-size:1.9rem}
+.mx-live .mx-compact .mx-tile{padding:.78rem 1rem;border-top:1px solid var(--line);gap:.48rem;text-align:left}
+.mx-live .mx-compact .mx-present{background:white}
+.mx-compact .mx-present .mx-symbol{background:#d7f2ea;color:var(--teal)}
+.mx-label{margin-right:auto;min-width:0}
+.mx-label strong,.mx-label span{display:block}
+.mx-label strong{font-size:1.08em;font-weight:780}
+.mx-label span{margin-top:.18rem;color:#405974}
+.mx-status{font-size:.92em;min-width:4.1em}
+.mx-compact .mx-tile:after{content:"›";font-size:1.3em}
+@media screen and (max-width:1050px){
+ .mx-compact{display:block}
+ .mx-bar,.mx-wide{display:none}
+ .mx-resources{gap:0 1rem}
+ .mx-resources span{flex-basis:100%;margin-top:.65rem}
+ .mx-resources a:last-child{margin-left:0}
+}
+@media screen and (max-width:380px){
+ .mx-live .mx-compact .mx-tile{padding:.75rem;gap:.4rem}
+ .mx-compact .mx-tile:after{display:none}
+}
+html:has(.mx-dialog[open]){overflow:hidden}
+.mx-dialog{border:0;border-radius:20px;padding:clamp(1rem,3vw,1.8rem);color:var(--brand-ink);background:#fff;width:min(35rem,94vw);max-width:94vw;max-height:85vh;max-height:85dvh;box-shadow:0 18px 70px #0b1e3b44;overscroll-behavior:contain;margin:auto}
+.mx-dialog::backdrop{background:rgba(13,34,61,.52)}
+.mx-dialog-top{margin-bottom:.8rem}
+#mx-state{font-size:.95rem;font-weight:750;color:var(--brand-capacity)}
+.mx-dialog-top button{padding:.4rem .7rem}
+.mx-dialog .mx-note{padding:.9rem 1rem;border-radius:10px;background:#e2f6ee;color:#124d42;margin:1rem 0}
+.mx-dialog .mx-warning{background:#fff0ed;color:#70232b}
+.mx-actions{margin-top:1.1rem}
+.mx-actions [data-mx-more]{background:var(--brand-ink);color:white}
+.mx-actions [data-mx-more]:hover{background:var(--brand-capacity);color:white}
+@media(prefers-reduced-motion:no-preference){
+ .mx-wide button,.mx-symbol{transition:background-color .14s ease,box-shadow .14s ease,transform .14s ease}
+ .mx-dialog[open],.mx-choice{animation:matrix-reveal .16s ease-out}
+}
+@media print{
+ .mx-live div.mx-wide:not(.mx-legend){display:block}
+ .mx-bar p,.mx-bar .mx-mode,.mx-compact,.mx-resources,.mx-dialog{display:none!important}
+ .mx-wide table{break-inside:avoid;print-color-adjust:exact}
+ .mx-live .mx-wide button{font-size:8pt!important;min-height:2.2rem;padding:3px}
+ .mx-live thead .mx-head,.mx-live thead .mx-end{background:white!important;color:#132f4a!important}
+ .mx-head span{color:#314358}
+ .mx-wide .mx-symbol{width:1rem;height:1rem;font-size:9pt}
 }
 /* Six labels need more room than five. Switch the existing menu before they collide. */
 @media(min-width:651px) and (max-width:1090px){

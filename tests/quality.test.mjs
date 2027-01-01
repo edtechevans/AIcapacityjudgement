@@ -986,7 +986,7 @@ test("Effectiveness Matrix is a public reference with all seven conditions and m
  for(const [,id] of h.html.matchAll(/(?:aria-controls|aria-labelledby|data-matrix-target)="([^"]+)"/g)){
   assert.ok(ids.includes(id),"Missing matrix target "+id);
  }
- assert.equal((h.html.match(/data-action="matrix-listen"/g)||[]).length,10);
+ assert.equal((h.html.match(/data-action="matrix-listen"/g)||[]).length,11);
  assert.doesNotMatch(h.html,/example|matrix-story|matrix-sides|playground|East Gate|Friday|°C|matrix-teacher|matrix-student-item/i);
  assert.match(h.html,/Is this information mine to share\?/);
  assert.match(h.html,/Am I allowed to use AI for this task\?/);
@@ -995,7 +995,8 @@ test("Effectiveness Matrix is a public reference with all seven conditions and m
  assert.doesNotMatch(h.html,/Tim Evans|Developed by/);
  assert.doesNotMatch(h.html,/data-edu-check|data-edu-finish|data-action="check"|<input|<textarea/);
  for(const asset of ["effectiveness-matrix.webp","effectiveness-matrix-student.webp","AI-Effectiveness-Matrix.pdf"]){
-  assert.ok(h.html.includes("./assets/matrix/"+asset));
+  assert.ok(h.html.includes('href="./assets/matrix/'+asset+'"'));
+  assert.ok(!h.html.includes('src="./assets/matrix/'));
   assert.ok(readFileSync(join(root,"assets/matrix",asset)).length>1000);
  }
  await h.click({action:"curriculum"});
@@ -1010,6 +1011,38 @@ test("Effectiveness Matrix is a public reference with all seven conditions and m
  await g.click({action:"effectiveness-matrix"});
  assert.match(g.html,/The seven conditions explained/);
  assert.equal(g.storage["aicj-studio-v2"],progress);
+});
+
+test("Every full and compact Matrix cell links its condition to the correct outcome",()=>{
+ const source=read("content/effectiveness-matrix.js");
+ const window={};
+ const ctx=createContext({window});
+ runInContext(source.replace("window.mountEffectivenessMatrix=", "window.inspectCell=explain; window.inspectRow=compactRow; window.mountEffectivenessMatrix="),ctx);
+ const html=window.renderEffectivenessMatrix();
+ const table=html.split('<table role="grid"')[1].split("</table>")[0];
+ const names=["Purpose","Delegation","Context","Direction","Tool fit","Evaluation","Ownership"];
+ const risks=["Informed action","Wasted effort","Overreliance","Faulty assumptions","Misalignment","Unreliable results","False confidence","Lack of accountability"];
+ assert.equal((table.match(/tabindex="-1"/g)||[]).length,71);
+ assert.equal((table.match(/data-mx-row=/g)||[]).length,72);
+ assert.equal((table.match(/class="mx-tile mx-missing"/g)||[]).length,7);
+ for(let r=-1;r<8;r++){
+  const compact=r>=0?window.inspectRow(r):"";
+  if(r>=0)assert.equal((compact.match(/data-mx-col=/g)||[]).length,8);
+  for(let k=0;k<8;k++){
+   const mark='data-mx-row="'+r+'" data-mx-col="'+k+'"';
+   const cell=table.split(mark)[1].split('</button>')[0];
+   const info=window.inspectCell(r,k);
+   assert.equal(info.title,names[k]||(r<0?"Possible outcome":risks[r]));
+   assert.ok(info.copy.length>55&&!info.copy.includes("undefined"));
+   if(r<0)continue;
+   assert.equal(info.state,r===0?"All seven in place":names[r-1]+" missing");
+   assert.ok((info.title+info.copy).includes(risks[r]));
+   for(const fragment of [cell,compact.split(mark)[1].split("</button>")[0]]){
+    assert.ok(fragment.includes(risks[r]));
+    if(k!==7)assert.ok(fragment.includes(k+1===r?"mx-missing":"mx-present"));
+   }
+  }
+ }
 });
 
 test("Matrix rows open independently, stop hidden audio and support reading all seven",()=>{

@@ -6,11 +6,14 @@ test("one public matrix guide, seven shared explanations, both posters and PDF a
  await expect(page.getByRole("heading",{name:"AI Effectiveness Matrix",exact:true})).toBeVisible();
  await expect(page.locator(".matrix-condition")).toHaveCount(7);
  await expect(page.locator(".matrix-page")).not.toContainText(/example|playground|East Gate/i);
- for(const img of await page.locator(".matrix-figure img").all()){
-  await img.scrollIntoViewIfNeeded();
-  await expect.poll(()=>img.evaluate(i=>i.complete&&i.naturalWidth>0)).toBe(true);
+ await expect(page.locator(".matrix-page img")).toHaveCount(0);
+ for(const poster of ["Main graphic","Student graphic"]){
+  const link=page.getByRole("link",{name:new RegExp(poster)});
+  const response=await request.get(new URL(await link.getAttribute("href"),page.url()).href);
+  expect(response.ok()).toBeTruthy();
+  expect((await response.body()).subarray(8,12).toString()).toBe("WEBP");
  }
- await page.getByRole("button",{name:"Explore the seven conditions",exact:true}).click();
+ await page.getByRole("button",{name:"The seven conditions explained",exact:true}).click();
  await expect(page.locator("#matrix-conditions")).toBeFocused();
  await expect(page.locator(".matrix-page input,.matrix-page textarea,.student-preview-picker")).toHaveCount(0);
  await expect(page.locator("body")).not.toContainText("Tim Evans");
@@ -51,10 +54,8 @@ test("one public matrix guide, seven shared explanations, both posters and PDF a
  await expect(panels).toHaveCount(7);
  await page.emulateMedia({media:"screen"});
  await expect(panels).toHaveCount(0);
- await page.getByRole("button",{name:"Student graphic",exact:true}).click();
- await expect(page.locator("#matrix-student")).toBeFocused();
- await page.getByRole("button",{name:"Back to the main matrix",exact:true}).click();
- await expect(page.locator("#main-title")).toBeFocused();
+ await page.getByRole("button",{name:"Back to the matrix",exact:true}).click();
+ await expect(page.locator("#matrix-live")).toBeFocused();
  const href=await page.getByRole("link",{name:"Download both matrices (PDF)"}).first().getAttribute("href");
  const response=await request.get(new URL(href,page.url()).href);
  expect(response.ok()).toBeTruthy();
@@ -74,4 +75,53 @@ test("one public matrix guide, seven shared explanations, both posters and PDF a
  await expect(page).toHaveURL(/#\/effectiveness-matrix$/);
  const result=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa","wcag22aa"]).analyze();
  expect(result.violations).toEqual([]);
+});
+
+test("Matrix cells respond to touch and keyboard and return focus to the selected cell",async({page})=>{
+ await page.goto("/#/effectiveness-matrix");
+ await page.getByRole("button",{name:"Explore the matrix",exact:true}).click();
+ const dialog=page.getByRole("dialog");
+ const grid=page.getByRole("grid");
+ const wide=await grid.isVisible();
+ if(wide){
+  await page.getByRole("button",{name:"View one row"}).click();
+  await expect(grid).toBeHidden();
+  await page.locator("#mx-select").selectOption("2");
+  await expect(page.locator(".mx-compact .mx-missing")).toContainText("Delegation");
+  await page.getByRole("button",{name:"View full matrix"}).click();
+  const first=grid.locator("button").first();
+  await first.focus();
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  await expect(dialog).toHaveAccessibleName("Purpose");
+  await expect(dialog).toContainText("Wasted effort");
+  await page.keyboard.press("Escape");
+  await expect(grid.locator('.mx-missing').first()).toBeFocused();
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("Space");
+  await expect(dialog).toHaveAccessibleName("Delegation");
+  await expect(dialog).toContainText("Purpose missing");
+  await dialog.getByRole("button",{name:/Close/}).click();
+ }else{
+  for(let i=0;i<8;i++){
+   await page.locator("#mx-select").selectOption(String(i));
+   await expect(page.locator(".mx-compact .mx-missing")).toHaveCount(i===0?0:1);
+   await expect(page.locator(".mx-compact .mx-tile")).toHaveCount(7);
+  }
+  await page.locator("#mx-select").selectOption("6");
+ }
+ const active=wide?grid:page.locator(".mx-compact");
+ const cell=active.locator('[data-mx-row="6"][data-mx-col="5"]');
+ await cell.click();
+ await expect(dialog).toHaveAccessibleName("Evaluation");
+ await expect(dialog).toContainText("False confidence");
+ await dialog.getByRole("button",{name:/Close/}).click();
+ await expect(cell).toBeFocused();
+ await active.locator('[data-mx-row="6"][data-mx-col="7"]').click();
+ await expect(dialog).toHaveAccessibleName("False confidence");
+ await dialog.getByRole("button",{name:"More on Evaluation"}).click();
+ await expect(page.locator("#matrix-evaluation .matrix-trigger")).toBeFocused();
+ await expect(page.locator("#matrix-evaluation-panel")).toBeVisible();
+ await expect(page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
 });
