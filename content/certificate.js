@@ -4,6 +4,11 @@
 const school="American International School of Guangzhou", course="AI Capacity × Judgement";
 const stamp=()=>new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Shanghai"});
 function details(grade,records){
+ if(grade==="educator"){
+  if(records.length!==8||!records.every(r=>r?.completed===true))return null;
+  const dates=records.map(r=>r.completedAt).filter(t=>Number.isSafeInteger(t)&&t>0&&t<=Date.now());
+  return {grade,count:8,date:(dates.length?"Completed on ":"Issued on ")+stamp().format(dates.length?Math.max(...dates):Date.now())};
+ }
  if(!Number.isInteger(grade)||grade<4||grade>12||records.length!==(grade<6?4:6)||!records.every(r=>r?.completed===true))return null;
  const dates=records.map(r=>r.completedAt).filter(t=>Number.isSafeInteger(t)&&t>0&&t<=Date.now());
  // Before this release, opening a finished lesson overwrote lastOpenedAt.
@@ -13,7 +18,7 @@ function details(grade,records){
 function panel(grade,records){
  const info=details(grade,records);
  if(!info)return "";
- return '<section class="cj-award" aria-labelledby="cj-award-title"><img src="./assets/brand/aisg-logo.png" alt="'+school+'"><div><h2 id="cj-award-title">Your Grade '+grade+' certificate is ready</h2><p>'+course+' · '+info.date+'</p></div><button type="button" data-certificate>Get certificate</button></section>';
+ return '<section class="cj-award" aria-labelledby="cj-award-title"><img src="./assets/brand/aisg-logo.png" alt="'+school+'"><div><h2 id="cj-award-title">Your '+(grade==="educator"?"educator":"Grade "+grade)+' certificate is ready</h2><p>'+course+' · '+info.date+'</p></div><button type="button" '+(grade==="educator"?"data-edu-certificate":"data-certificate")+'>Get certificate</button></section>';
 }
 function draw(ctx,info,name,logo){
  const navy="#102e51",red="#b52233",grey="#476078";
@@ -33,7 +38,7 @@ function draw(ctx,info,name,logo){
  line("This certifies that",327,25,grey);
  line(name,417,68,navy,"bold",'Georgia, "Noto Serif CJK SC", serif');
  block(231,449,726,1.4,"#bdcbd8");
- line("has completed all "+info.count+" modules of the Grade "+info.grade+" course",506,26,grey);
+ line("has completed all "+info.count+" modules of the "+(info.grade==="educator"?"educator":"Grade "+info.grade)+" course",506,26,grey);
  line(course,579,49,navy,"bold");
  line(info.date,643,24,navy);
  block(568,693,52,4,red);
@@ -69,7 +74,7 @@ function open(grade,records){
  if(!info||document.querySelector("dialog.cj-dialog"))return;
  const dialog=document.createElement("dialog");
  dialog.className="cj-dialog";dialog.setAttribute("aria-labelledby","cj-title");
- dialog.innerHTML='<form><h2 id="cj-title">Grade '+grade+' certificate</h2><label for="cj-name">Your name as you want it to appear</label><input id="cj-name" dir="auto" maxlength="100" required autocomplete="off" spellcheck="false" aria-describedby="cj-help"><p id="cj-help">Your name stays on this device. Check the spelling before saving your PDF.</p><canvas width="2376" height="1680" role="img" hidden></canvas><p role="status">Loading certificate…</p><div><button type="button">Close</button><button type="submit" disabled>Download PDF</button></div></form>';
+ dialog.innerHTML='<form><h2 id="cj-title">'+(grade==="educator"?"Educator":"Grade "+grade)+' certificate</h2><label for="cj-name">Your name as you want it to appear</label><input id="cj-name" dir="auto" maxlength="100" required autocomplete="off" spellcheck="false" aria-describedby="cj-help"><p id="cj-help">Your name stays on this device. Check the spelling before saving your PDF.</p><canvas width="2376" height="1680" role="img" hidden></canvas><p role="status">Loading certificate…</p><div><button type="button">Close</button><button type="submit" disabled>Download PDF</button></div></form>';
  document.body.append(dialog);
  const input=dialog.querySelector("input"),canvas=dialog.querySelector("canvas"),status=dialog.querySelector('[role="status"]'),download=dialog.querySelector('[type="submit"]');
  const logo=new Image();let ready=false;
@@ -77,7 +82,7 @@ function open(grade,records){
   const name=input.value.trim().replace(/\s+/gu," ");
   download.disabled=!ready||!name;
   if(!ready)return;
-  const desc=school+". Certificate of completion. "+(name||"Your name")+". "+course+", Grade "+grade+", all "+info.count+" modules. "+info.date+".";
+  const desc=school+". Certificate of completion. "+(name||"Your name")+". "+course+", "+(grade==="educator"?"Educator Course":"Grade "+grade)+", all "+info.count+" modules. "+info.date+".";
   canvas.setAttribute("aria-label",desc);
   draw(canvas.getContext("2d"),info,name||"Your name",logo);
   canvas.hidden=false;status.textContent="";
@@ -93,7 +98,7 @@ function open(grade,records){
   try{
    const link=document.createElement("a");
    link.href=URL.createObjectURL(pdf(canvas,canvas.getAttribute("aria-label")));
-   link.download="AISG-AI-Capacity-Judgement-Grade-"+grade+".pdf";
+   link.download="AISG-AI-Capacity-Judgement-"+(grade==="educator"?"Educator":"Grade-"+grade)+".pdf";
    dialog.append(link);link.click();link.remove();
    setTimeout(()=>URL.revokeObjectURL(link.href),60000);
    status.textContent="Check your downloads for the PDF. Keep your copy private.";

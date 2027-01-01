@@ -138,7 +138,7 @@ test("V2.1 keeps ordering keyboard-operable and supports four structured interac
 });
 test("four-hour educator pathway preserves deep learning and interactive decision formats",()=>{
  const e=read("content/educators.js"),d=read("content/educator-v4-data.js");
- for(const kind of ["single","multi","classify","order"])assert.ok(d.includes('kind:"'+kind+'"'));
+ for(const kind of ["single","multi","classify","order"])assert.ok(d.includes('"kind": "'+kind+'"'));
  for(const phrase of ["Understand the Capacity","Personalisation for All","Creativity and Authenticity","Collaborative Capacity","Agency and Intellectual Ownership","Evidence Before Intervention","Assessment, Feedback and Trust","From Judgement to Taking Action"])assert.ok(d.includes(phrase),phrase);
  for(const phrase of ["Engagement for All","Tier 1","student","evidence"])assert.ok(d.includes(phrase),phrase);
  assert.ok(e.includes("STAGES"),"Educator runtime should support five stages");
@@ -172,7 +172,7 @@ test("progress backup stores checkpoints rather than response content",()=>{cons
 test("V2.1 assets load before the application",()=>{const html=read("index.html"),v=html.indexOf("content/v21-interactions.js"),edu=html.indexOf("content/educators.js"),appPos=html.indexOf('src="./app.js');assert.ok(v>=0&&edu>v&&appPos>edu);assert.match(html,/content\/v21-interactions\.js\?v=[\w-]+/)});
 
 
-test("educator V4.1 has eight accessible 30-minute modules and 56 distinct practice decisions",()=>{
+test("educator V4.1 has eight accessible 30-minute modules and 80 decisions including 24 distinct cases",()=>{
  const context=createContext({window:{}});
  runInContext(read("content/educator-v4-data.js"),context,{filename:"content/educator-v4-data.js"});
  const data=context.window.EDUCATOR_V4;
@@ -181,13 +181,19 @@ test("educator V4.1 has eight accessible 30-minute modules and 56 distinct pract
  assert.equal(data.courses.reduce((n,c)=>n+c.minutes,0),240);
  const modules=Array.from(data.courses).flatMap(c=>Array.from(c.modules));
  assert.equal(new Set(modules.map(m=>m.title)).size,8);
- const counts=[0,0,0],patterns=new Set(),multis=new Set();let total=0;
+ const counts=[0,0,0],patterns=new Set(),multis=new Set(),stories=new Set();let total=0;
  for(const module of modules){
   assert.equal(module.minutes,30);
   assert.equal(module.glossary.length,3,"Plain-English glossary missing in "+module.id);
   assert.ok(module.ideas.every(x=>x[1].length>90),"Substantive teaching missing in "+module.id);
   const tasks=[module.tasks.learn,module.tasks.model,...Array.from(module.tasks.practice),module.tasks.apply,module.tasks.followup,module.tasks.transfer];
   assert.equal(tasks.length,7,module.id+" must have a follow-up decision");
+  for(const key of ["look","trial","rethink"]){
+   const t=module.cases[key];
+   assert.ok(t.heading&&t.story&&t.takeaway);
+   stories.add(t.story);
+   tasks.push(t);
+  }
   total+=tasks.length;
   for(const task of tasks){
    assert.ok(["single","multi","classify","order"].includes(task.kind),module.id+" interaction family");
@@ -210,8 +216,9 @@ test("educator V4.1 has eight accessible 30-minute modules and 56 distinct pract
    if(task.kind==="order")assert.equal(task.steps.length,4);
   }
  }
- assert.equal(total,56);
- assert.deepEqual(counts,[11,11,11],"Single-choice answer positions must be balanced");
+ assert.equal(total,80);
+ assert.equal(stories.size,24);
+ assert.deepEqual(counts,[19,19,19],"Single-choice answer positions must be balanced");
  assert.ok(patterns.size>=5,"Classification answer positions must vary");
  assert.ok(multis.size>=3,"Select-all questions must not share a predictable answer count");
 });
@@ -655,7 +662,7 @@ test("the nine grades, public courses and all 42 optional check-in questions sha
  }
 });
 
-test("all 56 educator decisions keep the reading tools through choices, retries and completion",()=>{
+test("all 80 educator decisions keep the reading tools through choices, retries and completion",()=>{
  const window={addEventListener(){},scrollTo(){}},hooks={},store={};
  const document={documentElement:{dataset:{}},querySelector(){return null},addEventListener(k,f){hooks[k]=f}};
  const ctx=createContext({window,document,localStorage:{getItem:k=>store[k],setItem:(k,v)=>store[k]=v}});
@@ -672,7 +679,7 @@ test("all 56 educator decisions keep the reading tools through choices, retries 
  for(const course of window.EDUCATOR_V4.courses)for(const m of course.modules){
   click({educatorOpen:m.id});
   const tasks=m.tasks;
-  for(const [key,task] of [["learn",tasks.learn],["model",tasks.model],["p0",tasks.practice[0]],["p1",tasks.practice[1]],["apply",tasks.apply],["followup",tasks.followup],["transfer",tasks.transfer]]){
+  for(const [key,task] of [["learn",tasks.learn],["model",tasks.model],["look",m.cases.look],["p0",tasks.practice[0]],["p1",tasks.practice[1]],["apply",tasks.apply],["followup",tasks.followup],["trial",m.cases.trial],["transfer",tasks.transfer],["rethink",m.cases.rethink]]){
    const base={eduTask:key};
    if(task.kind==="single"){
     click({...base,eduSingle:String(task.options.findIndex(x=>!x[1]))});
@@ -684,7 +691,7 @@ test("all 56 educator decisions keep the reading tools through choices, retries 
     task.items.forEach((x,i)=>change({dataset:{...base,eduClassify:String(i)},value:String(x[1])}));
    }else{
     assert.equal(task.kind,"order");
-    const order=JSON.parse(store["aicj-educator-progress-v41"])[m.id].tasks[key].order;
+    const order=JSON.parse(store["aicj-educator-progress-v41"])[m.id].tasks[key]?.order ?? task.start.slice();
     for(let n=0;n<order.length;n++){
      for(let i=order.indexOf(n);i>n;i--){
       click({...base,eduMove:String(i),dir:"-1"});
@@ -695,11 +702,14 @@ test("all 56 educator decisions keep the reading tools through choices, retries 
    click({eduCheck:key});
    assert.ok(JSON.parse(store["aicj-educator-progress-v41"])[m.id].tasks[key].passed,m.id+" "+key);
    checks++;
-   if(["learn","model","p1","followup"].includes(key))click({eduNext:"1"});
+   if(["learn","look","p1","trial"].includes(key))click({eduNext:"1"});
   }
-  assert.ok(show().includes("✓ Module completed"),m.id);
+  assert.match(show(),/data-edu-finish>Complete module/);
+  hooks.click({preventDefault(){},target:{closest:()=>({dataset:{eduFinish:""}})}});
+  assert.match(window.renderEducators(),/id="edu-receipt"/);
+  assert.equal(JSON.parse(store["aicj-educator-progress-v41"])[m.id].confirmed,true);
  }
- assert.equal(checks,56);
+ assert.equal(checks,80);
 });
 
 test("each grade award requires every module, regardless of the last one completed",()=>{

@@ -104,3 +104,31 @@
  .educator-glossary dl>div{grid-template-columns:1fr;gap:.15rem}
  .educator-glossary summary{padding:.9rem}
 }
+
+/* A common reading width for cases, controls and the end of each stage. */
+.educator-page :is(.educator-task,.educator-finish,.educator-check,.educator-example,.educator-choice,.sort-question,.sequence-text){min-width:0;overflow-wrap:anywhere}
+.educator-page .educator-stage-next{max-width:900px}
+.educator-page .educator-stage-next .btn-outline{margin-right:auto}
+.educator-page .educator-stage-pill:disabled{opacity:1;color:#546478;background:#f1f4f8}
+.educator-page .educator-example{background:#f4f7fa;border-top:3px solid #3b6484}
+.educator-page .edu-evidence{border-left:4px solid #345d80;padding:.8rem 1rem;background:#f3f7fb;margin:1rem 0;line-height:1.6}
+.educator-page .edu-evidence p{margin:.35rem 0 0}
+.educator-page .educator-feedback{scroll-margin:6rem}
+.educator-page .educator-feedback:focus-visible{outline:3px solid #174f7c;outline-offset:3px}
+.educator-page .educator-case summary,.educator-page .educator-purpose summary{cursor:pointer;min-height:44px;line-height:1.6;padding-block:.6rem;font-weight:700}
+.educator-page .educator-choices,.educator-page .educator-choice{width:100%;text-align:left}
+.educator-page .educator-choice[aria-pressed=true]{box-shadow:inset 4px 0 #143958;background:#e7f1fa;color:#122e4d;border-color:#143958}
+.educator-page .sequence-item:focus-within{outline:2px solid #3b6484;outline-offset:2px}
+.educator-page .move-btn{min-width:44px;min-height:44px}
+.educator-page .educator-finish{margin:1rem 0}
+.educator-page .educator-finish h2{margin-top:0}
+.educator-page .educator-check select{width:100%;max-width:100%;min-height:44px}
+@media(max-width:620px){
+ .educator-page .educator-task,.educator-page .educator-course-card,.educator-page .educator-finish{padding:1rem}
+ .educator-page .educator-stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem}
+ .educator-page .educator-stage-pill{min-height:54px;display:flex;justify-content:center;flex-wrap:wrap;gap:.25rem;padding:.35rem;font-size:.87rem}
+ .educator-page .educator-stage-pill span:first-child{flex-basis:100%}
+ .educator-page .sequence-item{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.65rem}
+ .educator-page .move-actions{grid-column:2;justify-content:flex-start}
+ .educator-page .educator-stage-next .btn,.educator-page .educator-check-button{width:100%}
+}

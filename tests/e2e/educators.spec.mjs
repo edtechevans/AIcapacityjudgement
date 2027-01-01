@@ -46,6 +46,7 @@ async function completeModule(page,id){
  await answer(page,"learn",m.tasks.learn);
  await page.locator('[data-edu-next]').click();
  await answer(page,"model",m.tasks.model);
+ await answer(page,"look",m.cases.look);
  await page.locator('[data-edu-next]').click();
  for(let i=0;i<m.tasks.practice.length;i++)await answer(page,"p"+i,m.tasks.practice[i]);
  await page.locator('[data-edu-next]').click();
@@ -53,9 +54,15 @@ async function completeModule(page,id){
  await answer(page,"apply",m.tasks.apply);
  await expect(page.locator('[data-edu-check="followup"]')).toBeVisible();
  await answer(page,"followup",m.tasks.followup);
+ await answer(page,"trial",m.cases.trial);
  await page.locator('[data-edu-next]').click();
  await answer(page,"transfer",m.tasks.transfer);
- await expect(page.locator(".educator-finish")).toContainText("Module completed");
+ await answer(page,"rethink",m.cases.rethink);
+ await expect(page.getByRole("button",{name:"Complete module",exact:true})).toBeVisible();
+ await expect(page.getByText("Next module",{exact:false})).toHaveCount(0);
+ await page.locator("[data-edu-finish]").click();
+ await expect(page.locator("#edu-receipt")).toContainText("Module completed");
+ await expect(page.locator("[data-educator-open]")).toHaveCount(8);
 }
 test("educator learning is four modules per pathway with accessible plain-English support",async({page})=>{
  await openEducators(page);
@@ -73,10 +80,11 @@ test("educator learning is four modules per pathway with accessible plain-Englis
  await expect(page.locator(".educator-glossary")).toContainText("Multi-Tiered System of Supports");
  await expect(page.locator('textarea, input[type="text"]')).toHaveCount(0);
 });
-test("Capacity pathway supports all five stages, seven checks and changing evidence",async({page})=>{
+test("Capacity pathway supports all five stages, ten decisions and changing evidence",async({page})=>{
  test.setTimeout(60000);
  await openEducators(page);
  await completeModule(page,"c1");
+ await page.locator('[data-educator-open="c1"]').click();
  await page.locator('[data-edu-stage="0"]').click();
  await page.locator('[data-edu-single="0"][data-edu-task="learn"]').click();
  await page.locator('[data-edu-check="learn"]').click();
@@ -113,6 +121,7 @@ test("ordering can be completed using keyboard-operable buttons without dragging
  await answer(page,"learn",m.tasks.learn);
  await page.locator('[data-edu-next]').click();
  await answer(page,"model",m.tasks.model);
+ await answer(page,"look",m.cases.look);
  await page.locator('[data-edu-next]').click();
  for(let i=0;i<m.tasks.practice.length;i++)await answer(page,"p"+i,m.tasks.practice[i]);
  await page.locator('[data-edu-next]').click();
@@ -132,15 +141,24 @@ test("educator overview, teaching, and glossary have no automated WCAG A/AA viol
   expect(readable).toBe("");
  }
 });
-test("all eight educator modules retain their seven checks across reloads",async({page})=>{
- test.setTimeout(120000);
+test("all eight educator modules retain their ten decisions across reloads",async({page})=>{
+ test.setTimeout(210000);
  await openEducators(page);
  const ids=await page.locator("[data-educator-open]").evaluateAll(items=>items.map(x=>x.dataset.educatorOpen));
  expect(new Set(ids).size).toBe(8);
  for(const [i,id] of ids.entries()){
   await completeModule(page,id);
-  await page.locator(".back[data-educator-back]").click();
+  await expect(page.locator("[data-edu-certificate]")).toHaveCount(i===7?1:0);
   await page.reload();
   await expect(page.locator(".educator-finish")).toContainText((i+1)+" / 8 modules completed");
  }
+ await page.getByRole("button",{name:"Get certificate"}).click();
+ await page.getByRole("textbox").fill("Teacher 李");
+ const dialog=page.getByRole("dialog");
+ await expect(dialog.locator("canvas")).toHaveAttribute("aria-label",/Teacher 李.*Educator Course.*8 modules/);
+ const download=page.waitForEvent("download");
+ await dialog.getByText("Download PDF").click();
+ expect((await download).suggestedFilename()).toContain("Educator");
+ await dialog.getByText("Close",{exact:true}).click();
+ await expect(page.locator("[data-edu-certificate]")).toBeVisible();
 });

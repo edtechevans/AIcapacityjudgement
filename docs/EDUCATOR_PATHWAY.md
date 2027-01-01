@@ -1,37 +1,46 @@
-# Educator learning pathway — V4.1 accessible-language update (20 November 2026)
+# Educator learning pathway · 1 January 2027
 
-## Live pathway
-**Website:** https://edtechevans.github.io/AIcapacityjudgement/#/educators
+[Open the educator course](https://edtechevans.github.io/AIcapacityjudgement/#/educators). The course retains four AI Capacity modules and four AI Judgement modules. Educators can complete them in any order.
 
-**Duration:** 4 hours total, eight 30-minute modules. Both pathways carry equal weight:
-- **AI Capacity** — C1 Understand the Capacity; C2 Personalisation for All; C3 Creativity and Authenticity; C4 Collaborative Capacity.
-- **AI Judgement** — J1 Agency and Intellectual Ownership; J2 Evidence Before Intervention (MTSS, Inclusion and Belonging); J3 Assessment, Feedback and Trust; J4 From Judgement to Taking Action.
+## What changes in each module
 
-This replaces the two earlier six-module educator pilots. The 42 student modules and their routes remain unchanged.
+| Module | Classroom decision | Evidence to look for |
+| --- | --- | --- |
+| C1 · AI capability | Which claims belong on the garden club’s graph? | Distinguish a count of seeds that sprouted from a measurement of height. |
+| C2 · Personalisation | How can a multilingual learner explain a food web? | Change the way the learner responds while leaving the choice of evidence to them. |
+| C3 · Creativity and authenticity | Will a change in the canteen work at lunchtime? | Use feedback from staff and compare waste across similar lunch services. |
+| C4 · Collaboration | What information does a teaching team need to plan tomorrow’s lesson? | Practise with invented examples and keep responsibility for decisions with the team. |
+| J1 · Agency and intellectual ownership | Who chose which historical account to trust? | Give the learner access to both accounts and ask how they weighed them. |
+| J2 · Support and belonging | What can a missed response tell us? | Change access, listen to the learner and look for patterns before deciding on further support. |
+| J3 · Assessment and feedback | Can the learner explain a graph they created with a tool? | Probe their understanding of scale on an unfamiliar graph. |
+| J4 · Taking action | Whose observations shaped the pick-up proposal? | Trace a contribution to a change in the group’s decision. |
 
-## Learning architecture
-Each educator module presents five sequential stages — **Learn → Model → Practise → Apply → Transfer** — with three substantive teaching ideas, a weaker/stronger professional worked model, two structured practice tasks, an application task and a new-context transfer challenge. Seven interactive decisions per module, including a follow-up after new evidence, mean **56 checkpoints** in total.
+AISG’s Engagement for All framework informs the decisions. Cases use fictional records. Keep real student information out of practice exercises. A course example does not establish approval for a particular tool or use of school data.
 
-Interactions include single-choice, select-more-than-one, classification and keyboard-operable ordering, with immediate explanatory feedback and retry. **No learner typing, writing, uploads, speech or drag-only action is required.** The 30-minute duration is a planning estimate, not a forced timer or measured completion time. The ten-teacher middle-school pilot will test actual duration.
+## Planning a session
 
-Curriculum language and decisions draw on AISG's Transformative Learning Framework (Engagement for All; Being/Connecting/Doing; Personalisation, Agency, Authenticity, Creativity, Collaboration and Taking Action) and the official 38 learning engagement indicators. The TLF is used as a **lens rather than a checklist**. UDL and MTSS concepts appear where relevant, including universal quality instruction, responsive evidence and accountable tiered support decisions. Case scenarios are fictional and contain no private student information.
+| Stage | Checks | Planned minutes | Activity |
+| --- | ---: | ---: | --- |
+| Learn | 1 | 5 | Read the classroom dilemma and consider the three teaching ideas. |
+| Model | 2 | 6 | Compare two approaches and examine a fresh piece of evidence. |
+| Practise | 2 | 6 | Work through two decisions using the relevant examples. |
+| Apply | 3 | 8 | Plan an approach, respond to a change and interpret a trial. |
+| Transfer | 2 | 5 | Try a different context and reconsider the decision. |
 
-## Progress and assessment
-The restructured course uses a new browser-local progress key (aicj-educator-progress-v41) to avoid crediting the old pilot's simpler checkpoints as completion of newly substantial modules. Progress is held only in the current browser; clearing browser data may delete it. No authenticated progress synchronisation, staff reporting or server-side storage is implemented.
+These allowances include thinking through a reason or explaining it to a colleague. They total 30 minutes per module and four hours for the course. Reading, discussion and retries vary. There is no mandatory pause or time requirement. A fast reader can finish sooner.
 
-A completed module means all six formative decisions across its five stages passed. It is **not a validated certificate of educator competence or psychometric evaluation of judgement**. Alternative defensible responses can be discussed professionally even when a task identifies the strongest response for its scenario.
+For a pilot, invite ten educators across divisions, roles and language backgrounds. Include people who use the reading tools. Separate active individual time from discussion and interruptions. Ask where they lost the thread, whether they could guess from wording and what they would change in a lesson. Compare median times and ranges by module before advertising a measured duration. Collect only voluntary, non-identifying feedback.
 
-## Security / SharePoint boundary
-The site and repository remain public. The Educators navigation label does not enforce authentication or access permissions. Do not put identifiable student information or private staff records into scenarios or connected AI tools. Protected educator-only access and completion reporting require a separately implemented, school-approved SharePoint/Entra solution with authenticated per-resource controls.
+## Progress and certificates
 
+The browser keeps the V4.1 key `aicj-educator-progress-v41`. The original 56 checks retain their scoring. The additional 24 cases have separate keys. A previously passed Model, Apply follow-up or Transfer carries credit for the corresponding new case. Completed modules stay complete. Earlier unrelated pilots use separate keys.
 
-## V4.1 improvements before the teacher pilot
-- Rewrote the teaching explanations, scenarios, instructions and key terms in more accessible English for non-native English speakers. Each module now includes a plain-language, keyboard-accessible glossary for key terms, including UDL and MTSS.
-- Replaced simplistic single-answer distractors with closer professional trade-offs. Across **33** single-choice checks, the strongest answer is balanced evenly across A, B and C (**11 each**). Eight classification activities now use six different answer patterns; multiple-selection tasks vary the number of correct options.
-- Added a second **Apply** decision after new information arrives, so educators must reconsider a first choice. This adds one purposeful task per module without padding the course with passive reading.
-- Replaced specialist Diploma Programme situations and unnecessary jargon with varied middle-school subject contexts, including Language & Literature, Science, Design, Mathematics, Humanities, and PE.
-- Clarified progression: Capacity focuses on capability, access, creativity and teamwork; Judgement moves to student ownership, evidence-informed support, assessment and purposeful action.
-- The pathway still targets **4 hours**, with **around 30 minutes per module**; actual timing and readability must be confirmed with educators, not inferred from word count. No completion statistics, ratings or learning gains from real teachers have been gathered.
+New attempts require all ten decisions and an explicit **Complete module**. After all eight modules, **Get certificate** appears on the educator landing page. The PDF records completion of practice. It confers no professional accreditation. Dates use Guangzhou time. When earlier completions have no recorded dates, the certificate shows its issue date. Reviewing a module keeps the original credit and date.
 
-## Validation
-Quality regression checks and cross-browser Playwright tests are in the GitHub Actions workflows. Completion of CI does not establish validated learning outcomes or formal accessibility conformance; manual assistive-technology testing and educator pilots remain necessary. See tests/e2e/educators.spec.mjs, tests/quality.test.mjs and docs/EDUCATOR_REBUILD_TLF_MTSS_V3.md for design decisions and test coverage.
+Names are entered only for PDF export. The public site has no staff sign-in, server backup or school reporting. Use the same browser profile and device to resume. Clearing site data can remove progress. On a shared profile, someone else can see or change that progress.
+
+## Verification
+
+Run `npm run test:unit`, `node scripts/simulate-educators.mjs` and `node scripts/simulate-learners.mjs`. The educator simulation uses the production renderer and handlers with isolated storage, scripted inputs, varied module orders, incorrect answers and reloads. It checks all 256 combinations of completion and 64 previous progress states. It uses the answer key and cannot measure professional judgement or comprehension.
+
+The browser suite in `tests/e2e/educators.spec.mjs` includes keyboard controls, reading aids, completion, PDF export and automated accessibility checks. Manual testing with educators and their assistive technologies is still needed.
