@@ -1044,7 +1044,14 @@ test("Every full and compact Matrix cell links its condition to the correct outc
    if(r<0)continue;
    assert.equal(info.state,r===0?"All seven in place":names[r-1]+" missing");
    assert.ok((info.title+info.copy).includes(risks[r]));
-   for(const fragment of [cell,compact.split(mark)[1].split("</button>")[0]]){
+   const small=compact.split(mark)[1].split("</button>")[0];
+   const plan=r===0&&k<7;
+   if(plan){
+    assert.ok(small.includes('class="mx-plan"'));
+    assert.ok(small.includes(names[k])&&small.includes("?"));
+    assert.ok(html.includes('value="risk-'+(k+1)+'">'+risks[k+1]));
+   }
+   for(const fragment of plan?[cell]:[cell,small]){
     assert.ok(fragment.includes(risks[r]));
     if(k!==7)assert.ok(fragment.includes(k+1===r?"mx-missing":"mx-present"));
    }

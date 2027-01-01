@@ -95,7 +95,7 @@
  .matrix-label strong{font-size:1.04em}
  .matrix-risk{padding:.8rem}
 }
-@media(max-width:365px){
+@media(max-width:435px){
  .matrix-index .matrix-columns{display:none}
  #matrix-rows{border-top:3px solid var(--brand-ink);border-radius:12px}
  .matrix-condition:first-child .matrix-trigger{border-radius:9px 9px 0 0}
@@ -177,8 +177,15 @@ html[data-reading="comfortable"] .matrix-page :is(p,li,button,a,h4,.matrix-audio
 .mx-resources a:last-child{margin-left:auto}
 .mx-compact{display:none}
 .mx-compact label{display:block;font-weight:750;font-size:1.08rem}
-.mx-compact select{display:block;padding:.75rem .6rem;background:white;border:1px solid #8ca3ba;border-radius:.65rem;font:inherit;font-size:1rem;font-weight:650;color:var(--brand-ink);width:100%;margin:.5rem 0;min-height:48px}
+.mx-compact select{display:block;max-width:100%;padding:.75rem .6rem;background:white;border:1px solid #8ca3ba;border-radius:.65rem;font:inherit;font-size:1rem;font-weight:650;color:var(--brand-ink);width:100%;margin:.5rem 0;min-height:48px}
 .mx-compact p{font-size:.96rem}
+.mx-live .mx-compact .mx-plan{background:white;align-items:flex-start;text-align:left;padding:1rem;gap:.75rem;line-height:1.35}
+.mx-plan+.mx-plan{border-top:1px solid var(--line)!important}
+.mx-plan .mx-label span{font-size:1rem;line-height:1.4;color:var(--brand-ink-mid)}
+.mx-plan .mx-step{background:#e2eef8;color:var(--brand-capacity);font-weight:750;flex:0 0 1.8rem;line-height:1.8rem;text-align:center;border-radius:50%}
+.mx-plan .mx-chevron{align-self:center;color:var(--brand-capacity)}
+.mx-compact #mx-help{line-height:1.45;color:var(--brand-ink-mid)}
+.mx-compact #mx-help strong{color:var(--brand-capacity)}
 .mx-choice{border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--line),var(--shadow)}
 .mx-live .mx-compact .mx-end{display:grid;grid-template-columns:1fr auto;gap:.18rem .7rem;padding:1rem;background:var(--brand-ink);color:#fff}
 .mx-live .mx-compact .mx-complete .mx-end{background:var(--teal)}
@@ -255,17 +262,19 @@ html:has(.mx-dialog[open]){overflow:hidden}
  .mx-live .mx-compact .mx-tile{min-height:62px}
 }
 @media(max-width:380px){
- .mx-compact .mx-chevron{display:none}
+ .mx-compact .mx-tile .mx-chevron{display:none}
  .mx-compact .mx-label strong{font-size:1em}
+ .mx-live .mx-compact .mx-plan{gap:.55rem;padding:.85rem .7rem}
  .mx-compact select{padding-inline:.4rem}
  .mx-live .mx-compact .mx-tile{padding-inline:.65rem}
 }
 @media(max-width:420px){
  html[data-reading="comfortable"] .mx-live .mx-compact .mx-tile{display:grid;grid-template-columns:1fr auto;row-gap:0}
- html[data-reading="comfortable"] .mx-label{grid-column:1;grid-row:1/3}
+ html[data-reading="comfortable"] .mx-tile .mx-label{grid-column:1;grid-row:1/3}
  html[data-reading="comfortable"] .mx-status{font-size:.83em;text-align:center}
  html[data-reading="comfortable"] .mx-symbol{justify-self:center}
  html[data-reading="comfortable"] .mx-chevron{display:none}
+ html[data-reading="comfortable"] .mx-plan .mx-label span{font-size:1.1rem}
 }
 @media print{
  .mx-poster,.matrix-page [data-mx-return]{display:none!important}

@@ -114,7 +114,12 @@ test("Matrix cells respond to touch and keyboard and return focus to the selecte
   for(let i=0;i<8;i++){
    await page.locator("#mx-select").selectOption(String(i));
    await expect(page.locator(".mx-compact .mx-missing")).toHaveCount(i===0?0:1);
-   await expect(page.locator(".mx-compact .mx-tile")).toHaveCount(7);
+   await expect(page.locator(i?".mx-compact .mx-tile":".mx-compact .mx-plan")).toHaveCount(7);
+   if(i){
+    await page.locator("#mx-select").selectOption("risk-"+i);
+    await expect(page.locator("#mx-help")).toContainText("Check "+names[i-1]);
+    await expect(page.locator("#mx-single .mx-end")).toContainText(risks[i]);
+   }
   }
   await page.locator("#mx-select").selectOption("6");
  }
@@ -164,7 +169,10 @@ test("Every Matrix cell opens, explains the correct row and closes back to its c
    }
    await activate(cell);
    await expect(dialog).toHaveAccessibleName(title);
-   if(r>=0){
+   if(!wide&&r===0&&k<7){
+    await expect(dialog.locator("#mx-state")).toHaveText("Condition "+(k+1)+" of 7");
+    await expect(dialog.locator(".matrix-question")).toHaveText(await cell.locator(".mx-label span").innerText());
+   }else if(r>=0){
     await expect(dialog.locator("#mx-state")).toHaveText(r?names[r-1]+" missing":"All seven in place");
     await expect(dialog).toContainText(risks[r]);
    }
