@@ -74,15 +74,32 @@ test("keyboard skip navigation does not damage the lesson route",async({page})=>
   await expect(page.locator("#main-content")).toBeFocused();
   await expect(page).toHaveURL(/#\/lesson\/6-A1/);
 });
-test("mobile navigation and reading comfort are available",async({page},info)=>{
-  if(info.project.use.viewport.width>650)test.skip();
+test("navigation and reading comfort at native width and in the compact menu",async({page})=>{
   await startGrade(page);
   await page.goto("/#/home");
-  await page.locator(".mobile-menu summary").click();
+  const {width,height}=page.viewportSize();
+  const menu=page.locator(".mobile-menu summary");
+  if(width>1090){
+    await expect(menu).toBeHidden();
+    const toggle=page.locator(".top-actions .comfort-toggle");
+    await toggle.click();
+    await expect(page.locator("html")).toHaveAttribute("data-reading","comfortable");
+    await assertNoOverflow(page,"Comfortable reading at desktop width");
+    await toggle.click();
+    await expect(page.locator("html")).toHaveAttribute("data-reading","standard");
+    await page.setViewportSize({width:650,height});
+  }
+  await expect(menu).toBeVisible();
+  await menu.click();
   await expect(page.locator(".mobile-menu-links")).toBeVisible();
+  await assertNoOverflow(page,"Open navigation menu");
   await page.locator(".mobile-menu-links [data-action='reading']").click();
   await expect(page.locator("html")).toHaveAttribute("data-reading","comfortable");
-  await assertNoOverflow(page,"Comfortable reading on mobile");
+  await assertNoOverflow(page,"Comfortable reading with compact navigation");
+  if(width>1090)await page.setViewportSize({width,height});
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-reading","comfortable");
+  await assertNoOverflow(page,"Reading preference after reload");
 });
 test("complete a lesson including both project rounds and resume the completed stage",async({page})=>{
   test.setTimeout(90000);

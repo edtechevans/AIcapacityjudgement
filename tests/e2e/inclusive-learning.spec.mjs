@@ -52,19 +52,23 @@ for(const entry of lessons){
  });
 }
 
-test("200-percent text and keyboard focus preserve entry, lab choices and safe alternatives",async({page},testInfo)=>{
- if(testInfo.project.name!=="desktop-chromium")test.skip();
+test("200-percent text and keyboard focus preserve entry, lab choices and safe alternatives",async({page})=>{
  await toPractice(page,lessons[1]);
  await page.evaluate(()=>{document.documentElement.style.fontSize="200%";});
- const width=await page.evaluate(()=>({
-  viewport:document.documentElement.clientWidth,
-  scroll:document.documentElement.scrollWidth
- }));
- expect(width.scroll,"2x text should not cause global horizontal overflow").toBeLessThanOrEqual(width.viewport+2);
+ const checkWidth=async()=>{
+  const width=await page.evaluate(()=>({
+   viewport:document.documentElement.clientWidth,
+   scroll:document.documentElement.scrollWidth,
+   overflow:[...document.querySelectorAll("body *")].filter(el=>el.getBoundingClientRect().right>document.documentElement.clientWidth+2).slice(-6).map(el=>el.tagName+"."+el.className)
+  }));
+  expect(width.scroll,"2x text overflow "+JSON.stringify(width)).toBeLessThanOrEqual(width.viewport+2);
+ };
+ await checkWidth();
  await page.locator('[data-action="lab-mode"][data-mode="skewed"]').click();
  await page.locator('[data-action="lab-adjust"][data-setting="oakShade"][data-value="1"]').focus();
  await page.keyboard.press("Enter");
  await expect(page.locator("#lab-result")).toContainText("3 training examples");
  await page.locator(".lab-offline summary").click();
  await expect(page.locator(".lab-offline")).toContainText("labelled leaf-feature cards");
+ await checkWidth();
 });

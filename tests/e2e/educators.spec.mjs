@@ -1,3 +1,4 @@
+import {readFile} from "node:fs/promises";
 import {test,expect} from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
@@ -174,7 +175,18 @@ test("all eight educator modules retain their five decisions across reloads",asy
  await expect(dialog.locator("canvas")).toHaveAttribute("aria-label",/Teacher 李.*Educator Course.*8 modules/);
  const download=page.waitForEvent("download");
  await dialog.getByText("Download PDF").click();
- expect((await download).suggestedFilename()).toContain("Educator");
+ const file=await download;
+ expect(file.suggestedFilename()).toBe("AISG-AI-Capacity-Judgement-Educator.pdf");
+ const bytes=await readFile(await file.path());
+ expect(bytes.subarray(0,5).toString()).toBe("%PDF-");
+ expect(bytes.subarray(-16).toString().trim()).toMatch(/%%EOF$/);
+ const pdf=bytes.toString("latin1");
+ expect(pdf).toContain("/Type /Page ");
+ const alt=pdf.match(/\/Alt <FEFF([0-9a-fA-F]+)>/);
+ expect(alt).toBeTruthy();
+ const description=Buffer.from(alt[1],"hex").swap16().toString("utf16le");
+ expect(description).toContain("Teacher 李");
+ expect(description).toContain("Educator Course, all 8 modules. Completed on");
  await dialog.getByText("Close",{exact:true}).click();
  await expect(page.locator("[data-edu-certificate]")).toBeVisible();
 });
