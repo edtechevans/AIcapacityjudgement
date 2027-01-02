@@ -1,4 +1,4 @@
-# Educator learning pathway · 1 January 2027
+# Educator learning pathway · 2 January 2027
 
 [Open the educator course](https://edtechevans.github.io/AIcapacityjudgement/#/educators). The course retains four AI Capacity modules and four AI Judgement modules. Educators can complete them in any order.
 
@@ -21,21 +21,21 @@ AISG’s Engagement for All framework informs the decisions. Cases use fictional
 
 | Stage | Checks | Planned minutes | Activity |
 | --- | ---: | ---: | --- |
-| Learn | 1 | 5 | Read the classroom dilemma and consider the three teaching ideas. |
-| Model | 2 | 6 | Compare two approaches and examine a fresh piece of evidence. |
-| Practise | 2 | 6 | Work through two decisions using the relevant examples. |
-| Apply | 3 | 8 | Plan an approach, respond to a change and interpret a trial. |
-| Transfer | 2 | 5 | Try a different context and reconsider the decision. |
+| Predict | 1 | 2 | Anticipate a classroom outcome. |
+| Explore | 1 | 3 | Compare responses to a case and inspect feedback. |
+| Apply | 1 | 3 | Classify examples or choose appropriate actions. |
+| Challenge | 1 | 4 | Plan or revise a decision for the chosen division. |
+| Reflect | 1 | 3 | Respond to new evidence and revisit the prediction. |
 
-These allowances include thinking through a reason or explaining it to a colleague. They total 30 minutes per module and four hours for the course. Reading, discussion and retries vary. There is no mandatory pause or time requirement. A fast reader can finish sooner.
+Choose Elementary or Secondary for the same eight modules. The two divisions share completion credit. Each module has a 15-minute budget including thinking and discussion. Four modules per strand give 60 minutes for Capacity and 60 minutes for Judgement. Reading speed and retries vary. There is no timer.
 
 For a pilot, invite ten educators across divisions, roles and language backgrounds. Include people who use the reading tools. Separate active individual time from discussion and interruptions. Ask where they lost the thread, whether they could guess from wording and what they would change in a lesson. Compare median times and ranges by module before advertising a measured duration. Collect only voluntary, non-identifying feedback.
 
 ## Progress and certificates
 
-The browser keeps the V4.1 key `aicj-educator-progress-v41`. The original 56 checks retain their scoring. The additional 24 cases have separate keys. A previously passed Model, Apply follow-up or Transfer carries credit for the corresponding new case. Completed modules stay complete. Earlier unrelated pilots use separate keys.
+The browser keeps the V4.1 key `aicj-educator-progress-v41`. The five retained decisions keep their previous identifiers. A completed module keeps its original date. Partial records resume at the first outstanding decision. Changing division changes the classroom examples and preserves the same record. Earlier unrelated pilots use separate keys.
 
-New attempts require all ten decisions and an explicit **Complete module**. After all eight modules, **Get certificate** appears on the educator landing page. The PDF records completion of practice. It confers no professional accreditation. Dates use Guangzhou time. When earlier completions have no recorded dates, the certificate shows its issue date. Reviewing a module keeps the original credit and date.
+New attempts require all five decisions and an explicit **Complete module**. After all eight modules, **Get certificate** appears on the educator landing page. The PDF records completion of practice. It confers no professional accreditation. Dates use Guangzhou time. When earlier completions have no recorded dates, the certificate shows its issue date. Reviewing a module keeps the original credit and date.
 
 Names are entered only for PDF export. The public site has no staff sign-in, server backup or school reporting. Use the same browser profile and device to resume. Clearing site data can remove progress. On a shared profile, someone else can see or change that progress.
 

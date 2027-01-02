@@ -36,17 +36,17 @@ The two-part cases live in `content/student-projects.js`. Apply and Transfer eac
 
 For secondary students, edit the plain-language readings and examples in `content/student-readings.js`, the final cases in `content/v21-interactions.js` and the detailed subject notes in the grade files. The grade-level scope, deeper readings and teacher planning material are retained. Device speech requires a local English voice. Dates and durations in earlier release notes below describe earlier planning decisions.
 
-## Educator course · 1 January 2027
+## Educator course · 2 January 2027
 
-[Open the educator course](https://edtechevans.github.io/AIcapacityjudgement/#/educators). AI Capacity (C1–C4) and AI Judgement (J1–J4) each contain four modules. Allow about 30 minutes per module including time to reason through the evidence and discuss a decision. The four-hour total is a planning estimate pending a teacher pilot.
+[Open the educator course](https://edtechevans.github.io/AIcapacityjudgement/#/educators). AI Capacity (C1–C4) and AI Judgement (J1–J4) each contain four modules. Choose Elementary or Secondary once. Both divisions share a single progress record and the same two-hour plan. Each strand takes about one hour.
 
-Each module follows **Learn → Model → Practise → Apply → Transfer**. The 56 original decisions keep their IDs and scoring. Another 24 fictional cases ask educators to reconsider a classroom decision as evidence changes. All activities work without typing or dragging.
+Each 15-minute module follows **Predict → Explore → Apply → Challenge → Reflect** with one decision per stage. The 40 decisions work without typing or dragging.
 
 Select **Complete module** after the final check to return to the course. The AISG PDF certificate appears here when all eight are complete in any order. Existing V4.1 progress stays in this browser. The public site has no sign-in or reporting to the school.
 
 Run `node scripts/simulate-educators.mjs` for 90 scripted journeys and checks of previous progress and certificate eligibility. See [educator deployment and timing notes](docs/EDUCATOR_PATHWAY.md).
 
-**Version note:** Earlier V2 notes below refer to the prior 12-module educator pilot and are retained as historical release documentation; V4.1 supersedes that educator architecture. The revised course uses simpler English, optional glossaries, more challenging choices and a balanced answer key. The 30-minute/module duration remains an estimate pending a genuine ten-teacher pilot.
+**Version note:** Earlier V2 notes below refer to the prior 12-module educator pilot and are retained as historical release documentation; V4.2 supersedes that educator architecture. The revised course uses simpler English, optional glossaries, more challenging choices and a balanced answer key. The 15-minute/module duration remains an estimate pending a genuine ten-teacher pilot.
 
 ## V2.1 — Module-specific challenge and transfer
 

@@ -22,7 +22,6 @@ function start(store,blocked=false){
 const {modules,certificate}=start({});
 assert.equal(modules.length,8);
 const ids=modules.map(m=>m.id);
-const stages=[["learn"],["model","look"],["p0","p1"],["apply","followup","trial"],["transfer","rethink"]];
 const original=["learn","model","p0","p1","apply","followup","transfer"];
 for(let mask=0;mask<256;mask++){
  const records=ids.map((_,i)=>({completed:!!(mask&(1<<i))}));
@@ -41,7 +40,7 @@ for(let n=0;n<=7;n++){
   const r=JSON.parse(store[key])[id];
   assert.equal(r.confirmed,n===7);
   for(const k of original.slice(0,n)){assert.equal(r.tasks[k].passed,true);assert.equal(r.tasks[k].attempts,2)}
-  for(const [k,limit] of [["look",2],["trial",6],["rethink",7]])assert.equal(!!r.tasks[k]?.carried,n>=limit);
+  assert.equal(!!r.tasks.look?.carried,n>=2);
   assert.ok(app.html().includes("Stage "+(r.stage+1)+" of 5"));
   app.click({educatorBack:""});
  }
@@ -54,6 +53,7 @@ let retries=0,checks=0,completed=0,resumes=0;
 for(let profile=0;profile<90;profile++){
  const store={"other-course":"unchanged"};
  let app=start(store);
+ app.change({id:"edu-context",value:String(profile%2)});
  const route=ids.map((_,i)=>modules[(profile+i*[1,3,5,7][Math.floor(profile/8)%4])%8]);
  last.add(route.at(-1).id);
  for(const [index,m] of route.entries()){
@@ -71,7 +71,9 @@ for(let profile=0;profile<90;profile++){
   app.click(open);
   app.click({eduStage:"4"});app.click({eduNext:"1"});app.click({eduFinish:""});
   assert.match(app.html(),/Stage 1 of 5/);
-  const tasks={...m.tasks,p0:m.tasks.practice[0],p1:m.tasks.practice[1],...m.cases};
+  assert.ok(app.html().includes(m.openings[profile%2]));
+  const tasks=m.tasks;
+  const stages=Object.keys(tasks).map(k=>[k]);
   for(const [stage,group] of stages.entries()){
    if(stage){
     app.click({eduNext:"1"});
@@ -113,7 +115,7 @@ for(let profile=0;profile<90;profile++){
      retries++;
     }
     respond(true);
-    if((profile+index)%10===stages.flat().indexOf(k))resume();
+    if((profile+index)%5===stages.flat().indexOf(k))resume();
     app.click({eduCheck:k});
     assert.equal(record().tasks[k].passed,true);
     assert.match(app.html(),/Understanding checked/);
@@ -148,5 +150,5 @@ for(let profile=0;profile<90;profile++){
  assert.equal(store["other-course"],"unchanged");
 }
 assert.equal(last.size,8);
-assert.equal(checks,7200);
+assert.equal(checks,3600);
 console.log({profiles:90,completed,checks,retries,resumes,finalModules:last.size,legacyStates:64,awardSubsets:256});

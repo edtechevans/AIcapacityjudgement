@@ -45,25 +45,21 @@ async function completeModule(page,id){
  await expect(page.locator(".educator-stage-pill")).toHaveCount(5);
  await answer(page,"learn",m.tasks.learn);
  await page.locator('[data-edu-next]').click();
- await answer(page,"model",m.tasks.model);
- await answer(page,"look",m.cases.look);
- await page.locator('[data-edu-next]').click();
- for(let i=0;i<m.tasks.practice.length;i++)await answer(page,"p"+i,m.tasks.practice[i]);
- await page.locator('[data-edu-next]').click();
- await expect(page.locator('[data-edu-check="followup"]')).toHaveCount(0);
+ await answer(page,"look",m.tasks.look);
  if(id==="j4"){
   const conversations=page.locator("aside.educator-case details");
   await expect(conversations).toHaveCount(5);
   await conversations.first().locator("summary").click();
   await expect(conversations.first().locator("p")).toBeVisible();
  }
+ await page.locator('[data-edu-next]').click();
+ await answer(page,m.practiceKey,m.tasks[m.practiceKey]);
+ await page.locator('[data-edu-next]').click();
+ await expect(page.locator('[data-edu-check="followup"]')).toHaveCount(0);
  await answer(page,"apply",m.tasks.apply);
+ await page.locator('[data-edu-next]').click();
  await expect(page.locator('[data-edu-check="followup"]')).toBeVisible();
  await answer(page,"followup",m.tasks.followup);
- await answer(page,"trial",m.cases.trial);
- await page.locator('[data-edu-next]').click();
- await answer(page,"transfer",m.tasks.transfer);
- await answer(page,"rethink",m.cases.rethink);
  await expect(page.getByText("Return to your prediction",{exact:false})).toBeVisible();
  await expect(page.getByRole("button",{name:"Complete module",exact:true})).toBeVisible();
  await expect(page.getByText("Next module",{exact:false})).toHaveCount(0);
@@ -77,7 +73,7 @@ test("educator learning is four modules per pathway with accessible plain-Englis
  await expect(page.locator('[data-educator-open]')).toHaveCount(8);
  await expect(page.locator(".educator-course-card").first()).toContainText("AI Capacity");
  await expect(page.locator(".educator-course-card").last()).toContainText("AI Judgement");
- await expect(page.locator(".educator-pathway-summary")).toContainText("4 hours planned");
+ await expect(page.locator(".educator-pathway-summary")).toContainText("2 hours total");
  await expect(page.locator(".educator-module-time")).toHaveCount(8);
  await expect(page.locator(".educator-finish")).toContainText("0 / 8 modules completed");
  await page.locator('[data-educator-open="c2"]').click();
@@ -87,7 +83,7 @@ test("educator learning is four modules per pathway with accessible plain-Englis
  await expect(page.locator(".educator-glossary")).toContainText("Multi-Tiered System of Supports");
  await expect(page.locator('textarea, input[type="text"]')).toHaveCount(0);
 });
-test("Capacity pathway supports all five stages, ten decisions and changing evidence",async({page})=>{
+test("Capacity pathway supports all five stages, five decisions and changing evidence",async({page})=>{
  test.setTimeout(60000);
  await openEducators(page);
  await completeModule(page,"c1");
@@ -105,11 +101,17 @@ test("Judgement pathway includes authentic MTSS decisions and accessibility supp
  await openEducators(page);
  await page.locator('[data-educator-open="j2"]').click();
  await expect(page.locator("#main-title")).toContainText("MTSS");
+ await answer(page,"learn",(await moduleData(page,"j2")).tasks.learn);
+ await page.locator("[data-edu-next]").click();
+ await page.getByText("Teaching notes",{exact:true}).click();
  await expect(page.locator(".educator-ideas")).toContainText("Tier 1");
  await expect(page.locator(".educator-ideas")).toContainText("Tier 2");
  await page.locator(".educator-glossary summary").click();
  await expect(page.locator(".educator-glossary")).toContainText("Tier 3");
  await page.locator('[data-educator-back]').click();
+ await page.locator('[data-educator-open="j2"]').click();
+ await page.locator('[data-edu-stage="0"]').click();
+ await page.locator("[data-educator-back]").click();
  await completeModule(page,"j2");
 });
 test("old pilot completion cannot mark the revised modules as completed",async({page})=>{
@@ -127,10 +129,9 @@ test("ordering can be completed using keyboard-operable buttons without dragging
  const m=await moduleData(page,"c2");
  await answer(page,"learn",m.tasks.learn);
  await page.locator('[data-edu-next]').click();
- await answer(page,"model",m.tasks.model);
- await answer(page,"look",m.cases.look);
+ await answer(page,"look",m.tasks.look);
  await page.locator('[data-edu-next]').click();
- for(let i=0;i<m.tasks.practice.length;i++)await answer(page,"p"+i,m.tasks.practice[i]);
+ await answer(page,m.practiceKey,m.tasks[m.practiceKey]);
  await page.locator('[data-edu-next]').click();
  const firstMovable=page.locator('[data-edu-move][data-dir="-1"]:not([disabled])').first();
  await firstMovable.focus();
@@ -148,7 +149,7 @@ test("educator overview, teaching, and glossary have no automated WCAG A/AA viol
   expect(readable).toBe("");
  }
 });
-test("all eight educator modules retain their ten decisions across reloads",async({page})=>{
+test("all eight educator modules retain their five decisions across reloads",async({page})=>{
  test.setTimeout(210000);
  await openEducators(page);
  const ids=await page.locator("[data-educator-open]").evaluateAll(items=>items.map(x=>x.dataset.educatorOpen));
@@ -173,9 +174,9 @@ test("all eight educator modules retain their ten decisions across reloads",asyn
 test("teaching contexts persist without affecting course progress",async({page})=>{
  await openEducators(page);
  const context=page.locator("#edu-context");
- await expect(context.locator("option")).toHaveCount(4);
+ await expect(context.locator("option")).toHaveCount(2);
  const m=await moduleData(page,"j3");
- for(let i=0;i<4;i++){
+ for(let i=0;i<2;i++){
   await context.selectOption(String(i));
   await page.reload();
   await expect(context).toHaveValue(String(i));

@@ -1,20 +1,19 @@
-// Fictional classroom cases. Keep the seven original task and answer IDs stable.
-// Additional cases use independent keys so earlier checkpoints remain valid.
+// Each division uses the same five decision IDs and scoring per module.
 window.EDUCATOR_V4 = {
-  "version": "4.1",
+  "version": "4.2",
   "courses": [
     {
       "id": "capacity",
       "title": "AI Capacity",
       "subtitle": "Explore what AI can do for teachers and students, while checking its limits and keeping learning at the centre.",
-      "minutes": 120,
+      "minutes": 60,
       "modules": [
         {
           "id": "c1",
           "title": "Understand the Capacity: What AI Can—and Cannot—Do",
           "focus": "Understand what AI can help with, how to check its answers, and when not to use it.",
           "question": "When is an AI answer reliable enough to use in a lesson?",
-          "minutes": 30,
+          "minutes": 15,
           "ideas": [
             [
               "Read the number with its label",
@@ -29,14 +28,36 @@ window.EDUCATOR_V4 = {
               "If the class has figures for height alone, teach from those. Ask what students would need to count to check the other claim. A missing record leaves a question open."
             ]
           ],
-          "model": {
-            "scenario": "Later, the garden club asks for a new caption for a graph of seedling height. The tool adds a claim about how many seeds sprouted. Its two links lead to an empty folder. The garden log is available.",
-            "responses": [
-              "Keep the caption with a note saying the figures came from an AI draft.",
-              "Use the garden log for height. Leave out the claim about seeds sprouting."
+          "alignment": "Authenticity 3.4; Agency 2.3",
+          "glossary": [
+            [
+              "AI output",
+              "Text, an image or another result made by an AI tool."
             ],
-            "why": "A warning tells readers there is a problem. The garden log gives them a number they can actually check."
-          },
+            [
+              "Check a claim",
+              "Find trustworthy evidence you can open and compare with the claim."
+            ],
+            [
+              "Source",
+              "The original place a claim or idea comes from."
+            ]
+          ],
+          "headline": "What grew twice as much?",
+          "predictions": [
+            "Will a confident caption prove which plant grew fastest?",
+            "Will a second chatbot confirm a quote in a history essay?"
+          ],
+          "reflection": "Trace the claim to its first source. What detail could change your conclusion?",
+          "openings": [
+            "A class plants beans. An AI caption says twice as many seeds sprouted, but the chart measures height. What would you ask the children to count?",
+            "A biology class gets an AI summary claiming germination doubled. The cited study measures stem length. What could the data actually support?"
+          ],
+          "applications": [
+            "Your class is mapping where the playground floods. Order the steps for checking a draft explanation.",
+            "Your geography class is comparing historic flood maps. Order the steps for checking an AI summary of local flooding."
+          ],
+          "practiceKey": "p0",
           "tasks": {
             "learn": {
               "kind": "single",
@@ -60,91 +81,59 @@ window.EDUCATOR_V4 = {
               ],
               "takeaway": "A second answer can repeat the same error. Trace the claim to a record you can inspect."
             },
-            "model": {
+            "look": {
               "kind": "single",
-              "prompt": "The garden club needs a caption today. Which approach can you support?",
+              "heading": "A clip without a source",
+              "story": "A short clip appears to show a local official announcing that the school garden will close. A chatbot supplies a plausible date and a link that leads nowhere.",
+              "prompt": "What should you do before using this as evidence?",
               "options": [
                 [
-                  "Check originals and remove unsupported claims.",
+                  "Ask the chatbot again and compare dates.",
+                  0,
+                  "Repeated wording can come from the same guess. Agreement is weak evidence here."
+                ],
+                [
+                  "Check the original clip against a separate report.",
                   1,
-                  "A draft label cannot take the place of evidence. Remove an unsupported figure or turn it into a question."
+                  "The source, date and surrounding words help you test what actually happened."
                 ],
                 [
-                  "Mark the explanation as an AI draft and share it with the class.",
+                  "Check the face for unusual movement and take a class vote.",
                   0,
-                  "A warning alone does not make an incorrect teaching explanation safe to use."
-                ],
-                [
-                  "Ask for new references and use the ones that look convincing.",
-                  0,
-                  "New-looking citations still need to be opened and checked."
+                  "Even genuine footage can be edited or shared with a misleading caption."
                 ]
               ],
-              "takeaway": "A draft label cannot take the place of evidence. Remove an unsupported figure or turn it into a question."
+              "takeaway": "A model predicts likely text and can invent a citation. Some tools also search or read files. Open the source yourself. If the claim is unresolved, say so and avoid circulating the clip."
             },
-            "practice": [
-              {
-                "kind": "multi",
-                "prompt": "Move from the garden to a flood map. Which checks would you make before sharing AI estimates of local flood risk?",
-                "options": [
-                  [
-                    "Accept flood figures when a second AI chat agrees.",
-                    0,
-                    "Two models may repeat the same mistake or source."
-                  ],
-                  [
-                    "Ask the tool to label which numbers it has verified.",
-                    0,
-                    "An AI label is not independent verification."
-                  ],
-                  [
-                    "Compare key figures with current local records.",
-                    1,
-                    "Local risks and dates need independent checking."
-                  ],
-                  [
-                    "Keep learners’ home addresses out of the tool.",
-                    1,
-                    "Privacy boundaries still apply to teacher planning."
-                  ]
+            "p0": {
+              "kind": "multi",
+              "prompt": "Move from the garden to a flood map. Which checks would you make before sharing AI estimates of local flood risk?",
+              "options": [
+                [
+                  "Accept flood figures when a second AI chat agrees.",
+                  0,
+                  "Two models may repeat the same mistake or source."
                 ],
-                "takeaway": "Check the figures against local records. A map of public streets is enough for this task."
-              },
-              {
-                "kind": "classify",
-                "prompt": "A history teacher also wants to save planning time. Which tasks could a tool help draft, and which need a person?",
-                "categories": [
-                  "Draft with review",
-                  "Keep with staff"
+                [
+                  "Ask the tool to label which numbers it has verified.",
+                  0,
+                  "An AI label is not independent verification."
                 ],
-                "items": [
-                  [
-                    "Suggest discussion questions about a public historical event.",
-                    0,
-                    "Drafting low-risk prompts can be efficient when the teacher reviews accuracy and framing."
-                  ],
-                  [
-                    "Judge a possible safeguarding disclosure for a teacher.",
-                    1,
-                    "A safeguarding decision requires appropriate human procedures and expertise."
-                  ],
-                  [
-                    "Decide what individual support a child needs from private case notes.",
-                    1,
-                    "Keep private records in the approved setting. The responsible team needs to consider the child’s circumstances."
-                  ],
-                  [
-                    "Simplify a public text for a teacher to check.",
-                    0,
-                    "The source is inspectable and the educator can check whether support was used as intended."
-                  ]
+                [
+                  "Compare key figures with current local records.",
+                  1,
+                  "Local risks and dates need independent checking."
                 ],
-                "takeaway": "Discussion starters can be reviewed. A concern about a child needs the school’s safeguarding process."
-              }
-            ],
+                [
+                  "Keep learners’ home addresses out of the tool.",
+                  1,
+                  "Privacy boundaries still apply to teacher planning."
+                ]
+              ],
+              "takeaway": "Check the figures against local records. A map of public streets is enough for this task."
+            },
             "apply": {
               "kind": "order",
-              "prompt": "Plan a short inquiry about local flooding. Put the steps in order so a draft can be checked before the class sees it.",
               "steps": [
                 "Decide which flood question the class will investigate.",
                 "Use public records to draft a possible answer.",
@@ -159,28 +148,6 @@ window.EDUCATOR_V4 = {
                 1
               ],
               "hint": "Which source will you check once a draft exists?"
-            },
-            "transfer": {
-              "kind": "single",
-              "prompt": "In Grade 8 maths the model and the worked answer disagree. What would settle which steps are worth teaching?",
-              "options": [
-                [
-                  "Put both solutions to a class vote before checking.",
-                  0,
-                  "Students can debate both, but appearance cannot replace mathematical proof."
-                ],
-                [
-                  "Request a clearer explanation and use it as the worked example.",
-                  0,
-                  "A clearer explanation can still repeat the same error."
-                ],
-                [
-                  "Check the disputed steps another way before teaching them.",
-                  1,
-                  "A different calculation lets the class see exactly where the two methods part company."
-                ]
-              ],
-              "takeaway": "A different calculation lets the class see exactly where the two methods part company."
             },
             "followup": {
               "kind": "single",
@@ -204,112 +171,14 @@ window.EDUCATOR_V4 = {
               ],
               "takeaway": "Check what each office counted. Two accurate totals can describe different things."
             }
-          },
-          "alignment": "Authenticity 3.4; Agency 2.3",
-          "glossary": [
-            [
-              "AI output",
-              "Text, an image or another result made by an AI tool."
-            ],
-            [
-              "Check a claim",
-              "Find trustworthy evidence you can open and compare with the claim."
-            ],
-            [
-              "Source",
-              "The original place a claim or idea comes from."
-            ]
-          ],
-          "headline": "What grew twice as much?",
-          "opening": "Your science slides are ready for tomorrow. A tool says, “Twice as many seeds sprouted.” One of the two links opens. It reports the height of the seedlings. Would you keep the headline?",
-          "cases": {
-            "look": {
-              "kind": "single",
-              "heading": "A clip without a source",
-              "story": "A short clip appears to show a local official announcing that the school garden will close. A chatbot supplies a plausible date and a link that leads nowhere.",
-              "prompt": "What should you do before using this as evidence?",
-              "options": [
-                [
-                  "Ask the chatbot again and compare dates.",
-                  0,
-                  "Repeated wording can come from the same guess. Agreement is weak evidence here."
-                ],
-                [
-                  "Find the original announcement and check the full recording against a separate report.",
-                  1,
-                  "The source, date and surrounding words help you test what actually happened."
-                ],
-                [
-                  "Check the face for unusual movement and take a class vote.",
-                  0,
-                  "Even genuine footage can be edited or shared with a misleading caption."
-                ]
-              ],
-              "takeaway": "A model predicts likely text and can invent a citation. Some tools also search or read files. Open the source yourself. If the claim is unresolved, say so and avoid circulating the clip."
-            },
-            "trial": {
-              "kind": "single",
-              "heading": "The flood register",
-              "story": "One council list counts flooded streets. Another counts days when flooding occurred. Twelve streets were affected on five days. A map caption says “12 separate storms”.",
-              "prompt": "What would you ask the class to find before accepting that caption?",
-              "options": [
-                [
-                  "A dated weather record identifying each storm.",
-                  1,
-                  "Neither list counts storms. A weather record might let you connect events to those five days."
-                ],
-                [
-                  "A revised total for the number of flooded streets.",
-                  0,
-                  "One storm can affect several streets. What does that list count?"
-                ],
-                [
-                  "A map showing the five days in different colours.",
-                  0,
-                  "Two storms could occur on the same day. What would distinguish them?"
-                ]
-              ],
-              "takeaway": "Neither list counts storms. A weather record might let you connect events to those five days."
-            },
-            "rethink": {
-              "kind": "single",
-              "heading": "The second solution",
-              "story": "The question asks for 15% of 240. The model gives 24. The answer sheet says 36. A student says, “The sheet is probably right.”",
-              "prompt": "Which prompt gives an independent way to settle it?",
-              "options": [
-                [
-                  "Which answer appeared most often in our class?",
-                  0,
-                  "A popular answer could still come from the same error."
-                ],
-                [
-                  "Can you get the model to agree with the sheet?",
-                  0,
-                  "Getting agreement tells you little about the steps."
-                ],
-                [
-                  "What are 10% and 5% of 240 together?",
-                  1,
-                  "Ten per cent is 24. Five per cent adds 12. Now ask which part the first answer missed."
-                ]
-              ],
-              "takeaway": "Ten per cent is 24. Five per cent adds 12. Now ask which part the first answer missed."
-            }
-          },
-          "predictions": [
-            "Will a confident caption prove which plant grew fastest?",
-            "Will a second chatbot confirm a quote in a history essay?",
-            "Can an accurate translation rescue a false claim?",
-            "Can a realistic video confirm a change in school policy?"
-          ],
-          "reflection": "Trace the claim to its first source. What detail could change your conclusion?"
+          }
         },
         {
           "id": "c2",
           "title": "Personalisation for All: Removing Barriers, Maintaining Challenge",
           "focus": "Use AI and inclusive teaching to make learning accessible without lowering the challenge.",
           "question": "How can we make it easier to show a difficult idea?",
-          "minutes": 30,
+          "minutes": 15,
           "ideas": [
             [
               "Name the science",
@@ -324,14 +193,36 @@ window.EDUCATOR_V4 = {
               "A word bank can help a learner say “predator”. A completed sentence about falling frog numbers may give away the very link you hoped to hear. Try the support on a second food web."
             ]
           ],
-          "model": {
-            "scenario": "A Grade 7 class has a diagram of frogs and insects. Everyone must use evidence to explain what could happen if there were fewer frogs. Two colleagues offer help.",
-            "responses": [
-              "Offer the animal names and ask learners to draw a link and explain it.",
-              "Give the completed chain and ask learners to read it in a language they know."
+          "alignment": "Personalisation 1.1, 1.4, 1.6; Agency 2.2; MTSS Tier 1",
+          "glossary": [
+            [
+              "UDL",
+              "Universal Design for Learning: plan different ways to access and show learning."
             ],
-            "why": "Reading a completed chain may build vocabulary. To check the science, listen for a link the learner made."
-          },
+            [
+              "MTSS",
+              "Multi-Tiered System of Supports: plan, check and adjust teaching and extra help using evidence."
+            ],
+            [
+              "Scaffold",
+              "A temporary support such as a hint, picture or word bank that leaves the thinking with the student."
+            ]
+          ],
+          "headline": "Where did the frogs go?",
+          "predictions": [
+            "Would labelled pictures help a child explain a life cycle?",
+            "Does a worked example give away which equation to choose?"
+          ],
+          "reflection": "Which support would you keep if the student had to make one more decision alone?",
+          "openings": [
+            "A child points from a frog to an insect and explains the link in Mandarin. The English worksheet is blank. What could the child show with pictures?",
+            "A multilingual learner explains a food web accurately to a peer but leaves a written English response blank. What do you still need to know?"
+          ],
+          "applications": [
+            "Plan a picture activity about what frogs eat. Put the support decisions in order.",
+            "Plan a biology task about a change in the food web. Put the support decisions in order."
+          ],
+          "practiceKey": "p0",
           "tasks": {
             "learn": {
               "kind": "single",
@@ -355,96 +246,63 @@ window.EDUCATOR_V4 = {
               ],
               "takeaway": "Offer another route to the same goal. Extra time may help with pace but leave the language barrier in place."
             },
-            "model": {
+            "look": {
               "kind": "single",
-              "prompt": "How could the teacher support language while keeping the food web decision with the learner?",
+              "heading": "Two versions of the same task",
+              "story": "You ask AI to adapt a food web activity. Version A labels each organism in two languages. Version B also draws every arrow and explains the effects of losing one species.",
+              "prompt": "Students must reason about the effects. Which version gives useful access?",
               "options": [
                 [
-                  "Give learners a finished explanation to annotate for key terms.",
+                  "Use B with everyone and assess how accurately they copy the arrows.",
                   0,
-                  "Annotation may help learning, but it does not yet show independent explanation."
+                  "Copying hides the decisions you want to observe."
                 ],
                 [
-                  "Let learners speak about evidence the tool selects for them.",
+                  "Give A only to fluent English speakers and B to everyone else.",
                   0,
-                  "Changing the response format helps; outsourcing evidence selection removes key reasoning."
+                  "Language fluency alone tells you little about a learner’s scientific reasoning."
                 ],
                 [
-                  "Let students select evidence and explain the science.",
+                  "Offer A to all. Ask them to show links and predict one change.",
                   1,
-                  "The student should still decide which arrows matter and explain the relationship."
+                  "The labels open access while learners still explain the cause and effect."
                 ]
               ],
-              "takeaway": "The student should still decide which arrows matter and explain the relationship."
+              "takeaway": "Try the adaptation yourself. If you can finish without making the target decision, remove that clue. Keep needed language and access supports."
             },
-            "practice": [
-              {
-                "kind": "classify",
-                "prompt": "The class must choose evidence and explain a change. Which supports leave both jobs to the learner?",
-                "categories": [
-                  "Learner still reasons",
-                  "Tool does the reasoning"
+            "p0": {
+              "kind": "classify",
+              "prompt": "The class must choose evidence and explain a change. Which supports leave both jobs to the learner?",
+              "categories": [
+                "Learner still reasons",
+                "Tool does the reasoning"
+              ],
+              "items": [
+                [
+                  "Write the learner’s conclusion from the evidence.",
+                  1,
+                  "The tool has performed the target reasoning."
                 ],
-                "items": [
-                  [
-                    "Write the learner’s conclusion from the evidence.",
-                    1,
-                    "The tool has performed the target reasoning."
-                  ],
-                  [
-                    "Turn a learner’s own spoken explanation into text.",
-                    0,
-                    "The communication route changes, not the reasoning."
-                  ],
-                  [
-                    "Offer a glossary and examples from a different food web.",
-                    0,
-                    "The learner still constructs a response."
-                  ],
-                  [
-                    "Select the evidence and claim for the learner.",
-                    1,
-                    "Core intellectual decisions are no longer the student's."
-                  ]
+                [
+                  "Turn a learner’s own spoken explanation into text.",
+                  0,
+                  "The communication route changes, not the reasoning."
                 ],
-                "takeaway": "Ask who selected the evidence and who made the link. Those are the two jobs being assessed."
-              },
-              {
-                "kind": "multi",
-                "prompt": "The next class includes learners who use different languages. Which choices could widen participation without reducing the science demand?",
-                "options": [
-                  [
-                    "Use a brief check to see who needs more help.",
-                    1,
-                    "Actual response to teaching helps guide the next step."
-                  ],
-                  [
-                    "Give a simpler goal to learners on the language support list.",
-                    0,
-                    "A label should not automatically lower learning goals."
-                  ],
-                  [
-                    "Offer diagrams, audio and key words to the whole class.",
-                    1,
-                    "Several entry points can remove access barriers."
-                  ],
-                  [
-                    "Let learners show the same reasoning in different ways.",
-                    1,
-                    "Different formats do not require lower expectations."
-                  ],
-                  [
-                    "Keep last year’s test groups for every new topic.",
-                    0,
-                    "Needs vary by subject, skill and time."
-                  ]
+                [
+                  "Offer a glossary and examples from a different food web.",
+                  0,
+                  "The learner still constructs a response."
                 ],
-                "takeaway": "Provide choices to everyone. A quick check tells you who could use something more focused."
-              }
-            ],
+                [
+                  "Select the evidence and claim for the learner.",
+                  1,
+                  "Core intellectual decisions are no longer the student's."
+                ]
+              ],
+              "takeaway": "Ask who selected the evidence and who made the link. Those are the two jobs being assessed."
+            },
             "apply": {
               "kind": "order",
-              "prompt": "Plan support for the next food web lesson. Which step depends on the one before it?",
               "steps": [
                 "Name the link students must explain.",
                 "Check which part of the task makes that link hard to show.",
@@ -459,28 +317,6 @@ window.EDUCATOR_V4 = {
                 2
               ],
               "hint": "Plan support around a barrier you have identified."
-            },
-            "transfer": {
-              "kind": "single",
-              "prompt": "A learner builds a correct geometry model but struggles with a test written in long English sentences. How could you check the geometry?",
-              "options": [
-                [
-                  "Repeat the written test with reading guidance until marks improve.",
-                  0,
-                  "This may help reading but still confuses the reading demand with the geometry goal."
-                ],
-                [
-                  "Reduce the reading load and check geometry through a second task.",
-                  1,
-                  "Compare what the learner can explain with a diagram and with short instructions. Keep the shape problem equally challenging."
-                ],
-                [
-                  "Offer a simpler shape problem so the student can succeed quickly.",
-                  0,
-                  "The goal is to make the intended geometry learning visible, not lower the challenge."
-                ]
-              ],
-              "takeaway": "Compare what the learner can explain with a diagram and with short instructions. Keep the shape problem equally challenging."
             },
             "followup": {
               "kind": "single",
@@ -504,112 +340,14 @@ window.EDUCATOR_V4 = {
               ],
               "takeaway": "Teach that particular link in a small group, then check it again on a different diagram."
             }
-          },
-          "alignment": "Personalisation 1.1, 1.4, 1.6; Agency 2.2; MTSS Tier 1",
-          "glossary": [
-            [
-              "UDL",
-              "Universal Design for Learning: plan different ways to access and show learning."
-            ],
-            [
-              "MTSS",
-              "Multi-Tiered System of Supports: plan, check and adjust teaching and extra help using evidence."
-            ],
-            [
-              "Scaffold",
-              "A temporary support such as a hint, picture or word bank that leaves the thinking with the student."
-            ]
-          ],
-          "headline": "Where did the frogs go?",
-          "opening": "A learner traces a food web with a finger and explains it to a friend in Mandarin. On the English worksheet, the answer space is blank. What would you try before changing the science goal?",
-          "cases": {
-            "look": {
-              "kind": "single",
-              "heading": "Two versions of the same task",
-              "story": "You ask AI to adapt a food web activity. Version A labels each organism in two languages. Version B also draws every arrow and explains the effects of losing one species.",
-              "prompt": "Students must reason about the effects. Which version gives useful access?",
-              "options": [
-                [
-                  "Use B with everyone and assess how accurately they copy the arrows.",
-                  0,
-                  "Copying hides the decisions you want to observe."
-                ],
-                [
-                  "Give A only to fluent English speakers and B to everyone else.",
-                  0,
-                  "Language fluency alone tells you little about a learner’s scientific reasoning."
-                ],
-                [
-                  "Offer A to all. Let learners draw or describe the links and predict a change.",
-                  1,
-                  "The labels open access while learners still explain the cause and effect."
-                ]
-              ],
-              "takeaway": "Try the adaptation yourself. If you can finish without making the target decision, remove that clue. Keep needed language and access supports."
-            },
-            "trial": {
-              "kind": "single",
-              "heading": "The small group",
-              "story": "Three learners explain one link after a teacher demonstration. Two days later, only one can explain a different link. The word bank was missing on the second day.",
-              "prompt": "Which comparison would help the team interpret the change?",
-              "options": [
-                [
-                  "Try a similar new link with the word bank restored.",
-                  1,
-                  "Restore the planned support and keep the reasoning demand similar. Ask each learner what helped."
-                ],
-                [
-                  "Repeat the demonstration on the original diagram.",
-                  0,
-                  "The familiar diagram could mask whether they can explain a new link."
-                ],
-                [
-                  "Compare the three scores with the whole-class average.",
-                  0,
-                  "A class average will not tell you what difference the missing words made."
-                ]
-              ],
-              "takeaway": "Restore the planned support and keep the reasoning demand similar. Ask each learner what helped."
-            },
-            "rethink": {
-              "kind": "single",
-              "heading": "The geometry test",
-              "story": "A learner builds two shapes with equal area. The goal is to explain why their perimeters differ. The test also asks for a paragraph in English.",
-              "prompt": "Which alternative would still show the target thinking?",
-              "options": [
-                [
-                  "Choose which shape has the longer outline.",
-                  0,
-                  "A correct choice leaves the reason unclear."
-                ],
-                [
-                  "Trace both and explain the difference.",
-                  1,
-                  "Tracing makes the boundary visible. Listen for a reason connecting the arrangement of sides to the total length."
-                ],
-                [
-                  "Label the two shapes using a bilingual word bank.",
-                  0,
-                  "The terms help, but naming shapes does not explain a difference."
-                ]
-              ],
-              "takeaway": "Tracing makes the boundary visible. Listen for a reason connecting the arrangement of sides to the total length."
-            }
-          },
-          "predictions": [
-            "Would labelled pictures help a child explain a life cycle?",
-            "Does a worked example give away which equation to choose?",
-            "Will a sentence frame supply the inference you want to assess?",
-            "Would a simplified assessment still show the same reasoning across groups?"
-          ],
-          "reflection": "Which support would you keep if the student had to make one more decision alone?"
+          }
         },
         {
           "id": "c3",
           "title": "Creativity and Authenticity: Designing Beyond the Prompt",
           "focus": "Plan meaningful learning in which AI supports new ideas, research and original work.",
           "question": "Is AI helping students create and investigate, or just making the final product look better?",
-          "minutes": 30,
+          "minutes": 15,
           "ideas": [
             [
               "Start with a decision",
@@ -624,14 +362,36 @@ window.EDUCATOR_V4 = {
               "Count the same items over comparable lunch periods. Ask who gained time and who took on extra work. Let students explain what they would change after the trial."
             ]
           ],
-          "model": {
-            "scenario": "The team wants to replace disposable cups. Their pitch includes a logo, a slogan and a bin chart based on a national average. The manager can offer one day for a trial.",
-            "responses": [
-              "Use the national average in the pitch. Ask visitors which poster they prefer.",
-              "Count cups here, ask staff about washing and test one return point."
+          "alignment": "Authenticity 3.1, 3.4, 3.7; Creativity 4.1-4.3; Taking Action 5.2",
+          "glossary": [
+            [
+              "Authentic audience",
+              "Real people who may use, respond to or benefit from student work."
             ],
-            "why": "A vote tells you which poster people like. A trial tells you whether a cup gets back to the kitchen."
-          },
+            [
+              "Inquiry",
+              "Investigating a question by finding and checking evidence."
+            ],
+            [
+              "Prototype",
+              "An early version that students test and improve."
+            ]
+          ],
+          "headline": "The campaign that missed lunch",
+          "predictions": [
+            "Could a poster about play spaces pass without observing play?",
+            "Could an essay pass without weighing the class sources?"
+          ],
+          "reflection": "What trace of a real decision would you add to the success criteria?",
+          "openings": [
+            "Children present a colourful poster about using fewer cups. The lunch staff ask where the used cups will go. Nobody has watched the queue yet.",
+            "Students pitch a waste reduction plan with polished AI slides. The canteen manager asks whether returns will block the lunch queue. Nobody has measured waiting times."
+          ],
+          "applications": [
+            "Plan a class trial for returning cups after lunch. What must the children find out first?",
+            "Plan a canteen trial to reduce cup waste. Order the steps from agreeing on the problem to measuring the change."
+          ],
+          "practiceKey": "p1",
           "tasks": {
             "learn": {
               "kind": "single",
@@ -655,96 +415,63 @@ window.EDUCATOR_V4 = {
               ],
               "takeaway": "A real decision gives the audience a reason to question the evidence."
             },
-            "model": {
+            "look": {
               "kind": "single",
-              "prompt": "The class has submitted slides generated by AI. What evidence of their own thinking is missing?",
+              "heading": "Could the instructions alone earn a pass?",
+              "story": "A chatbot produces a polished waste reduction plan using only your task sheet. It meets every criterion without observing a single lunch.",
+              "prompt": "Which change would reveal how students use evidence?",
               "options": [
                 [
-                  "Select the best of three generated campaigns for this audience.",
-                  0,
-                  "Comparing options can be a scaffold, but it does not replace research and real contribution."
-                ],
-                [
-                  "Refine the scoring guide for the quality of the finished slides.",
-                  0,
-                  "A rubric can guide quality, but it does not create missing investigation or ownership."
-                ],
-                [
-                  "Test student choices against local evidence and community views.",
+                  "Show how the lunch count changed one design decision.",
                   1,
-                  "Find out what students counted, whose advice they used and which change they tested."
+                  "A sketch or brief explanation can link a real observation to a revision."
+                ],
+                [
+                  "Require a longer report with a more detailed introduction.",
+                  0,
+                  "More words still leave the team’s decision hidden."
+                ],
+                [
+                  "Add a declaration that every sentence is original.",
+                  0,
+                  "Disclosure helps with honesty but shows little about design reasoning."
                 ]
               ],
-              "takeaway": "Find out what students counted, whose advice they used and which change they tested."
+              "takeaway": "Test a fictional task with only the instructions. Compare the draft with the criteria. Reward decisions grounded in local evidence and offer a shared data set for learners who missed the visit."
             },
-            "practice": [
-              {
-                "kind": "multi",
-                "prompt": "Keep the cup problem for a Grade 8 science inquiry. Which choices would strengthen the investigation?",
-                "options": [
-                  [
-                    "Compare a generated summary with the class count.",
-                    1,
-                    "An AI summary is not evidence by itself."
-                  ],
-                  [
-                    "Accept the tool’s ranking without seeing its criteria.",
-                    0,
-                    "Unclear criteria remove student evaluation of trade-offs."
-                  ],
-                  [
-                    "Generate a likely conclusion before looking at the counts.",
-                    0,
-                    "This risks making the inquiry confirm a ready-made claim."
-                  ],
-                  [
-                    "Let students refine a question about waste at school.",
-                    1,
-                    "Question choice helps students own the inquiry."
-                  ],
-                  [
-                    "Ask canteen staff to challenge the proposed solution.",
-                    1,
-                    "Authentic feedback makes the work more meaningful."
-                  ]
+            "p1": {
+              "kind": "classify",
+              "prompt": "Students are designing a message about the trial. Where does a tool add possibilities, and where does it make the design decision?",
+              "categories": [
+                "Expands the choices",
+                "Makes the creative decision"
+              ],
+              "items": [
+                [
+                  "Choose the idea, audience and message for the class.",
+                  1,
+                  "Core creative choices are outsourced."
                 ],
-                "takeaway": "Students need to check a summary against their own observations and hear from people who use the space."
-              },
-              {
-                "kind": "classify",
-                "prompt": "Students are designing a message about the trial. Where does a tool add possibilities, and where does it make the design decision?",
-                "categories": [
-                  "Expands the choices",
-                  "Makes the creative decision"
+                [
+                  "Produce the final artwork and leave the font to students.",
+                  1,
+                  "A superficial edit does not evidence original thinking."
                 ],
-                "items": [
-                  [
-                    "Choose the idea, audience and message for the class.",
-                    1,
-                    "Core creative choices are outsourced."
-                  ],
-                  [
-                    "Produce the final artwork and leave the font to students.",
-                    1,
-                    "A superficial edit does not evidence original thinking."
-                  ],
-                  [
-                    "Offer objections for students to test against their design.",
-                    0,
-                    "Learners evaluate and create the final response."
-                  ],
-                  [
-                    "Suggest accessible formats for the students’ own message.",
-                    0,
-                    "The audience can access the student's idea more effectively."
-                  ]
+                [
+                  "Offer objections for students to test against their design.",
+                  0,
+                  "Learners evaluate and create the final response."
                 ],
-                "takeaway": "A new format can widen access. The message and why it matters still belong to its authors."
-              }
-            ],
+                [
+                  "Suggest accessible formats for the students’ own message.",
+                  0,
+                  "The audience can access the student's idea more effectively."
+                ]
+              ],
+              "takeaway": "A new format can widen access. The message and why it matters still belong to its authors."
+            },
             "apply": {
               "kind": "order",
-              "prompt": "Plan the next trial with the canteen. What needs to happen before a design can be tested?",
               "steps": [
                 "Agree with the canteen on one question about cup waste.",
                 "Observe lunch and ask staff and students about the queue.",
@@ -759,28 +486,6 @@ window.EDUCATOR_V4 = {
                 0
               ],
               "hint": "A trial needs a design informed by the people who will use it."
-            },
-            "transfer": {
-              "kind": "single",
-              "prompt": "Language students are creating multilingual guides for new families. Which plan lets families influence the result?",
-              "options": [
-                [
-                  "Translate the guide and let students choose a layout.",
-                  0,
-                  "This leaves limited room for students to learn from families or make language decisions."
-                ],
-                [
-                  "Check family needs, compare translations and trial the guide.",
-                  1,
-                  "Ask a family to find a room using the guide. A wrong turn can reveal something a grammar check missed."
-                ],
-                [
-                  "Combine separately translated sections and distribute the result.",
-                  0,
-                  "Dividing the task saves time but does not ensure the guide meets families' needs."
-                ]
-              ],
-              "takeaway": "Ask a family to find a room using the guide. A wrong turn can reveal something a grammar check missed."
             },
             "followup": {
               "kind": "single",
@@ -804,112 +509,14 @@ window.EDUCATOR_V4 = {
               ],
               "takeaway": "A blocked queue is evidence about the design. Move the return point and check both waiting time and waste."
             }
-          },
-          "alignment": "Authenticity 3.1, 3.4, 3.7; Creativity 4.1-4.3; Taking Action 5.2",
-          "glossary": [
-            [
-              "Authentic audience",
-              "Real people who may use, respond to or benefit from student work."
-            ],
-            [
-              "Inquiry",
-              "Investigating a question by finding and checking evidence."
-            ],
-            [
-              "Prototype",
-              "An early version that students test and improve."
-            ]
-          ],
-          "headline": "The campaign that missed lunch",
-          "opening": "Students present beautiful slides about cutting plastic waste. The canteen manager asks, “What happens at 12.15 when the queue reaches the door?” Nobody has watched a lunch service.",
-          "cases": {
-            "look": {
-              "kind": "single",
-              "heading": "Could the instructions alone earn a pass?",
-              "story": "A chatbot produces a polished waste reduction plan using only your task sheet. It meets every criterion without observing a single lunch.",
-              "prompt": "Which change would reveal how students use evidence?",
-              "options": [
-                [
-                  "Ask students to show how a lunch count changed one design choice.",
-                  1,
-                  "A sketch or brief explanation can link a real observation to a revision."
-                ],
-                [
-                  "Require a longer report with a more detailed introduction.",
-                  0,
-                  "More words still leave the team’s decision hidden."
-                ],
-                [
-                  "Add a declaration that every sentence is original.",
-                  0,
-                  "Disclosure helps with honesty but shows little about design reasoning."
-                ]
-              ],
-              "takeaway": "Test a fictional task with only the instructions. Compare the draft with the criteria. Reward decisions grounded in local evidence and offer a shared data set for learners who missed the visit."
-            },
-            "trial": {
-              "kind": "single",
-              "heading": "A blocked queue",
-              "story": "The return point cuts cup waste per lunch but adds four minutes to the queue. The canteen can move the return tray to a side door tomorrow.",
-              "prompt": "What would help decide whether to keep that change?",
-              "options": [
-                [
-                  "Compare the queues before and after moving the tray.",
-                  0,
-                  "Staff are weighing two outcomes. Which one would be missing?"
-                ],
-                [
-                  "Ask visitors where they would prefer to return cups.",
-                  0,
-                  "Preferences can guide a design, but the team can now observe an actual trial."
-                ],
-                [
-                  "Compare waste per lunch and wait times at both locations.",
-                  1,
-                  "Keep the lunch periods comparable. A faster queue is only part of the decision."
-                ]
-              ],
-              "takeaway": "Keep the lunch periods comparable. A faster queue is only part of the decision."
-            },
-            "rethink": {
-              "kind": "single",
-              "heading": "Finding reception",
-              "story": "Six families use a new guide. Four choose the wrong entrance. All six say the translation reads naturally. The school signs use another name for reception.",
-              "prompt": "What would you test in the next version?",
-              "options": [
-                [
-                  "Have a second speaker check the grammar.",
-                  0,
-                  "Natural wording has already been checked. What do families see at the door?"
-                ],
-                [
-                  "Match the signs and test with a new family.",
-                  1,
-                  "A new visitor can show whether matching the signs helps at the point of choice."
-                ],
-                [
-                  "Give the first families another copy of the same map.",
-                  0,
-                  "Those families now know the route. Their second attempt may reflect memory."
-                ]
-              ],
-              "takeaway": "A new visitor can show whether matching the signs helps at the point of choice."
-            }
-          },
-          "predictions": [
-            "Could a poster about play spaces pass without observing play?",
-            "Could an essay pass without weighing the class sources?",
-            "Could a polished performance plan pass without a rehearsal?",
-            "Could a school improvement proposal pass without consulting anyone affected?"
-          ],
-          "reflection": "What trace of a real decision would you add to the success criteria?"
+          }
         },
         {
           "id": "c4",
           "title": "Collaborative Capacity: Better Workflows, Shared Learning",
           "focus": "Use AI to help teams work together while keeping trust and shared decisions.",
           "question": "Which jobs can a tool help with? Who needs to make the decision?",
-          "minutes": 30,
+          "minutes": 15,
           "ideas": [
             [
               "Set a shared question",
@@ -924,14 +531,36 @@ window.EDUCATOR_V4 = {
               "Invite each person to question one suggestion before a decision. Record the teaching change, who will try it and when the team will look at the work again."
             ]
           ],
-          "model": {
-            "scenario": "One teacher suggests uploading individual comments to rank learners. A colleague has a fictional summary of common errors. The team needs to choose tomorrow’s lesson focus.",
-            "responses": [
-              "Compare two common errors together and choose one to teach again.",
-              "Remove names from the class file, ask a public tool to rank it and check the result together."
+          "alignment": "Collaboration 6.1, 6.3, 6.4, 6.6; MTSS collaborative problem-solving",
+          "glossary": [
+            [
+              "Workflow",
+              "The steps a group follows to complete a task."
             ],
-            "why": "Choosing a lesson focus requires examples of the difficulty. A ranking adds personal information and answers a different question."
-          },
+            [
+              "Anonymous information",
+              "Information that does not identify an individual student."
+            ],
+            [
+              "Shared decision",
+              "A choice made through discussion and responsibility, not by one person or tool alone."
+            ]
+          ],
+          "headline": "One spreadsheet, four teachers",
+          "predictions": [
+            "What might disappear from an automated weekly family note?",
+            "Would generated exit tickets reveal the misconception you expected?"
+          ],
+          "reflection": "Which part would you delegate again, and what would you check first?",
+          "openings": [
+            "A grade team wants to plan reading groups. One teacher offers to paste the class list and reading notes into a public chatbot. What does the team actually need?",
+            "A subject team has ten minutes to plan feedback groups. A colleague offers to upload a spreadsheet of marks and comments. What information could stay private?"
+          ],
+          "applications": [
+            "Plan a shared reading lesson. Put the steps in order to protect children’s information.",
+            "Plan a seminar where more learners can contribute. Order the steps to protect student information."
+          ],
+          "practiceKey": "p0",
           "tasks": {
             "learn": {
               "kind": "single",
@@ -955,96 +584,63 @@ window.EDUCATOR_V4 = {
               ],
               "takeaway": "A merged document can hide disagreement. Ask whose idea changed the group’s decision."
             },
-            "model": {
+            "look": {
               "kind": "single",
-              "prompt": "When the team meets again, which plan protects privacy and leaves support decisions with teachers?",
+              "heading": "Where did the time go?",
+              "story": "AI saves a team 20 minutes drafting next week’s plan. Correcting its examples takes 15. A teacher notices that the exit question no longer checks the intended skill.",
+              "prompt": "What should the team do before repeating this routine?",
               "options": [
                 [
-                  "Pair the public tool’s rankings with teacher observations for grouping.",
+                  "Count the 20 minutes saved and share the template.",
                   0,
-                  "A ranking from a tool that is not approved or tested for this purpose is not reliable evidence."
+                  "That overlooks review time and the change to the learning goal."
                 ],
                 [
-                  "Remove names before uploading individual records to the public tool.",
-                  0,
-                  "Removing names alone may not protect identities, and the system would still be deciding support."
-                ],
-                [
-                  "Use only approved group summaries and have teachers review learner progress.",
+                  "Test a new question. Check total time and learning.",
                   1,
-                  "Teachers can plan from approved summaries and keep individual decisions with the team."
+                  "This checks both workload and what the team can learn from student responses."
+                ],
+                [
+                  "Let the fastest reviewer approve all future plans for the team.",
+                  0,
+                  "One reviewer may miss needs that other colleagues noticed."
                 ]
               ],
-              "takeaway": "Teachers can plan from approved summaries and keep individual decisions with the team."
+              "takeaway": "Try one small job. Draft a plan from a goal, a family update from fictional facts or two exit questions. Assign a reviewer, check for omissions and count revision time before deciding to reuse it."
             },
-            "practice": [
-              {
-                "kind": "classify",
-                "prompt": "For each part of the meeting, decide whether a tool could help prepare materials or the team must make the decision.",
-                "categories": [
-                  "Tool can help draft",
-                  "Team must decide"
+            "p0": {
+              "kind": "classify",
+              "prompt": "For each part of the meeting, decide whether a tool could help prepare materials or the team must make the decision.",
+              "categories": [
+                "Tool can help draft",
+                "Team must decide"
+              ],
+              "items": [
+                [
+                  "Draft questions for a quick classroom check.",
+                  0,
+                  "This is a low-risk drafting task with professional review."
                 ],
-                "items": [
-                  [
-                    "Draft questions for a quick classroom check.",
-                    0,
-                    "This is a low-risk drafting task with professional review."
-                  ],
-                  [
-                    "Suggest two layouts for an invented example.",
-                    0,
-                    "Formatting and alternatives can help people collaborate."
-                  ],
-                  [
-                    "Choose which learner will receive intensive support.",
-                    1,
-                    "Tiering and support decisions require qualified human judgement and contextual evidence."
-                  ],
-                  [
-                    "Confirm a learner’s goal and the date for review.",
-                    1,
-                    "People retain responsibility for shared decisions."
-                  ]
+                [
+                  "Suggest two layouts for an invented example.",
+                  0,
+                  "Formatting and alternatives can help people collaborate."
                 ],
-                "takeaway": "A draft question is open to revision. A support decision affects a learner and needs a responsible colleague."
-              },
-              {
-                "kind": "multi",
-                "prompt": "Now put students in charge of a shared project. Which routines help them make a decision together?",
-                "options": [
-                  [
-                    "Check the joint work and what each person learned.",
-                    1,
-                    "Both shared outcomes and individual understanding matter."
-                  ],
-                  [
-                    "Ask a tool to merge the drafts and submit the result.",
-                    0,
-                    "A polished merge can hide lost voices or meaning."
-                  ],
-                  [
-                    "Hear each group member’s ideas before choosing a plan.",
-                    1,
-                    "Shared thinking requires equitable discussion."
-                  ],
-                  [
-                    "Give the fastest writer the final say on the draft.",
-                    0,
-                    "Contribution is not the same as shared decision-making."
-                  ],
-                  [
-                    "Invite a student with a different view to question the plan.",
-                    1,
-                    "Different experiences can improve the solution."
-                  ]
+                [
+                  "Choose which learner will receive intensive support.",
+                  1,
+                  "Tiering and support decisions require qualified human judgement and contextual evidence."
                 ],
-                "takeaway": "Check how individual thinking shaped the joint product. Equal amounts of text tell you little about that."
-              }
-            ],
+                [
+                  "Confirm a learner’s goal and the date for review.",
+                  1,
+                  "People retain responsibility for shared decisions."
+                ]
+              ],
+              "takeaway": "A draft question is open to revision. A support decision affects a learner and needs a responsible colleague."
+            },
             "apply": {
               "kind": "order",
-              "prompt": "Plan a team lesson from a shared concern. Put the steps in an order that protects learners before any tool is used.",
               "steps": [
                 "Agree on the teaching goal and which information can be used.",
                 "Draft options using only the agreed information and approved tools.",
@@ -1059,28 +655,6 @@ window.EDUCATOR_V4 = {
                 1
               ],
               "hint": "Agree what can be shared before preparing options."
-            },
-            "transfer": {
-              "kind": "single",
-              "prompt": "Two schools are preparing a joint exhibition with translated captions. How can both groups shape what visitors read?",
-              "options": [
-                [
-                  "Compare meanings and agree together how to represent each culture.",
-                  1,
-                  "Ask both groups whether the caption says what they intended and what a visitor might misunderstand."
-                ],
-                [
-                  "Mark both schools’ products against a common rubric independently.",
-                  0,
-                  "A common rubric can help, but the task would miss its collaborative purpose."
-                ],
-                [
-                  "Ask one teacher to check the translated messages for grammar.",
-                  0,
-                  "Grammar checks alone do not ensure students learn from one another's perspectives."
-                ]
-              ],
-              "takeaway": "Ask both groups whether the caption says what they intended and what a visitor might misunderstand."
             },
             "followup": {
               "kind": "single",
@@ -1104,105 +678,7 @@ window.EDUCATOR_V4 = {
               ],
               "takeaway": "Invite a sketch, a rehearsed question or a response in a familiar language. Look for contributions that influence the decision."
             }
-          },
-          "alignment": "Collaboration 6.1, 6.3, 6.4, 6.6; MTSS collaborative problem-solving",
-          "glossary": [
-            [
-              "Workflow",
-              "The steps a group follows to complete a task."
-            ],
-            [
-              "Anonymous information",
-              "Information that does not identify an individual student."
-            ],
-            [
-              "Shared decision",
-              "A choice made through discussion and responsibility, not by one person or tool alone."
-            ]
-          ],
-          "headline": "One spreadsheet, four teachers",
-          "opening": "A Grade 7 team has ten minutes to plan feedback groups. A colleague offers to paste the class spreadsheet into a public chatbot. Another asks which information the team actually needs.",
-          "cases": {
-            "look": {
-              "kind": "single",
-              "heading": "Where did the time go?",
-              "story": "AI saves a team 20 minutes drafting next week’s plan. Correcting its examples takes 15. A teacher notices that the exit question no longer checks the intended skill.",
-              "prompt": "What should the team do before repeating this routine?",
-              "options": [
-                [
-                  "Count the 20 minutes saved and share the template.",
-                  0,
-                  "That overlooks review time and the change to the learning goal."
-                ],
-                [
-                  "Test a revised question, record total time and compare what the answers reveal.",
-                  1,
-                  "This checks both workload and what the team can learn from student responses."
-                ],
-                [
-                  "Let the fastest reviewer approve all future plans.",
-                  0,
-                  "One reviewer may miss needs that other colleagues noticed."
-                ]
-              ],
-              "takeaway": "Try one small job. Draft a plan from a goal, a family update from fictional facts or two exit questions. Assign a reviewer, check for omissions and count revision time before deciding to reuse it."
-            },
-            "trial": {
-              "kind": "single",
-              "heading": "Whose idea counted?",
-              "story": "Students can now send a sketch before discussion. Three sketches arrive. The chair presents the original proposal without mentioning them.",
-              "prompt": "What would you check before saying participation improved?",
-              "options": [
-                [
-                  "Whether the sketches were considered in the decision.",
-                  1,
-                  "Ask the chair to trace one suggestion, the group’s response and the reason it was used or set aside."
-                ],
-                [
-                  "How many more sketches could fit on the shared board.",
-                  0,
-                  "Space for a contribution does not tell you what happened to it."
-                ],
-                [
-                  "Whether the meeting ended on time with the new system.",
-                  0,
-                  "A shorter meeting can still leave a useful idea unheard."
-                ]
-              ],
-              "takeaway": "Ask the chair to trace one suggestion, the group’s response and the reason it was used or set aside."
-            },
-            "rethink": {
-              "kind": "single",
-              "heading": "A translated caption",
-              "story": "A caption uses the word “home”. One class means a house. The other means the community where a person belongs. Both translations are grammatically correct.",
-              "prompt": "Which next step protects both classes’ contributions?",
-              "options": [
-                [
-                  "Choose the shorter translation for the display.",
-                  0,
-                  "Shorter wording may still hide a different meaning."
-                ],
-                [
-                  "Let the more fluent group edit the other version.",
-                  0,
-                  "Fluency does not settle the meaning each group intended."
-                ],
-                [
-                  "Have both classes agree on examples and revise together.",
-                  1,
-                  "Examples let the groups spot a difference that a grammar check missed. They can then decide whether to show both meanings."
-                ]
-              ],
-              "takeaway": "Examples let the groups spot a difference that a grammar check missed. They can then decide whether to show both meanings."
-            }
-          },
-          "predictions": [
-            "What might disappear from an automated weekly family note?",
-            "Would generated exit tickets reveal the misconception you expected?",
-            "Would a translated home activity still work with materials families have?",
-            "Will faster meeting summaries preserve disagreements and their reasons?"
-          ],
-          "reflection": "Which part would you delegate again, and what would you check first?"
+          }
         }
       ]
     },
@@ -1210,14 +686,14 @@ window.EDUCATOR_V4 = {
       "id": "judgement",
       "title": "AI Judgement",
       "subtitle": "Protect student thinking. Use evidence, professional responsibility and purposeful action to make better decisions.",
-      "minutes": 120,
+      "minutes": 60,
       "modules": [
         {
           "id": "j1",
           "title": "Agency and Intellectual Ownership: Who Does the Thinking?",
           "focus": "Choose AI uses that keep students in charge of important learning decisions.",
           "question": "Is the student still doing the thinking the task is meant to teach?",
-          "minutes": 30,
+          "minutes": 15,
           "ideas": [
             [
               "Locate the judgement",
@@ -1232,14 +708,36 @@ window.EDUCATOR_V4 = {
               "Change one fact. Suppose the diarist arrived a week later. Would the learner still trust that account? Give time to think, then invite a sketch or a spoken explanation."
             ]
           ],
-          "model": {
-            "scenario": "Your history class has a trader’s diary and a newspaper article. A learner asks which one to use. You want to help without choosing the evidence for them.",
-            "responses": [
-              "Start with the diary. Highlight two lines that challenge the paper.",
-              "When was each account written? Which detail makes you trust one more?"
+          "alignment": "Agency 2.1-2.3, 2.6, 2.9; Personalisation 1.3",
+          "glossary": [
+            [
+              "Agency",
+              "Having a meaningful say in learning and taking ownership of choices."
             ],
-            "why": "The date question leaves the judgement open. Starting with the diary has already given one source priority."
-          },
+            [
+              "Scaffold",
+              "A temporary hint, example or support that helps students do their own thinking."
+            ],
+            [
+              "Independent work",
+              "What a student can explain or do without a tool completing it for them."
+            ]
+          ],
+          "headline": "Whose argument is it?",
+          "predictions": [
+            "Will a child retell a new story after practising with suggested endings?",
+            "Will a learner judge a new source once the guiding hints stop?"
+          ],
+          "reflection": "What fresh task would test that prediction while preserving access?",
+          "openings": [
+            "Children compare two accounts of a railway opening. An AI summary says the diary is more reliable. A child repeats this but cannot say why.",
+            "A student rewrites every sentence of a generated history essay. Asked why the diary matters more than the newspaper, they say, “I didn’t choose the diary.”"
+          ],
+          "applications": [
+            "Children build a bridge from paper. They must decide what makes a bridge work well. Where could a teacher use AI to help?",
+            "A design class is testing a bridge prototype. The goal is to decide how to judge a design. Where could AI help?"
+          ],
+          "practiceKey": "p0",
           "tasks": {
             "learn": {
               "kind": "single",
@@ -1263,91 +761,63 @@ window.EDUCATOR_V4 = {
               ],
               "takeaway": "A reader can acknowledge using a tool and still miss the chance to judge a source."
             },
-            "model": {
+            "look": {
               "kind": "single",
-              "prompt": "Which plan keeps the history argument in the learner’s hands?",
+              "heading": "After the help stops",
+              "story": "In a high school maths study, students practised with a general AI chat tool, a tutor designed to offer hints, or no AI. Which AI group, if either, do you expect to outperform the group without AI on a later test without these tools?",
+              "prompt": "What evidence would best test lasting understanding in your class?",
               "options": [
                 [
-                  "Students choose sources, build a claim and defend it.",
+                  "Compare the number of practice problems completed with help.",
+                  0,
+                  "Completion during practice measures performance with that support."
+                ],
+                [
+                  "Ask who felt most confident after seeing a solution.",
+                  0,
+                  "Confidence can rise before learners can choose a method independently."
+                ],
+                [
+                  "Give a fresh task later. Ask for a method without AI hints.",
                   1,
-                  "Ask why the learner selected each source. A polished paragraph alone cannot tell you that."
-                ],
-                [
-                  "Students write a claim using evidence selected by AI.",
-                  0,
-                  "Writing the claim alone does not show source selection and evaluation."
-                ],
-                [
-                  "Students edit one of three claims that a tool suggests.",
-                  0,
-                  "The thesis and reasoning remain mostly AI-selected."
+                  "A fresh task reveals which steps learners can now choose for themselves."
                 ]
               ],
-              "takeaway": "Ask why the learner selected each source. A polished paragraph alone cannot tell you that."
+              "takeaway": "In this study, both AI groups did better in practice. Without AI, the general chat group scored lower than the comparison group. The hint group showed no clear advantage over that group. Test transfer in your subject and retain access supports."
             },
-            "practice": [
-              {
-                "kind": "classify",
-                "prompt": "Who makes the final judgement in each example?",
-                "categories": [
-                  "Learner decides",
-                  "Tool decides"
+            "p0": {
+              "kind": "classify",
+              "prompt": "Who makes the final judgement in each example?",
+              "categories": [
+                "Learner decides",
+                "Tool decides"
+              ],
+              "items": [
+                [
+                  "A tool selects the claim and evidence. The student edits the grammar.",
+                  1,
+                  "The target work has already been done."
                 ],
-                "items": [
-                  [
-                    "A tool selects the claim and evidence. The student edits the grammar.",
-                    1,
-                    "The target work has already been done."
-                  ],
-                  [
-                    "A student makes a claim and tests objections suggested by a tool.",
-                    0,
-                    "The student constructs the argument and evaluates challenge."
-                  ],
-                  [
-                    "A tool decides the position. The student signs the final version.",
-                    1,
-                    "Student voice and judgement are absent."
-                  ],
-                  [
-                    "The student explains a revision after comparing two critiques.",
-                    0,
-                    "Metacognition is visible."
-                  ]
+                [
+                  "A student makes a claim and tests objections suggested by a tool.",
+                  0,
+                  "The student constructs the argument and evaluates challenge."
                 ],
-                "takeaway": "Ownership shows when a learner can explain a choice and defend a change of mind."
-              },
-              {
-                "kind": "multi",
-                "prompt": "In geometry a student can spot a pattern but cannot explain why it always works. Which hints leave that explanation to them?",
-                "options": [
-                  [
-                    "Fill in the missing steps and ask if they look right.",
-                    0,
-                    "Recognising a plausible step is weaker than building the reasoning."
-                  ],
-                  [
-                    "Give a full solution to copy and annotate.",
-                    0,
-                    "This can help study, but it does not demonstrate independent proof-building."
-                  ],
-                  [
-                    "Try a smaller example, then return to the pattern.",
-                    1,
-                    "An example can guide without completing the target problem."
-                  ],
-                  [
-                    "Give one clue and ask for the next step and its reason.",
-                    1,
-                    "The student makes the next mathematical decision."
-                  ]
+                [
+                  "A tool decides the position. The student signs the final version.",
+                  1,
+                  "Student voice and judgement are absent."
                 ],
-                "takeaway": "A hint can open the next step. The learner still needs to show why the pattern holds."
-              }
-            ],
+                [
+                  "The student explains a revision after comparing two critiques.",
+                  0,
+                  "Metacognition is visible."
+                ]
+              ],
+              "takeaway": "Ownership shows when a learner can explain a choice and defend a change of mind."
+            },
             "apply": {
               "kind": "single",
-              "prompt": "In Grade 8 Design the key decision is how to judge a prototype. Where could an AI tool help?",
               "options": [
                 [
                   "Let students set criteria, test ideas and invite critique from a tool.",
@@ -1366,28 +836,6 @@ window.EDUCATOR_V4 = {
                 ]
               ],
               "takeaway": "A tool can challenge a design after students decide what it needs to do."
-            },
-            "transfer": {
-              "kind": "single",
-              "prompt": "A reader asks a chatbot to explain a poem before reading it. What would give the reader room to develop their own interpretation?",
-              "options": [
-                [
-                  "Compare two model readings and select the more convincing account.",
-                  0,
-                  "This may support comparison but skips the student's initial reading and evidence."
-                ],
-                [
-                  "Interpret the poem independently, then question a reading suggested by AI.",
-                  1,
-                  "A first reading gives the student a view to compare with the tool’s suggestion. Ask which line changed their mind."
-                ],
-                [
-                  "Complete gaps in a model interpretation before opening the poem.",
-                  0,
-                  "A gap-fill activity can focus attention but still frames the interpretation for students."
-                ]
-              ],
-              "takeaway": "A first reading gives the student a view to compare with the tool’s suggestion. Ask which line changed their mind."
             },
             "followup": {
               "kind": "single",
@@ -1411,112 +859,14 @@ window.EDUCATOR_V4 = {
               ],
               "takeaway": "Ask students to test a criterion they proposed. A test can reveal why they kept or rejected advice."
             }
-          },
-          "alignment": "Agency 2.1-2.3, 2.6, 2.9; Personalisation 1.3",
-          "glossary": [
-            [
-              "Agency",
-              "Having a meaningful say in learning and taking ownership of choices."
-            ],
-            [
-              "Scaffold",
-              "A temporary hint, example or support that helps students do their own thinking."
-            ],
-            [
-              "Independent work",
-              "What a student can explain or do without a tool completing it for them."
-            ]
-          ],
-          "headline": "Whose argument is it?",
-          "opening": "A student has rewritten every sentence of an AI draft about a new railway. You ask why the diary matters more than the newspaper. “I didn’t choose the diary,” they say.",
-          "cases": {
-            "look": {
-              "kind": "single",
-              "heading": "After the help stops",
-              "story": "In a high school maths study, students practised with a general AI chat tool, a tutor designed to offer hints, or no AI. Which AI group, if either, do you expect to outperform the group without AI on a later test without these tools?",
-              "prompt": "What evidence would best test lasting understanding in your class?",
-              "options": [
-                [
-                  "Compare the number of practice problems completed with help.",
-                  0,
-                  "Completion during practice measures performance with that support."
-                ],
-                [
-                  "Ask who felt most confident after seeing a solution.",
-                  0,
-                  "Confidence can rise before learners can choose a method independently."
-                ],
-                [
-                  "Return later with a new problem and ask learners to show their method without AI hints.",
-                  1,
-                  "A fresh task reveals which steps learners can now choose for themselves."
-                ]
-              ],
-              "takeaway": "In this study, both AI groups did better in practice. Without AI, the general chat group scored lower than the comparison group. The hint group showed no clear advantage over that group. Test transfer in your subject and retain access supports."
-            },
-            "trial": {
-              "kind": "single",
-              "heading": "The first test",
-              "story": "A group calls a handle “comfortable” because a tool suggested the word. A partner with smaller hands cannot reach the switch.",
-              "prompt": "Which response gives the group a design decision it can test?",
-              "options": [
-                [
-                  "Ask for three alternatives to the word comfortable.",
-                  0,
-                  "A clearer adjective still leaves the team without a test."
-                ],
-                [
-                  "Have the group define reach and test it with users.",
-                  1,
-                  "The group can define success, collect evidence and revise its own criterion."
-                ],
-                [
-                  "Add the comment to the presentation under limitations.",
-                  0,
-                  "Recording a problem is useful. What would count as solving it?"
-                ]
-              ],
-              "takeaway": "The group can define success, collect evidence and revise its own criterion."
-            },
-            "rethink": {
-              "kind": "single",
-              "heading": "A borrowed reading",
-              "story": "Before opening the chatbot, a learner highlighted a line about a locked gate. The tool later calls the gate a symbol of safety. The learner originally wrote “trapped”.",
-              "prompt": "Which prompt would show whether the learner has reconsidered the line?",
-              "options": [
-                [
-                  "Which nearby words support or challenge either reading?",
-                  1,
-                  "A student can keep or change a view. The evidence is in how they use the words of the poem."
-                ],
-                [
-                  "How could you put the safety interpretation in your words?",
-                  0,
-                  "Rephrasing can hide whether the reader agrees with the idea."
-                ],
-                [
-                  "Which explanation would get the most votes in class?",
-                  0,
-                  "A vote does not explain why a reading fits this poem."
-                ]
-              ],
-              "takeaway": "A student can keep or change a view. The evidence is in how they use the words of the poem."
-            }
-          },
-          "predictions": [
-            "Will a child retell a new story after practising with suggested endings?",
-            "Will a learner judge a new source once the guiding hints stop?",
-            "Can a learner choose a strategy independently while keeping their communication aid?",
-            "Would better results during a pilot persist when the tool is unavailable?"
-          ],
-          "reflection": "What fresh task would test that prediction while preserving access?"
+          }
         },
         {
           "id": "j2",
           "title": "Evidence Before Intervention: MTSS, Inclusion and Belonging",
           "focus": "Use a range of evidence to choose support, without letting AI label students.",
           "question": "What do we need to notice before deciding how to support a learner?",
-          "minutes": 30,
+          "minutes": 15,
           "ideas": [
             [
               "Separate what you saw from what you inferred",
@@ -1531,14 +881,36 @@ window.EDUCATOR_V4 = {
               "Tier 2 adds focused help. Tier 3 offers more individual support. Agree with colleagues how to check the response and hear the learner’s view. A score alone cannot assign a tier."
             ]
           ],
-          "model": {
-            "scenario": "A Grade 8 test asks students to explain why one material keeps heat longer. A student who sorted the materials correctly has written very little. The team has time for one more check.",
-            "responses": [
-              "Read the question aloud and invite an explanation using the same materials.",
-              "Give a shorter task that asks the student to name the materials and record success."
+          "alignment": "Personalisation 1.1, 1.5-1.6; Agency 2.3; Collaboration 6.6; MTSS",
+          "glossary": [
+            [
+              "MTSS",
+              "Multi-Tiered System of Supports: a cycle of teaching, added support and reviewing progress."
             ],
-            "why": "Naming materials and explaining their properties are different skills. Change access first so you can interpret the result."
-          },
+            [
+              "Tier 1 / 2 / 3",
+              "Tier 1: strong teaching for all. Tier 2: extra focused support. Tier 3: more intensive individual support."
+            ],
+            [
+              "Belonging",
+              "Feeling welcomed, included and connected at school."
+            ]
+          ],
+          "headline": "An empty answer box",
+          "predictions": [
+            "Would few spoken answers predict limited understanding during play?",
+            "Whose contributions would an English discussion transcript miss?"
+          ],
+          "reflection": "Whose account could change the interpretation? How would you seek it privately?",
+          "openings": [
+            "A child sorts objects by material correctly but leaves a written task blank. A dashboard suggests extra support. What would you check first?",
+            "A student classifies materials correctly in a lab but leaves three written questions blank. A dashboard suggests extra support. What might it have missed?"
+          ],
+          "applications": [
+            "Fewer children finish independent tasks or say they feel included. What could the team do before deciding why?",
+            "Advisers see a fall in assignment completion and belonging scores. What could they check before settling on a cause?"
+          ],
+          "practiceKey": "p0",
           "tasks": {
             "learn": {
               "kind": "single",
@@ -1562,82 +934,63 @@ window.EDUCATOR_V4 = {
               ],
               "takeaway": "Compare work, classroom conditions and the learner’s account. Agree what change you will look for."
             },
-            "model": {
+            "look": {
               "kind": "single",
-              "prompt": "How can the teacher check whether the English in this test affected the science result?",
+              "heading": "A pattern or a label?",
+              "story": "A school tool labels a learner disengaged after several short English replies. A diagram shows a detailed explanation. A colleague wants to upload the learner’s support plan for a better prediction.",
+              "prompt": "What is a proportionate first step?",
               "options": [
                 [
-                  "Check the reading demand and gather other evidence of science thinking.",
+                  "Discuss the diagram privately and compare another sample.",
                   1,
-                  "Try the same reasoning with less reading, then compare the two explanations."
+                  "You can test the explanation without sharing a sensitive record."
                 ],
                 [
-                  "Simplify the science to make the next task more manageable.",
+                  "Remove the name and upload the complete support plan.",
                   0,
-                  "Confidence matters, but lowering the goal is not the first response to a language barrier."
+                  "A rare combination of details may identify someone. Removing a name does not give permission."
                 ],
                 [
-                  "Begin with reading practice because the assessment involved long texts.",
+                  "Use the label provisionally because the school purchased the tool.",
                   0,
-                  "Reading may need support, but the team must check what science understanding the test measured."
+                  "Approval for one use does not cover every record or purpose."
                 ]
               ],
-              "takeaway": "Try the same reasoning with less reading, then compare the two explanations."
+              "takeaway": "A pattern in the data can reflect language, access or whose work was counted. Check permitted use, who can see the data and how long it stays. If unsure, stop and ask your school’s data lead."
             },
-            "practice": [
-              {
-                "kind": "classify",
-                "prompt": "Which observations can you investigate and which statements claim more than you know?",
-                "categories": [
-                  "Observation to check",
-                  "Unsupported conclusion"
+            "p0": {
+              "kind": "classify",
+              "prompt": "Which observations can you investigate and which statements claim more than you know?",
+              "categories": [
+                "Observation to check",
+                "Unsupported conclusion"
+              ],
+              "items": [
+                [
+                  "A learner speaks less during an unfamiliar reading task.",
+                  0,
+                  "What changed about the reading task, and how could you check whether it affected participation?"
                 ],
-                "items": [
-                  [
-                    "A learner speaks less during an unfamiliar reading task.",
-                    0,
-                    "What changed about the reading task, and how could you check whether it affected participation?"
-                  ],
-                  [
-                    "A low survey score shows the learner does not care.",
-                    1,
-                    "A score cannot establish motivation or identity."
-                  ],
-                  [
-                    "Explanations improve after the class gets a word bank.",
-                    0,
-                    "Response to support is relevant evidence."
-                  ],
-                  [
-                    "A tool claims a learner’s writing reveals a fixed personality type.",
-                    1,
-                    "A writing sample gives you words to discuss. It cannot establish a fixed personality type."
-                  ]
-                ],
-                "takeaway": "Describe what happened. A label about a learner’s character goes beyond the observations."
-              },
-              {
-                "kind": "order",
-                "prompt": "A learner needs help explaining a science idea. Put this support plan in order, from the first observation to review.",
-                "steps": [
-                  "Name the skill and collect examples of the learner’s work.",
-                  "Check whether the planned class supports were available for those tasks.",
-                  "Agree with colleagues on a specific change and a review date.",
-                  "Review the learner’s response and decide what to continue or change."
-                ],
-                "takeaway": "Check whether the planned help reached this learner. That matters when you decide whether to adapt it.",
-                "start": [
-                  3,
-                  2,
+                [
+                  "A low survey score shows the learner does not care.",
                   1,
-                  0
+                  "A score cannot establish motivation or identity."
                 ],
-                "hint": "Check what was actually available before selecting extra help."
-              }
-            ],
+                [
+                  "Explanations improve after the class gets a word bank.",
+                  0,
+                  "Response to support is relevant evidence."
+                ],
+                [
+                  "A tool claims a learner’s writing reveals a fixed personality type.",
+                  1,
+                  "A writing sample gives you words to discuss. It cannot establish a fixed personality type."
+                ]
+              ],
+              "takeaway": "Describe what happened. A label about a learner’s character goes beyond the observations."
+            },
             "apply": {
               "kind": "multi",
-              "prompt": "The year team also notices fewer completed tasks and lower belonging scores. What can it do before settling on a cause?",
               "options": [
                 [
                   "Try one change and agree when to check its effects.",
@@ -1667,28 +1020,6 @@ window.EDUCATOR_V4 = {
               ],
               "takeaway": "A year group trend can prompt questions. Each learner still deserves a chance to explain their experience."
             },
-            "transfer": {
-              "kind": "single",
-              "prompt": "A student’s grades remain high while their sense of belonging has dropped sharply. How would you follow up?",
-              "options": [
-                [
-                  "Follow up at the next reporting cycle if achievement also starts to fall.",
-                  0,
-                  "Achievement does not tell us how connected or safe a student feels."
-                ],
-                [
-                  "Listen privately, explore context and follow school support procedures.",
-                  1,
-                  "Make time to listen privately and follow the school’s support procedures. Good grades can coexist with feeling isolated."
-                ],
-                [
-                  "Request a second belonging survey before arranging a conversation.",
-                  0,
-                  "Another scale may add information, but it should not replace timely, respectful conversation."
-                ]
-              ],
-              "takeaway": "Make time to listen privately and follow the school’s support procedures. Good grades can coexist with feeling isolated."
-            },
             "followup": {
               "kind": "single",
               "prompt": "After three weeks, one group is joining in more often. A second group shows little change. What should you check next?",
@@ -1711,112 +1042,14 @@ window.EDUCATOR_V4 = {
               ],
               "takeaway": "Before changing the level of support, check what was offered, when and how it worked for this group."
             }
-          },
-          "alignment": "Personalisation 1.1, 1.5-1.6; Agency 2.3; Collaboration 6.6; MTSS",
-          "glossary": [
-            [
-              "MTSS",
-              "Multi-Tiered System of Supports: a cycle of teaching, added support and reviewing progress."
-            ],
-            [
-              "Tier 1 / 2 / 3",
-              "Tier 1: strong teaching for all. Tier 2: extra focused support. Tier 3: more intensive individual support."
-            ],
-            [
-              "Belonging",
-              "Feeling welcomed, included and connected at school."
-            ]
-          ],
-          "headline": "An empty answer box",
-          "opening": "A learner leaves three science questions blank. In a practical lesson, the same learner sorts the materials accurately. A dashboard puts them in a support group. What would you want to know first?",
-          "cases": {
-            "look": {
-              "kind": "single",
-              "heading": "A pattern or a label?",
-              "story": "A school tool labels a learner disengaged after several short English replies. A diagram shows a detailed explanation. A colleague wants to upload the learner’s support plan for a better prediction.",
-              "prompt": "What is a proportionate first step?",
-              "options": [
-                [
-                  "Ask privately about the diagram and compare work in another format.",
-                  1,
-                  "You can test the explanation without sharing a sensitive record."
-                ],
-                [
-                  "Remove the name and upload the complete support plan.",
-                  0,
-                  "A rare combination of details may identify someone. Removing a name does not give permission."
-                ],
-                [
-                  "Use the label provisionally because the school purchased the tool.",
-                  0,
-                  "Approval for one use does not cover every record or purpose."
-                ]
-              ],
-              "takeaway": "A pattern in the data can reflect language, access or whose work was counted. Check permitted use, who can see the data and how long it stays. If unsure, stop and ask your school’s data lead."
-            },
-            "trial": {
-              "kind": "single",
-              "heading": "Two groups",
-              "story": "Both groups were meant to have three short rehearsals. Group A had all three. Group B had one because of timetable changes. Only group A improved.",
-              "prompt": "What can the team reasonably conclude?",
-              "options": [
-                [
-                  "The second group needs a more intensive intervention.",
-                  0,
-                  "How much of the planned support did group B receive?"
-                ],
-                [
-                  "The two groups had different amounts of rehearsal time.",
-                  1,
-                  "Restore the missed opportunity and listen to the group. Agree when to check the response again."
-                ],
-                [
-                  "The first group’s improvement proves the method works.",
-                  0,
-                  "One improvement leaves several possible explanations open."
-                ]
-              ],
-              "takeaway": "Restore the missed opportunity and listen to the group. Agree when to check the response again."
-            },
-            "rethink": {
-              "kind": "single",
-              "heading": "A private conversation",
-              "story": "A fictional learner tells a trusted adult, “Lunch is hard. I don’t want to explain it in front of everyone.” They still have high grades.",
-              "prompt": "Which opening respects that request?",
-              "options": [
-                [
-                  "“Would you tell the group what should change at lunch?”",
-                  0,
-                  "The learner has already said what makes speaking difficult."
-                ],
-                [
-                  "“Can we review this after the next report comes out?”",
-                  0,
-                  "A report date is unrelated to the concern raised today."
-                ],
-                [
-                  "“Can we talk somewhere quiet about what would help today?”",
-                  1,
-                  "Listen privately and follow the school’s support process. Keep the classroom discussion fictional."
-                ]
-              ],
-              "takeaway": "Listen privately and follow the school’s support process. Keep the classroom discussion fictional."
-            }
-          },
-          "predictions": [
-            "Would few spoken answers predict limited understanding during play?",
-            "Whose contributions would an English discussion transcript miss?",
-            "Would a timed task underestimate a learner using a communication device?",
-            "Which students disappear from a dashboard based only on online activity?"
-          ],
-          "reflection": "Whose account could change the interpretation? How would you seek it privately?"
+          }
         },
         {
           "id": "j3",
           "title": "Assessment, Feedback and Trust: What Can We Actually Know?",
           "focus": "Gather trustworthy evidence of learning and give feedback students can use.",
           "question": "What evidence shows what students truly understand and can do?",
-          "minutes": 30,
+          "minutes": 15,
           "ideas": [
             [
               "Choose the evidence",
@@ -1831,14 +1064,36 @@ window.EDUCATOR_V4 = {
               "Keep the concept and change the graph. Offer an accessible diagram or a spoken explanation. Can the learner use the same idea when the numbers are different?"
             ]
           ],
-          "model": {
-            "scenario": "A Grade 9 report describes a steep temperature rise. An AI detector flags the text. Your question is whether the student understands how the graph shapes that claim.",
-            "responses": [
-              "Compare another detector’s rating with the finished report before deciding.",
-              "Give the student two scales for a fresh graph and ask what changes."
+          "alignment": "Authenticity 3.4; Agency 2.3; Creativity 4.2; Collaboration 6.4",
+          "glossary": [
+            [
+              "Valid assessment",
+              "An assessment that really measures the skill or understanding it is meant to measure."
             ],
-            "why": "The student’s comparison tells you what they understand about scale. A detector cannot answer that question."
-          },
+            [
+              "Feedback",
+              "Information that helps students decide what to improve next."
+            ],
+            [
+              "Transfer",
+              "Using what you have learned in a different situation."
+            ]
+          ],
+          "headline": "The graph looks right",
+          "predictions": [
+            "Will neat captions show how a child sorted objects?",
+            "Could polished lab reports hide a shared error in units?"
+          ],
+          "reflection": "What would you look for yourself before asking AI, and how would it change tomorrow’s teaching?",
+          "openings": [
+            "A child draws a tidy bar chart of favourite fruits. Asked what each square represents, they explain the colours. What would you teach next?",
+            "A lab report includes a clear graph. You ask why the scale starts at 40. The student explains how to change the colour. What would you teach next?"
+          ],
+          "applications": [
+            "Plan how to check whether each child can choose a useful scale for a class survey. Put the steps in order.",
+            "Plan how to check whether each student can justify the scale of a graph in a lab report. Put the steps in order."
+          ],
+          "practiceKey": "p1",
           "tasks": {
             "learn": {
               "kind": "single",
@@ -1862,91 +1117,59 @@ window.EDUCATOR_V4 = {
               ],
               "takeaway": "Ask learners to explain a decision and use the idea again. This gives you evidence you can teach from."
             },
-            "model": {
+            "look": {
               "kind": "single",
-              "prompt": "What can the new graph task show that the detector score cannot?",
+              "heading": "Feedback before the teacher reads",
+              "story": "AI correctly tells a class to label graph axes. In three drafts, students have also spaced unequal time intervals evenly. The automated comments miss this shared pattern.",
+              "prompt": "Which response best informs the next lesson?",
               "options": [
                 [
-                  "It establishes who wrote each sentence in the submitted report.",
+                  "Approve the comments because each one is accurate.",
                   0,
-                  "It cannot prove authorship of earlier work."
+                  "Correct comments can still miss a common misconception."
                 ],
                 [
-                  "It removes the need to examine drafts after a successful check.",
+                  "Ask students to declare whether they used AI to label the axes.",
                   0,
-                  "One task can strengthen evidence, but it should be considered alongside other evidence."
+                  "Disclosure alone does not show how they understand the intervals."
                 ],
                 [
-                  "It shows what the student can do alone with a fresh example.",
+                  "Let students mark or explain spacing on a fresh timeline.",
                   1,
-                  "A fresh example tests what the learner can do now. It cannot establish who wrote every original sentence."
+                  "Each route makes the same mathematical decision visible."
                 ]
               ],
-              "takeaway": "A fresh example tests what the learner can do now. It cannot establish who wrote every original sentence."
+              "takeaway": "Read a sample before generating feedback. Ask what you might otherwise miss. Tell students which help is allowed, what to disclose and which choices they must explain themselves."
             },
-            "practice": [
-              {
-                "kind": "classify",
-                "prompt": "The claim is that this student can choose and explain an investigation method. Which evidence supports that claim directly?",
-                "categories": [
-                  "Shows the reasoning",
-                  "Insufficient on its own"
+            "p1": {
+              "kind": "multi",
+              "prompt": "Students have feedback on their reports. Which uses of AI help them decide how to revise?",
+              "options": [
+                [
+                  "Ask learners to justify rejecting advice using a criterion.",
+                  1,
+                  "Evaluating feedback can strengthen learning."
                 ],
-                "items": [
-                  [
-                    "The learner explains an assumption and defends a method.",
-                    0,
-                    "This provides direct evidence of reasoning."
-                  ],
-                  [
-                    "A detector puts the chance of AI authorship at 93%.",
-                    1,
-                    "A detection estimate is not direct evidence of conceptual mastery or misconduct."
-                  ],
-                  [
-                    "A finished report has polished graphs and no working.",
-                    1,
-                    "Polish does not establish student understanding."
-                  ],
-                  [
-                    "The learner applies the method independently to a fresh problem.",
-                    0,
-                    "Transfer is valuable independent evidence."
-                  ]
+                [
+                  "Check the advice only if the tool reports low confidence.",
+                  0,
+                  "Important feedback still needs human review for fit and fairness."
                 ],
-                "takeaway": "Look for a decision you can trace to the learner and a reason you can question."
-              },
-              {
-                "kind": "multi",
-                "prompt": "Students have feedback on their reports. Which uses of AI help them decide how to revise?",
-                "options": [
-                  [
-                    "Ask learners to justify rejecting advice using a criterion.",
-                    1,
-                    "Evaluating feedback can strengthen learning."
-                  ],
-                  [
-                    "Check the advice only if the tool reports low confidence.",
-                    0,
-                    "Important feedback still needs human review for fit and fairness."
-                  ],
-                  [
-                    "Start by having a tool rewrite the weakest part for them.",
-                    0,
-                    "This may reduce opportunities to practise revision."
-                  ],
-                  [
-                    "Compare a suggestion with the goal before making a change.",
-                    1,
-                    "Students make the feedback decision."
-                  ]
+                [
+                  "Start by having a tool rewrite the weakest part for them.",
+                  0,
+                  "This may reduce opportunities to practise revision."
                 ],
-                "takeaway": "Learners can reject feedback. Their reasons show which criteria they understood."
-              }
-            ],
+                [
+                  "Compare a suggestion with the goal before making a change.",
+                  1,
+                  "Students make the feedback decision."
+                ]
+              ],
+              "takeaway": "Learners can reject feedback. Their reasons show which criteria they understood."
+            },
             "apply": {
               "kind": "order",
-              "prompt": "Design an assessment for the next investigation. Put the planning steps in order.",
               "steps": [
                 "Decide which part of the investigation each learner must explain.",
                 "Identify how AI might help with or hide that particular skill.",
@@ -1961,28 +1184,6 @@ window.EDUCATOR_V4 = {
                 2
               ],
               "hint": "Decide which skill to check before deciding where tool use could hide it."
-            },
-            "transfer": {
-              "kind": "single",
-              "prompt": "A Grade 8 student uses a tool to make an accurate graph. When you show the student another graph, they cannot explain its scale. What should the teacher do next?",
-              "options": [
-                [
-                  "Use this evidence to reteach scale and check it on a different graph.",
-                  1,
-                  "Start with the first tick and the gap between ticks. Ask the student to read a value on a fresh scale."
-                ],
-                [
-                  "Adjust the mark for tool use regardless of the agreed criteria.",
-                  0,
-                  "Assessment should follow communicated criteria and evidence, not unsupported assumptions."
-                ],
-                [
-                  "Credit the graph and revisit scale if the next test goes badly.",
-                  0,
-                  "The new example already shows an important gap in independent understanding."
-                ]
-              ],
-              "takeaway": "Start with the first tick and the gap between ticks. Ask the student to read a value on a fresh scale."
             },
             "followup": {
               "kind": "single",
@@ -2006,112 +1207,14 @@ window.EDUCATOR_V4 = {
               ],
               "takeaway": "Teach the link between examples explicitly. Check again with new data before assuming the skill travels."
             }
-          },
-          "alignment": "Authenticity 3.4; Agency 2.3; Creativity 4.2; Collaboration 6.4",
-          "glossary": [
-            [
-              "Valid assessment",
-              "An assessment that really measures the skill or understanding it is meant to measure."
-            ],
-            [
-              "Feedback",
-              "Information that helps students decide what to improve next."
-            ],
-            [
-              "Transfer",
-              "Using what you have learned in a different situation."
-            ]
-          ],
-          "headline": "The graph looks right",
-          "opening": "An investigation report includes a clear graph. You ask why the scale starts at 40. The student tells you how to change the colour. What have you learned about your next lesson?",
-          "cases": {
-            "look": {
-              "kind": "single",
-              "heading": "Feedback before the teacher reads",
-              "story": "AI correctly tells a class to label graph axes. In three drafts, students have also spaced unequal time intervals evenly. The automated comments miss this shared pattern.",
-              "prompt": "Which response best informs the next lesson?",
-              "options": [
-                [
-                  "Approve the comments because each one is accurate.",
-                  0,
-                  "Correct comments can still miss a common misconception."
-                ],
-                [
-                  "Ask students to declare whether they used AI to label the axes.",
-                  0,
-                  "Disclosure alone does not show how they understand the intervals."
-                ],
-                [
-                  "Use a new timeline and let students mark, explain or demonstrate the spacing.",
-                  1,
-                  "Each route makes the same mathematical decision visible."
-                ]
-              ],
-              "takeaway": "Read a sample before generating feedback. Ask what you might otherwise miss. Tell students which help is allowed, what to disclose and which choices they must explain themselves."
-            },
-            "trial": {
-              "kind": "single",
-              "heading": "A new context",
-              "story": "Students can explain their chosen scale on a bar chart. On a temperature chart with ticks at 10, 15 and 20, several count each gap as one degree.",
-              "prompt": "What should you teach before asking for another report?",
-              "options": [
-                [
-                  "How to infer the size of a gap from adjacent labels.",
-                  1,
-                  "Model subtracting neighbouring labels. Then check with a graph that uses different intervals."
-                ],
-                [
-                  "How to select a line chart for changing temperatures.",
-                  0,
-                  "The students are reading a chart that has already been chosen."
-                ],
-                [
-                  "How to format the graph to match the first project.",
-                  0,
-                  "Matching the old appearance may conceal the problem with intervals."
-                ]
-              ],
-              "takeaway": "Model subtracting neighbouring labels. Then check with a graph that uses different intervals."
-            },
-            "rethink": {
-              "kind": "single",
-              "heading": "An exit question",
-              "story": "You have taught scale again. The class practised with ticks two units apart. You have one minute to see whether the idea transfers.",
-              "prompt": "Which example would tell you most?",
-              "options": [
-                [
-                  "A copy of yesterday’s graph with its labels hidden.",
-                  0,
-                  "Without labels, the learner may have to remember the old graph."
-                ],
-                [
-                  "An unfamiliar axis with labels five units apart.",
-                  1,
-                  "A different interval requires a fresh reading. Ask what one gap represents and how the learner knows."
-                ],
-                [
-                  "The same two-unit graph in another colour.",
-                  0,
-                  "The same intervals could reward repeating yesterday’s answer."
-                ]
-              ],
-              "takeaway": "A different interval requires a fresh reading. Ask what one gap represents and how the learner knows."
-            }
-          },
-          "predictions": [
-            "Will neat captions show how a child sorted objects?",
-            "Could polished lab reports hide a shared error in units?",
-            "Would a spoken defence measure reasoning or confidence in speaking?",
-            "Would a common feedback template hide a pattern across classes?"
-          ],
-          "reflection": "What would you look for yourself before asking AI, and how would it change tomorrow’s teaching?"
+          }
         },
         {
           "id": "j4",
           "title": "From Judgement to Taking Action: A Transformative Learning Decision Lab",
           "focus": "Bring together what AI can do and what responsible educators should decide.",
           "question": "Which part of this project would you change, and how would you know it helped?",
-          "minutes": 30,
+          "minutes": 15,
           "ideas": [
             [
               "Decide who has a say",
@@ -2126,14 +1229,36 @@ window.EDUCATOR_V4 = {
               "Give the proposal to someone who could act on it. Agree what to check before recommending a change. Include the people who might have a longer walk."
             ]
           ],
-          "model": {
-            "scenario": "The team has readings from two gates. Students can use a tool to help prepare a public briefing. The transport lead wants to know whether changing gates would help.",
-            "responses": [
-              "Ask students to check where and when readings were taken, then defend a proposal to the transport lead.",
-              "Give students an AI recommendation based on the chart and rehearse how to present it to the transport lead."
+          "alignment": "Taking Action 5.1, 5.2, 5.4-5.5; Being, Connecting and Doing",
+          "glossary": [
+            [
+              "Engagement for All",
+              "A commitment to learning that includes, challenges and supports every student."
             ],
-            "why": "A confident delivery can hide an unfair comparison. Ask who decided that the readings could support the recommendation."
-          },
+            [
+              "Taking action",
+              "Using learning to make a useful difference."
+            ],
+            [
+              "Evidence of learning",
+              "What students say, choose, make and do that shows their understanding."
+            ]
+          ],
+          "headline": "The quietest idea in the room",
+          "predictions": [
+            "What would reassure a family that a child still made the story choices?",
+            "What would you show a family questioning AI feedback on an essay?"
+          ],
+          "reflection": "Which example of the learner’s thinking could you share, and which details must stay private?",
+          "openings": [
+            "Children draw a map of a safer school entrance. One child notices that the air readings were taken at different times but says little in the group. How can their idea shape the plan?",
+            "Students propose moving the school pick-up point. A quiet group member spots a problem with the air quality readings. How can their evidence change the proposal?"
+          ],
+          "applications": [
+            "Plan a class recommendation for families about the school gate. Order the steps from the first question to the next lesson.",
+            "Plan a student briefing for school leaders on air quality at the gates. Order the steps from inquiry to review."
+          ],
+          "practiceKey": "p0",
           "tasks": {
             "learn": {
               "kind": "single",
@@ -2157,101 +1282,69 @@ window.EDUCATOR_V4 = {
               ],
               "takeaway": "Judge the help by the learning goal, what information it needs and which decisions remain with learners."
             },
-            "model": {
+            "look": {
               "kind": "single",
-              "prompt": "Which plan gives the air quality project a real purpose for learners?",
+              "heading": "A family asks about fairness",
+              "story": "“Our child used a paper map. Another group used AI for their presentation. How can you judge them fairly?” The goal was to use evidence to recommend a safer route.",
+              "prompt": "Which response gives the family something they can check?",
               "options": [
                 [
-                  "Have learners test claims against local data and propose action to a real audience.",
+                  "“Let’s see how your child’s sketch changed the route.”",
                   1,
-                  "A proposal becomes useful when someone can question the evidence and act on the findings."
+                  "A shared criterion and a concrete example make fairness visible."
                 ],
                 [
-                  "Use a simulated audience to make time for another round of drafting.",
+                  "“We used the same tool to score all the slides.”",
                   0,
-                  "A simulation can help prepare, but it does not replace learning from genuine stakeholders."
+                  "A uniform tool can still reward polish over reasoning."
                 ],
                 [
-                  "Rehearse a confident public explanation of a report produced by AI.",
+                  "“I can show you the other group’s chat so you can compare.”",
                   0,
-                  "Explanation helps, but students still need to investigate, use evidence and make decisions."
+                  "Sharing another group’s work could expose private information."
                 ]
               ],
-              "takeaway": "A proposal becomes useful when someone can question the evidence and act on the findings."
+              "takeaway": "Agree the boundaries before starting. In this example, students may use AI to format slides, must identify that help and must choose and defend the route themselves. Provide an equally valued offline option."
             },
-            "practice": [
-              {
-                "kind": "multi",
-                "prompt": "Before the class starts, which decisions belong in the teaching plan?",
-                "options": [
-                  [
-                    "Ask a tool to suggest support levels from quiz scores.",
-                    0,
-                    "Support decisions need human judgement and multiple sources of evidence."
-                  ],
-                  [
-                    "Identify which decisions students must make themselves.",
-                    1,
-                    "Ownership needs to be defined before choosing tools."
-                  ],
-                  [
-                    "Plan what to look for in student work and explanations.",
-                    1,
-                    "Evidence helps the teacher decide what improved."
-                  ],
-                  [
-                    "Give students a complete AI proposal to copy if needed.",
-                    0,
-                    "Copying the model can hide student thinking."
-                  ],
-                  [
-                    "Check privacy, sources, permissions and who will decide.",
-                    1,
-                    "Safeguards remain necessary."
-                  ],
-                  [
-                    "Plan ways to take part without lowering the challenge.",
-                    1,
-                    "Inclusive design preserves challenge."
-                  ]
+            "p0": {
+              "kind": "multi",
+              "prompt": "Before the class starts, which decisions belong in the teaching plan?",
+              "options": [
+                [
+                  "Ask a tool to suggest support levels from quiz scores.",
+                  0,
+                  "Support decisions need human judgement and multiple sources of evidence."
                 ],
-                "takeaway": "Name the choices learners will make, the supports available and the evidence the team will look for."
-              },
-              {
-                "kind": "classify",
-                "prompt": "Which ideas could the team use and which need changing first?",
-                "categories": [
-                  "Ready to try",
-                  "Change the plan"
+                [
+                  "Identify which decisions students must make themselves.",
+                  1,
+                  "Ownership needs to be defined before choosing tools."
                 ],
-                "items": [
-                  [
-                    "Let a tool set support levels from one class survey.",
-                    1,
-                    "MTSS decisions cannot be automated from one indicator."
-                  ],
-                  [
-                    "Offer approved vocabulary help while students study the readings.",
-                    0,
-                    "Access is widened and reasoning remains student-owned."
-                  ],
-                  [
-                    "Invite people who use the gates to question the proposals.",
-                    0,
-                    "Authentic feedback and connection strengthen the project."
-                  ],
-                  [
-                    "Group learners by uploading private records to a public tool.",
-                    1,
-                    "Privacy and unsupported grouping are unacceptable."
-                  ]
+                [
+                  "Plan what to look for in student work and explanations.",
+                  1,
+                  "Evidence helps the teacher decide what improved."
                 ],
-                "takeaway": "A tool can help with vocabulary. Decisions about individual support need relevant evidence and responsible people."
-              }
-            ],
+                [
+                  "Give students a complete AI proposal to copy if needed.",
+                  0,
+                  "Copying the model can hide student thinking."
+                ],
+                [
+                  "Check privacy, sources, permissions and who will decide.",
+                  1,
+                  "Safeguards remain necessary."
+                ],
+                [
+                  "Plan ways to take part without lowering the challenge.",
+                  1,
+                  "Inclusive design preserves challenge."
+                ]
+              ],
+              "takeaway": "Name the choices learners will make, the supports available and the evidence the team will look for."
+            },
             "apply": {
               "kind": "order",
-              "prompt": "Plan the inquiry from the first question to the next teaching decision. What depends on what?",
               "steps": [
                 "Agree what students should learn and who needs the recommendation.",
                 "Choose ways to participate and decide what tool use is permitted.",
@@ -2266,28 +1359,6 @@ window.EDUCATOR_V4 = {
                 2
               ],
               "hint": "What could you collect that would show progress towards the agreed goal?"
-            },
-            "transfer": {
-              "kind": "single",
-              "prompt": "A PE teacher wants a tool to plan individual workouts from a single fitness test. Which response best protects learners?",
-              "options": [
-                [
-                  "Approve an automated routine for each learner if their test score seems plausible.",
-                  0,
-                  "One score is not enough to design a safe, personal exercise plan."
-                ],
-                [
-                  "Check needs against school guidance and other evidence, then offer safe choices.",
-                  1,
-                  "One score gives a partial picture. Follow school guidance, check individual needs and offer suitable choices with a teacher responsible."
-                ],
-                [
-                  "Set one common routine for the class to avoid comparing individual test scores.",
-                  0,
-                  "Avoiding AI does not remove the need for safe, inclusive teaching."
-                ]
-              ],
-              "takeaway": "One score gives a partial picture. Follow school guidance, check individual needs and offer suitable choices with a teacher responsible."
             },
             "followup": {
               "kind": "single",
@@ -2311,105 +1382,7 @@ window.EDUCATOR_V4 = {
               ],
               "takeaway": "Trace whose idea changed the proposal. A speaking count alone may miss that contribution."
             }
-          },
-          "alignment": "Taking Action 5.1, 5.2, 5.4-5.5; Being, Connecting and Doing",
-          "glossary": [
-            [
-              "Engagement for All",
-              "A commitment to learning that includes, challenges and supports every student."
-            ],
-            [
-              "Taking action",
-              "Using learning to make a useful difference."
-            ],
-            [
-              "Evidence of learning",
-              "What students say, choose, make and do that shows their understanding."
-            ]
-          ],
-          "headline": "The quietest idea in the room",
-          "opening": "A group proposes moving the school pick-up point. Their air quality chart looks convincing. The student who noticed a problem with the readings has barely spoken. How will that concern reach the final proposal?",
-          "cases": {
-            "look": {
-              "kind": "single",
-              "heading": "A family asks about fairness",
-              "story": "“Our child used a paper map. Another group used AI for their presentation. How can you judge them fairly?” The goal was to use evidence to recommend a safer route.",
-              "prompt": "Which response gives the family something they can check?",
-              "options": [
-                [
-                  "“We assess how each learner used evidence. Your child’s sketch shows why the route changed. We can look at it together.”",
-                  1,
-                  "A shared criterion and a concrete example make fairness visible."
-                ],
-                [
-                  "“We used the same software to score every presentation.”",
-                  0,
-                  "A uniform tool can still reward polish over reasoning."
-                ],
-                [
-                  "“I can show you the other group’s chat so you can compare.”",
-                  0,
-                  "Sharing another group’s work could expose private information."
-                ]
-              ],
-              "takeaway": "Agree the boundaries before starting. In this example, students may use AI to format slides, must identify that help and must choose and defend the route themselves. Provide an equally valued offline option."
-            },
-            "trial": {
-              "kind": "single",
-              "heading": "A contribution in a diagram",
-              "story": "A learner draws a route showing that the proposed gate adds two crossings. The group changes its plan. The learner does not speak during the final pitch.",
-              "prompt": "Which record best shows how this learner influenced the decision?",
-              "options": [
-                [
-                  "The list of students who spoke during the pitch.",
-                  0,
-                  "A speaking list would miss the contribution that changed the route."
-                ],
-                [
-                  "The final proposal with the names of the group.",
-                  0,
-                  "Membership does not show which choice changed."
-                ],
-                [
-                  "The sketch alongside the route change it prompted.",
-                  1,
-                  "The sketch and the revised route let a listener trace the idea. Ask the learner how they want to be credited."
-                ]
-              ],
-              "takeaway": "The sketch and the revised route let a listener trace the idea. Ask the learner how they want to be credited."
-            },
-            "rethink": {
-              "kind": "single",
-              "heading": "A single fitness score",
-              "story": "Two students record the same result. One wants to build confidence and the other enjoys a challenge. The teacher is checking what adaptations are appropriate.",
-              "prompt": "What can the score alone support?",
-              "options": [
-                [
-                  "A shared exercise plan at the same level of effort.",
-                  0,
-                  "The result gives no information about individual needs or circumstances."
-                ],
-                [
-                  "A description of performance on that particular test.",
-                  1,
-                  "Use the score as one observation. Follow school guidance and talk with each learner before agreeing on suitable choices."
-                ],
-                [
-                  "A conclusion that both students need the same goal.",
-                  0,
-                  "The students have already described different goals."
-                ]
-              ],
-              "takeaway": "Use the score as one observation. Follow school guidance and talk with each learner before agreeing on suitable choices."
-            }
-          },
-          "predictions": [
-            "What would reassure a family that a child still made the story choices?",
-            "What would you show a family questioning AI feedback on an essay?",
-            "How would you explain a language support without revealing another learner’s needs?",
-            "How would you answer a family worried that paid tools give an advantage?"
-          ],
-          "reflection": "Which example of the learner’s thinking could you share, and which details must stay private?"
+          }
         }
       ]
     }
