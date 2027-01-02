@@ -51,6 +51,12 @@ async function completeModule(page,id){
  for(let i=0;i<m.tasks.practice.length;i++)await answer(page,"p"+i,m.tasks.practice[i]);
  await page.locator('[data-edu-next]').click();
  await expect(page.locator('[data-edu-check="followup"]')).toHaveCount(0);
+ if(id==="j4"){
+  const conversations=page.locator("aside.educator-case details");
+  await expect(conversations).toHaveCount(5);
+  await conversations.first().locator("summary").click();
+  await expect(conversations.first().locator("p")).toBeVisible();
+ }
  await answer(page,"apply",m.tasks.apply);
  await expect(page.locator('[data-edu-check="followup"]')).toBeVisible();
  await answer(page,"followup",m.tasks.followup);
@@ -58,6 +64,7 @@ async function completeModule(page,id){
  await page.locator('[data-edu-next]').click();
  await answer(page,"transfer",m.tasks.transfer);
  await answer(page,"rethink",m.cases.rethink);
+ await expect(page.getByText("Return to your prediction",{exact:false})).toBeVisible();
  await expect(page.getByRole("button",{name:"Complete module",exact:true})).toBeVisible();
  await expect(page.getByText("Next module",{exact:false})).toHaveCount(0);
  await page.locator("[data-edu-finish]").click();
@@ -161,4 +168,21 @@ test("all eight educator modules retain their ten decisions across reloads",asyn
  expect((await download).suggestedFilename()).toContain("Educator");
  await dialog.getByText("Close",{exact:true}).click();
  await expect(page.locator("[data-edu-certificate]")).toBeVisible();
+});
+
+test("teaching contexts persist without affecting course progress",async({page})=>{
+ await openEducators(page);
+ const context=page.locator("#edu-context");
+ await expect(context.locator("option")).toHaveCount(4);
+ const m=await moduleData(page,"j3");
+ for(let i=0;i<4;i++){
+  await context.selectOption(String(i));
+  await page.reload();
+  await expect(context).toHaveValue(String(i));
+  await page.locator('[data-educator-open="j3"]').click();
+  await expect(page.locator(".edu-prediction")).toContainText(m.predictions[i]);
+  await expect(page.locator(".educator-stage-pill")).toHaveCount(5);
+  await page.locator("[data-educator-back]").click();
+ }
+ await expect(page.locator(".educator-finish")).toContainText("0 / 8 modules completed");
 });

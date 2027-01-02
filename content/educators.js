@@ -54,6 +54,12 @@ function record(id){
   r.confirmed=original.every(key=>r.tasks[key]?.passed===true);
   r.edition=2;
  }
+ // Keep prior credit without displaying a selection made for a different question.
+ if(r.lookRevision!==1){
+  if(r.tasks.look?.passed)r.tasks.look={passed:true,carried:true};
+  else delete r.tasks.look;
+  r.lookRevision=1;
+ }
  return r;
 }
 function stageTasks(m,stage){
@@ -74,6 +80,43 @@ function canVisit(m,r,i){return STAGES.slice(0,i).every(stage=>stageDone(m,r,sta
 function completed(c){return c.modules.filter(m=>moduleDone(m,record(m.id))).length}
 function moduleCard(c,m,i){const r=record(m.id),done=moduleDone(m,r),count=STAGES.filter(stage=>stageDone(m,r,stage)).length,started=r.stage>0||Object.values(r.tasks).some(v=>v.attempts||v.passed||v.single!=null||Object.keys(v.multi||{}).length||Object.keys(v.classify||{}).length||v.moved);return '<button type="button" class="educator-module-card" data-educator-open="'+esc(m.id)+'"><span class="educator-number">'+String(i+1).padStart(2,"0")+'</span><span class="educator-module-copy"><strong>'+esc(m.title)+'</strong><small>'+esc(m.focus)+'</small><small class="educator-module-time">About 30 minutes · '+count+'/5 stages complete</small></span><span class="educator-status">'+(done?"✓ Completed":count===5?"Confirm completion":started?"Resume →":"Start →")+'</span></button>'}
 function courseCard(c){const n=completed(c);return '<section class="educator-course-card '+(c.id==="judgement"?"educator-judgement":"educator-capacity")+'"><div class="eyebrow">'+(c.id==="capacity"?"Pathway 01":"Pathway 02")+' · About 2 hours</div><h2>'+esc(c.title)+'</h2><p>'+esc(c.subtitle)+'</p><div class="educator-course-progress"><span>'+n+' of 4 modules complete</span><div class="educator-meter" role="progressbar" aria-label="'+esc(c.title)+' completion" aria-valuemin="0" aria-valuemax="4" aria-valuenow="'+n+'"><span style="width:'+(n/4*100)+'%"></span></div></div><div class="educator-module-list">'+c.modules.map((m,i)=>moduleCard(c,m,i)).join("")+'</div></section>'}
+const roles=["Elementary","Secondary","Specialists and student support","School leaders"];
+const roleKey="aicj-educator-context";
+let role=0;
+try{const saved=Number(localStorage.getItem(roleKey));if(Number.isInteger(saved)&&roles[saved])role=saved}catch(_){}
+function contextChoice(){
+ return '<div class="edu-context"><label for="edu-context">Choose your teaching context</label><select id="edu-context" aria-describedby="edu-context-help">'+
+ roles.map((name,i)=>'<option value="'+i+'" '+(i===role?'selected':'')+'>'+name+'</option>').join("")+
+ '</select><p id="edu-context-help">This changes the opening prediction in each module. Everyone works through the same decisions. Switch at any time without losing progress.</p></div>';
+}
+function prediction(m){
+ return '<aside class="educator-case edu-prediction"><strong>'+roles[role]+' · Make a prediction</strong><p>'+esc(m.predictions[role])+'</p><p>'+esc(m.reflection)+'</p></aside>';
+}
+const matrixChecks={
+ c1:["Evaluation","A made-up citation calls for an independent source. A missing instruction calls for a clearer request. If the tool cannot inspect the source, change tools or verify it yourself."],
+ c2:["Context","Give the language demands and the learning goal. Compare the original and adapted tasks. Which thinking still belongs to the learner?"],
+ c3:["Purpose","Try giving an approved tool only a fictional assignment brief. If the draft already meets the criteria, add a choice that depends on evidence gathered in class."],
+ c4:["Delegation","Try this request with a fictional topic. “Suggest two exit questions about shadows. One should reveal why a shadow moves.” Decide which answer would change your plan tomorrow."],
+ j1:["Direction","Compare “Give me a solution” with “Ask me which step I would try first and wait.” Predict how each might affect the next unaided attempt."],
+ j2:["Tool fit","A tool that counts words cannot tell why a learner paused. Ask the learner privately what helped and what got in the way."],
+ j3:["Ownership","Before using an AI draft, identify one pattern in the work yourself. Tell learners what you used AI for and invite them to challenge the feedback."],
+ j4:["Implementation","Choose one upcoming task. Agree what help is allowed, what must be disclosed and what students must decide. After the lesson, compare two samples with a colleague and change one instruction."]
+};
+function matrixPractice(m){
+ const [title,activity]=matrixChecks[m.id];
+ return '<details class="educator-case"><summary>Use the AI Effectiveness Matrix · '+esc(title)+'</summary><p>'+esc(activity)+'</p><p><a href="#/effectiveness-matrix" target="_blank" rel="noopener">Open the seven conditions in a new tab</a></p></details>';
+}
+const families=[
+ ["How do you know who did the work?","I ask each learner to show a decision they made and what changed it. We can look at your child’s first plan and revision together."],
+ ["Where does my child’s information go?","Let’s check which tool was used and what was shared. I’ll confirm who can see it, how long it stays and who can help with deletion before we use it again."],
+ ["Did AI assess my child?","“I read the work and decided what to assess. AI helped me draft comments. Here is one I changed after looking at your child’s method. Is there anything we should revisit?” Use this only if it accurately describes your process."],
+ ["Will children still learn to think?","We practise with hints, then try a different problem without those hints. Learners keep the supports they need to communicate."],
+ ["Do we need a paid account?","For this project the paper map and the digital map count equally. Both need a route choice backed by evidence. No purchase is needed."]
+];
+function familyPractice(){
+ return '<aside class="educator-case"><strong>Rehearse one family conversation</strong><p>Choose one question. Think through your reply before opening it. Check the wording against your own practice and school policy. Offer a translation or interpreter if needed.</p>'+
+ families.map(([q,a])=>'<details><summary>'+esc(q)+'</summary><p>'+esc(a)+'</p></details>').join("")+'</aside>';
+}
 function overview(){
  const total=COURSES.reduce((n,c)=>n+completed(c),0);
  const finished=receipt&&moduleData(receipt);
@@ -81,9 +124,9 @@ function overview(){
  return '<main id="main-content" class="page max section educator-page"><div class="eyebrow">Professional learning · AISG</div><h1 id="main-title" tabindex="-1">Educator Course</h1>'+
  '<p class="educator-lead">Eight focused modules. In each one, make a classroom decision, look at new evidence and decide whether to change your mind.</p>'+
  '<div class="educator-pathway-summary"><span>'+total+' / 8 modules completed</span><span>About 30 minutes each</span><span>4 hours planned</span><span>No written responses</span></div>'+
- confirmation+award()+
+ confirmation+award()+contextChoice()+
  '<p class="educator-philosophy">Choose the module you need. You can finish in any order. Select <strong>Complete module</strong> after the final check to return here. Your progress stays in this browser on this device.</p>'+
- '<details class="educator-purpose"><summary>Planning your time</summary><p>Allow 5 minutes to learn, 6 to compare approaches, 6 to practise, 8 to apply and 5 to try a new situation. These estimates include thinking through the evidence and explaining a choice to yourself or a partner. There is no timer.</p><p>All cases are invented. Use the examples here and keep personal information private. Earlier checkpoints keep their credit.</p></details>'+
+ '<details class="educator-purpose"><summary>Planning your time</summary><p>Allow 5 minutes to predict, 6 to explore, 6 to apply, 8 to challenge a decision and 5 to reflect in a new situation. These estimates include thinking through the evidence and explaining a choice to yourself or a partner. There is no timer.</p><p>All cases are invented. Use the examples here and keep personal information private. Earlier checkpoints keep their credit.</p></details>'+
  '<div class="educator-course-grid">'+COURSES.map(courseCard).join("")+'</div>'+
  '<section class="educator-finish"><h2>Your learning record</h2><strong>'+total+' / 8 modules completed</strong><p>Each module includes seven core decisions and three short cases. You can pause after any choice. Return to this page and reopen that module to resume.</p><p>After all eight modules, download a private AISG certificate here. It records completion of this practice course. There is no school reporting or professional accreditation.</p></section></main>';
 }
@@ -117,7 +160,7 @@ const teachingQuestions={
  "c2": ["model", "Compare two sentence starters. “I notice …” and “When the number of prey falls, the predators …” Which leaves the learner to identify the link? How could a learner show it without a full written sentence?", "“I notice …” leaves the choice open. A learner might draw arrows on the food web and point to the figures that support their explanation."],
  "c3": ["followup", "The canteen team says the proposed swap takes too long at lunch. Which part of the plan would you change? What would count as a real reduction in waste?", "Try a second return point where the canteen team suggests. Compare the number of cups thrown away per 100 lunches on similar days."],
  "c4": ["model", "Rehearse with fictional records only. Removing names can still leave a child recognisable in a small group. Before using real data, confirm the approved environment and level of grouping with the school data lead. What information could you leave out?", "A team can specify the teaching decision and the minimum information it needs. Unnecessary records stay out of the activity."],
- "j1": ["model", "Compare “Use the diary to challenge the official report. What supports your claim?” with “Which account would you trust more here? Which details led you there?” Which prompt leaves the student to weigh the sources?", "The first prompt has already chosen a side. The second lets a reader decide. Offer audio versions of both accounts if that helps."],
+ "j1": ["model", "Compare “Use the diary to challenge the official report. What supports your claim?” with “Which account would you trust more here? Which details led you there?” Which prompt leaves the student to weigh the sources?", "The first prompt has already chosen a side. The second lets a reader decide. Offer both accounts in an accessible format."],
  "j2": ["followup", "What would you change for everyone first? What evidence from this learner, in a language they know well, would make you reconsider?", "Try a diagram with the whole class. Ask the learner to show how the materials differ. At the next practical, check whether the diagram helped them explain why."],
  "j3": ["transfer", "Before asking a tool for feedback, what did you notice in the student’s choice of scale? How would that change your next lesson?", "Ask the student to label the first two ticks on a fresh axis. If they start at zero automatically, compare two graphs of the same data with different starting points."],
  "j4": ["followup", "Trace one student suggestion through the final proposal. Whose contribution changed the plan? How else could a learner contribute?", "Look for a visible change. For example, a student circles the times on the chart and the group agrees to take both readings at the same time tomorrow."]
@@ -140,7 +183,7 @@ function taskHtml(task,key,r){
 function contentHtml(m,r,stage){
  let body="";
  if(stage==="learn"){
-  body='<div class="educator-case"><strong>'+esc(m.headline)+'</strong><p>'+esc(m.opening)+'</p></div><div class="educator-ideas">'+m.ideas.map(([label,idea],i)=>'<article class="educator-idea"><span class="educator-idea-num">0'+(i+1)+'</span><h3>'+esc(label)+'</h3><p>'+esc(idea)+'</p></article>').join("")+'</div>';
+  body=prediction(m)+'<div class="educator-case"><strong>'+esc(m.headline)+'</strong><p>'+esc(m.opening)+'</p></div><div class="educator-ideas">'+m.ideas.map(([label,idea],i)=>'<article class="educator-idea"><span class="educator-idea-num">0'+(i+1)+'</span><h3>'+esc(label)+'</h3><p>'+esc(idea)+'</p></article>').join("")+'</div>';
  }
  if(stage==="model"){
   body='<p>'+esc(m.model.scenario)+'</p><div class="educator-example-grid">'+m.model.responses.map((text,i)=>'<div class="educator-example"><strong>Approach '+(i+1)+'</strong><p>'+esc(text)+'</p></div>').join("")+'</div>';
@@ -149,7 +192,14 @@ function contentHtml(m,r,stage){
   if(key==="followup")body+='<div class="educator-new-evidence"><strong>What changed?</strong></div>';
   body+=taskHtml(task,key,r);
   if(!taskRecord(r,key,task).passed)break;
+  if(key==="look"&&m.id==="j1")body+='<p><a href="https://doi.org/10.1073/pnas.2422633122" target="_blank" rel="noopener noreferrer">Read Bastani et al. (2025) on high school maths practice (opens in a new tab)</a></p>';
   if(key==="model")body+='<p class="educator-rationale">'+esc(m.model.why)+'</p>';
+ }
+ if(stage==="apply"&&m.id==="j4")body=familyPractice()+body;
+ if(stage==="practise")body=matrixPractice(m)+body;
+ if(stage==="transfer"&&stageDone(m,r,stage)){
+
+  body+='<aside class="educator-case"><strong>Return to your prediction · '+roles[role]+'</strong><p>'+esc(m.predictions[role])+'</p><p>'+esc(m.reflection)+'</p><p>What might we gain through AI, and what might we gradually lose the capacity to do ourselves?</p></aside>';
  }
  return body;
 }
@@ -169,7 +219,7 @@ function moduleView(){
  const stage=STAGES[stageIndex],done=stageDone(m,r,stage),finished=moduleDone(m,r),next=STAGES[stageIndex+1],pending=ready(m,r)&&!finished;
  const glossary=m.glossary?.length?'<details class="educator-glossary"><summary>Key words</summary><dl>'+m.glossary.map(([term,definition])=>'<div><dt>'+esc(term)+'</dt><dd>'+esc(definition)+'</dd></div>').join("")+'</dl></details>':"";
  const nav=STAGES.map((s,i)=>{const completed=stageDone(m,r,s),enabled=canVisit(m,r,i);return '<button type="button" class="educator-stage-pill '+(i===stageIndex?"current":"")+' '+(completed?"done":"")+'" data-edu-stage="'+i+'" '+(enabled?"":"disabled")+' aria-current="'+(i===stageIndex?"step":"false")+'"><span>'+String(i+1).padStart(2,"0")+'</span>'+LABELS[i]+(completed?' <span aria-hidden="true">✓</span>':"")+'</button>'}).join("");
- return '<main id="main-content" class="page max section educator-page"><button type="button" class="back" data-educator-back="1">← All educator modules</button><div class="eyebrow">'+esc(m.id.toUpperCase())+' · '+esc(c.title)+' · Module '+(index+1)+' of 4 · about 30 minutes</div><h1 id="main-title" tabindex="-1">'+esc(m.title)+'</h1><p class="educator-question">'+esc(m.question)+'</p><details class="educator-purpose"><summary>Learning focus</summary><p class="educator-learning-step"><strong>How this fits:</strong> '+esc(nextStep[m.id]||"")+'</p><div class="educator-intro"><p>'+esc(m.focus)+'</p></div></details><nav class="educator-stages" aria-label="Module learning stages">'+nav+'</nav>'+readingTools(glossary,document.documentElement.dataset.reading==="comfortable")+'<section class="educator-task educator-stage-body"><div class="eyebrow">Stage '+(stageIndex+1)+' of 5 · '+LABELS[stageIndex]+' · About '+[5,6,6,8,5][stageIndex]+' min</div><h2>'+({learn:"Start with the classroom",model:"Compare the choices",practise:"Practise professional decisions",apply:"Apply to a real teaching challenge",transfer:"Use it in a new context"}[stage])+'</h2>'+contentHtml(m,r,stage)+'</section>'+
+ return '<main id="main-content" class="page max section educator-page"><button type="button" class="back" data-educator-back="1">← All educator modules</button><div class="eyebrow">'+esc(m.id.toUpperCase())+' · '+esc(c.title)+' · Module '+(index+1)+' of 4 · about 30 minutes</div><h1 id="main-title" tabindex="-1">'+esc(m.title)+'</h1><p class="educator-question">'+esc(m.question)+'</p><details class="educator-purpose"><summary>Learning focus</summary><p class="educator-learning-step"><strong>How this fits:</strong> '+esc(nextStep[m.id]||"")+'</p><div class="educator-intro"><p>'+esc(m.focus)+'</p></div></details><nav class="educator-stages" aria-label="Module learning stages">'+nav+'</nav>'+readingTools(glossary,document.documentElement.dataset.reading==="comfortable")+'<section class="educator-task educator-stage-body"><div class="eyebrow">Stage '+(stageIndex+1)+' of 5 · '+LABELS[stageIndex]+' · About '+[5,6,6,8,5][stageIndex]+' min</div><h2>'+({learn:"What do you expect to happen?",model:"Compare the choices",practise:"Apply the idea to your work",apply:"Reconsider your plan as evidence changes",transfer:"Test your thinking in a new context"}[stage])+'</h2>'+contentHtml(m,r,stage)+'</section>'+
  '<div class="educator-stage-next">'+(stageIndex?'<button type="button" class="btn btn-outline" data-edu-previous>← '+LABELS[stageIndex-1]+'</button>':"")+
  (done&&next?'<button type="button" class="btn" data-edu-next="1">Continue to '+LABELS[stageIndex+1]+' →</button>':"")+'</div>'+
  (pending&&stage==="transfer"?'<section class="educator-finish"><h2>All checks passed</h2><p>Confirm completion to save this module and return to the educator course.</p><button class="btn" type="button" data-edu-finish>Complete module</button></section>':"")+
@@ -219,7 +269,13 @@ document.addEventListener("click",function(e){
  if(t.dataset.eduMove!==undefined){const i=+t.dataset.eduMove,j=i+(+t.dataset.dir);if(j>=0&&j<v.order.length){const q=v.order[i];v.order[i]=v.order[j];v.order[j]=q;v.moved=true;resetAnswer(key);save();rerender('[data-edu-move="'+Math.max(0,Math.min(v.order.length-1,j))+'"][data-dir="'+(j===0?1:j===v.order.length-1?-1:t.dataset.dir)+'"][data-edu-task="'+key+'"]')}return;}
 });
 document.addEventListener("change",function(e){
- const t=e.target;if(!selected)return;
+ const t=e.target;
+ if(t.id==="edu-context"&&roles[t.value]){
+  role=Number(t.value);
+  try{localStorage.setItem(roleKey,String(role))}catch(_){}
+  return;
+ }
+ if(!selected)return;
  const key=t.dataset?.eduTask;if(!key)return;const match=moduleData(selected);if(!match)return;const r=record(selected);
  const entry=stageTasks(match.module,STAGES[r.stage]).find(x=>x.key===key);if(!entry)return;const v=taskRecord(r,key,entry.task);
  if(t.dataset.eduMulti!==undefined){v.multi[+t.dataset.eduMulti]=!!t.checked;resetAnswer(key);save();rerender('[data-edu-multi="'+t.dataset.eduMulti+'"][data-edu-task="'+key+'"]');return;}

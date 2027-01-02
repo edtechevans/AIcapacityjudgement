@@ -225,27 +225,27 @@ window.EDUCATOR_V4 = {
           "cases": {
             "look": {
               "kind": "single",
-              "heading": "The garden log",
-              "story": "Each tray started with 20 seeds. Twelve sprouted in the shade and twelve in the sun. On day ten, the seedlings in shade averaged 4 cm tall. Those in sun averaged 2 cm.",
-              "prompt": "Which caption could students defend from the log alone?",
+              "heading": "A clip without a source",
+              "story": "A short clip appears to show a local official announcing that the school garden will close. A chatbot supplies a plausible date and a link that leads nowhere.",
+              "prompt": "What should you do before using this as evidence?",
               "options": [
                 [
-                  "Twice as many seeds sprouted in the shade as in the sun.",
+                  "Ask the chatbot again and compare dates.",
                   0,
-                  "The two groups each had twelve sprouts. Which unit was different?"
+                  "Repeated wording can come from the same guess. Agreement is weak evidence here."
                 ],
                 [
-                  "Seedlings in shade averaged twice the height on day ten.",
+                  "Find the original announcement and check the full recording against a separate report.",
                   1,
-                  "Twelve seeds sprouted in each tray. The difference was in the height at one point in time."
+                  "The source, date and surrounding words help you test what actually happened."
                 ],
                 [
-                  "Shade doubled the growth rate over ten days.",
+                  "Check the face for unusual movement and take a class vote.",
                   0,
-                  "You have the final heights. Do you have a starting height to calculate growth?"
+                  "Even genuine footage can be edited or shared with a misleading caption."
                 ]
               ],
-              "takeaway": "Twelve seeds sprouted in each tray. The difference was in the height at one point in time."
+              "takeaway": "A model predicts likely text and can invent a citation. Some tools also search or read files. Open the source yourself. If the claim is unresolved, say so and avoid circulating the clip."
             },
             "trial": {
               "kind": "single",
@@ -295,7 +295,14 @@ window.EDUCATOR_V4 = {
               ],
               "takeaway": "Ten per cent is 24. Five per cent adds 12. Now ask which part the first answer missed."
             }
-          }
+          },
+          "predictions": [
+            "Will a confident caption prove which plant grew fastest?",
+            "Will a second chatbot confirm a quote in a history essay?",
+            "Can an accurate translation rescue a false claim?",
+            "Can a realistic video confirm a change in school policy?"
+          ],
+          "reflection": "Trace the claim to its first source. What detail could change your conclusion?"
         },
         {
           "id": "c2",
@@ -518,27 +525,27 @@ window.EDUCATOR_V4 = {
           "cases": {
             "look": {
               "kind": "single",
-              "heading": "A second food web",
-              "story": "On a diagram, a learner correctly draws a link from insects to frogs. They read “If there are fewer frogs, there will be more insects” from a sentence card.",
-              "prompt": "Which change best tests whether the learner can explain that link?",
+              "heading": "Two versions of the same task",
+              "story": "You ask AI to adapt a food web activity. Version A labels each organism in two languages. Version B also draws every arrow and explains the effects of losing one species.",
+              "prompt": "Students must reason about the effects. Which version gives useful access?",
               "options": [
                 [
-                  "Ask for the same sentence without the card.",
+                  "Use B with everyone and assess how accurately they copy the arrows.",
                   0,
-                  "Remembering the sentence might be enough to repeat it."
+                  "Copying hides the decisions you want to observe."
                 ],
                 [
-                  "Give the translated sentence to read aloud.",
+                  "Give A only to fluent English speakers and B to everyone else.",
                   0,
-                  "Translation offers access, but the card still contains the reasoning."
+                  "Language fluency alone tells you little about a learner’s scientific reasoning."
                 ],
                 [
-                  "Ask what happens if frog numbers rise.",
+                  "Offer A to all. Let learners draw or describe the links and predict a change.",
                   1,
-                  "Reversing the change asks the learner to use the link. Accept an explanation in words, arrows or gestures."
+                  "The labels open access while learners still explain the cause and effect."
                 ]
               ],
-              "takeaway": "Reversing the change asks the learner to use the link. Accept an explanation in words, arrows or gestures."
+              "takeaway": "Try the adaptation yourself. If you can finish without making the target decision, remove that clue. Keep needed language and access supports."
             },
             "trial": {
               "kind": "single",
@@ -588,7 +595,14 @@ window.EDUCATOR_V4 = {
               ],
               "takeaway": "Tracing makes the boundary visible. Listen for a reason connecting the arrangement of sides to the total length."
             }
-          }
+          },
+          "predictions": [
+            "Would labelled pictures help a child explain a life cycle?",
+            "Does a worked example give away which equation to choose?",
+            "Will a sentence frame supply the inference you want to assess?",
+            "Would a simplified assessment still show the same reasoning across groups?"
+          ],
+          "reflection": "Which support would you keep if the student had to make one more decision alone?"
         },
         {
           "id": "c3",
@@ -811,27 +825,27 @@ window.EDUCATOR_V4 = {
           "cases": {
             "look": {
               "kind": "single",
-              "heading": "Counting cups",
-              "story": "On Monday the canteen used 80 disposable cups for 200 lunches. Tuesday’s trial used 60 for 100 lunches. A slide says “Twenty fewer cups. It worked.”",
-              "prompt": "Which comparison would you ask the group to make first?",
+              "heading": "Could the instructions alone earn a pass?",
+              "story": "A chatbot produces a polished waste reduction plan using only your task sheet. It meets every criterion without observing a single lunch.",
+              "prompt": "Which change would reveal how students use evidence?",
               "options": [
                 [
-                  "Count cups for every 100 lunches on each day.",
+                  "Ask students to show how a lunch count changed one design choice.",
                   1,
-                  "The rate went from 40 to 60 cups per 100 lunches. The lower total hides a higher rate."
+                  "A sketch or brief explanation can link a real observation to a revision."
                 ],
                 [
-                  "Find the change in the total number of cups.",
+                  "Require a longer report with a more detailed introduction.",
                   0,
-                  "The slide already gives the change in the total. Attendance changed too."
+                  "More words still leave the team’s decision hidden."
                 ],
                 [
-                  "Count how many visitors saw the return point.",
+                  "Add a declaration that every sentence is original.",
                   0,
-                  "Seeing the return point is different from using fewer cups."
+                  "Disclosure helps with honesty but shows little about design reasoning."
                 ]
               ],
-              "takeaway": "The rate went from 40 to 60 cups per 100 lunches. The lower total hides a higher rate."
+              "takeaway": "Test a fictional task with only the instructions. Compare the draft with the criteria. Reward decisions grounded in local evidence and offer a shared data set for learners who missed the visit."
             },
             "trial": {
               "kind": "single",
@@ -881,7 +895,14 @@ window.EDUCATOR_V4 = {
               ],
               "takeaway": "A new visitor can show whether matching the signs helps at the point of choice."
             }
-          }
+          },
+          "predictions": [
+            "Could a poster about play spaces pass without observing play?",
+            "Could an essay pass without weighing the class sources?",
+            "Could a polished performance plan pass without a rehearsal?",
+            "Could a school improvement proposal pass without consulting anyone affected?"
+          ],
+          "reflection": "What trace of a real decision would you add to the success criteria?"
         },
         {
           "id": "c4",
@@ -1104,27 +1125,27 @@ window.EDUCATOR_V4 = {
           "cases": {
             "look": {
               "kind": "single",
-              "heading": "A small team",
-              "story": "The fictional summary says “the only violinist in Grade 7 needs reading help”. Names have been removed. The team is planning a class example of feedback.",
-              "prompt": "Which information is enough for this purpose?",
+              "heading": "Where did the time go?",
+              "story": "AI saves a team 20 minutes drafting next week’s plan. Correcting its examples takes 15. A teacher notices that the exit question no longer checks the intended skill.",
+              "prompt": "What should the team do before repeating this routine?",
               "options": [
                 [
-                  "The instrument and a made-up first name.",
+                  "Count the 20 minutes saved and share the template.",
                   0,
-                  "A unique instrument can still identify the learner."
+                  "That overlooks review time and the change to the learning goal."
                 ],
                 [
-                  "An invented example of the common difficulty.",
+                  "Test a revised question, record total time and compare what the answers reveal.",
                   1,
-                  "A fictional example lets colleagues plan a response without exposing a learner."
+                  "This checks both workload and what the team can learn from student responses."
                 ],
                 [
-                  "The original quote with the tutor group removed.",
+                  "Let the fastest reviewer approve all future plans.",
                   0,
-                  "Which distinctive detail remains in the quote?"
+                  "One reviewer may miss needs that other colleagues noticed."
                 ]
               ],
-              "takeaway": "A fictional example lets colleagues plan a response without exposing a learner."
+              "takeaway": "Try one small job. Draft a plan from a goal, a family update from fictional facts or two exit questions. Assign a reviewer, check for omissions and count revision time before deciding to reuse it."
             },
             "trial": {
               "kind": "single",
@@ -1174,7 +1195,14 @@ window.EDUCATOR_V4 = {
               ],
               "takeaway": "Examples let the groups spot a difference that a grammar check missed. They can then decide whether to show both meanings."
             }
-          }
+          },
+          "predictions": [
+            "What might disappear from an automated weekly family note?",
+            "Would generated exit tickets reveal the misconception you expected?",
+            "Would a translated home activity still work with materials families have?",
+            "Will faster meeting summaries preserve disagreements and their reasons?"
+          ],
+          "reflection": "Which part would you delegate again, and what would you check first?"
         }
       ]
     },
@@ -1404,27 +1432,27 @@ window.EDUCATOR_V4 = {
           "cases": {
             "look": {
               "kind": "single",
-              "heading": "Two witnesses",
-              "story": "The diary was written a month later by a trader who missed the opening. The newspaper printed an eyewitness account the following day. A reader still favours the diary.",
-              "prompt": "Which question leaves the judgement to the student?",
+              "heading": "After the help stops",
+              "story": "In a high school maths study, students practised with a general AI chat tool, a tutor designed to offer hints, or no AI. Which AI group, if either, do you expect to outperform the group without AI on a later test without these tools?",
+              "prompt": "What evidence would best test lasting understanding in your class?",
               "options": [
                 [
-                  "How could you show that the newspaper is stronger?",
+                  "Compare the number of practice problems completed with help.",
                   0,
-                  "This gives the conclusion before the student compares the sources."
+                  "Completion during practice measures performance with that support."
                 ],
                 [
-                  "Why should the diary be moved to the final paragraph?",
+                  "Ask who felt most confident after seeing a solution.",
                   0,
-                  "Placement is an editing decision. What needs to be judged first?"
+                  "Confidence can rise before learners can choose a method independently."
                 ],
                 [
-                  "What could each writer have observed directly?",
+                  "Return later with a new problem and ask learners to show their method without AI hints.",
                   1,
-                  "The diary might still be useful for later effects. Ask what claim each account could support."
+                  "A fresh task reveals which steps learners can now choose for themselves."
                 ]
               ],
-              "takeaway": "The diary might still be useful for later effects. Ask what claim each account could support."
+              "takeaway": "In this study, both AI groups did better in practice. Without AI, the general chat group scored lower than the comparison group. The hint group showed no clear advantage over that group. Test transfer in your subject and retain access supports."
             },
             "trial": {
               "kind": "single",
@@ -1474,7 +1502,14 @@ window.EDUCATOR_V4 = {
               ],
               "takeaway": "A student can keep or change a view. The evidence is in how they use the words of the poem."
             }
-          }
+          },
+          "predictions": [
+            "Will a child retell a new story after practising with suggested endings?",
+            "Will a learner judge a new source once the guiding hints stop?",
+            "Can a learner choose a strategy independently while keeping their communication aid?",
+            "Would better results during a pilot persist when the tool is unavailable?"
+          ],
+          "reflection": "What fresh task would test that prediction while preserving access?"
         },
         {
           "id": "j2",
@@ -1697,27 +1732,27 @@ window.EDUCATOR_V4 = {
           "cases": {
             "look": {
               "kind": "single",
-              "heading": "Two pieces of work",
-              "story": "A student sorts wool and metal correctly. With the question read aloud, they say “wool keeps it hot” but cannot explain why. The goal is to explain heat loss.",
-              "prompt": "What is the most useful next check?",
+              "heading": "A pattern or a label?",
+              "story": "A school tool labels a learner disengaged after several short English replies. A diagram shows a detailed explanation. A colleague wants to upload the learner’s support plan for a better prediction.",
+              "prompt": "What is a proportionate first step?",
               "options": [
                 [
-                  "Give a new example and invite a drawing of how heat moves.",
+                  "Ask privately about the diagram and compare work in another format.",
                   1,
-                  "A drawing can show the student’s current explanation. Ask what the arrows mean before choosing the next teaching step."
+                  "You can test the explanation without sharing a sensitive record."
                 ],
                 [
-                  "Record the correct sorting as evidence of a full explanation.",
+                  "Remove the name and upload the complete support plan.",
                   0,
-                  "Sorting and explaining make different demands. Which was the target?"
+                  "A rare combination of details may identify someone. Removing a name does not give permission."
                 ],
                 [
-                  "Repeat the written test with the original time limit.",
+                  "Use the label provisionally because the school purchased the tool.",
                   0,
-                  "The original reading barrier would still be present."
+                  "Approval for one use does not cover every record or purpose."
                 ]
               ],
-              "takeaway": "A drawing can show the student’s current explanation. Ask what the arrows mean before choosing the next teaching step."
+              "takeaway": "A pattern in the data can reflect language, access or whose work was counted. Check permitted use, who can see the data and how long it stays. If unsure, stop and ask your school’s data lead."
             },
             "trial": {
               "kind": "single",
@@ -1767,7 +1802,14 @@ window.EDUCATOR_V4 = {
               ],
               "takeaway": "Listen privately and follow the school’s support process. Keep the classroom discussion fictional."
             }
-          }
+          },
+          "predictions": [
+            "Would few spoken answers predict limited understanding during play?",
+            "Whose contributions would an English discussion transcript miss?",
+            "Would a timed task underestimate a learner using a communication device?",
+            "Which students disappear from a dashboard based only on online activity?"
+          ],
+          "reflection": "Whose account could change the interpretation? How would you seek it privately?"
         },
         {
           "id": "j3",
@@ -1985,27 +2027,27 @@ window.EDUCATOR_V4 = {
           "cases": {
             "look": {
               "kind": "single",
-              "heading": "Same data, two pictures",
-              "story": "A graph rises from 42 to 44. One version starts the vertical axis at 40. The other starts at zero. The student says the increase is larger in the first graph.",
-              "prompt": "Which question best reveals the misconception?",
+              "heading": "Feedback before the teacher reads",
+              "story": "AI correctly tells a class to label graph axes. In three drafts, students have also spaced unequal time intervals evenly. The automated comments miss this shared pattern.",
+              "prompt": "Which response best informs the next lesson?",
               "options": [
                 [
-                  "Which graph would you put in your report?",
+                  "Approve the comments because each one is accurate.",
                   0,
-                  "A preference alone would not explain how the student read the numbers."
+                  "Correct comments can still miss a common misconception."
                 ],
                 [
-                  "Which colour makes the two bars easier to compare?",
+                  "Ask students to declare whether they used AI to label the axes.",
                   0,
-                  "Colour can improve access. It does not test the size of the increase."
+                  "Disclosure alone does not show how they understand the intervals."
                 ],
                 [
-                  "How many units did the value rise on each graph?",
+                  "Use a new timeline and let students mark, explain or demonstrate the spacing.",
                   1,
-                  "Both increases are two units. Ask why one looks larger and whether the learner noticed the first tick."
+                  "Each route makes the same mathematical decision visible."
                 ]
               ],
-              "takeaway": "Both increases are two units. Ask why one looks larger and whether the learner noticed the first tick."
+              "takeaway": "Read a sample before generating feedback. Ask what you might otherwise miss. Tell students which help is allowed, what to disclose and which choices they must explain themselves."
             },
             "trial": {
               "kind": "single",
@@ -2055,7 +2097,14 @@ window.EDUCATOR_V4 = {
               ],
               "takeaway": "A different interval requires a fresh reading. Ask what one gap represents and how the learner knows."
             }
-          }
+          },
+          "predictions": [
+            "Will neat captions show how a child sorted objects?",
+            "Could polished lab reports hide a shared error in units?",
+            "Would a spoken defence measure reasoning or confidence in speaking?",
+            "Would a common feedback template hide a pattern across classes?"
+          ],
+          "reflection": "What would you look for yourself before asking AI, and how would it change tomorrow’s teaching?"
         },
         {
           "id": "j4",
@@ -2283,27 +2332,27 @@ window.EDUCATOR_V4 = {
           "cases": {
             "look": {
               "kind": "single",
-              "heading": "Comparing gates",
-              "story": "Gate A was measured beside idling buses at 7.45 am. Gate B was measured after the buses left at 9 am. The chart gives Gate B a lower reading.",
-              "prompt": "What would help the group judge the effect of location?",
+              "heading": "A family asks about fairness",
+              "story": "“Our child used a paper map. Another group used AI for their presentation. How can you judge them fairly?” The goal was to use evidence to recommend a safer route.",
+              "prompt": "Which response gives the family something they can check?",
               "options": [
                 [
-                  "Compare both gates at matching times.",
+                  "“We assess how each learner used evidence. Your child’s sketch shows why the route changed. We can look at it together.”",
                   1,
-                  "Matching times helps separate the effect of location from the effect of traffic. Repeat on several days."
+                  "A shared criterion and a concrete example make fairness visible."
                 ],
                 [
-                  "Collect more readings at Gate B after the buses leave.",
+                  "“We used the same software to score every presentation.”",
                   0,
-                  "Repeating the same timing leaves the original difference in place."
+                  "A uniform tool can still reward polish over reasoning."
                 ],
                 [
-                  "Average the two readings for a school-wide figure.",
+                  "“I can show you the other group’s chat so you can compare.”",
                   0,
-                  "An average removes the comparison the team needs."
+                  "Sharing another group’s work could expose private information."
                 ]
               ],
-              "takeaway": "Matching times helps separate the effect of location from the effect of traffic. Repeat on several days."
+              "takeaway": "Agree the boundaries before starting. In this example, students may use AI to format slides, must identify that help and must choose and defend the route themselves. Provide an equally valued offline option."
             },
             "trial": {
               "kind": "single",
@@ -2353,7 +2402,14 @@ window.EDUCATOR_V4 = {
               ],
               "takeaway": "Use the score as one observation. Follow school guidance and talk with each learner before agreeing on suitable choices."
             }
-          }
+          },
+          "predictions": [
+            "What would reassure a family that a child still made the story choices?",
+            "What would you show a family questioning AI feedback on an essay?",
+            "How would you explain a language support without revealing another learner’s needs?",
+            "How would you answer a family worried that paid tools give an advantage?"
+          ],
+          "reflection": "Which example of the learner’s thinking could you share, and which details must stay private?"
         }
       ]
     }
@@ -2366,10 +2422,10 @@ window.EDUCATOR_V4 = {
     "transfer"
   ],
   "stageLabels": [
-    "Learn",
-    "Model",
-    "Practise",
+    "Predict",
+    "Explore",
     "Apply",
-    "Transfer"
+    "Challenge",
+    "Reflect"
   ]
 };
