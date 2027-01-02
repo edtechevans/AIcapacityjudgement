@@ -1,6 +1,11 @@
 // Public reference. One guide for both audiences. No course records or assessment.
 (function(){
 "use strict";
+// Centre the strokes in the circle independently of font metrics.
+function statusIcon(missing){
+ const path=missing?'M7.25 7.25L16.75 16.75M16.75 7.25L7.25 16.75':'M6.5 12.25L10.5 17L17.5 7';
+ return '<svg aria-hidden="true" focusable="false" width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>';
+}
 const conditions=[
  {
   id:"purpose", subtitle:"My goal", name:"Purpose", question:"What’s my goal? Will AI help me reach it?",
@@ -79,7 +84,7 @@ function gridButton(r,k,compact=false){
  const label=compact?'':' aria-label="'+escape(c.name+' '+status)+'"';
  return '<button'+attrs+' class="mx-tile '+(missing?'mx-missing':'mx-present')+'"'+label+' aria-description="'+escape(context)+'">'+
   (compact?'<span class="mx-label">'+title+'</span> ':'')+
-  '<span class="mx-symbol" aria-hidden="true">'+(missing?'×':'✓')+'</span> '+
+  '<span class="mx-symbol" aria-hidden="true">'+statusIcon(missing)+'</span> '+
   (compact?'<span class="mx-status">'+status+'</span><span class="mx-chevron" aria-hidden="true">›</span>':missing?'<strong>'+name+'</strong>':'')+'</button>';
 }
 function compactRow(r){
@@ -93,7 +98,7 @@ function liveMatrix(){
  return '<section class="mx-live" id="matrix-live" aria-label="Interactive matrix" tabindex="-1">'+
   '<h2 id="mx-heading">Interactive matrix</h2>'+
   '<div class="mx-bar"><button type="button" class="mx-mode">View one row</button><p class="mx-wide" id="mx-hint">Select any cell to explore it. Use the arrow keys to move.</p>'+
-  '<div class="mx-legend mx-wide"><span><b aria-hidden="true">✓</b> In place</span><span><b aria-hidden="true">×</b> Missing</span></div></div>'+
+  '<div class="mx-legend mx-wide"><span><b aria-hidden="true">' + statusIcon(false) + '</b> In place</span><span><b aria-hidden="true">' + statusIcon(true) + '</b> Missing</span></div></div>'+
   '<div class="mx-wide"><table role="grid" aria-label="Seven conditions and possible outcomes" aria-describedby="mx-hint"><colgroup><col span="7"><col class="mx-last"></colgroup><thead><tr>'+header+'</tr></thead><tbody>'+rows+'</tbody></table></div>'+
   '<div class="mx-compact"><label for="mx-select">What would you like to explore?</label>'+
   '<select id="mx-select" aria-controls="mx-single" aria-describedby="mx-help">'+
