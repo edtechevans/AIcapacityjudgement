@@ -91,10 +91,10 @@ try{const saved=Number(localStorage.getItem(roleKey));if(Number.isInteger(saved)
 function contextChoice(){
  return '<div class="edu-context"><label for="edu-context">Choose your division</label><select id="edu-context" aria-describedby="edu-context-help">'+
  roles.map((name,i)=>'<option value="'+i+'" '+(i===role?'selected':'')+'>'+name+'</option>').join("")+
- '</select><p id="edu-context-help">Choose once for all eight modules. The examples change by division. You only complete the course once and can switch without losing progress.</p></div>';
+ '</select><p id="edu-context-help">Your division sets the examples. Switch without losing progress. No AI account or prior experience is needed.</p></div>';
 }
 function prediction(m){
- return '<aside class="educator-case edu-prediction"><strong>'+roles[role]+' · Make a prediction</strong><p>'+esc(m.predictions[role])+'</p><p>'+esc(m.openings[role])+'</p></aside>';
+ return '<aside class="educator-case edu-prediction"><strong>'+roles[role]+' · Predict</strong><p>'+esc(m.openings[role])+'</p><p>'+esc(m.predictions[role])+'</p></aside>';
 }
 const matrixChecks={
  c1:["Evaluation","A made-up citation calls for an independent source. A missing instruction calls for a clearer request. If the tool cannot inspect the source, change tools or verify it yourself."],
@@ -108,7 +108,7 @@ const matrixChecks={
 };
 function matrixPractice(m){
  const [title,activity]=matrixChecks[m.id];
- return '<details class="educator-case"><summary>Use the AI Effectiveness Matrix · '+esc(title)+'</summary><p>'+esc(activity)+'</p><p><a href="#/effectiveness-matrix" target="_blank" rel="noopener">Open the seven conditions in a new tab</a></p></details>';
+ return '<details class="educator-case"><summary>Matrix · '+esc(title)+'</summary><p>'+esc(activity)+'</p><p><a href="#/effectiveness-matrix" target="_blank" rel="noopener">Open the seven conditions in a new tab</a></p></details>';
 }
 const families=[
  ["How do you know who did the work?","I ask each learner to show a decision they made and what changed it. We can look at your child’s first plan and revision together."],
@@ -118,7 +118,7 @@ const families=[
  ["Do we need a paid account?","For this project the paper map and the digital map count equally. Both need a route choice backed by evidence. No purchase is needed."]
 ];
 function familyPractice(){
- return '<aside class="educator-case"><strong>Rehearse one family conversation</strong><p>Choose one question. Think through your reply before opening it. Check the wording against your own practice and school policy. Offer a translation or interpreter if needed.</p>'+
+ return '<aside class="educator-case"><strong>Try one family question</strong><p>Think of your reply, then compare. Adapt it to school policy and offer translation if needed.</p>'+
  families.map(([q,a])=>'<details><summary>'+esc(q)+'</summary><p>'+esc(a)+'</p></details>').join("")+'</aside>';
 }
 function overview(){
@@ -130,7 +130,7 @@ function overview(){
  '<div class="educator-pathway-summary"><span>'+total+' / 8 modules completed</span><span>About 15 minutes each</span><span>2 hours total</span><span>No written responses</span></div>'+
  confirmation+award()+contextChoice()+
  '<p class="educator-philosophy">Choose the module you need. You can finish in any order. Select <strong>Complete module</strong> after the final check to return here. Your progress stays in this browser on this device.</p>'+
- '<details class="educator-purpose"><summary>Planning your time</summary><p>Allow 2 minutes to predict, 3 to explore, 3 to apply, 4 to challenge a decision and 3 to reflect. These estimates include thinking through the evidence and explaining a choice to yourself or a partner. There is no timer.</p><p>All cases are invented. Use the examples here and keep personal information private. Earlier checkpoints keep their credit.</p></details>'+
+ '<details class="educator-purpose"><summary>Planning your time</summary><p>Allow 2 minutes to predict, 3 to explore, 3 to apply, 4 to challenge a decision and 3 to reflect. These estimates include thinking through the evidence and explaining a choice to yourself or a partner. There is no timer. Use any spare time for the optional classroom exercise at the end of each module. What might you gain by using AI, and what might you lose the capacity to do yourself?</p><p>All cases are invented. Use the examples here and keep personal information private. Earlier checkpoints keep their credit.</p></details>'+
  '<div class="educator-course-grid">'+COURSES.map(courseCard).join("")+'</div>'+
  '<section class="educator-finish"><h2>Your learning record</h2><strong>'+total+' / 8 modules completed</strong><p>Each module has five decisions. You can pause after any choice. Return to this page and reopen that module to resume.</p><p>After all eight modules, download a private AISG certificate here. It records completion of this practice course. There is no school reporting or professional accreditation.</p></section></main>';
 }
@@ -163,11 +163,11 @@ function taskHtml(task,key,r){
  const v=taskRecord(r,key,task),id="edu-"+key;
  let body="";
  if(task.kind==="single")body='<div class="educator-choices" role="group" aria-label="Choose the strongest response">'+task.options.map((o,i)=>'<button type="button" class="educator-choice '+(v.single===i?"selected":"")+'" aria-pressed="'+(v.single===i)+'" data-edu-single="'+i+'" data-edu-task="'+key+'">'+String.fromCharCode(65+i)+'. '+esc(o[0])+'</button>').join("")+'</div>';
- if(task.kind==="multi")body='<div class="v2-multi-list educator-multi-list">'+task.options.map((o,i)=>'<label class="v2-multi-option"><input type="checkbox" data-edu-multi="'+i+'" data-edu-task="'+key+'" '+(v.multi[i]?"checked":"")+'><span>'+esc(o[0])+'</span></label>').join("")+'</div><p class="small muted">Choose every action that helps. More than one is correct.</p>';
+ if(task.kind==="multi")body='<p class="small muted">Choose all that apply.</p><div class="v2-multi-list educator-multi-list">'+task.options.map((o,i)=>'<label class="v2-multi-option"><input type="checkbox" data-edu-multi="'+i+'" data-edu-task="'+key+'" '+(v.multi[i]?"checked":"")+'><span>'+esc(o[0])+'</span></label>').join("")+'</div>';
  if(task.kind==="classify")body='<div class="sort-list">'+task.items.map((o,i)=>'<div class="sort-item"><div class="item-number">'+(i+1)+'</div><div class="sort-question"><p id="'+id+'-label-'+i+'">'+esc(o[0])+'</p><select aria-labelledby="'+id+'-label-'+i+'" data-edu-classify="'+i+'" data-edu-task="'+key+'"><option value="">Choose a category…</option>'+task.categories.map((c,n)=>'<option value="'+n+'" '+(v.classify[i]===n?"selected":"")+'>'+esc(c)+'</option>').join("")+'</select></div></div>').join("")+'</div>';
- if(task.kind==="order")body='<p class="small muted">Use the arrow buttons to place the steps in order. Dragging is not needed.</p><ol class="sequence-list">'+v.order.map((pos,i)=>'<li class="sequence-item"><span class="sequence-number">'+(i+1)+'</span><span class="sequence-text">'+esc(task.steps[pos])+'</span><div class="move-actions"><button type="button" class="move-btn" data-edu-move="'+i+'" data-dir="-1" data-edu-task="'+key+'" '+(i===0?"disabled":"")+' aria-label="Move '+esc(task.steps[pos])+' up">↑</button><button type="button" class="move-btn" data-edu-move="'+i+'" data-dir="1" data-edu-task="'+key+'" '+(i===v.order.length-1?"disabled":"")+' aria-label="Move '+esc(task.steps[pos])+' down">↓</button></div></li>').join("")+'</ol>';
+ if(task.kind==="order")body='<p class="small muted">Use the arrows to reorder the steps.</p><ol class="sequence-list">'+v.order.map((pos,i)=>'<li class="sequence-item"><span class="sequence-number">'+(i+1)+'</span><span class="sequence-text">'+esc(task.steps[pos])+'</span><div class="move-actions"><button type="button" class="move-btn" data-edu-move="'+i+'" data-dir="-1" data-edu-task="'+key+'" '+(i===0?"disabled":"")+' aria-label="Move '+esc(task.steps[pos])+' up">↑</button><button type="button" class="move-btn" data-edu-move="'+i+'" data-dir="1" data-edu-task="'+key+'" '+(i===v.order.length-1?"disabled":"")+' aria-label="Move '+esc(task.steps[pos])+' down">↓</button></div></li>').join("")+'</ol>';
  const fb=v.feedback?'<div class="educator-feedback '+(v.feedback.passed?"feedback-good":"feedback-retry")+'" role="status" aria-live="polite" id="feedback-'+key+'" tabindex="-1"><strong>'+(v.feedback.passed?"Understanding checked":v.passed?"Review and try again. Your earlier credit is saved.":"Review and try again")+'</strong><p>'+esc(v.feedback.passed?(task.takeaway||"Your decision reflects the learning principle."):(taskFeedback(task,v)[0]||"Reconsider the evidence and trade-offs."))+'</p>'+(v.feedback.passed?"":taskFeedback(task,v).length>1?'<ul>'+taskFeedback(task,v).slice(1).map(d=>'<li>'+esc(d)+'</li>').join("")+'</ul>':"")+'</div>':"";
- return '<section class="educator-check" aria-labelledby="'+id+'-title"><div class="eyebrow">Decision '+(r.stage+1)+' of 5</div>'+(task.story?'<div class="edu-evidence"><strong>'+esc(task.heading)+'</strong><p>'+esc(task.story)+'</p></div>':'')+'<h3 id="'+id+'-title">'+esc(task.prompt)+'</h3>'+body+fb+'<button type="button" class="btn btn-small educator-check-button" data-edu-check="'+key+'" '+(!taskReady(task,v)?"disabled":"")+'>'+(v.passed?"Check again":"Check decision")+' →</button>'+(v.carried?'<p>Credit saved from your earlier work. You can revisit this case without losing credit.</p>':'')+'</section>';
+ return '<section class="educator-check" aria-labelledby="'+id+'-title">'+(task.story?'<div class="edu-evidence"><strong>'+esc(task.heading)+'</strong><p>'+esc(task.story)+'</p></div>':'')+'<h3 id="'+id+'-title">'+esc(task.prompt)+'</h3>'+body+fb+'<button type="button" class="btn btn-small educator-check-button" data-edu-check="'+key+'" '+(!taskReady(task,v)?"disabled":"")+'>'+(v.passed?"Check again":"Check decision")+' →</button>'+(v.carried?'<p>Credit saved from your earlier work. You can revisit this case without losing credit.</p>':'')+'</section>';
 }
 function contentHtml(m,r,stage){
  let body="";
@@ -188,7 +188,7 @@ function contentHtml(m,r,stage){
  if(stage==="practise")body=matrixPractice(m)+body;
  if(stage==="transfer"&&stageDone(m,r,stage)){
 
-  body+='<aside class="educator-case"><strong>Return to your prediction · '+roles[role]+'</strong><p>'+esc(m.predictions[role])+'</p><p>'+esc(m.reflection)+'</p><p>What might we gain through AI, and what might we gradually lose the capacity to do ourselves?</p></aside>';
+  body+='<aside class="educator-case"><strong>Return to your prediction · '+roles[role]+'</strong><p>'+esc(m.reflection)+'</p><details><summary>Try it in your next lesson · optional</summary><p>'+esc(m.rehearsal)+'</p></details></aside>';
  }
  return body;
 }
@@ -208,13 +208,26 @@ function moduleView(){
  const stage=STAGES[stageIndex],done=stageDone(m,r,stage),finished=moduleDone(m,r),next=STAGES[stageIndex+1],pending=ready(m,r)&&!finished;
  const glossary=m.glossary?.length?'<details class="educator-glossary"><summary>Key words</summary><dl>'+m.glossary.map(([term,definition])=>'<div><dt>'+esc(term)+'</dt><dd>'+esc(definition)+'</dd></div>').join("")+'</dl></details>':"";
  const nav=STAGES.map((s,i)=>{const completed=stageDone(m,r,s),enabled=canVisit(m,r,i);return '<button type="button" class="educator-stage-pill '+(i===stageIndex?"current":"")+' '+(completed?"done":"")+'" data-edu-stage="'+i+'" '+(enabled?"":"disabled")+' aria-current="'+(i===stageIndex?"step":"false")+'"><span>'+String(i+1).padStart(2,"0")+'</span>'+LABELS[i]+(completed?' <span aria-hidden="true">✓</span>':"")+'</button>'}).join("");
- return '<main id="main-content" class="page max section educator-page"><button type="button" class="back" data-educator-back="1">← All educator modules</button><div class="eyebrow">'+esc(m.id.toUpperCase())+' · '+esc(c.title)+' · Module '+(index+1)+' of 4 · about 15 minutes</div><h1 id="main-title" tabindex="-1">'+esc(m.title)+'</h1><p class="educator-question">'+esc(m.question)+'</p><details class="educator-purpose"><summary>Learning focus</summary><p class="educator-learning-step"><strong>How this fits:</strong> '+esc(nextStep[m.id]||"")+'</p><div class="educator-intro"><p>'+esc(m.focus)+'</p></div></details><nav class="educator-stages" aria-label="Module learning stages">'+nav+'</nav>'+readingTools(glossary,document.documentElement.dataset.reading==="comfortable")+'<section class="educator-task educator-stage-body"><div class="eyebrow">Stage '+(stageIndex+1)+' of 5 · '+LABELS[stageIndex]+' · About '+[2,3,3,4,3][stageIndex]+' min</div><h2>'+({learn:"What do you expect to happen?",model:"Compare the choices",practise:"Apply the idea to your work",apply:"Plan the next classroom decision",transfer:"What would you change now?"}[stage])+'</h2>'+contentHtml(m,r,stage)+'</section>'+
+ return '<main id="main-content" class="page max section educator-page"><button type="button" class="back" data-educator-back="1">← All educator modules</button><div class="eyebrow">'+esc(m.id.toUpperCase())+' · '+esc(c.title)+' · Module '+(index+1)+' of 4 · about 15 minutes</div><h1 id="main-title" tabindex="-1">'+esc(m.title)+'</h1><p class="educator-question">'+esc(m.question)+'</p><details class="educator-purpose"><summary>Learning focus</summary><p class="educator-learning-step"><strong>How this fits:</strong> '+esc(nextStep[m.id]||"")+'</p><div class="educator-intro"><p>'+esc(m.focus)+'</p></div></details><nav class="educator-stages" aria-label="Module learning stages">'+nav+'</nav>'+readingTools(glossary,document.documentElement.dataset.reading==="comfortable")+'<section class="educator-task educator-stage-body"><div class="eyebrow">Stage '+(stageIndex+1)+' of 5 · '+LABELS[stageIndex]+' · About '+[2,3,3,4,3][stageIndex]+' min</div><h2>'+({learn:"What do you expect?",model:"Compare the choices",practise:"Try it",apply:"Plan your response",transfer:"What would you change now?"}[stage])+'</h2>'+contentHtml(m,r,stage)+'</section>'+
  '<div class="educator-stage-next">'+(stageIndex?'<button type="button" class="btn btn-outline" data-edu-previous>← '+LABELS[stageIndex-1]+'</button>':"")+
  (done&&next?'<button type="button" class="btn" data-edu-next="1">Continue to '+LABELS[stageIndex+1]+' →</button>':"")+'</div>'+
  (pending&&stage==="transfer"?'<section class="educator-finish"><h2>All checks passed</h2><p>Confirm completion to save this module and return to the educator course.</p><button class="btn" type="button" data-edu-finish>Complete module</button></section>':"")+
  (finished?'<section class="educator-finish" role="status"><strong>✓ Module completed</strong><p>Your credit stays in place when you practise again.</p><button type="button" class="btn" data-edu-home>Return to educator course</button></section>':"")+'</main>';
 }
-function rerender(selector){if(typeof window.refreshEducators==="function")window.refreshEducators();if(selector==="#main-title"&&typeof window.scrollTo==="function")window.scrollTo({top:0,behavior:"auto"});if(selector){const target=document.querySelector(selector);if(target&&typeof target.focus==="function")try{target.focus({preventScroll:true})}catch(_){target.focus()}}}
+function rerender(selector){
+ // Keep support material in place during selections, reordering and feedback on the same stage.
+ const panels=()=>Array.from(document.querySelectorAll?.(".educator-page details")||[]);
+ const expanded=selected&&selector!=="#main-title"?panels().filter(el=>el.open).map(el=>el.querySelector("summary")?.textContent):[];
+ if(typeof window.refreshEducators==="function")window.refreshEducators();
+ if(expanded.length)for(const el of panels())if(expanded.includes(el.querySelector("summary")?.textContent))el.open=true;
+ if(selector==="#main-title"&&typeof window.scrollTo==="function")window.scrollTo({top:0,behavior:"auto"});
+ if(!selector)return;
+ const target=document.querySelector(selector);
+ if(target?.focus){
+  try{target.focus({preventScroll:true})}catch(_){target.focus()}
+  if(selector.startsWith("[data-edu-move"))target.scrollIntoView?.({block:"nearest"});
+ }
+}
 function attempt(key){
  if(!selected)return;const match=moduleData(selected);if(!match)return;
  const {module:m}=match,r=record(selected),stage=STAGES[r.stage]||"learn";

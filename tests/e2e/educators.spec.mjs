@@ -45,7 +45,9 @@ async function completeModule(page,id){
  await expect(page.locator(".educator-stage-pill")).toHaveCount(5);
  await answer(page,"learn",m.tasks.learn);
  await page.locator('[data-edu-next]').click();
+ if(id==="c1")await page.getByText("Teaching notes",{exact:true}).click();
  await answer(page,"look",m.tasks.look);
+ if(id==="c1")await expect(page.locator(".educator-ideas")).toBeVisible();
  if(id==="j4"){
   const conversations=page.locator("aside.educator-case details");
   await expect(conversations).toHaveCount(5);
@@ -61,6 +63,12 @@ async function completeModule(page,id){
  await expect(page.locator('[data-edu-check="followup"]')).toBeVisible();
  await answer(page,"followup",m.tasks.followup);
  await expect(page.getByText("Return to your prediction",{exact:false})).toBeVisible();
+ const optional=page.locator("details").filter({hasText:"Try it in your next lesson"});
+ await expect(optional).toHaveCount(1);
+ if(id==="j3"){
+  await optional.locator("summary").click();
+  await expect(optional.locator("p")).toBeVisible();
+ }
  await expect(page.getByRole("button",{name:"Complete module",exact:true})).toBeVisible();
  await expect(page.getByText("Next module",{exact:false})).toHaveCount(0);
  await page.locator("[data-edu-finish]").click();

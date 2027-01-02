@@ -45,13 +45,13 @@ window.EDUCATOR_V4 = {
           ],
           "headline": "What grew twice as much?",
           "predictions": [
-            "Will a confident caption prove which plant grew fastest?",
-            "Will a second chatbot confirm a quote in a history essay?"
+            "What will the chart actually tell the class?",
+            "Which claim will survive a check of the original study?"
           ],
-          "reflection": "Trace the claim to its first source. What detail could change your conclusion?",
+          "reflection": "What would you count before claiming that more seeds sprouted?",
           "openings": [
-            "A class plants beans. An AI caption says twice as many seeds sprouted, but the chart measures height. What would you ask the children to count?",
-            "A biology class gets an AI summary claiming germination doubled. The cited study measures stem length. What could the data actually support?"
+            "Children plant beans. AI claims twice as many sprouted, citing a chart of plant heights.",
+            "An AI summary says germination doubled. Its source measures stem length."
           ],
           "applications": [
             "Your class is mapping where the playground floods. Order the steps for checking a draft explanation.",
@@ -79,12 +79,12 @@ window.EDUCATOR_V4 = {
                   "A second answer can repeat the same error. Trace the claim to a record you can inspect."
                 ]
               ],
-              "takeaway": "A second answer can repeat the same error. Trace the claim to a record you can inspect."
+              "takeaway": "AI can generate a convincing sentence without checking it. Trace the claim to what was actually measured."
             },
             "look": {
               "kind": "single",
               "heading": "A clip without a source",
-              "story": "A short clip appears to show a local official announcing that the school garden will close. A chatbot supplies a plausible date and a link that leads nowhere.",
+              "story": "A clip appears to show an official announcing the school garden will close. A chatbot cites a broken link.",
               "prompt": "What should you do before using this as evidence?",
               "options": [
                 [
@@ -103,11 +103,11 @@ window.EDUCATOR_V4 = {
                   "Even genuine footage can be edited or shared with a misleading caption."
                 ]
               ],
-              "takeaway": "A model predicts likely text and can invent a citation. Some tools also search or read files. Open the source yourself. If the claim is unresolved, say so and avoid circulating the clip."
+              "takeaway": "A chatbot can invent a source. Check the original recording, date and context. If the claim remains uncertain, avoid spreading it."
             },
             "p0": {
               "kind": "multi",
-              "prompt": "Move from the garden to a flood map. Which checks would you make before sharing AI estimates of local flood risk?",
+              "prompt": "Before sharing an AI estimate of local flood risk, what would you check?",
               "options": [
                 [
                   "Accept flood figures when a second AI chat agrees.",
@@ -171,7 +171,8 @@ window.EDUCATOR_V4 = {
               ],
               "takeaway": "Check what each office counted. Two accurate totals can describe different things."
             }
-          }
+          },
+          "rehearsal": "Take a factual claim from your next lesson. Identify the exact line, label or table that would confirm it. Decide what to say if the source is unavailable."
         },
         {
           "id": "c2",
@@ -210,13 +211,13 @@ window.EDUCATOR_V4 = {
           ],
           "headline": "Where did the frogs go?",
           "predictions": [
-            "Would labelled pictures help a child explain a life cycle?",
-            "Does a worked example give away which equation to choose?"
+            "What might the child show with picture cards?",
+            "What might a labelled diagram reveal?"
           ],
-          "reflection": "Which support would you keep if the student had to make one more decision alone?",
+          "reflection": "Which support gives access without explaining the link for the learner?",
           "openings": [
-            "A child points from a frog to an insect and explains the link in Mandarin. The English worksheet is blank. What could the child show with pictures?",
-            "A multilingual learner explains a food web accurately to a peer but leaves a written English response blank. What do you still need to know?"
+            "A child explains a food chain in Mandarin but leaves an English worksheet blank.",
+            "A learner explains a food web to a peer but leaves an English test question blank."
           ],
           "applications": [
             "Plan a picture activity about what frogs eat. Put the support decisions in order.",
@@ -340,7 +341,8 @@ window.EDUCATOR_V4 = {
               ],
               "takeaway": "Teach that particular link in a small group, then check it again on a different diagram."
             }
-          }
+          },
+          "rehearsal": "Choose a task with a language barrier. Offer two ways to show understanding, then name the one decision that must remain with every learner."
         },
         {
           "id": "c3",
@@ -379,13 +381,13 @@ window.EDUCATOR_V4 = {
           ],
           "headline": "The campaign that missed lunch",
           "predictions": [
-            "Could a poster about play spaces pass without observing play?",
-            "Could an essay pass without weighing the class sources?"
+            "What might a visit to the canteen change?",
+            "Where might their plan fail at lunchtime?"
           ],
-          "reflection": "What trace of a real decision would you add to the success criteria?",
+          "reflection": "What observation would you ask students to use in their redesign?",
           "openings": [
-            "Children present a colourful poster about using fewer cups. The lunch staff ask where the used cups will go. Nobody has watched the queue yet.",
-            "Students pitch a waste reduction plan with polished AI slides. The canteen manager asks whether returns will block the lunch queue. Nobody has measured waiting times."
+            "Children make a poster about reusing cups. Nobody has watched the lunch queue.",
+            "Students pitch an AI-designed cup return system without measuring waiting times."
           ],
           "applications": [
             "Plan a class trial for returning cups after lunch. What must the children find out first?",
@@ -509,7 +511,8 @@ window.EDUCATOR_V4 = {
               ],
               "takeaway": "A blocked queue is evidence about the design. Move the return point and check both waiting time and waste."
             }
-          }
+          },
+          "rehearsal": "Read a task sheet as if you had missed the whole unit. What could you complete from the instructions alone? Rewrite one criterion to reward a decision made during the unit."
         },
         {
           "id": "c4",
@@ -548,13 +551,13 @@ window.EDUCATOR_V4 = {
           ],
           "headline": "One spreadsheet, four teachers",
           "predictions": [
-            "What might disappear from an automated weekly family note?",
-            "Would generated exit tickets reveal the misconception you expected?"
+            "What could the team plan without sharing names or records?",
+            "What could a summary hide about individual needs?"
           ],
-          "reflection": "Which part would you delegate again, and what would you check first?",
+          "reflection": "What would you ask a colleague to check before using the plan?",
           "openings": [
-            "A grade team wants to plan reading groups. One teacher offers to paste the class list and reading notes into a public chatbot. What does the team actually need?",
-            "A subject team has ten minutes to plan feedback groups. A colleague offers to upload a spreadsheet of marks and comments. What information could stay private?"
+            "Teachers plan reading groups. A colleague suggests pasting children’s records into a public chatbot.",
+            "Teachers suggest uploading marks and comments to plan feedback groups."
           ],
           "applications": [
             "Plan a shared reading lesson. Put the steps in order to protect children’s information.",
@@ -564,7 +567,7 @@ window.EDUCATOR_V4 = {
           "tasks": {
             "learn": {
               "kind": "single",
-              "prompt": "The teachers want to model shared decisions for their students. When a group combines drafts, which approach gives everyone a say?",
+              "prompt": "The team has two different draft plans. How can everyone influence the final decision?",
               "options": [
                 [
                   "Combine sections that each member prepared separately with AI.",
@@ -582,7 +585,7 @@ window.EDUCATOR_V4 = {
                   "This may be efficient, but does not give the whole group responsibility."
                 ]
               ],
-              "takeaway": "A merged document can hide disagreement. Ask whose idea changed the group’s decision."
+              "takeaway": "Keep the records private. Ask which colleague’s idea changed the plan and why."
             },
             "look": {
               "kind": "single",
@@ -678,7 +681,8 @@ window.EDUCATOR_V4 = {
               ],
               "takeaway": "Invite a sketch, a rehearsed question or a response in a familiar language. Look for contributions that influence the decision."
             }
-          }
+          },
+          "rehearsal": "Choose one recurring team job. Estimate the minutes spent drafting and checking. Decide what evidence would convince you that using AI saved time without hiding disagreement."
         }
       ]
     },
@@ -725,13 +729,13 @@ window.EDUCATOR_V4 = {
           ],
           "headline": "Whose argument is it?",
           "predictions": [
-            "Will a child retell a new story after practising with suggested endings?",
-            "Will a learner judge a new source once the guiding hints stop?"
+            "How will children choose when the next sources disagree?",
+            "What will the student do with two new sources?"
           ],
-          "reflection": "What fresh task would test that prediction while preserving access?",
+          "reflection": "How could you check their reasoning while keeping language supports?",
           "openings": [
-            "Children compare two accounts of a railway opening. An AI summary says the diary is more reliable. A child repeats this but cannot say why.",
-            "A student rewrites every sentence of a generated history essay. Asked why the diary matters more than the newspaper, they say, “I didn’t choose the diary.”"
+            "Children compare two accounts of a railway opening. AI picks the diary as more reliable.",
+            "A student rewrites an AI history essay but cannot justify using a diary over a newspaper."
           ],
           "applications": [
             "Children build a bridge from paper. They must decide what makes a bridge work well. Where could a teacher use AI to help?",
@@ -764,7 +768,7 @@ window.EDUCATOR_V4 = {
             "look": {
               "kind": "single",
               "heading": "After the help stops",
-              "story": "In a high school maths study, students practised with a general AI chat tool, a tutor designed to offer hints, or no AI. Which AI group, if either, do you expect to outperform the group without AI on a later test without these tools?",
+              "story": "Maths students practised with general AI chat, a tutor offering hints or no AI. Predict how each group did later without AI.",
               "prompt": "What evidence would best test lasting understanding in your class?",
               "options": [
                 [
@@ -783,7 +787,7 @@ window.EDUCATOR_V4 = {
                   "A fresh task reveals which steps learners can now choose for themselves."
                 ]
               ],
-              "takeaway": "In this study, both AI groups did better in practice. Without AI, the general chat group scored lower than the comparison group. The hint group showed no clear advantage over that group. Test transfer in your subject and retain access supports."
+              "takeaway": "In this high school study, both AI groups improved during practice. Tested without AI, the chat group fell behind peers who practised without AI. The hint group showed no clear advantage. Check what transfers in your own subject."
             },
             "p0": {
               "kind": "classify",
@@ -859,7 +863,8 @@ window.EDUCATOR_V4 = {
               ],
               "takeaway": "Ask students to test a criterion they proposed. A test can reveal why they kept or rejected advice."
             }
-          }
+          },
+          "rehearsal": "Pick a skill you currently scaffold. Design a second attempt that removes one hint while retaining communication and access supports. Predict where the learner might pause."
         },
         {
           "id": "j2",
@@ -898,13 +903,13 @@ window.EDUCATOR_V4 = {
           ],
           "headline": "An empty answer box",
           "predictions": [
-            "Would few spoken answers predict limited understanding during play?",
-            "Whose contributions would an English discussion transcript miss?"
+            "What might the child demonstrate with real objects?",
+            "What might the dashboard miss about this learner?"
           ],
-          "reflection": "Whose account could change the interpretation? How would you seek it privately?",
+          "reflection": "What could you ask the learner privately before assigning support?",
           "openings": [
-            "A child sorts objects by material correctly but leaves a written task blank. A dashboard suggests extra support. What would you check first?",
-            "A student classifies materials correctly in a lab but leaves three written questions blank. A dashboard suggests extra support. What might it have missed?"
+            "A child sorts objects correctly but skips a written task. A dashboard flags a difficulty.",
+            "A learner classifies materials accurately in the lab but skips three written questions."
           ],
           "applications": [
             "Fewer children finish independent tasks or say they feel included. What could the team do before deciding why?",
@@ -1042,7 +1047,8 @@ window.EDUCATOR_V4 = {
               ],
               "takeaway": "Before changing the level of support, check what was offered, when and how it worked for this group."
             }
-          }
+          },
+          "rehearsal": "Take a fictional concern such as “rarely joins discussions”. List two explanations and one private question that could distinguish between them. Decide when to check again."
         },
         {
           "id": "j3",
@@ -1081,13 +1087,13 @@ window.EDUCATOR_V4 = {
           ],
           "headline": "The graph looks right",
           "predictions": [
-            "Will neat captions show how a child sorted objects?",
-            "Could polished lab reports hide a shared error in units?"
+            "What will happen if you change the scale?",
+            "What might a second graph reveal?"
           ],
-          "reflection": "What would you look for yourself before asking AI, and how would it change tomorrow’s teaching?",
+          "reflection": "Which pattern would you look for before drafting feedback with AI?",
           "openings": [
-            "A child draws a tidy bar chart of favourite fruits. Asked what each square represents, they explain the colours. What would you teach next?",
-            "A lab report includes a clear graph. You ask why the scale starts at 40. The student explains how to change the colour. What would you teach next?"
+            "A child explains a bar chart’s colours but struggles to say what each square means.",
+            "A lab report has a neat graph. Asked about the scale, the author describes the colours."
           ],
           "applications": [
             "Plan how to check whether each child can choose a useful scale for a class survey. Put the steps in order.",
@@ -1105,7 +1111,7 @@ window.EDUCATOR_V4 = {
                   "A rubric helps, but the product alone may still hide who did the thinking."
                 ],
                 [
-                  "Use clear criteria to assess decisions, reasons and independent transfer.",
+                  "Check learners’ choices, reasons and use of the idea in a new task.",
                   1,
                   "Ask learners to explain a decision and use the idea again. This gives you evidence you can teach from."
                 ],
@@ -1205,9 +1211,10 @@ window.EDUCATOR_V4 = {
                   "A new product may still fail to show transfer unless the task measures it directly."
                 ]
               ],
-              "takeaway": "Teach the link between examples explicitly. Check again with new data before assuming the skill travels."
+              "takeaway": "Compare the scales side by side, then check understanding with fresh data."
             }
-          }
+          },
+          "rehearsal": "Imagine three students receive identical feedback. Name two different misconceptions behind the same error. What would you show the class tomorrow to tell them apart?"
         },
         {
           "id": "j4",
@@ -1246,13 +1253,13 @@ window.EDUCATOR_V4 = {
           ],
           "headline": "The quietest idea in the room",
           "predictions": [
-            "What would reassure a family that a child still made the story choices?",
-            "What would you show a family questioning AI feedback on an essay?"
+            "How might the child’s map change the plan?",
+            "How could that observation change the recommendation?"
           ],
-          "reflection": "Which example of the learner’s thinking could you share, and which details must stay private?",
+          "reflection": "Which piece of evidence would you show a family to explain the decision?",
           "openings": [
-            "Children draw a map of a safer school entrance. One child notices that the air readings were taken at different times but says little in the group. How can their idea shape the plan?",
-            "Students propose moving the school pick-up point. A quiet group member spots a problem with the air quality readings. How can their evidence change the proposal?"
+            "Children map a safer school entrance. A quiet child spots a problem with air readings.",
+            "Students propose a new pick-up point. One student notices readings were taken at different times."
           ],
           "applications": [
             "Plan a class recommendation for families about the school gate. Order the steps from the first question to the next lesson.",
@@ -1289,7 +1296,7 @@ window.EDUCATOR_V4 = {
               "prompt": "Which response gives the family something they can check?",
               "options": [
                 [
-                  "“Let’s see how your child’s sketch changed the route.”",
+                  "“We assess how evidence shaped the route. Let’s look at your child’s map.”",
                   1,
                   "A shared criterion and a concrete example make fairness visible."
                 ],
@@ -1299,12 +1306,12 @@ window.EDUCATOR_V4 = {
                   "A uniform tool can still reward polish over reasoning."
                 ],
                 [
-                  "“I can show you the other group’s chat so you can compare.”",
+                  "“I’ll show you the other team’s chat so you can compare how both groups worked.”",
                   0,
                   "Sharing another group’s work could expose private information."
                 ]
               ],
-              "takeaway": "Agree the boundaries before starting. In this example, students may use AI to format slides, must identify that help and must choose and defend the route themselves. Provide an equally valued offline option."
+              "takeaway": "Here, AI may format slides if students say so. They must choose and justify the route. Assess a paper map by the same criteria."
             },
             "p0": {
               "kind": "multi",
@@ -1382,7 +1389,8 @@ window.EDUCATOR_V4 = {
               ],
               "takeaway": "Trace whose idea changed the proposal. A speaking count alone may miss that contribution."
             }
-          }
+          },
+          "rehearsal": "Rehearse a reply to a family about your next assignment. Explain what help is allowed, what learners must decide and how someone without an account can participate."
         }
       ]
     }
